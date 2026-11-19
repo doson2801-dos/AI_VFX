@@ -5,9 +5,9 @@ User approved 2026-11-04: “duyệt”. Stylized yellow-white lightning from ab
 | ID | Layer | Carrier | Reuse shader | Reuse texture |
 |---|---|---|---|---|
 | L1 | Bolt, three beats, dim regions erode before bright core | Stretched Billboard | Particles/Lightning_CustomBlend | Library/Lightnings_Electrics/Lightnings_Electrics_007; imported Gradient_lightning |
-| L2 | Flash, root PS, synchronized with each strike | Billboard | Mobile/Particles/Additive | Library/glow/glow_004 |
-| L3 | Expanding ground shockwave | Billboard Local | Mobile/Particles/Additive | Library/wave/wave_009 |
-| L4 | Ground arcs spread outward and flicker away | Billboard Local | Mobile/Particles/Additive | Library/Lightnings_Electrics/Lightnings_Electrics_008, 3x3 variants |
+| L2 | Flash, root PS, synchronized with each strike | Billboard | Mobile/Particles/Additive | Library/glow/soft_round/glow_soft_round_002 |
+| L3 | Expanding ground shockwave | Billboard Local | Mobile/Particles/Additive | Library/ring/thin/ring_thin_005 |
+| L4 | Ground arcs spread outward and flicker away | Billboard Local | Mobile/Particles/Additive | Library/lightning/arc_sheet/lightning_arc_sheet_003, 3x3 variants |
 
 New: four materials, one prefab with four native Particle Systems, editor builder and demo scene. Reuse texture imports unchanged. No new shaders or meshes. Target under 32 concurrent particles; mobile performance unmeasured.
 

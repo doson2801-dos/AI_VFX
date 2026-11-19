@@ -11,7 +11,7 @@ Không gian *(đề xuất, art lead không nói khác)*: ground · cột dựng
 | L3 | FootFire | Lưỡi lửa liếm ở chân, 9/s | Billboard | Graph | cùng sheet ô 14–15 |
 | L4 | Embers | Tàn lửa xoáy lên + **đợt bắn ra khi cột sụp** (45 hạt ở 3,3 s) | Billboard | Graph | cùng sheet 8×8 ô 19 |
 | L5 | HeatSmoke | Khói nâu tối cuộn ở đỉnh | Billboard | Mobile Alpha Blended (khói mặc định) | `fx_t_smoke_02` |
-| L6 | Scorch | Quầng cam cháy đất (Billboard + Local, xoay X 90°) | Billboard | Mobile Additive | `Library/glow/glow_005` |
+| L6 | Scorch | Quầng cam cháy đất (Billboard + Local, xoay X 90°) | Billboard | Mobile Additive | `Library/glow/soft_round/glow_soft_round_003` |
 
 **Khác WindTornado ở điểm nào (cả bốn):** mesh (một phễu liền thay vì vành rời), bố cục (cột cao hơn, dải lửa dựng đứng leo lên thân thay vì xoáy phẳng ở chân), timing (lên chậm, giữ, sụp + đợt tàn lửa), lớp phụ (tàn lửa, khói nhiệt, quầng cháy đất, lửa chân). Vẫn là cùng hiệu ứng: cột lốc xoáy đứng yên một lần.
 

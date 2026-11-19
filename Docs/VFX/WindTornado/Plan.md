@@ -13,7 +13,7 @@ Không gian: ground · quanh trục Y, các vành nghiêng quay + cột sương 
 |---|---|---|---|---|---|
 | L1 | Wind (root) | Vành gió: sống 0,35–0,5 s, bay lên 4–6, size 5–7, nghiêng 70–110°, quay 3 vòng/s giảm dần, tan theo Custom1; 25/s | `fbx_fx_cylinder_03` | Graph | `Tex_fx_elements_set_01` ô 14–15 (4×4); sheet này không có trong Library nên dùng bản nhập `_Imported/RpgTornado` |
 | L2 | SharpRing | Vành sáng hơn, lên cao ngắn | cùng mesh | Graph (soft particles) | `Library/impact/impact_071` (= splash set) ô 8 (3×6) |
-| L3 | Tubes | Ống mảnh bay lên và nở r 0,27→2,9 m (×K), Additive | `Tornado_vertical` | Mobile Additive | `Library/wave/wave_070` (= Wind01) |
+| L3 | Tubes | Ống mảnh bay lên và nở r 0,27→2,9 m (×K), Additive | `Tornado_vertical` | Mobile Additive | `Library/trail/ribbon/trail_ribbon_015` (= Wind01) |
 | L4 | MistUp | Cột sương trắng dựng đứng | Billboard | Mobile Alpha Blended | `Library/smoke/smoke_010` (= Dust01) |
 | L5 | MistFoot | Sương lan sát đất (của họ là Horizontal Billboard: đổi sang Billboard + Local, xoay X 90° theo luật art lead) | Billboard | Mobile Additive | smoke_010 |
 | L6 | Smoke | Khói xám (world space) | Billboard | Graph | `Tex_fx_elements_set_01` ô 10 |
