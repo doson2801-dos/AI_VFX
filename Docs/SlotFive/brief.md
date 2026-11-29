@@ -79,7 +79,12 @@ Trò chơi theo lượt. Người chơi chỉ điều khiển lượt của mìn
 | 7 | `lucky` | May mắn | `none` | Ngôi sao trắng |
 
 - **Không khắc hệ.** Bốn hệ và Kiếm đều chỉ gây sát thương thẳng, khác nhau ở trọng số và sát thương gốc. Xem Q1.
-- **May mắn chưa có hiệu ứng.** Icon vẫn tạo chuỗi, được highlight và ghi vào `lastChains` với `kind: 'none'`, `value: 0`. Không bắn viên cast. Buff chỉ số đặc biệt làm sau. Bản 5 giữ nguyên vai trò này và **không** biến May mắn thành wild (phương án A2 của báo cáo).
+- **May mắn: mỗi chuỗi được quay thêm 1 lượt** (art lead 2026-11-29, thay cho "chưa có hiệu ứng" của bản 5). Icon vẫn không làm wild, chuỗi ghi `kind: 'none'`, `value: 0`, không bắn viên cast. Luật chi tiết:
+  - Mỗi chuỗi May mắn trong một lượt cộng 1 lượt quay thêm cho **chính bên vừa quay** (người chơi và đối thủ như nhau); dùng hết trước khi tới bên kia.
+  - Lượt thêm ra May mắn thì cộng tiếp, không giới hạn. Đối thủ hết máu thì trận kết thúc, lượt thêm bỏ.
+  - Lượt thêm **giữ khiên** đang có; khiên mới không cộng dồn: giữ giá trị lớn hơn giữa khiên cũ và khiên mới.
+  - Lượt thêm của người chơi tự quay sau `sfBonusDelayMs` = 600 ms (nút QUAY bị từ chối `busy`); của đối thủ đi qua `foeWait` như thường.
+  - Giao diện: chữ "May mắn +N lượt" trên nhân vật, banner "May mắn! Quay thêm" / "Lượt thưởng!" / "Đối thủ được quay thêm!".
 
 #### 4.1.1. Bộ icon theo hệ (bản 5)
 - **Ô nguyên tố.** Bốn icon 0 đến 3 (Lửa, Sét, Băng, Đất) là các hệ có thể chiếm "ô nguyên tố" trên lưới. Mỗi trận chỉ có **một** hệ được dùng, chọn bằng khóa `sfElement`: 0 là Lửa, 1 là Sét, 2 là Băng, 3 là Đất. Bản demo dùng `sfElement = 1` (Sét). Icon 1 có khóa `volt`, tên hiển thị đổi từ "Điện" thành "Sét".
@@ -253,6 +258,22 @@ Dùng cùng công thức, với `p` tính trên tổng trọng số của 5 icon
 - Số nổi chỉ nằm trong vùng `*Float` của bên nhận, nên không đè lên lưới.
 - Nút `#sf-*` là DOM. Vị trí nút là hộp tương ứng nhân `scale`, cộng độ lệch của canvas.
 - **Chữ:** chữ HUD tối thiểu 17 px game. Số máu và chỉ báo lượt tối thiểu 22 px game. Tương phản tối thiểu 4,5:1 theo WCAG.
+
+#### 4.9.1. Layout Unity hiện hành: bố cục 2 (2026-11-29, người dùng chốt)
+Với bản Unity, mục này thay bảng toạ độ ở trên. Nguồn: `Assets/SlotFive/Runtime/SlotFiveLayout.cs`. Ảnh: `Docs/UI/slotfive-bg/generated/final_layout2_a.png`.
+
+| Vùng | Hộp `x, y, w, h` |
+|---|---|
+| Khung quay (ô ≈ 79,6, bước 82) | 100, 18, 340, 340 |
+| Nhân vật bạn / địch | 10 / 334, 516, 196, 180 |
+| Số nổi bạn / địch | 18 / 362, 446, 160, 70 |
+| Thanh máu bạn / địch | 60 / 290, 718, 178, 30 |
+| Panel dưới, banner lượt | 0, 778, 540, 180 và 110, 802, 320, 40 |
+| Nút ? / Nhanh / QUAY / Trận mới | 20,858,72x72 / 95,856,76x76 / 175,838,190x104 / 374,858,146x72 |
+| Chú giải | 60, 64, 420, 420 |
+
+- Khoảng trống cast từ đáy khung quay (358) tới đỉnh nhân vật (516) là 158 px, bằng 16,5% chiều cao màn.
+- Nền là sân đấu trên vực (`T_SF_StageBg_B`). Panel và nút là bộ đá cổ khảm vàng (`T_SF_A_*`). Không còn hiện chữ VS và khung banner.
 
 ### 4.10. Cast chiêu
 Logic không đổi. Cast là lớp hình ảnh phát lại `lastChains` và `lastEffects`, không phụ thuộc kích thước lưới ngoài tọa độ tâm ô.
@@ -1130,3 +1151,7 @@ Test tự động không kết luận được game có vui hay không. Mô ph�
 - **Q7. Trang bị nhiều hệ (bản 5, cho tương lai).** Khi có trang bị, một nhân vật chỉ mang một hệ hay có thể mang nhiều hệ cùng lúc trên lưới? Nếu nhiều hệ cùng lúc thì mỗi hệ sẽ hiếm lại như bản 4. Báo cáo cho thấy khi đó cần thêm wild hoặc cơ chế khác. Câu này không chặn bản 5.
 - **Q5. Màn ngang.** Hiện chỉ nhắm điện thoại dọc, màn ngang dùng letterbox. Có cần layout ngang riêng không?
 - **Q6. Đã chốt:** người dùng chọn "Thêm quay nhanh". Không có autoplay. Xem mục 4.11 và C11.
+
+
+## Thay đổi 2026-11-29: May mắn quay thêm lượt (bản Unity)
+Xem mục 4 (bảng icon). Mô phỏng 2000 trận (seed 9001–11000, thông số trong `SlotFiveTuning.asset`): thắng 0,523, trung vị 134 lượt, lật ngược 0,334, ra đòn 0,647, thời lượng ước tính trung vị 342 s (p90 499 s), 3,9 % số lượt là lượt thêm. Ước tính thời lượng không tính các khoảng chờ hiệu ứng của giao diện. Test: `SlotFiveLuckyTests.cs`.

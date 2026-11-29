@@ -1,0 +1,11 @@
+Effect: SF_SwordAppear   Kit: 1.2.0   Unity: 2022.3.62f3   Pipeline: Built-in
+Built: 2026-11-29 23:10:40
+Preview times (s): 0.02, 0.06, 0.1, 0.18, 0.28
+
+Layers:
+  VFX_SF_SwordAppear  max=1  life=0.26  mode=Billboard  mat=M_SF_SwordRain_Gather (Mobile/Particles/Additive)
+  VFX_SF_SwordAppear/Glow  max=1  life=0.34  mode=Billboard  mat=M_SF_SwordRain_Glow (Mobile/Particles/Additive)
+  VFX_SF_SwordAppear/Glint  max=1  life=0.18  mode=Billboard  mat=M_SF_SwordRain_Glint (Mobile/Particles/Additive)
+Total maxParticles: 3
+
+Errors: none

@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace SlotFive
 {
-    public enum Phase { Idle, Spinning, Resolving, FoeWait, Ended }
+    public enum Phase { Idle, Spinning, Resolving, FoeWait, Ended, BonusWait }
     public enum Reject { None, NotYourTurn, Busy, Ended }
 
     /// <summary>One projectile of the cast schedule (brief 4.10). Times are ms from the start of resolving.</summary>
@@ -83,10 +83,17 @@ namespace SlotFive
         public TurnTiming Timing { get; private set; }
 
         public List<Cast> LastCasts { get; } = new List<Cast>();
+        /// <summary>
+        /// Set by a view whose match effects must finish before anything flies: unscaled ms from the start of resolving to
+        /// the earliest cast for these chains. The first launch is the later of this and sfCastDelayMs, and resolving grows
+        /// with it. Null (tests, simulation) keeps the brief's timing.
+        /// </summary>
+        public System.Func<IReadOnlyList<Chain>, int> CastHoldMs;
         public int CastsInFlight { get; private set; }
 
         private readonly int[] _displayHp = new int[2];
         private readonly int[] _displayShield = new int[2];
+        private int _keptShield, _newShield;
         public int DisplayHp(Side s) => _displayHp[(int)s];
         public int DisplayShield(Side s) => _displayShield[(int)s];
 
@@ -112,7 +119,7 @@ namespace SlotFive
         {
             Reject reject = Reject.None;
             if (Phase == Phase.Ended || State.Status != BattleStatus.Playing) reject = Reject.Ended;
-            else if (Phase == Phase.Spinning || Phase == Phase.Resolving) reject = Reject.Busy;
+            else if (Phase == Phase.Spinning || Phase == Phase.Resolving || Phase == Phase.BonusWait) reject = Reject.Busy;
             else if (State.Turn != Side.Player || Phase == Phase.FoeWait) reject = Reject.NotYourTurn;
             if (reject != Reject.None)
             {
@@ -180,6 +187,8 @@ namespace SlotFive
                     return _nextEvent < _events.Count ? _phaseStart + _events[_nextEvent].time : _phaseStart + LastResolveMs;
                 case Phase.FoeWait:
                     return _phaseStart + LastFoeDelayMs;
+                case Phase.BonusWait:
+                    return _phaseStart + Timing.BonusDelayMs;
                 default:
                     return double.PositiveInfinity;
             }
@@ -200,6 +209,9 @@ namespace SlotFive
                     break;
                 case Phase.FoeWait:
                     BeginSpinning(_phaseStart + LastFoeDelayMs);
+                    break;
+                case Phase.BonusWait:
+                    BeginSpinning(_phaseStart + Timing.BonusDelayMs);    // the free spin starts by itself
                     break;
             }
         }
@@ -255,9 +267,11 @@ namespace SlotFive
             HighlightedCells = 0;
 
             var side = State.Turn;
-            // The spinner's displayed shield goes to 0 as the spin starts (brief 4.10).
-            _displayShield[(int)side] = 0;
             LastSpin = _battle.Spin();
+            // The spinner's displayed shield goes to 0 as the spin starts (brief 4.10); a free spin keeps it.
+            if (!LastSpin.ExtraSpin) _displayShield[(int)side] = 0;
+            _keptShield = _displayShield[(int)side];
+            _newShield = 0;
             LastSide = side;
 
             var t = Timing;
@@ -265,8 +279,17 @@ namespace SlotFive
             LastSpinMs = t.SpinMs;
             ReelsStopped = 0;
             BuildCasts(side);
-            LastResolveMs = SlotFiveCast.ResolveMs(LastSpin.Chains, t);
+            var held = t;
+            held.CastDelayMs = FirstLaunchMs();
+            LastResolveMs = SlotFiveCast.ResolveMs(LastSpin.Chains, held);
             SpinStarted?.Invoke(side);
+        }
+
+        /// <summary>Resolve time of the first cast launch: sfCastDelayMs, or later while the view holds the casts.</summary>
+        private int FirstLaunchMs()
+        {
+            int hold = CastHoldMs != null && LastSpin.Chains.Count > 0 ? (int)(CastHoldMs(LastSpin.Chains) * LastTimeScale) : 0;
+            return System.Math.Max(Timing.CastDelayMs, hold);
         }
 
         private void BuildCasts(Side side)
@@ -278,6 +301,7 @@ namespace SlotFive
             var chains = LastSpin.Chains;
             var order = SlotFiveCast.Order(chains);
             var t = Timing;
+            int firstLaunch = FirstLaunchMs();
             for (int k = 0; k < order.Count; k++)
             {
                 var chain = chains[order[k]];
@@ -285,7 +309,7 @@ namespace SlotFive
                 foreach (var c in chain.Cells) from += SlotFiveLayout.CellCenter(c.X, c.Y);
                 from /= chain.Cells.Length;
                 var target = chain.Kind == Kind.Damage ? Battle.Other(side) : side;
-                int launch = t.CastDelayMs + k * t.CastStaggerMs;
+                int launch = firstLaunch + k * t.CastStaggerMs;
                 LastCasts.Add(new Cast
                 {
                     ChainIndex = order[k], Kind = chain.Kind, Icon = chain.Icon, Target = target,
@@ -332,7 +356,8 @@ namespace SlotFive
                     _displayHp[ti] += Math.Min(c.Value, maxHp - _displayHp[ti]);
                     break;
                 case Kind.Shield:
-                    _displayShield[ti] += c.Value;
+                    _newShield += c.Value;                                  // never stacks on a kept shield
+                    _displayShield[ti] = Math.Max(_keptShield, _newShield);
                     break;
                 case Kind.Damage:
                     c.Absorbed = Math.Min(_displayShield[ti], c.Value);
@@ -358,10 +383,15 @@ namespace SlotFive
                 Phase = Phase.Ended;
                 MatchEnded?.Invoke(s.Status);
             }
-            else if (LastSide == Side.Player)
+            else if (s.Turn == Side.Foe)
             {
-                // The foe's turn starts on entering foeWait and keeps that scale for the whole turn.
+                // The foe's turn (or its free spin) starts on entering foeWait and keeps that scale for the whole turn.
                 Phase = Phase.FoeWait;
+                SnapshotTimeScale();
+            }
+            else if (s.ExtraSpinNext && LastSide == Side.Player)
+            {
+                Phase = Phase.BonusWait;
                 SnapshotTimeScale();
             }
             else

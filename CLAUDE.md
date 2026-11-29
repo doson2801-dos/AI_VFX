@@ -58,6 +58,7 @@ Skill dựng prefab chính (từ 2026-11-26, sau khi `vfx-maker` bị xoá): eff
 
 Điều phối đội UI Unity (uGUI) cho một màn hình / HUD / popup: bối cảnh → UX spec → review spec → visual + danh sách asset → cài đặt → review song song → polish. Chuyển thể từ `team-ui` của Claude Code Game Studios: bỏ `project.yaml`, `/ux-design`, `/ux-review`, agent engine / accessibility riêng; engine cố định Unity + uGUI, review qua ảnh chụp từ UnityMCP.
 - Agent: `ux-designer` (spec, review, accessibility), `ui-programmer` (sprite, code uGUI, build / test / chụp qua MCP; **trả danh sách file trước, ghi sau khi duyệt**), `art-director` (chỉ `--team small`).
+- **`image-artist`** (2026-11-29): làm / sửa ảnh UI và concept qua ChatGPT bằng skill `gpt-image` (`I:\Slot_battle\Game_AI\gpt-image-skill`, Codex CLI kèm ứng dụng ChatGPT desktop, đã đăng nhập ChatGPT; không API key; gọi qua `tools/gpt_image.py`). Ảnh vào `Docs/UI/<feature>/generated/` (không lên git). Gọi riêng được, hoặc `/team-ui` gọi khi thiếu asset. Cần ứng dụng ChatGPT desktop đã đăng nhập (đã thử 2026-11-29). Mỗi ảnh tính lượt gói ChatGPT.
 - Tài liệu ở `Docs/UI/<feature>/`; mẫu ở `Docs/UI/_templates/`. Chưa có `Docs/UI/accessibility-requirements.md` thì báo cáo luôn ghi `Accessibility: NOT ASSESSED`, không báo đạt.
 - Cách làm UI theo kiểu SlotFive: dựng bằng code, toạ độ ở file layout riêng, sprite gán qua menu build scene.
 - `.claude/agents/` không nằm trong phạm vi `tools/sync_knowledge.py`, nên 3 agent này chỉ ở máy cho tới khi thêm vào `SCOPE_RE`.

@@ -40,6 +40,9 @@ namespace SlotFive
         [Tooltip("Asset copies of the procedural rounded box / disc (written by Slot Five → Build Scene).")]
         public Sprite roundedSprite, circleSprite;
 
+        [Tooltip("Bật: hình nút đã có chữ nướng sẵn (UI sheet cũ). Tắt: hình nút không chữ, giữ Text của code đè lên.")]
+        public bool buttonArtHasCaption = true;
+
         [Header("Background (chỉnh được cả lúc đang Play)")]
         [Tooltip("Dịch ảnh nền, đơn vị px của khung 540x960 (x sang phải, y lên trên).")]
         public Vector2 stageBgOffset = Vector2.zero;
@@ -61,19 +64,45 @@ namespace SlotFive
         public GameObject matchPopPrefab;
         [Tooltip("Runtime size multiplier of the match pop (the art-lead edited prefab is not touched).")]
         [Range(0.5f, 2.5f)] public float matchPopScale = 1.4f;
-        [Tooltip("Runtime brightness of the match pop: multiplies each layer's alpha and adds white to its colour.")]
-        [Range(0.5f, 2.5f)] public float matchPopBrightness = 1.6f;
+        [Tooltip("Độ sáng của match pop: số lần vẽ chồng additive (2.4 = 2 bản đủ + 1 bản 40%). Material của prefab là " +
+                 "Mobile Additive nên tăng alpha không sáng thêm được.")]
+        [Range(0.5f, 4f)] public float matchPopIntensity = 2.4f;
+        [Tooltip("Kéo dài match pop: 1 = đúng timing prefab, 2 = chậm và tồn tại lâu gấp đôi (vẫn tăng tốc theo chế độ Nhanh).")]
+        [Range(0.5f, 4f)] public float matchPopDuration = 1.5f;
+        [Tooltip("Nhịp nổ: khoảng cách (ms) giữa hai ô, chạy từ hàng dưới lên, trong hàng từ trái qua phải. 0 = nổ cùng lúc. "
+                 + "Chuỗi dài được dồn để cả lượt nổ không quá 500 ms.")]
+        [Range(0f, 300f)] public float matchPopStaggerMs = 90f;
+        [Tooltip("Đòn đánh vào nhân vật chờ thêm chừng này (ms) sau khi ô cuối cùng nổ rồi mới phóng (tăng tốc theo chế độ Nhanh).")]
+        [Range(0f, 2000f)] public float castAfterPopMs = 200f;
         [Tooltip("Volt (Sét) cast: bolt from the chain to the target fighter, replaces the volt projectile and hit. " +
                  "Root at the chain, bolt on local +X; children At* go to the fighter, AtFeet* to its feet.")]
         public GameObject voltStrikePrefab;
+        [Tooltip("Blade (Kiếm) cast: one sword per matched icon flies from it and stabs the fighter; replaces the blade "
+                 + "projectile and hit. Proj = flying sword (tip at the root, +X), Impact = cut + shards where it hits, Final = last sword's flash.")]
+        public GameObject swordProjPrefab;
+        public GameObject swordImpactPrefab, swordFinalPrefab;
+        [Tooltip("Hiệu ứng tại ô khi kiếm khí hiện ra.")]
+        public GameObject swordAppearPrefab;
+        [Tooltip("Thời gian (ms) kiếm hiện ở ô trước khi đòn phóng; các ô hiện lần lượt theo thứ tự nổ.")]
+        [Range(0f, 1500f)] public float swordAppearMs = 350f;
+        [Tooltip("Kiếm (và hiệu ứng xuất hiện) to gấp mấy lần lúc đứng ở ô; thu về Sword Scale khi phóng.")]
+        [Range(1f, 3f)] public float swordAppearScale = 1.7f;
+        [Tooltip("Gap between two swords and flight time of one sword (ms, scaled by fast mode; squeezed to fit the cast).")]
+        public float swordGapMs = 70f, swordFlightMs = 200f;
+        [Tooltip("Cỡ kiếm khí (bay, va chạm, chớp): 1 = cỡ của prefab.")]
+        [Range(0.1f, 2f)] public float swordScale = 0.5f;
+        [Tooltip("Cỡ riêng của impact kiếm, nhân thêm trên Sword Scale (prefab art lead không bị sửa).")]
+        [Range(0.25f, 6f)] public float swordImpactScale = 2f;
+        [Tooltip("Đường bay: phần thời gian đầu đi chậm (0.35 = 35 % đầu chậm, 65 % sau lao nhanh).")]
+        [Range(0.05f, 0.9f)] public float swordSlowTime = 0.35f;
+        [Tooltip("Quãng đường đi được trong đoạn chậm đó (càng nhỏ thì đầu càng chậm, sau càng gắt).")]
+        [Range(0.02f, 0.5f)] public float swordSlowDistance = 0.12f;
         [Tooltip("Bolt length (m) and the prefab time (s) at which it reaches the fighter, as authored by SFVoltStrikeBuild.")]
         public float voltStrikeLength = 16f, voltStrikeHitTime = 0.33f;
         [Tooltip("Bolt from one cell to the next of a volt (Sét) chain; root at A, B on local +X.")]
         public GameObject voltLinkPrefab;
         [Tooltip("Length (m) and width (m) the volt link prefab is authored for.")]
         public float voltLinkLength = 4.25f, voltLinkWidth = 1.3f;
-        [Tooltip("Delay between consecutive links of one chain (ms, scaled by fast mode).")]
-        public float voltLinkStaggerMs = 60f;
         /// <summary>Game px per VFX metre (48 px = 2 m).</summary>
         public float pxPerMetre = 24f;
 
@@ -96,7 +125,7 @@ namespace SlotFive
         private readonly Text[] _hpText = new Text[2];
         private readonly float[] _shake = new float[2];
         private Image _spinImg, _newImg, _fastImg;
-        private Text _fastLabel, _newLabel;
+        private Text _fastLabel, _newLabel, _spinLabel;
         private RectTransform _legend;
         private RectTransform _fxLayer;
         private readonly List<Image> _projectiles = new List<Image>();
@@ -105,6 +134,7 @@ namespace SlotFive
         private Transform _vfxLayer;
         private readonly Dictionary<Cast, GameObject> _liveProjectiles = new Dictionary<Cast, GameObject>();
         private bool _highlightOn;
+        private readonly List<(double At, Cell Cell)> _pendingPops = new List<(double, Cell)>();
         private readonly HashSet<Cell> _highlight = new HashSet<Cell>();
 
         private sealed class CellView
@@ -144,6 +174,16 @@ namespace SlotFive
         {
             var tuning = tuningAsset != null ? tuningAsset.tuning : (_fallbackTuning = new SlotFiveTuning());
             Match = new SlotFiveMatch(tuning);
+            // Nothing flies at a fighter until the match pops have played.
+            Match.CastHoldMs = chains =>
+            {
+                if (matchPopPrefab == null) return 0;
+                var cells = new HashSet<Cell>();
+                foreach (var c in chains) foreach (var cell in c.Cells) cells.Add(cell);
+                bool blades = false;
+                foreach (var c in chains) if (c.Icon == 4 && swordProjPrefab != null) blades = true;
+                return Mathf.RoundToInt((cells.Count - 1) * PopStepMs(cells.Count) + castAfterPopMs + (blades ? swordAppearMs : 0f));
+            };
             SlotFiveUi.UseAssets(roundedSprite, circleSprite);
             // Layout v7: the UI lives in the scene (built by Slot Five → Build Scene, editable in the Hierarchy).
             // Only a scene without it (old scene, test) builds it here.
@@ -317,6 +357,7 @@ namespace SlotFive
             _vfxLayer.localScale = Vector3.one * pxPerMetre;
 
             PreviewHierarchy();
+            ApplyLayout();
         }
 
         /// <summary>Edit-time look of the saved UI: icons in the cells, full HP bars, idle banner (play overwrites it all).</summary>
@@ -477,15 +518,15 @@ namespace SlotFive
             outline.effectDistance = new Vector2(d, -d);
         }
 
-        /// <summary>Button art already carries its caption, so the code label is hidden.</summary>
-        private static void SkinButton(Image img, Text label, Sprite art)
+        /// <summary>Hides the code label when the button art already carries its caption.</summary>
+        private void SkinButton(Image img, Text label, Sprite art)
         {
             if (art == null) return;
             img.sprite = art;
             img.type = Image.Type.Simple;
             img.preserveAspect = true;
             img.color = Color.white;
-            if (label != null) label.text = "";
+            if (label != null && buttonArtHasCaption) label.text = "";
         }
 
         private void BuildPanel()
@@ -518,6 +559,113 @@ namespace SlotFive
             SlotFiveUi.Button("sf-help-close", _legend, new Rect(SlotFiveLayout.Legend.width - 64, 0, 64, 64), "X", 28,
                 SlotFiveColors.Button, SlotFiveColors.Text, out _, out _);
             _legend.gameObject.SetActive(false);
+        }
+
+        // ------------------------------------------------------------ apply layout (scene UI ← SlotFiveLayout)
+
+        private static readonly Color ButtonCaption = new Color(1f, 0.97f, 0.88f);
+        private static readonly Color SpinCaption = new Color(0.27f, 0.11f, 0.04f);
+
+        /// <summary>
+        /// Moves / resizes / re-skins the named UI objects to SlotFiveLayout and the assigned art. Other objects and other
+        /// properties are left alone, so it can run on a saved, hand-edited scene (menu Slot Five → Apply Layout).
+        /// </summary>
+        public void ApplyLayout()
+        {
+            Stage = (RectTransform)transform.Find(CanvasName + "/Stage");
+            var background = Stage.Find("BackgroundClip/Background");
+            if (background != null && stageBgSprite != null)
+            {
+                _stageBg = background.GetComponent<Image>();
+                _stageBgClip = background.parent.GetComponent<RectMask2D>();
+                _stageBg.sprite = stageBgSprite;
+                SlotFiveUi.Fill((RectTransform)background.parent);   // a hand offset made for the old art
+                stageBgOffset = Vector2.zero;
+                stageBgScale = 1f;
+                ApplyBackground();
+            }
+
+            var frame = Place("ReelFrame", SlotFiveLayout.ReelFrame);
+            var icons = new List<int>();
+            for (int i = 0; i < SlotFiveConst.IconCount; i++) if (IconSprite(i) != null) icons.Add(i);
+            if (icons.Count == 0) icons.Add(0);
+            var origin = SlotFiveLayout.CellOrigin;
+            float colH = (SlotFiveConst.Rows - 1) * SlotFiveLayout.PitchY + SlotFiveLayout.CellHeight;
+            for (int x = 0; x < SlotFiveConst.Cols; x++)
+            {
+                var col = Need<RectTransform>(frame, $"Reel{x}");
+                SlotFiveUi.Place(col, new Rect(origin.x + SlotFiveLayout.PitchX * x, origin.y, SlotFiveLayout.CellWidth, colH));
+                for (int j = 0; j < 5; j++)
+                {
+                    var root = Need<RectTransform>(col, $"Cell{j}");
+                    SlotFiveUi.Place(root, new Rect(0, (j - 1) * SlotFiveLayout.PitchY, SlotFiveLayout.CellWidth, SlotFiveLayout.CellHeight));
+                    var v = new CellView
+                    {
+                        Root = root,
+                        Glow = Need<Image>(root, "Glow"),
+                        Bg = Need<Image>(root, "Tile"),
+                        Glyph = Need<Text>(root, "Tile/Glyph"),
+                        Flash = Need<Image>(root, "Tile/Flash"),
+                        Icon = -1,
+                    };
+                    v.Bg.rectTransform.offsetMin = new Vector2(Inset, Inset);
+                    v.Bg.rectTransform.offsetMax = new Vector2(-Inset, -Inset);
+                    SetCell(v, icons[(x * 3 + j) % icons.Count]);
+                    v.Glow.color = new Color(1, 1, 1, 0);
+                    v.Flash.color = new Color(1, 1, 1, 0);
+                }
+            }
+
+            foreach (var side in new[] { Side.Player, Side.Foe })
+            {
+                var fighter = Place(FighterName(side), SlotFiveLayout.Fighter(side)).GetComponent<Image>();
+                if (FighterSprite(side) != null) fighter.sprite = FighterSprite(side);
+
+                var hud = Place(HudName(side), SlotFiveLayout.Hud(side));
+                Skin(hud.GetComponent<Image>(), hpTrackSprite);
+                var inner = new Rect(4, 4, SlotFiveLayout.Hud(side).width - 8, SlotFiveLayout.Hud(side).height - 8);
+                SlotFiveUi.Place(Need<RectTransform>(hud, "Hp"), inner);
+                SlotFiveUi.Place(Need<RectTransform>(hud, "Shield"), new Rect(inner.x, inner.yMax - 6, inner.width, 6));
+
+                if (Stage.Find(side == Side.Player ? "PlayerTag" : "FoeTag") != null)
+                    Place(side == Side.Player ? "PlayerTag" : "FoeTag", SlotFiveLayout.Tag(side));
+            }
+
+            var vs = Stage.Find("Vs");
+            if (vs != null) vs.gameObject.SetActive(vsSprite != null);
+
+            var panel = Place("Panel", SlotFiveLayout.Panel).GetComponent<Image>();
+            if (panelSprite != null) Skin(panel, panelSprite);
+
+            var banner = Place("TurnBanner", SlotFiveLayout.TurnBanner);
+            banner.GetComponent<Image>().enabled = bannerSprite != null;
+            var bannerText = Need<Text>(banner, "Text");
+            if (bannerText.GetComponent<Outline>() == null) AddOutline(bannerText, 1.2f);
+
+            ApplyButton("sf-help", SlotFiveLayout.HelpBtn, helpBtnSprite, null, 34, Vector2.zero, ButtonCaption);
+            ApplyButton("sf-fast", SlotFiveLayout.FastBtn, fastBtnSprite, "Nhanh", 14, new Vector2(0f, -17f), ButtonCaption);
+            ApplyButton("sf-spin", SlotFiveLayout.SpinBtn, spinBtnSprite, "QUAY", 34, Vector2.zero, SpinCaption);
+            ApplyButton("sf-new", SlotFiveLayout.NewBtn, newBtnSprite, "Trận mới", 16, new Vector2(20f, 0f), ButtonCaption);
+        }
+
+        private RectTransform Place(string path, Rect r) => SlotFiveUi.Place(Need<RectTransform>(Stage, path), r);
+
+        private void ApplyButton(string name, Rect r, Sprite art, string caption, int size, Vector2 offset, Color color)
+        {
+            var img = Need<Image>(Stage, name);
+            // Centre pivot: preserveAspect then centres the art in the tap box, under the caption.
+            SlotFiveUi.Center(img.rectTransform, r.center, r.size);
+            var label = Need<Text>(img.transform, "Label");
+            SkinButton(img, label, art);
+            if (art == null || buttonArtHasCaption) return;
+            label.text = caption ?? "";   // "?" and the arrows are part of the art
+            label.fontSize = size;
+            label.color = color;
+            label.rectTransform.offsetMin = label.rectTransform.offsetMax = offset;
+            var outline = label.GetComponent<Outline>();
+            if (outline == null) outline = label.gameObject.AddComponent<Outline>();
+            outline.effectColor = name == "sf-spin" ? new Color(1f, 0.91f, 0.59f, 0.9f) : new Color(0.18f, 0.07f, 0.2f, 0.95f);
+            outline.effectDistance = new Vector2(1.5f, -1.5f);
         }
 
         // ------------------------------------------------------------ bind (scene UI → fields)
@@ -590,6 +738,7 @@ namespace SlotFive
             _fastImg = Need<Image>(Stage, "sf-fast");
             _fastLabel = Need<Text>(Stage, "sf-fast/Label");
             _spinImg = Need<Image>(Stage, "sf-spin");
+            _spinLabel = Need<Text>(Stage, "sf-spin/Label");
             _newImg = Need<Image>(Stage, "sf-new");
             _newLabel = Need<Text>(Stage, "sf-new/Label");
 
@@ -623,8 +772,18 @@ namespace SlotFive
             return Rect.MinMaxRect(a.x - s.xMin, s.yMax - b.y, b.x - s.xMin, s.yMax - a.y);
         }
 
-        /// <summary>Centre of grid cell (x, y) where it sits in the scene (row y is cell view y + 1).</summary>
-        private Vector2 CellCenterPx(int x, int y) => StageRect(_cells[x, y + 1].Root).center;
+        /// <summary>
+        /// Rest centre of grid cell (x, y), from its reel column in the scene. Not from the cell itself: when the last
+        /// reel stops, resolving starts before Render() has moved that column's cells back from their scroll offset.
+        /// </summary>
+        private Vector2 CellCenterPx(int x, int y)
+        {
+            var col = (RectTransform)_cells[x, y + 1].Root.parent;
+            var local = new Vector3(col.rect.xMin + SlotFiveLayout.CellWidth / 2f,
+                                    col.rect.yMax - (SlotFiveLayout.PitchY * y + SlotFiveLayout.CellHeight / 2f), 0f);
+            Vector2 p = Stage.InverseTransformPoint(col.TransformPoint(local));
+            return new Vector2(p.x - Stage.rect.xMin, Stage.rect.yMax - p.y);
+        }
 
         /// <summary>Fighter rect at rest (without the hit shake).</summary>
         private Rect FighterPx(Side side)
@@ -661,11 +820,12 @@ namespace SlotFive
             for (int i = _legend.childCount - 1; i >= 0; i--)
                 if (_legend.GetChild(i).name.StartsWith("Row")) Destroy(_legend.GetChild(i).gameObject);
             var t = Match.MatchTuning;
-            float y = 76;
+            // Rows and note must stay inside the gold frame of the legend art (about 28 px in from each side).
+            float y = 70;
             foreach (int icon in Match.ActiveIcons)
             {
                 var row = SlotFiveUi.Node($"Row{icon}", _legend);
-                SlotFiveUi.Place(row, new Rect(20, y, _legend.rect.width - 40, 60));
+                SlotFiveUi.Place(row, new Rect(30, y, _legend.rect.width - 60, 58));
                 var art = IconSprite(icon);
                 var tile = SlotFiveUi.Box("Tile", row, new Rect(0, 4, 52, 52), CellColor(icon), art != null ? art : SlotFiveUi.Rounded);
                 tile.preserveAspect = art != null;
@@ -673,13 +833,14 @@ namespace SlotFive
                 var kind = SlotFiveConst.IconKinds[icon];
                 string what = kind == Kind.Damage ? $"sát thương {t.BaseOf(icon)}"
                     : kind == Kind.Heal ? $"hồi máu {t.BaseOf(icon)}"
-                    : kind == Kind.Shield ? $"khiên {t.BaseOf(icon)}" : "chưa có tác dụng";
+                    : kind == Kind.Shield ? $"khiên {t.BaseOf(icon)}" : "mỗi chuỗi được quay thêm 1 lượt";
                 var text = SlotFiveUi.Label("Text", row, $"{SlotFiveConst.IconNames[icon]}: {what}", 20, SlotFiveColors.Text, TextAnchor.MiddleLeft, FontStyle.Normal);
-                text.rectTransform.offsetMin = new Vector2(68, 0);
-                y += 64;
+                text.rectTransform.offsetMin = new Vector2(66, 0);
+                text.horizontalOverflow = HorizontalWrapMode.Wrap;
+                y += 60;
             }
             var note = SlotFiveUi.Node("RowNote", _legend);
-            SlotFiveUi.Place(note, new Rect(20, y + 4, _legend.rect.width - 40, 26));
+            SlotFiveUi.Place(note, new Rect(30, y + 2, _legend.rect.width - 60, 24));
             SlotFiveUi.Label("Text", note, $"3 ô liền nhau: x1, 4 ô: x{t.sfLen4Mult}", 17, SlotFiveColors.Muted, TextAnchor.MiddleLeft, FontStyle.Normal);
         }
 
@@ -697,6 +858,8 @@ namespace SlotFive
             }
             _highlightOn = false;
             _highlight.Clear();
+            _pendingPops.Clear();
+            ClearSwords();
             foreach (var f in _fx) Destroy(f.Img.gameObject);
             _fx.Clear();
             foreach (var f in _floats) Destroy(f.Text.gameObject);
@@ -711,6 +874,7 @@ namespace SlotFive
         {
             _highlightOn = false;
             _highlight.Clear();
+            _pendingPops.Clear();
         }
 
         private void OnReelStopped(int col)
@@ -724,33 +888,55 @@ namespace SlotFive
 
         private void OnResolveStarted()
         {
+            if (Match.LastSpin.BonusSpins > 0 && Match.State.Status == BattleStatus.Playing && Match.LastSide.HasValue)
+                SpawnFloat(Match.LastSide.Value, $"May mắn +{Match.LastSpin.BonusSpins} lượt", new Color(1f, 0.85f, 0.25f));
+            foreach (var cast in Match.LastCasts) if (IsSwordRain(cast)) SpawnSwords(cast);
             _highlightOn = true;
             foreach (var c in Match.LastChains) foreach (var cell in c.Cells) _highlight.Add(cell);
-            // Chain flash: one per distinct cell, at most eff(castDelay + castFlight) long.
-            double flash = Match.Timing.CastDelayMs + Match.Timing.CastFlightMs;
-            foreach (var cell in _highlight)
+            // One pop per distinct cell, one after another: bottom row first, left to right within a row.
+            var order = new List<Cell>(_highlight);
+            order.Sort(PopOrder);
+            // Unscaled ms between cells (a long sequence is squeezed into 500 ms); fast mode scales it below.
+            float step = PopStepMs(order.Count);
+            var rank = new Dictionary<Cell, int>();
+            _pendingPops.Clear();
+            for (int k = 0; k < order.Count; k++)
             {
+                rank[order[k]] = k;
+                double at = Match.Clock + k * step * TimeScale;
+                _pendingPops.Add((at, order[k]));
+                _cells[order[k].X, order[k].Y + 1].PopStart = at;     // card punch, flash and highlight wait for it too
+            }
+            // Volt chains: a bolt jumps between neighbours of the chain once both of them have popped.
+            if (voltLinkPrefab != null)
+                foreach (var chain in Match.LastChains)
+                    if (chain.Icon == 1)
+                        for (int k = 0; k + 1 < chain.Cells.Length; k++)
+                            SpawnVoltLink(chain.Cells[k], chain.Cells[k + 1],
+                                Mathf.Max(rank[chain.Cells[k]], rank[chain.Cells[k + 1]]) * step / 1000f);
+        }
+
+        private float PopStepMs(int cells) => cells > 1 ? Mathf.Min(matchPopStaggerMs, 500f / (cells - 1)) : 0f;
+
+        /// <summary>Starts the pops whose turn has come (see the order in OnResolveStarted).</summary>
+        private void FirePops(double now)
+        {
+            // Chain flash fallback lasts at most eff(castDelay + castFlight).
+            double flash = Match.Timing.CastDelayMs + Match.Timing.CastFlightMs;
+            for (int k = 0; k < _pendingPops.Count; k++)
+            {
+                if (_pendingPops[k].At > now) continue;
+                var cell = _pendingPops[k].Cell;
+                _pendingPops.RemoveAt(k--);
                 int icon = Match.Grid[cell.Y][cell.X];
                 var c = SlotFiveColors.Icon[icon];
                 var at = CellCenterPx(cell.X, cell.Y);
                 // Volt cells glow softer so the blue-white bolts keep their contrast on top.
                 float glowAlpha = icon == 1 && voltLinkPrefab != null ? 0.4f : 0.7f;
-                _cells[cell.X, cell.Y + 1].PopStart = Match.Clock;
-                if (matchPopPrefab != null)
-                {
-                    var pop = SpawnVfx(matchPopPrefab, at, 0f, 0.5, null);
-                    pop.transform.localScale = Vector3.one * matchPopScale;   // particles use Scaling Mode Hierarchy
-                    TintPop(pop, SlotFiveColors.Accent[icon], matchPopBrightness);
-                }
+                if (matchPopPrefab != null) SpawnMatchPop(at, SlotFiveColors.Accent[icon]);
                 else if (chainFlashPrefab != null) SpawnVfx(chainFlashPrefab, at, 0f, flash / 1000.0 + 0.1, new Color(c.r, c.g, c.b, glowAlpha));
                 else SpawnFx(SlotFiveUi.Rounded, at, 96, 120, new Color(c.r, c.g, c.b, 0.85f), flash);
             }
-            // Volt chains: a bolt jumps from each cell to the next one along the chain.
-            if (voltLinkPrefab != null)
-                foreach (var chain in Match.LastChains)
-                    if (chain.Icon == 1)
-                        for (int k = 0; k + 1 < chain.Cells.Length; k++)
-                            SpawnVoltLink(chain.Cells[k], chain.Cells[k + 1], k * voltLinkStaggerMs / 1000f);
         }
 
         private void OnCastImpacted(Cast c, int hpDelta, int shieldDelta)
@@ -761,7 +947,7 @@ namespace SlotFive
             if (_liveProjectiles.TryGetValue(c, out var proj)) { if (proj != null) Destroy(proj); _liveProjectiles.Remove(c); }
             var to = CastTo(c);
             var hit = hitPrefabs != null && c.Icon < hitPrefabs.Length ? hitPrefabs[c.Icon] : null;
-            if (IsStrike(c)) { }   // the strike prefab carries its own impact (one impact flash)
+            if (IsStrike(c) || IsSwordRain(c)) { }   // these carry their own impact (one impact flash)
             else if (hit != null) SpawnVfx(hit, to, 0f, tail / 1000.0 + 0.1, null);
             else SpawnFx(SlotFiveUi.Circle, to, 40, 104, color, tail);
             if (c.Kind == Kind.Damage)
@@ -782,13 +968,152 @@ namespace SlotFive
 
         private bool IsStrike(Cast c) => c.Icon == 1 && voltStrikePrefab != null;
 
+        // ------------------------------------------------------------ sword rain (Docs/VFX/SF_SwordRain/Plan.md)
+
+        private bool IsSwordRain(Cast c) => c.Icon == 4 && swordProjPrefab != null;
+
+        private sealed class Sword
+        {
+            public GameObject Go;
+            public Vector2 From, To;
+            public double Appear, Start, End;
+            public bool Shown;
+            public Transform Wake;
+            public float Angle;
+            public bool Final;
+        }
+
+        private readonly List<Sword> _swords = new List<Sword>();
+        /// <summary>One sword per icon of the chain, in pop order; the last one lands exactly on the cast impact.</summary>
+        private void SpawnSwords(Cast c)
+        {
+            var chains = Match.LastSpin.Chains;
+            if (c.ChainIndex < 0 || c.ChainIndex >= chains.Count) return;
+            var cells = new List<Cell>(chains[c.ChainIndex].Cells);
+            cells.Sort(PopOrder);
+            int n = cells.Count;
+            float flight = c.ImpactMs - c.LaunchMs;                                   // already scaled
+            float gap = n > 1 ? Mathf.Min(swordGapMs * TimeScale, flight * 0.45f / (n - 1)) : 0f;
+            float fly = Mathf.Max(1f, Mathf.Min(swordFlightMs * TimeScale, flight - (n - 1) * gap));
+            var centre = CastTo(c);
+            for (int i = 0; i < n; i++)
+            {
+                bool last = i == n - 1;
+                var s = new Sword
+                {
+                    From = CellCenterPx(cells[i].X, cells[i].Y),
+                    To = centre,                                             // every sword stabs the same spot
+                    End = Match.Clock + c.ImpactMs - (n - 1 - i) * gap,
+                    Final = last,
+                };
+                s.Start = s.End - fly;
+                // Called when resolving starts: the sword forms in its cell before the cast launches.
+                float appear = swordAppearMs * TimeScale;
+                s.Appear = Match.Clock + c.LaunchMs - appear + (n > 1 ? i * Mathf.Min(70f * TimeScale, appear * 0.5f / (n - 1)) : 0f);
+                var d = s.To - s.From;
+                s.Angle = Mathf.Atan2(-d.y, d.x) * Mathf.Rad2Deg;
+                s.Go = SpawnVfx(swordProjPrefab, s.From, s.Angle, -1, null);
+                s.Go.transform.localScale = Vector3.one * swordScale;            // particles use Scaling Mode Hierarchy
+                s.Wake = s.Go.transform.Find("Wake");
+                s.Go.SetActive(false);
+                _swords.Add(s);
+            }
+        }
+
+        private void RenderSwords(double now)
+        {
+            for (int i = _swords.Count - 1; i >= 0; i--)
+            {
+                var s = _swords[i];
+                if (now < s.Appear) continue;
+                if (s.Go != null && !s.Shown)
+                {
+                    s.Shown = true;
+                    s.Go.SetActive(true);
+                    if (s.Wake != null) s.Wake.gameObject.SetActive(false);          // no wake while it hangs in the cell
+                    if (swordAppearPrefab != null)
+                        SpawnVfx(swordAppearPrefab, s.From, 0f, 0.4, null).transform.localScale = Vector3.one * (swordScale * swordAppearScale);
+                }
+                float p = (float)((now - s.Start) / System.Math.Max(1.0, s.End - s.Start));
+                if (p < 1f && s.Go != null)
+                {
+                    // Forms in 140 ms (centred on the cell), then flies tip first from there.
+                    float grow = Mathf.SmoothStep(0.15f, 1f, (float)((now - s.Appear) / (140f * Mathf.Max(0.01f, TimeScale))));
+                    // Big while it hangs in the cell, back to swordScale over the first third of the flight.
+                    float size = grow * Mathf.Lerp(swordAppearScale, 1f, Mathf.Clamp01(p * 3f));
+                    s.Go.transform.localScale = Vector3.one * (swordScale * size);
+                    if (p < 0f)
+                    {
+                        var dir = (s.To - s.From).normalized;
+                        s.Go.transform.localPosition = ToVfx(s.From + dir * (SwordHalfPx * size));
+                        continue;
+                    }
+                    if (s.Wake != null && !s.Wake.gameObject.activeSelf) s.Wake.gameObject.SetActive(true);
+                    float eased = SwordCurve(p);                                           // slow out of the cell, then a fast stab
+                    var start = s.From + (s.To - s.From).normalized * (SwordHalfPx * swordAppearScale);
+                    s.Go.transform.localPosition = ToVfx(Vector2.Lerp(start, s.To, eased));
+                    continue;
+                }
+                if (s.Go != null) Destroy(s.Go);
+                if (swordImpactPrefab != null) SpawnSwordImpact(s);                  // the sword itself is gone now
+                if (s.Final && swordFinalPrefab != null)
+                    SpawnVfx(swordFinalPrefab, s.To, 0f, 0.25, null).transform.localScale = Vector3.one * swordScale;
+                _swords.RemoveAt(i);
+            }
+        }
+
+        /// <summary>Half the sword qi's length on screen (its root is the tip, authored 5.8 m long).</summary>
+        private float SwordHalfPx => 2.9f * swordScale * pxPerMetre;
+
+        /// <summary>Impact where a sword hits: the shard burst (prefab root) is turned to spray on along the sword's path.</summary>
+        private void SpawnSwordImpact(Sword s)
+        {
+            var go = SpawnVfx(swordImpactPrefab, s.To, 0f, 0.6, null);
+            go.transform.localScale = Vector3.one * (swordScale * swordImpactScale);
+            // Layers set to Scaling Mode Local ignore the root's scale: give them the extra factor on their size.
+            foreach (var ps in go.GetComponentsInChildren<ParticleSystem>(true))
+                if (ps.main.scalingMode != ParticleSystemScalingMode.Hierarchy)
+                {
+                    var main = ps.main;
+                    main.startSizeMultiplier *= swordImpactScale;
+                }
+        }
+
+        /// <summary>Flight progress: eases off slowly until swordSlowTime, then rushes the rest of the way at constant speed.</summary>
+        private float SwordCurve(float p)
+        {
+            float a = Mathf.Clamp(swordSlowTime, 0.01f, 0.99f), d = Mathf.Clamp01(swordSlowDistance);
+            if (p < a) return d * (p / a) * (p / a);
+            return d + (1f - d) * (p - a) / (1f - a);
+        }
+
+        private void ClearSwords()
+        {
+            foreach (var s in _swords) if (s.Go != null) Destroy(s.Go);
+            _swords.Clear();
+        }
+
+        /// <summary>Match pop order: bottom row first, left to right within a row.</summary>
+        private static int PopOrder(Cell a, Cell b) => a.Y != b.Y ? b.Y.CompareTo(a.Y) : a.X.CompareTo(b.X);
+
+        /// <summary>Centre of the cell of the cast's chain that pops last (the chain centre if the chain is unknown).</summary>
+        private Vector2 LastPoppedPx(Cast c)
+        {
+            var chains = Match.LastSpin.Chains;
+            if (c.ChainIndex < 0 || c.ChainIndex >= chains.Count) return CastFrom(c);
+            var cells = chains[c.ChainIndex].Cells;
+            var last = cells[0];
+            foreach (var cell in cells) if (PopOrder(cell, last) > 0) last = cell;
+            return CellCenterPx(last.X, last.Y);
+        }
+
         /// <summary>
         /// Volt strike: spawned at launch on the chain, aimed and stretched to the fighter, played at a speed that lands the
         /// bolt (prefab time voltStrikeHitTime) right on the cast impact.
         /// </summary>
         private void SpawnStrike(Cast c)
         {
-            var from = CastFrom(c);
+            var from = LastPoppedPx(c);   // the bolt leaves the chain's last icon to pop
             var to = CastTo(c);
             var d = to - from;
             float angle = Mathf.Atan2(-d.y, d.x) * Mathf.Rad2Deg;
@@ -803,8 +1128,10 @@ namespace SlotFive
             var block = new MaterialPropertyBlock();
             var feet = FighterPx(c.Target);
             var feetPx = new Vector2(feet.center.x, feet.yMax - feet.height * 0.08f);
+            bool lingers = !HasLaterStrike(c);   // one lingering arc per attack, not one per chain
             foreach (var ps in go.GetComponentsInChildren<ParticleSystem>(true))
             {
+                if (!lingers && ps.name.StartsWith("AtLinger")) { ps.gameObject.SetActive(false); continue; }
                 var main = ps.main;
                 main.simulationSpeed = speed;
                 var r = ps.GetComponent<ParticleSystemRenderer>();
@@ -815,16 +1142,27 @@ namespace SlotFive
                     block.SetFloat("_Aspect", r.lengthScale);
                     r.SetPropertyBlock(block);
                 }
-                if (ps.name.StartsWith("AtFeet")) ps.transform.position = _vfxLayer.TransformPoint(ToVfx(feetPx));
+                // The lingering arcs hug the body: the rect centre is at the hips because the art includes the ground ring.
+                if (ps.name.StartsWith("AtLinger")) ps.transform.position = _vfxLayer.TransformPoint(ToVfx(new Vector2(to.x, feet.y + feet.height * 0.43f)));
+                else if (ps.name.StartsWith("AtFeet")) ps.transform.position = _vfxLayer.TransformPoint(ToVfx(feetPx));
                 else if (ps.name.StartsWith("At")) ps.transform.position = _vfxLayer.TransformPoint(ToVfx(to));
             }
             foreach (var ps in go.GetComponentsInChildren<ParticleSystem>(true)) { ps.Clear(true); ps.Play(true); }
-            Destroy(go, 0.75f / Mathf.Max(0.01f, speed) + 0.05f);
+            Destroy(go, 2.5f / Mathf.Max(0.01f, speed) + 0.05f);   // longest layer (AtLinger) ends at ~2.45 s
+        }
+
+        /// <summary>True when the same attack still has a later bolt on this target.</summary>
+        private bool HasLaterStrike(Cast c)
+        {
+            foreach (var other in Match.LastCasts)
+                if (IsStrike(other) && other.Target == c.Target && other.LaunchMs > c.LaunchMs) return true;
+            return false;
         }
 
         private void OnCastLaunched(Cast c)
         {
             if (IsStrike(c)) { SpawnStrike(c); return; }
+            if (IsSwordRain(c)) return;   // its swords were placed in their cells when resolving started
             var prefab = projectilePrefabs != null && c.Icon < projectilePrefabs.Length ? projectilePrefabs[c.Icon] : null;
             if (prefab == null) return;
             // Prefabs fly along local +X: turn the root toward the target (stage y is up, game y is down).
@@ -838,17 +1176,42 @@ namespace SlotFive
         /// Tints every layer of the (art-lead edited) match pop with the icon's dominant colour; only the root flash keeps
         /// a little white so its core still reads hot. Runtime only: the prefab itself is never modified.
         /// </summary>
-        private static void TintPop(GameObject go, Color icon, float brightness)
+        private static void TintPop(GameObject go, Color icon, float strength)
         {
-            // Additive layers: brighter = more alpha (capped at 1) plus a little extra white on top of the icon colour.
-            float extraWhite = Mathf.Clamp01((brightness - 1f) * 0.25f);
             foreach (var ps in go.GetComponentsInChildren<ParticleSystem>(true))
             {
-                float white = ps.transform == go.transform ? 0.3f : ps.name == "Burst" ? 0.15f : 0f;
+                float white = ps.transform == go.transform ? 0.45f : ps.name == "Burst" ? 0.3f : 0.15f;
                 var main = ps.main;
-                var col = Color.Lerp(icon, Color.white, Mathf.Clamp01(white + extraWhite));
-                col.a = Mathf.Clamp01(main.startColor.color.a * brightness);   // authored alpha, boosted
+                var col = Color.Lerp(icon, Color.white, white);
+                col.a = Mathf.Clamp01(main.startColor.color.a * 1.25f) * strength;   // authored alpha, boosted
                 main.startColor = col;
+            }
+        }
+
+        /// <summary>
+        /// The pop stacked matchPopIntensity times (identical seeds, so the copies overlap and add up) and played
+        /// matchPopDuration times slower. Runtime only: the art-lead edited prefab is never modified.
+        /// </summary>
+        private void SpawnMatchPop(Vector2 at, Color tint)
+        {
+            float stretch = Mathf.Max(0.1f, matchPopDuration);
+            for (float left = matchPopIntensity; left > 0.05f; left -= 1f)
+            {
+                // Longest layer of the prefab lives up to 1 s (Burst); destroy after it at the stretched speed.
+                var pop = SpawnVfx(matchPopPrefab, at, 0f, 1.0 * stretch, null);
+                pop.transform.localScale = Vector3.one * matchPopScale;   // particles use Scaling Mode Hierarchy
+                TintPop(pop, tint, Mathf.Min(1f, left));
+                var systems = pop.GetComponentsInChildren<ParticleSystem>(true);
+                foreach (var ps in systems)
+                {
+                    var main = ps.main;
+                    main.simulationSpeed /= stretch;
+                }
+                var root = pop.GetComponent<ParticleSystem>();
+                if (root == null) continue;
+                root.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                foreach (var ps in systems) { ps.useAutoRandomSeed = false; ps.randomSeed = (uint)(ps.name.GetHashCode() & 0x7fffffff); }
+                root.Play(true);
             }
         }
 
@@ -958,12 +1321,19 @@ namespace SlotFive
             switch (m.Phase)
             {
                 case Phase.Ended: banner = s.Status == BattleStatus.Won ? "Bạn thắng!" : "Bạn thua!"; break;
-                case Phase.FoeWait: banner = "Đối thủ chuẩn bị..."; break;
-                default: banner = m.LastSide == Side.Foe && m.Phase != Phase.Idle ? "Lượt đối thủ" : (m.Phase == Phase.Idle ? "Lượt của bạn" : "Bạn đang quay"); break;
+                case Phase.FoeWait: banner = s.ExtraSpinNext ? "Đối thủ được quay thêm!" : "Đối thủ chuẩn bị..."; break;
+                case Phase.BonusWait: banner = s.ExtraSpins > 1 ? $"May mắn! Quay thêm x{s.ExtraSpins}" : "May mắn! Quay thêm"; break;
+                default:
+                    bool free = m.Phase != Phase.Idle && m.LastSpin != null && m.LastSpin.ExtraSpin;
+                    banner = m.LastSide == Side.Foe && m.Phase != Phase.Idle ? (free ? "Đối thủ quay thêm" : "Lượt đối thủ")
+                        : (m.Phase == Phase.Idle ? "Lượt của bạn" : free ? "Lượt thưởng!" : "Bạn đang quay");
+                    break;
             }
             _banner.text = banner;
             _banner.color = m.Phase == Phase.Ended ? SlotFiveColors.Spin : SlotFiveColors.Text;
 
+            FirePops(now);
+            RenderSwords(now);
             RenderReels(now);
             RenderCasts();
             RenderHud();
@@ -972,12 +1342,19 @@ namespace SlotFive
             bool canSpin = m.Phase == Phase.Idle && s.Turn == Side.Player && s.Status == BattleStatus.Playing;
             if (spinBtnSprite != null) _spinImg.color = canSpin ? Color.white : new Color(0.6f, 0.6f, 0.6f, 0.6f);
             else _spinImg.color = canSpin ? SlotFiveColors.Spin : new Color(SlotFiveColors.Spin.r, SlotFiveColors.Spin.g, SlotFiveColors.Spin.b, 0.35f);
+            if (!buttonArtHasCaption) _spinLabel.color = canSpin ? SpinCaption : new Color(SpinCaption.r, SpinCaption.g, SpinCaption.b, 0.55f);
             if (newBtnSprite != null) _newImg.color = m.Phase == Phase.Ended ? new Color(1f, 0.85f, 0.35f) : Color.white;
             else _newImg.color = m.Phase == Phase.Ended ? SlotFiveColors.Spin : SlotFiveColors.Button;
             _newLabel.color = m.Phase == Phase.Ended ? SlotFiveColors.SpinText : SlotFiveColors.Text;
             if (fastBtnSprite != null) _fastImg.color = m.FastMode ? new Color(0.45f, 1f, 0.85f) : Color.white;
             else _fastImg.color = m.FastMode ? SlotFiveColors.FastOn : SlotFiveColors.Button;
             _fastLabel.color = m.FastMode ? SlotFiveColors.SpinText : SlotFiveColors.Text;
+            if (!buttonArtHasCaption)
+            {
+                // Text sits on dark stone in every state, so it stays light; Trận mới turns gold when the match ends.
+                _fastLabel.color = ButtonCaption;
+                _newLabel.color = m.Phase == Phase.Ended ? SlotFiveColors.Spin : ButtonCaption;
+            }
         }
 
         private void RenderReels(double now)
@@ -1015,7 +1392,7 @@ namespace SlotFive
                 {
                     var v = _cells[x, j];
                     SlotFiveUi.Place(v.Root, new Rect(0, (j - 1) * step + offset, SlotFiveLayout.CellWidth, SlotFiveLayout.CellHeight));
-                    bool lit = !spinning && _highlightOn && j > 0 && _highlight.Contains(new Cell(x, j - 1));
+                    bool lit = !spinning && _highlightOn && j > 0 && _highlight.Contains(new Cell(x, j - 1)) && now >= v.PopStart;
                     v.Glow.color = lit ? Color.white : new Color(1, 1, 1, 0);
                     float popMs = (float)((now - v.PopStart) / Mathf.Max(0.01f, TimeScale));
                     float punch = spinning || j == 0 ? 1f : PunchScale(popMs);
@@ -1038,7 +1415,7 @@ namespace SlotFive
             {
                 foreach (var c in m.LastCasts)
                 {
-                    if (!c.Launched || c.Impacted || IsStrike(c)) continue;
+                    if (!c.Launched || c.Impacted || IsStrike(c) || IsSwordRain(c)) continue;
                     float p = Mathf.Clamp01((float)((m.PhaseElapsed - c.LaunchMs) / Mathf.Max(1, c.ImpactMs - c.LaunchMs)));
                     var at = Vector2.Lerp(CastFrom(c), CastTo(c), p);
                     if (_liveProjectiles.TryGetValue(c, out var vfx) && vfx != null)

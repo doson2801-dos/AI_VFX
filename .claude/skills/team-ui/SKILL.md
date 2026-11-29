@@ -40,6 +40,7 @@ Agent không có trong bộ đang bật thì **không gọi**; việc của nó 
 | UX Designer | `ux-designer` | Luồng, wireframe, trạng thái, input phím + chạm, accessibility; viết spec; review bản cài |
 | UI Programmer | `ui-programmer` | Dựng uGUI bằng code (theo kiểu `SlotFiveGame` / `SlotFiveUi`), cắt / nhập sprite, build scene qua MCP, test EditMode |
 | Art Director | `art-director` | Chỉ ở `--team small`: style, màu, chữ, khoảng cách, danh sách asset, so khớp ảnh demo |
+| Image Artist | `image-artist` | Chỉ khi danh sách asset có mục "cần vẽ thêm": tạo / sửa ảnh qua ChatGPT (skill gpt-image, Codex CLI) |
 
 ## Cách giao việc
 
@@ -113,6 +114,8 @@ Giao `art-director` (`--team small`) hoặc `ux-designer` (`individual`, ghi "ar
 - Nhất quán với các màn đã làm.
 
 **Cổng:** trình visual + danh sách asset, hỏi duyệt.
+
+**Asset cần vẽ thêm** (sau khi duyệt): hỏi người dùng số ảnh sẽ tạo (mỗi ảnh tốn lượt gói ChatGPT), rồi giao `image-artist` tạo vào `Docs/UI/<feature>/generated/`; trình ảnh để duyệt trước Phase 3. `image-artist` trả BLOCKED (Codex CLI chưa cài / chưa đăng nhập) thì báo người dùng và đi tiếp bằng placeholder chỉ khi họ đồng ý.
 
 ### Phase 3: Cài đặt
 

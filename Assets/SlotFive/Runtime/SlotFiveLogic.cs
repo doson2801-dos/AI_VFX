@@ -390,7 +390,7 @@ namespace SlotFive
     public struct TurnTiming
     {
         public int ResolveMs, BlankResolveMs, CastDelayMs, CastStaggerMs, CastFlightMs, CastTailMs;
-        public int SpinBaseMs, ReelStopGapMs, StopBounceMs, FoeDelayMs;
+        public int SpinBaseMs, ReelStopGapMs, StopBounceMs, FoeDelayMs, BonusDelayMs;
 
         public static TurnTiming From(SlotFiveTuning t) => new TurnTiming
         {
@@ -404,6 +404,7 @@ namespace SlotFive
             ReelStopGapMs = t.sfReelStopGapMs,
             StopBounceMs = t.sfStopBounceMs,
             FoeDelayMs = t.sfFoeDelayMs,
+            BonusDelayMs = t.sfBonusDelayMs,
         };
 
         /// <summary>JS Math.round: halves round toward +infinity.</summary>
@@ -425,6 +426,7 @@ namespace SlotFive
                 ReelStopGapMs = Eff(ReelStopGapMs),
                 StopBounceMs = Eff(StopBounceMs),
                 FoeDelayMs = Eff(FoeDelayMs),
+                BonusDelayMs = Eff(BonusDelayMs),
             };
         }
 
@@ -492,6 +494,10 @@ namespace SlotFive
         public BattleStatus Status;
         public Side Turn;
         public int SpinIndex;
+        /// <summary>The next spin is a free one from a lucky chain (the side in Turn keeps its shield).</summary>
+        public bool ExtraSpinNext;
+        /// <summary>Free spins the side in Turn still has, the next one included.</summary>
+        public int ExtraSpins;
         public Fighter Player;
         public Fighter Foe;
     }
@@ -506,6 +512,10 @@ namespace SlotFive
         public int Absorbed;
         public int HpLoss;
         public int Healed;
+        /// <summary>This spin was a free one.</summary>
+        public bool ExtraSpin;
+        /// <summary>Free spins this spin earned: one per lucky chain.</summary>
+        public int BonusSpins;
     }
 
     /// <summary>
@@ -525,6 +535,8 @@ namespace SlotFive
         private BattleStatus _status = BattleStatus.Playing;
         private Side _turn;
         private int[][] _grid;
+        private bool _extraNext;
+        private int _extraLeft;   // free spins after the next one
 
         public Battle(uint seed, SlotFiveTuning tuning, BattleSetup setup = null)
         {
@@ -557,6 +569,7 @@ namespace SlotFive
         public BattleState GetState() => new BattleState
         {
             Status = _status, Turn = _turn, SpinIndex = _stream.SpinIndex,
+            ExtraSpinNext = _extraNext, ExtraSpins = _extraNext ? _extraLeft + 1 : 0,
             Player = _player.Clone(), Foe = _foe.Clone(),
         };
 
@@ -576,8 +589,10 @@ namespace SlotFive
 
             var a = side == Side.Player ? _player : _foe;
             var b = side == Side.Player ? _foe : _player;
-            // 2. The spinner's old shield has already covered the other side's last attack.
-            a.Shield = 0;
+            // 2. The spinner's old shield has already covered the other side's last attack. A free spin keeps it:
+            //    the other side has not moved since.
+            bool extra = _extraNext;
+            if (!extra) a.Shield = 0;
             // 3. Draw and evaluate. The stream advances SpinIndex.
             _grid = _stream.Next().Grid;
             var ev = SlotFiveChains.Evaluate(_grid, _effectConfig);
@@ -585,21 +600,30 @@ namespace SlotFive
             // 4. Heal, capped at maxHp.
             int healed = Math.Min(a.MaxHp - a.Hp, fx.Heal);
             a.Hp += healed;
-            // 5. New shield replaces, never stacks.
-            a.Shield = fx.Shield;
+            // 5. New shield replaces, never stacks (on a free spin the bigger of the kept and the new one stays).
+            a.Shield = extra ? Math.Max(a.Shield, fx.Shield) : fx.Shield;
             // 6. Damage hits the other side's shield first.
             int absorbed = Math.Min(b.Shield, fx.Damage);
             b.Shield -= absorbed;
             int hpLoss = Math.Min(b.Hp, fx.Damage - absorbed);
             b.Hp -= hpLoss;
             // 7. End of turn.
-            if (b.Hp == 0) _status = side == Side.Player ? BattleStatus.Won : BattleStatus.Lost;
-            else _turn = Other(side);
+            // Every lucky chain earns one free spin for the same side, used before the other side moves.
+            int bonus = ev.Chains.Count(c => c.Kind == Kind.None);
+            _extraNext = false;
+            if (b.Hp == 0) { _status = side == Side.Player ? BattleStatus.Won : BattleStatus.Lost; _extraLeft = 0; }
+            else
+            {
+                _extraLeft += bonus;
+                if (_extraLeft > 0) { _extraLeft--; _extraNext = true; }
+                else _turn = Other(side);
+            }
 
             return new BattleSpin
             {
                 Accepted = true, Side = side, Grid = GetGrid(), Chains = ev.Chains.Select(c => c.Clone()).ToList(),
                 Effects = fx, Absorbed = absorbed, HpLoss = hpLoss, Healed = healed,
+                ExtraSpin = extra, BonusSpins = bonus,
             };
         }
     }
@@ -620,6 +644,8 @@ namespace SlotFive
         public long EstMatchMsMedian, EstMatchMsP90, EstMatchMsMedianFast, EstMatchMsP90Fast;
         public double MeanTurnMs;
         public int Unfinished;
+        /// <summary>Share of turns that were free spins from lucky chains.</summary>
+        public double ExtraSpinRate;
 
         public override string ToString() =>
             $"matches {Matches}, win {PlayerWinRate:F4}, turns med/p10/p90/max {TurnsMedian}/{TurnsP10}/{TurnsP90}/{TurnsMax}, " +
@@ -627,7 +653,7 @@ namespace SlotFive
             $"attack {AttackTurnRate:F4}, chainByIcon [{string.Join(", ", ChainTurnRateByIcon.Select(v => v.ToString("F4")))}], " +
             $"dmg {MeanDamage:F3}±{MeanDamageStdErr:F3}, heal {MeanHeal:F3}, shield {MeanShield:F3}, absorbed {MeanAbsorbed:F3}, " +
             $"estMs med/p90 {EstMatchMsMedian}/{EstMatchMsP90}, fast {EstMatchMsMedianFast}/{EstMatchMsP90Fast}, " +
-            $"turnMs {MeanTurnMs:F1}, unfinished {Unfinished}";
+            $"turnMs {MeanTurnMs:F1}, unfinished {Unfinished}, extraSpins {ExtraSpinRate:F4}";
     }
 
     public static class SlotFiveSim
@@ -640,8 +666,9 @@ namespace SlotFive
             return sorted[rank - 1];
         }
 
-        private static long TurnMs(in TurnTiming t, List<Chain> chains, Side side) =>
-            t.SpinMs + SlotFiveCast.ResolveMs(chains, t) + (side == Side.Foe ? t.FoeDelayMs : SlotFiveSimRules.PlayerPressMs);
+        private static long TurnMs(in TurnTiming t, List<Chain> chains, Side side, bool extra) =>
+            t.SpinMs + SlotFiveCast.ResolveMs(chains, t) +
+            (side == Side.Foe ? t.FoeDelayMs : extra ? t.BonusDelayMs : SlotFiveSimRules.PlayerPressMs);
 
         /// <summary>
         /// Plays one battle per seed to the end (or the turn cap). Turn means one spin of either side.
@@ -655,7 +682,7 @@ namespace SlotFive
             var estList = new List<long>();
             var estFastList = new List<long>();
             int playerWins = 0, foeWins = 0, comebacks = 0, cbPlayer = 0, cbFoe = 0, unfinished = 0;
-            long totalTurns = 0, blankTurns = 0, attackTurns = 0, totalEstMs = 0;
+            long totalTurns = 0, blankTurns = 0, attackTurns = 0, totalEstMs = 0, extraTurns = 0;
             var chainTurnsByIcon = new long[SlotFiveConst.IconCount];
             double sumDamage = 0, sumDamageSq = 0, sumHeal = 0, sumShield = 0, sumAbsorbed = 0;
             var iconSeen = new bool[SlotFiveConst.IconCount];
@@ -684,8 +711,9 @@ namespace SlotFive
                     sumHeal += fx.Heal;
                     sumShield += fx.Shield;
                     sumAbsorbed += r.Absorbed;
-                    estMs += TurnMs(normal, r.Chains, r.Side);
-                    estMsFast += TurnMs(fast, r.Chains, r.Side);
+                    if (r.ExtraSpin) extraTurns++;
+                    estMs += TurnMs(normal, r.Chains, r.Side, r.ExtraSpin);
+                    estMsFast += TurnMs(fast, r.Chains, r.Side, r.ExtraSpin);
                     var s = battle.GetState();
                     history.Add((s.SpinIndex, s.Player.Hp, s.Player.MaxHp, s.Foe.Hp, s.Foe.MaxHp));
                 }
@@ -752,6 +780,7 @@ namespace SlotFive
                 EstMatchMsP90Fast = Percentile(estFastList, 90),
                 MeanTurnMs = PerTurn(totalEstMs),
                 Unfinished = unfinished,
+                ExtraSpinRate = PerTurn(extraTurns),
             };
         }
 

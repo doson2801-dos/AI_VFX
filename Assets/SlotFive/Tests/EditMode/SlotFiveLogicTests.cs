@@ -319,10 +319,12 @@ namespace SlotFive.Tests
         {
             var b = Fight();
             var sim = new GridSim(42, Brief());
+            var expected = Side.Player;
             for (int n = 0; n < 40 && b.GetState().Status == BattleStatus.Playing; n++)
             {
                 var r = b.Spin();
-                Assert.AreEqual(n % 2 == 0 ? Side.Player : Side.Foe, r.Side);
+                Assert.AreEqual(expected, r.Side);
+                if (!b.GetState().ExtraSpinNext) expected = Battle.Other(expected);   // lucky chains keep the turn
                 AssertGrid(sim.Spin().Grid, r.Grid);
             }
         }

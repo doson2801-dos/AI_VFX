@@ -165,7 +165,7 @@ namespace SlotFive.Tests
             Assert.That(Vector2.Distance(m.LastCasts[1].From, row), Is.LessThan(1));
             // Layout v6.2: centres follow the square slots of T_SF_ReelGridSq (art px x ReelArtScale).
             float s = SlotFiveLayout.ReelArtScale;
-            var expected = new Vector2(60f + (12f + 66f + 136f * 3) * s, 64f + (12f + 66f + 136f * 2) * s);
+            var expected = new Vector2(100f + (12f + 66f + 136f * 3) * s, 18f + (12f + 66f + 136f * 2) * s);
             Assert.That(Vector2.Distance(SlotFiveLayout.CellCenter(3, 2), expected), Is.LessThan(0.01f));
         }
 

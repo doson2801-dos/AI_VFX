@@ -31,6 +31,29 @@ namespace SlotFive.Editor
             BuildInternal(rebuildUi: true);
         }
 
+        [MenuItem("Slot Five/Apply Layout")]
+        public static void ApplyLayout()
+        {
+            if (EditorApplication.isPlaying) { Debug.LogWarning("[SlotFive] Thoát Play trước khi áp layout."); return; }
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            var game = Object.FindObjectOfType<SlotFiveGame>();
+            if (game == null || game.transform.Find(SlotFiveGame.CanvasName) == null)
+            {
+                Debug.LogError("[SlotFive] Scene chưa có UI, chạy Slot Five → Build Scene trước.");
+                return;
+            }
+            Backup();
+            AssignUiSheet(game);
+            AssignGenerated(game);
+            game.ApplyLayout();
+            EditorUtility.SetDirty(game);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene, ScenePath);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[SlotFive] Layout applied: " + ScenePath);
+        }
+
         private static void BuildInternal(bool rebuildUi)
         {
             if (EditorApplication.isPlaying) { Debug.LogWarning("[SlotFive] Thoát Play trước khi build scene."); return; }
@@ -157,6 +180,12 @@ namespace SlotFive.Editor
             game.matchPopPrefab = P("MatchPop");
             // Volt cast = bolt strike from the chain (Docs/VFX/SF_VoltStrike/Plan.md); replaces ProjVolt / HitVolt in play.
             game.voltStrikePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/VFX/SF_VoltStrike/Prefabs/VFX_SF_VoltStrike.prefab");
+            // Blade cast = one sword per matched icon stabbing the fighter (Docs/VFX/SF_SwordRain/Plan.md).
+            GameObject Sw(string n) => AssetDatabase.LoadAssetAtPath<GameObject>("Assets/VFX/SF_SwordRain/Prefabs/VFX_SF_" + n + ".prefab");
+            game.swordProjPrefab = Sw("SwordProj");
+            game.swordImpactPrefab = Sw("SwordImpact");
+            game.swordAppearPrefab = Sw("SwordAppear");
+            game.swordFinalPrefab = Sw("SwordFinal");
         }
 
         public const string IconRoot = "Assets/SlotFive/Art/Icons/";
@@ -205,21 +234,25 @@ namespace SlotFive.Editor
             game.reelBgSprite = S("ReelGridSq");
             game.cellSprite = null;
             game.reelFrameSprite = null;
-            game.stageBgSprite = S("StageBg");
-            game.panelSprite = S("PanelBottom", new Vector4(44, 44, 44, 44));
+            // Layout 2 (2026-11-29): arena background, stone panel and buttons (set A), cleaned hero cut-outs.
+            // The previous art (StageBg, PanelBottom, Banner, Vs, Btn*, Hero*) stays in the folder.
+            Sprite Big(string n) => LoadSprite(SheetRoot + "T_SF_" + n + ".png", 2048);
+            game.stageBgSprite = Big("StageBg_B");
+            game.panelSprite = Big("A_Panel");
             game.legendSprite = S("PanelLegend", new Vector4(44, 44, 44, 44));
-            game.bannerSprite = S("Banner");
-            game.fighterSprites = new[] { S("HeroPlayer"), S("HeroFoe") };
-            game.vsSprite = S("Vs");
+            game.bannerSprite = null;
+            game.fighterSprites = new[] { S("HeroPlayer_Clean"), S("HeroFoe_Clean") };
+            game.vsSprite = null;
             game.hpTrackSprite = S("HpTrack", new Vector4(22, 22, 22, 22));
             game.hpBarSprite = S("HpBar");
             game.hpBarLowSprite = S("HpBarLow");
             game.shieldBarSprite = S("ShieldBar");
             game.tagSprites = new[] { S("TagPlayer"), S("TagFoe") };
-            game.helpBtnSprite = S("BtnHelp");
-            game.fastBtnSprite = S("BtnFast");
-            game.spinBtnSprite = S("BtnSpin");
-            game.newBtnSprite = S("BtnNew");
+            game.helpBtnSprite = S("A_Help");
+            game.fastBtnSprite = S("A_Fast");
+            game.spinBtnSprite = S("A_Spin");
+            game.newBtnSprite = S("A_New");
+            game.buttonArtHasCaption = false;
         }
 
         /// <summary>Imports a UI texture as a single Sprite (no mipmaps, optional 9-slice border) and loads it.</summary>

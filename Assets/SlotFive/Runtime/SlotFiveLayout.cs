@@ -16,39 +16,41 @@ namespace SlotFive
         // HP pills, bottom panel with the turn banner and the button row.
         // v6.2 (2026-11-27): the reel panel is T_SF_ReelGridSq (564 x 564, dark violet, 16 square slots drawn in)
         // with the square icons T_SF_IconSq_* (128 x 128); sample: Docs/SlotFive/art_ref/reel_grid_sq_sample.png.
+        // Layout 2 (2026-11-29, approved demo Docs/UI/slotfive-bg/generated/final_layout2_a.png): smaller reel panel at
+        // the top, arena background, fighters standing on the arena floor, stone bottom panel (button set A).
         /// <summary>Reel panel art (T_SF_ReelGridSq, 564 x 564).</summary>
-        public static readonly Rect ReelFrame = new Rect(60, 64, 420, 420);
-        /// <summary>Game px per art px of the reel panel (420 / 564).</summary>
-        public const float ReelArtScale = 420f / 564f;
-        public static readonly Rect PlayerFloat = new Rect(18, 536, 160, 70);
-        public static readonly Rect FoeFloat = new Rect(362, 536, 160, 70);
-        public static readonly Rect PlayerFighter = new Rect(14, 546, 168, 151);
-        public static readonly Rect FoeFighter = new Rect(358, 546, 168, 151);
+        public static readonly Rect ReelFrame = new Rect(100, 18, 340, 340);
+        /// <summary>Game px per art px of the reel panel (340 / 564).</summary>
+        public const float ReelArtScale = 340f / 564f;
+        public static readonly Rect PlayerFloat = new Rect(18, 446, 160, 70);
+        public static readonly Rect FoeFloat = new Rect(362, 446, 160, 70);
+        public static readonly Rect PlayerFighter = new Rect(10, 516, 196, 180);
+        public static readonly Rect FoeFighter = new Rect(334, 516, 196, 180);
         public static readonly Rect Vs = new Rect(235, 600, 70, 79);
         /// <summary>HP track (the tag pill overlaps its outer end).</summary>
-        public static readonly Rect PlayerHud = new Rect(58, 708, 176, 28);
-        public static readonly Rect FoeHud = new Rect(306, 708, 176, 28);
-        public static readonly Rect PlayerTag = new Rect(12, 704, 66, 36);
-        public static readonly Rect FoeTag = new Rect(462, 704, 66, 36);
-        public static readonly Rect Panel = new Rect(0, 744, 540, 216);
-        public static readonly Rect TurnBanner = new Rect(110, 760, 320, 43);
-        public static readonly Rect HelpBtn = new Rect(22, 838, 56, 60);
-        public static readonly Rect FastBtn = new Rect(86, 837, 70, 61);
-        public static readonly Rect SpinBtn = new Rect(166, 814, 206, 108);
-        public static readonly Rect NewBtn = new Rect(384, 835, 134, 66);
-        public static readonly Rect Legend = ReelFrame;
+        public static readonly Rect PlayerHud = new Rect(60, 718, 178, 30);
+        public static readonly Rect FoeHud = new Rect(290, 718, 178, 30);
+        public static readonly Rect PlayerTag = new Rect(14, 714, 64, 38);
+        public static readonly Rect FoeTag = new Rect(462, 714, 64, 38);
+        public static readonly Rect Panel = new Rect(0, 778, 540, 180);
+        public static readonly Rect TurnBanner = new Rect(110, 802, 320, 40);
+        public static readonly Rect HelpBtn = new Rect(20, 858, 72, 72);
+        public static readonly Rect FastBtn = new Rect(95, 856, 76, 76);
+        public static readonly Rect SpinBtn = new Rect(175, 838, 190, 104);
+        public static readonly Rect NewBtn = new Rect(374, 858, 146, 72);
+        public static readonly Rect Legend = new Rect(60, 64, 420, 420);   // rows are laid out for 420 px
 
         // Measured on T_SF_ReelGridSq (art px): square slots 132 x 132 (outline to outline), first at (12, 12), step 136.
-        public const float CellWidth = 132f * ReelArtScale;     // 98.3
-        public const float CellHeight = 132f * ReelArtScale;    // 98.3
-        public const float PitchX = 136f * ReelArtScale;        // 101.3
-        public const float PitchY = 136f * ReelArtScale;        // 101.3
+        public const float CellWidth = 132f * ReelArtScale;     // 79.6
+        public const float CellHeight = 132f * ReelArtScale;    // 79.6
+        public const float PitchX = 136f * ReelArtScale;        // 82.0
+        public const float PitchY = 136f * ReelArtScale;        // 82.0
         /// <summary>Top-left of cell (0, 0) relative to ReelFrame.</summary>
         public static Vector2 CellOrigin => new Vector2(12f, 12f) * ReelArtScale;
         /// <summary>Gap between the slot outline and the icon: the sample draws the 128 px icon in the 132 px slot.</summary>
         public const float IconInset = 2f * ReelArtScale;
 
-        /// <summary>Cell (x, y) center: about (117.1 + 101.3x, 121.1 + 101.3y).</summary>
+        /// <summary>Cell (x, y) center: about (147.0 + 82.0x, 65.0 + 82.0y).</summary>
         public static Vector2 CellCenter(int x, int y) =>
             new Vector2(ReelFrame.x + CellOrigin.x + CellWidth / 2 + PitchX * x,
                         ReelFrame.y + CellOrigin.y + CellHeight / 2 + PitchY * y);

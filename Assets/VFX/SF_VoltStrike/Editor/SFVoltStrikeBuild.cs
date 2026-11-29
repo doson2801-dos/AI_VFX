@@ -27,7 +27,7 @@ namespace SFCast
         static readonly Color Rim = new Color(0.75f, 0.22f, 1.8f, 1f);     // HDR violet (volt icon)
         static readonly Color Rim2 = new Color(0.6f, 0.2f, 1.9f, 1f);
         static readonly Color Violet = new Color(0.78f, 0.45f, 1f, 1f);
-        static readonly float[] Times = { 0.1f, 0.25f, 0.3f, 0.34f, 0.4f, 0.48f, 0.6f };
+        static readonly float[] Times = { 0.34f, 0.5f, 0.75f, 1.05f, 1.35f, 1.7f, 2.05f };
 
         [MenuItem("VFX/SF_VoltStrike/Build")]
         public static void Build()
@@ -46,21 +46,21 @@ namespace SFCast
 
             // T2-T4 Bolt + two branches (Electric Bolt shader, no texture).
             Bolt(root, "Bolt", BoltMat("Bolt", Rim, 1f, segments: 9, amp: 0.32f, detail: 0.45f, pin: 14, core: 0.05f, rim: 0.15f, strand: 0.6f, glow: 0.35f, fps: 14),
-                0f, 1f, Fire, 0.3f, Width, 40);
+                0f, 1f, Fire, 0.6f, Width, 40);
             Bolt(root, "Branch1", BoltMat("Branch1", Rim2, 0.6f, segments: 6, amp: 0.4f, detail: 0.55f, pin: 10, core: 0.025f, rim: 0.08f, strand: 0f, glow: 0.12f, fps: 18),
-                6f, 0.6f, Fire + 0.03f, 0.22f, Width * 0.6f, 39);
+                6f, 0.6f, Fire + 0.03f, 0.44f, Width * 0.6f, 39);
             Bolt(root, "Branch2", BoltMat("Branch2", Rim2, 0.45f, segments: 5, amp: 0.45f, detail: 0.6f, pin: 8, core: 0.02f, rim: 0.07f, strand: 0f, glow: 0.1f, fps: 20),
-                -8f, 0.45f, Fire + 0.06f, 0.18f, Width * 0.5f, 38);
+                -8f, 0.45f, Fire + 0.06f, 0.36f, Width * 0.5f, 38);
 
             var b = new Vector3(StrikeLength, 0f, 0f);
 
             // T5 Flare (at B): the one impact flash, fast up, slow shrink.
-            var flare = Child(root, "AtFlare", GlowMat("Flare", 0.06f, 0.13f, 0.3f), 0.2f, 6.5f, Color.white, 44, b, Hit);
+            var flare = Child(root, "AtFlare", GlowMat("Flare", 0.06f, 0.13f, 0.3f), 0.4f, 6.5f, Color.white, 44, b, Hit);
             VfxBuildKit.SizeOverLifetime(flare, 0f, 0.3f, 0.15f, 1f, 1f, 0.6f);
             VfxBuildKit.AlphaOverLifetime(flare, 0f, 1f, 0.4f, 0.9f, 1f, 0f);
 
             // T6 Wave (at the feet): flat 3:1 ring on the screen plane, 1.4 -> 9 m. Ground layer: drawn under the bolt (37).
-            var wave = Child(root, "AtFeetWave", Mat("Wave", Lib + "ring/thin/ring_thin_002.png"), 0.32f, 9f, Color.Lerp(Violet, Color.white, 0.5f), 37, b + new Vector3(0f, -2.6f, 0f), Hit + 0.01f);
+            var wave = Child(root, "AtFeetWave", Mat("Wave", Lib + "ring/thin/ring_thin_002.png"), 0.64f, 9f, Color.Lerp(Violet, Color.white, 0.5f), 37, b + new Vector3(0f, -2.6f, 0f), Hit + 0.01f);
             var wm = wave.main;
             wm.startSize3D = true;
             wm.startSizeX = 9f; wm.startSizeY = 3f; wm.startSizeZ = 1f;
@@ -68,20 +68,56 @@ namespace SFCast
             VfxBuildKit.AlphaOverLifetime(wave, 0f, 1f, 0.6f, 0.85f, 1f, 0f);
 
             // T7 Arcs (at B): 3 electric arcs around the hit point once the bolt has joined B, random still frames, never rotated.
-            var arcs = Child(root, "AtArcs", Mat("Arcs", Lib + "lightning/arc_sheet/lightning_arc_sheet_006.png"), 0.15f, 3f, Color.Lerp(Violet, Color.white, 0.45f), 43, b, Hit + 0.03f);
-            VfxBuildKit.Burst(arcs, 3);
+            var arcs = Child(root, "AtArcs", Mat("Arcs", Lib + "lightning/arc_sheet/lightning_arc_sheet_006.png"), 0.5f, 1.5f, Color.Lerp(Violet, Color.white, 0.45f), 43, b, Hit + 0.03f);
+            // Art lead 2026-11-29: half the emission (1 or 2 arcs, 1.5 on average instead of 3) and a random 0-360 start rotation.
+            arcs.emission.SetBursts(new[] { new ParticleSystem.Burst(0f, new ParticleSystem.MinMaxCurve(1f, 2f)) });
+            var am = arcs.main;
+            am.maxParticles = 2;
+            am.duration = 0.5f;
+            am.startRotation = new ParticleSystem.MinMaxCurve(0f, 360f * Mathf.Deg2Rad);
+            arcs.useAutoRandomSeed = true;                    // a new rotation / frame on every strike
             Circle(arcs, 0.8f);
             Sheet(arcs, 4, 4);
             VfxBuildKit.AlphaOverLifetime(arcs, 0f, 1f, 0.6f, 1f, 1f, 0f);
 
             // T8 Sparks (at B): 10 stars thrown out.
-            var sparks = Child(root, "AtSparks", Mat("Sparks", Lib + "spark/star/spark_star_009.png"), 0.25f, 0.6f, Violet, 42, b, Hit);
+            var sparks = Child(root, "AtSparks", Mat("Sparks", Lib + "spark/star/spark_star_009.png"), 0.5f, 0.6f, Violet, 42, b, Hit);
             VfxBuildKit.Burst(sparks, 10);
             Circle(sparks, 0.3f);
             var sm = sparks.main;
             sm.startSpeed = new ParticleSystem.MinMaxCurve(6f, 10f);
             sm.startSize = new ParticleSystem.MinMaxCurve(0.4f, 0.7f);
             VfxBuildKit.SizeOverLifetime(sparks, 0f, 1f, 1f, 0f);
+
+            // T9: small arcs keep crackling over the body for about 0.5 s after the strike, thinning out (art lead 2026-11-29).
+            var linger = Child(root, "AtLinger", Mat("Linger", Lib + "lightning/arc_sheet/lightning_arc_sheet_001.png"), 0.45f, 7f,
+                Color.Lerp(Violet, Color.white, 0.7f), 41, b, Hit + 0.06f);
+            var gm = linger.main;
+            gm.duration = 0.5f;
+            gm.maxParticles = 6;
+            gm.startLifetime = new ParticleSystem.MinMaxCurve(0.39f, 0.54f);
+            gm.startSize = new ParticleSystem.MinMaxCurve(10f, 13f);
+            var ge = linger.emission;
+            ge.SetBursts(new ParticleSystem.Burst[0]);
+            ge.rateOverTime = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(
+                new Keyframe(0f, 7f), new Keyframe(0.6f, 4.5f), new Keyframe(1f, 2.5f)));
+            Circle(linger, 1.2f);
+            var gs = linger.shape;
+            gs.scale = new Vector3(1f, 1.4f, 1f);           // the fighter is taller than wide
+            var ga = linger.textureSheetAnimation;          // the 3x3 sheet is one arc forming then breaking up: play it through
+            ga.enabled = true;
+            ga.mode = ParticleSystemAnimationMode.Grid;
+            ga.numTilesX = 3;
+            ga.numTilesY = 3;
+            ga.frameOverTime = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 0f, 1f, 0.999f));   // no random rotation
+            VfxBuildKit.AlphaOverLifetime(linger, 0f, 1f, 0.75f, 1f, 1f, 0f);
+
+            // The sheet's strokes are hair thin: a second additive copy (same seed, same particles) doubles the brightness.
+            var core = UnityEngine.Object.Instantiate(linger.gameObject, linger.transform.parent);
+            core.name = "AtLingerCore";
+            var cp = core.GetComponent<ParticleSystem>();
+            cp.randomSeed = linger.randomSeed;
+            core.GetComponent<ParticleSystemRenderer>().sortingOrder = 45;
 
             var prefab = VfxBuildKit.SavePrefab(root, Root + "/Prefabs/VFX_SF_VoltStrike.prefab");
             var mid = new Vector3(StrikeLength / 2f, -1f, 0f);

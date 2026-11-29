@@ -1,0 +1,10 @@
+Effect: SF_SwordImpact   Kit: 1.2.0   Unity: 2022.3.62f3   Pipeline: Built-in
+Built: 2026-11-29 23:10:39
+Preview times (s): 0.02, 0.06, 0.1, 0.18, 0.28
+
+Layers:
+  VFX_SF_SwordImpact  max=1  life=0.25  mode=Billboard  mat=M_SF_SwordRain_Ring (Mobile/Particles/Additive)
+  VFX_SF_SwordImpact/Shards  max=3  life=0.35  mode=Billboard  mat=M_SF_SwordRain_Shards (Mobile/Particles/Additive)
+Total maxParticles: 4
+
+Errors: none

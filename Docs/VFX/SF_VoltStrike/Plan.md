@@ -37,8 +37,30 @@ Sét của Slot Five: thay đạn Sét (`VFX_SF_ProjVolt`) và va chạm Sét (`
 | Cung điện (T7) | `lightning/arc_sheet` | lightning_arc_sheet_006; dự phòng lightning_arc_sheet_003 | đã duyệt ở SF_Cast (V2, V5); sheet có hướng nên chỉ 3 hạt, không xoay | lightning_arc_sheet_004 / 007 (đã có màu), lightning_arc_sheet_001 (quá mảnh) |
 | Tàn sao (T8) | `spark/star` | spark_star_009; dự phòng spark_star_016 | sao 4 cánh gọn, omni, xám, 512 px, không cảnh báo (đã duyệt ở SF_Cast H5) | spark_star_002 (vòng 1 review: cảnh báo "nhỏ <128; không POT", 119 px), spark_star_005 / 013 (nền đen), spark_star_006 (sao 5 cánh có màu) |
 
-**Ngân sách:** 8 layer, ~20 hạt cùng lúc, 8 material (5 dùng lại shader không texture: Charge, Flare = Glow Star; Bolt, Branch1, Branch2 = Electric Bolt; 3 stock), 3 texture Library.
+**Ngân sách (v2):** 10 layer, tối đa 37 hạt, 9 material (5 dùng lại shader không texture: Charge, Flare = Glow Star; Bolt, Branch1, Branch2 = Electric Bolt; 4 stock), 4 texture Library.
+
+Ngoại lệ cho T9: sheet `lightning/*` là có hướng, nhưng lớp này phát nhiều cung liên tục (2–3 cùng lúc, không xoay) theo yêu cầu art lead về arc tồn tại sau đòn; chờ art lead xác nhận khi xem chuyển động.
+
+## v2: arc lưu lại sau khi sét đánh (art lead duyệt 2026-11-29)
+Thêm một lớp; các lớp cũ giữ nguyên. Thời gian prefab kéo tới ~2,45 s; nhịp trận và lúc trừ máu không đổi.
+
+| ID | Layer | Vai trò & timing | Carrier | Shader | Texture | Kết thúc |
+|---|---|---|---|---|---|---|
+| T9 | AtLinger | cung điện nhỏ chớp quanh thân từ 0,39 s, kéo ~1,5 s, khoảng 2–3 cung cùng lúc (art lead 2026-11-29: giảm số cung, tồn tại lâu thêm một nửa), mỗi cung 10–13 m (khung ô; nét thật chiếm khoảng một phần ba), lớp `AtLingerCore` vẽ chồng y hệt cho sáng gấp đôi, chạy đủ 9 khung trong 0,39–0,54 s, thưa dần; Frame over Time tuyến tính, không xoay | billboard, sheet 3×3 | stock Additive | lightning_arc_sheet_001 | mỗi cung tan ở khung cuối |
+
+| Thành phần | Thư mục Library | Ảnh chốt + dự phòng | Lý do | Đã loại (vì sao) |
+|---|---|---|---|---|
+| Arc lưu lại (T9) | `lightning/arc_sheet` | lightning_arc_sheet_001; dự phòng lightning_arc_sheet_002 | **art lead chỉ định ảnh này** (2026-11-29): cung mảnh có quầng sáng, 9 khung hình thành rồi tan | 003 (bản đầu, art lead đổi), 004 / 007 (đã có màu), 006 (đã dùng ở T7), 005 (nhiều mảnh rời) |
+
+**Chỉnh tay 2026-11-29 (art lead):** prefab `VFX_SF_VoltStrike` đã sửa trực tiếp (thấy được: `AtLinger` / `AtLingerCore` phát 1 hạt/giây). **Không chạy Build** khi chưa chuyển các chỉnh sửa này vào builder, vì sẽ ghi đè. Trong game, một lượt đánh chỉ tia cuối cùng có arc lưu lại (`SlotFiveGame.HasLaterStrike`).
+
+**Sau phản hồi art lead (2026-11-29):** arc trễ và lệch. Trong prefab (sửa thẳng, giữ các chỉnh tay khác): `AtLinger` / `AtLingerCore` trở về số hạt 7 → 4,5 → 2,5 mỗi giây, `startDelay` 0,2 s (cung đầu hiện đúng lúc chạm), bán kính sinh 0,4 m. Trong game: arc đặt ở tâm thân (43 % chiều cao khung) thay vì tâm khung. Builder chưa cập nhật các số này.
 
 ## Review
 - Vòng 1 (agent độc lập, 2026-11-27): không lỗi chặn. Đã sửa: số trong plan lệch builder, đổi tàn sao sang spark_star_009 (002 có cảnh báo kích thước), vòng sóng xuống dưới tia + to / sáng hơn, cung điện trễ 0,03 s và còn 3 hạt, quầng tụ to hơn. Giữ: `VFX_SF_Block` vẫn sinh khi đòn Sét bị khiên chặn (ngữ cảnh khiên, không phải chớp của sét): chờ art lead quyết.
 - Vòng 2 (agent độc lập): không còn LỖI ngoài dòng ngân sách material (đã sửa). Ghi chú: quầng tụ điện vừa đủ thấy; cung / tàn sao nhỏ ở 0,5 s.
+- 2026-11-29 art lead: sét tồn tại lâu gấp đôi. Sau lúc phóng: tia chính 0,3 → 0,6 s, nhánh 0,22/0,18 → 0,44/0,36 s, chớp 0,2 → 0,4 s, vòng sóng 0,32 → 0,64 s, cung 0,15 → 0,3 s, tàn 0,25 → 0,5 s; tụ điện, lúc phóng và lúc chạm giữ nguyên (số trong bảng Thành phần phía trên là bản trước).
+- 2026-11-29 art lead: T7 cung điện giảm emission còn một nửa (1–2 hạt, trước 3) và Start Rotation ngẫu nhiên 0–360°, seed tự động. Ghi đè quy tắc "sheet có hướng không xoay ngẫu nhiên" cho lớp này theo yêu cầu art lead.
+- 2026-11-29 art lead: cung điện T7 lifetime gấp đôi (0,3 → 0,6 s), size còn một nửa (3 → 1,5 m).
+- 2026-11-29 art lead: cung điện T7 duration 0,5 s (đặt cả Duration và Start Lifetime = 0,5).
+- 2026-11-29 art lead: T9 AtLinger / AtLingerCore duration 1,5 → 0,5 s (lifetime giữ 0,39–0,54 s).

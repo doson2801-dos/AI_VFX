@@ -39,3 +39,7 @@ Kế thừa từ `fireball-throw.md`: đuôi là thanh trắng đặc (dùng tex
 ## Biến thể đã làm
 `VFXPyroProjectile`, `NovaProjectile` (project runner6, 2026-11-17, chờ art lead).
 - `VFX_SF_Proj*` / `VFX_SF_Hit*` (Slot Five, 2026-11-27, chờ art lead): bản **UI 2D** trên mặt phẳng màn hình XY, đạn 350 ms do code đẩy (hướng bay = +X cục bộ). Đuôi là tàn hạt World space thay cho ribbon; đạn Kiếm là lưỡi cung mesh + Coloso xoay nên không có đầu cố định. Plan: `Docs/VFX/SF_Cast/Plan.md`.
+
+## Biến thể: mưa kiếm đâm cắm (SF_SwordRain, 2026-11-29)
+- Nhiều đạn nhỏ cùng loại (mỗi ô ăn = 1 thanh), bay thẳng từ ô tới thân nhân vật (chậm đầu, nhanh sau, 35/65), mũi dẫn đúng chiều; chạm là kiếm mất, thay bằng mảnh chém toé theo hướng đâm + spark (v3); một chớp nhẹ cho thanh cuối. Thay cho đạn Kiếm lưỡi cung mesh của SF_Cast trong game.
+- Lỗi đã gặp: vệt đặt ngay sau mũi bị thân kiếm che, phải bắt đầu gần chắn kiếm.

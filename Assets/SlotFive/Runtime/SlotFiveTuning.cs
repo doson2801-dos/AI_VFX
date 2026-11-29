@@ -58,6 +58,8 @@ namespace SlotFive
         [Tune(300, 2000, 100)] public int sfResolveMs = 900;
         [Tune(0, 800, 50)] public int sfBlankResolveMs = 300;
         [Tune(0, 1500, 50)] public int sfFoeDelayMs = 500;
+        /// <summary>Pause before the player's free spin from a lucky chain starts by itself.</summary>
+        [Tune(0, 1500, 50)] public int sfBonusDelayMs = 600;
 
         // Cast (brief 4.10): display only, never touches rules or the sim outcome.
         [Tune(0, 400, 10)] public int sfCastDelayMs = 150;
