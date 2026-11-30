@@ -7,6 +7,13 @@ Git (`.gitignore`) chỉ giữ code + tài liệu. Phần còn lại (ảnh, sce
 - Không đóng gói: `Library/ Temp/ Logs/ obj/` (Unity tự dựng lại), `.env` (secret, chép tay nếu cần), `CLAUDE.local.md`, `*.lock`, `mono_crash*`.
 - Lần đầu (2026-11-30): 1913 file, 493 MB, zip 438 MB. Khôi phục thử ra thư mục trống: đủ 1913 file, scene trùng từng byte.
 
+## Bản trên Drive
+| Ngày | File | Code đi kèm | Link |
+|---|---|---|---|
+| 2026-11-30 | `AI_VFX_assets_20261130_1607_unity-match3_ae89659.zip` (438 MB) | `unity-match3` @ `ae89659` | https://drive.google.com/file/d/1BaUQ51reaJ1Dici08ldX-81kcM5wf1-Z/view |
+
+Bản mới tải lên thì thêm một dòng ở đây.
+
 ## Sao lưu (máy đang làm)
 ```
 python3 -I tools/backup_assets.py pack                              # chỉ tạo zip ở ~/AI_VFX_backup (giữ 3 bản)
