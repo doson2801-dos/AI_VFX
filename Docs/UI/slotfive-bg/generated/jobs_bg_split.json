@@ -1,0 +1,31 @@
+{
+  "jobs": [
+    {
+      "id": "bg_1_forest_split",
+      "prompt": "Portrait 9:16 background for a mobile fantasy battle slot game, seen from slightly above, flat 2D game-art style matching the reference image: clean even dark outlines, flat colour fills with simple two-tone cel shading, no glossy highlights, no realistic texture. The battlefield is CLEARLY SPLIT INTO TWO SIDES facing each other: the left half is the player's side with blue accents, the right half is the enemy's side with red accents, separated by an obvious vertical divider running down the middle of the ground. Each side has its own flat standing area where one small fighter will stand, both at the same height in the lower middle of the image. No circular arena, no round platform, no circle or emblem in the centre. The top half is calm open sky or soft distance so a square slot reel board can sit on top; nothing important in the bottom fifth (a control panel covers it). No characters, no text, no UI. Scene: an enchanted forest at dusk with a narrow glowing blue stream running straight down the middle as the divider; the left bank has blue banners on wooden posts and blue glowing mushrooms, the right bank has red banners and red thorny bushes; giant twisted trees frame both edges; teal and violet sky with a pale moon.",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/flat2d/regen_bg_b_arena.png"
+      ],
+      "size": "1024x1536",
+      "out": "Docs/UI/slotfive-bg/generated/variants/bg_1_forest_split.png"
+    },
+    {
+      "id": "bg_2_courtyard_split",
+      "prompt": "Portrait 9:16 background for a mobile fantasy battle slot game, seen from slightly above, flat 2D game-art style matching the reference image: clean even dark outlines, flat colour fills with simple two-tone cel shading, no glossy highlights, no realistic texture. The battlefield is CLEARLY SPLIT INTO TWO SIDES facing each other: the left half is the player's side with blue accents, the right half is the enemy's side with red accents, separated by an obvious vertical divider running down the middle of the ground. Each side has its own flat standing area where one small fighter will stand, both at the same height in the lower middle of the image. No circular arena, no round platform, no circle or emblem in the centre. The top half is calm open sky or soft distance so a square slot reel board can sit on top; nothing important in the bottom fifth (a control panel covers it). No characters, no text, no UI. Scene: a sunny castle courtyard at midday split by a straight raised stone wall-line with a gold trim down the middle; the left half has blue tiled floor and blue banners on the walls, the right half has red tiled floor and red banners; white stone walls and towers in the distance; light blue sky with soft clouds.",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/flat2d/regen_bg_b_arena.png"
+      ],
+      "size": "1024x1536",
+      "out": "Docs/UI/slotfive-bg/generated/variants/bg_2_courtyard_split.png"
+    },
+    {
+      "id": "bg_3_skycliff_split",
+      "prompt": "Portrait 9:16 background for a mobile fantasy battle slot game, seen from slightly above, flat 2D game-art style matching the reference image: clean even dark outlines, flat colour fills with simple two-tone cel shading, no glossy highlights, no realistic texture. The battlefield is CLEARLY SPLIT INTO TWO SIDES facing each other: the left half is the player's side with blue accents, the right half is the enemy's side with red accents, separated by an obvious vertical divider running down the middle of the ground. Each side has its own flat standing area where one small fighter will stand, both at the same height in the lower middle of the image. No circular arena, no round platform, no circle or emblem in the centre. The top half is calm open sky or soft distance so a square slot reel board can sit on top; nothing important in the bottom fifth (a control panel covers it). No characters, no text, no UI. Scene: two separate floating rock islands side by side high in the sky at sunset with a gap of open sky between them as the divider; the left island has blue flags and blue crystals, the right island has red flags and red crystals; small floating islands and waterfalls in the distance; warm orange and pink sky.",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/flat2d/regen_bg_b_arena.png"
+      ],
+      "size": "1024x1536",
+      "out": "Docs/UI/slotfive-bg/generated/variants/bg_3_skycliff_split.png"
+    }
+  ]
+}

@@ -10,7 +10,8 @@ namespace SlotFive
     public enum Side { Player, Foe }
     public enum BattleStatus { Playing, Won, Lost }
     public enum Dir { H, V, DR, UR }
-    public enum Kind { Damage, Heal, Shield, None }
+    /// <summary>Mana (match-3, brief_match3 14): fills the mover's MP for skills (later). Appended so the older values keep their numbers.</summary>
+    public enum Kind { Damage, Heal, Shield, None, Mana }
 
     public readonly struct Cell : IEquatable<Cell>
     {
@@ -27,19 +28,24 @@ namespace SlotFive
     {
         public const int Cols = 4;
         public const int Rows = 4;
-        public const int IconCount = 8;
+        public const int IconCount = 9;
+        /// <summary>Match-3 mana icon (brief_match3 14); spawns only when sfWMana > 0.</summary>
+        public const int ManaIcon = 8;
         public const int LuckyIcon = 7;
         /// <summary>Icons 0..3 are the elements; one per match fills the element slot (brief v5 4.1.1).</summary>
         public const int ElementCount = 4;
         public const uint StreamInit = 0;
         public const uint StreamSpin = 1;
 
-        public static readonly string[] IconKeys = { "fire", "volt", "frost", "earth", "blade", "heal", "shield", "lucky" };
-        public static readonly string[] IconNames = { "Lửa", "Sét", "Băng", "Đất", "Kiếm", "Hồi máu", "Khiên", "May mắn" };
+        public static readonly string[] IconKeys = { "fire", "volt", "frost", "earth", "blade", "heal", "shield", "lucky", "mana" };
+        public static readonly string[] IconNames = { "Lửa", "Sét", "Băng", "Đất", "Kiếm", "Hồi máu", "Khiên", "May mắn", "Năng lượng" };
         public static readonly Kind[] IconKinds =
-            { Kind.Damage, Kind.Damage, Kind.Damage, Kind.Damage, Kind.Damage, Kind.Heal, Kind.Shield, Kind.None };
-        /// <summary>Icons always on the grid besides the element: blade, heal, shield, lucky.</summary>
-        public static readonly int[] CommonIcons = { 4, 5, 6, 7 };
+            { Kind.Damage, Kind.Damage, Kind.Damage, Kind.Damage, Kind.Damage, Kind.Heal, Kind.Shield, Kind.None, Kind.Mana };
+        /// <summary>
+        /// Icons on the grid besides the element: blade, heal, shield, lucky, mana. Mana has weight sfWMana (0 by default,
+        /// so the slot version and old tunings draw exactly as before).
+        /// </summary>
+        public static readonly int[] CommonIcons = { 4, 5, 6, 7, 8 };
     }
 
     // ------------------------------------------------------------------ RNG
@@ -90,7 +96,8 @@ namespace SlotFive
                 throw new ArgumentException($"Slot Five: sfElement must be in [0, {SlotFiveConst.ElementCount - 1}]");
             Element = t.sfElement;
             // The element sorts first because its index (0..3) is below the common icons (4..7).
-            ActiveIcons = new[] { Element }.Concat(SlotFiveConst.CommonIcons).ToArray();
+            // The mana icon only joins when it can spawn (sfWMana > 0), so older tunings keep their 5 icons.
+            ActiveIcons = new[] { Element }.Concat(SlotFiveConst.CommonIcons.Where(i => i != SlotFiveConst.ManaIcon || t.sfWMana > 0)).ToArray();
             Weights = new int[SlotFiveConst.IconCount];
             foreach (int icon in ActiveIcons) Weights[icon] = Math.Max(0, t.WeightOf(icon));
             TotalWeight = ActiveIcons.Sum(i => Weights[i]);
@@ -140,7 +147,7 @@ namespace SlotFive
         public static int[][] Validate(int[][] grid)
         {
             bool ok = grid != null && grid.Length == SlotFiveConst.Rows && grid.All(row =>
-                row != null && row.Length == SlotFiveConst.Cols && row.All(v => v >= 0 && v < SlotFiveConst.IconCount));
+                row != null && row.Length == SlotFiveConst.Cols && row.All(v => v >= 0 && v < SlotFiveConst.ManaIcon));   // the slot version has no mana icon
             if (!ok) throw new ArgumentException("Slot Five: grid must be 4 rows x 4 columns of icons 0..7");
             return Copy(grid);
         }
@@ -217,8 +224,27 @@ namespace SlotFive
         public Cell[] Cells;
         public Kind Kind;
         public int Value;
+        /// <summary>Match-3: cells taken by a lucky blast (grouped by icon), not a run.</summary>
+        public bool Blast;
+        /// <summary>Match-3: cascade wave the chain was cleared in (0 = the move itself).</summary>
+        public int Cascade;
+        /// <summary>Match-3 (brief_match3 8): gems cleared by a Nova (Blast is set too).</summary>
+        public bool Nova;
+        /// <summary>Match-3: a Power gem was cleared in this chain, so Value already includes sfPowerMult.</summary>
+        public bool Power;
+        /// <summary>
+        /// Match-3 FX tier, display only (never changes Value): 0 normal, 1 Power (x sfPowerMult), 2 Nova clear,
+        /// 3 Nova combo (Nova + normal / Power), 4 big combo (Power + Power 5x5, Nova + Nova). Highest that applies.
+        /// </summary>
+        public int FxTier;
+        /// <summary>Match-3 combat (brief_match3 14, display): this damage chain was a critical hit / was dodged (Value 0).</summary>
+        public bool Crit, Dodged;
 
-        public Chain Clone() => new Chain { Icon = Icon, Dir = Dir, Length = Length, Cells = (Cell[])Cells.Clone(), Kind = Kind, Value = Value };
+        public Chain Clone() => new Chain
+        {
+            Icon = Icon, Dir = Dir, Length = Length, Cells = (Cell[])Cells.Clone(), Kind = Kind, Value = Value,
+            Blast = Blast, Cascade = Cascade, Nova = Nova, Power = Power, FxTier = FxTier,
+        };
     }
 
     public struct Effects
@@ -226,12 +252,15 @@ namespace SlotFive
         public int Damage;
         public int Heal;
         public int Shield;
+        /// <summary>MP gained (match-3 mana icon).</summary>
+        public int Mana;
 
         public void Add(Kind kind, int value)
         {
             if (kind == Kind.Damage) Damage += value;
             else if (kind == Kind.Heal) Heal += value;
             else if (kind == Kind.Shield) Shield += value;
+            else if (kind == Kind.Mana) Mana += value;
         }
     }
 
@@ -391,6 +420,8 @@ namespace SlotFive
     {
         public int ResolveMs, BlankResolveMs, CastDelayMs, CastStaggerMs, CastFlightMs, CastTailMs;
         public int SpinBaseMs, ReelStopGapMs, StopBounceMs, FoeDelayMs, BonusDelayMs;
+        /// <summary>Match-3 board animation (brief_match3 7).</summary>
+        public int SwapMs, InvalidSwapMs, ClearMs, FallMs;
 
         public static TurnTiming From(SlotFiveTuning t) => new TurnTiming
         {
@@ -405,6 +436,10 @@ namespace SlotFive
             StopBounceMs = t.sfStopBounceMs,
             FoeDelayMs = t.sfFoeDelayMs,
             BonusDelayMs = t.sfBonusDelayMs,
+            SwapMs = t.sfSwapMs,
+            InvalidSwapMs = t.sfInvalidSwapMs,
+            ClearMs = t.sfClearMs,
+            FallMs = t.sfFallMs,
         };
 
         /// <summary>JS Math.round: halves round toward +infinity.</summary>
@@ -427,6 +462,10 @@ namespace SlotFive
                 StopBounceMs = Eff(StopBounceMs),
                 FoeDelayMs = Eff(FoeDelayMs),
                 BonusDelayMs = Eff(BonusDelayMs),
+                SwapMs = Eff(SwapMs),
+                InvalidSwapMs = Eff(InvalidSwapMs),
+                ClearMs = Eff(ClearMs),
+                FallMs = Eff(FallMs),
             };
         }
 
@@ -468,7 +507,10 @@ namespace SlotFive
         public int Hp;
         public int MaxHp;
         public int Shield;
-        public Fighter Clone() => new Fighter { Hp = Hp, MaxHp = MaxHp, Shield = Shield };
+        /// <summary>Match-3 mana (brief_match3 14), filled by the mana icon, for skills later.</summary>
+        public int Mp;
+        public int MaxMp;
+        public Fighter Clone() => new Fighter { Hp = Hp, MaxHp = MaxHp, Shield = Shield, Mp = Mp, MaxMp = MaxMp };
     }
 
     /// <summary>Optional overrides of one fighter's starting values.</summary>
@@ -477,6 +519,8 @@ namespace SlotFive
         public int? Hp;
         public int? MaxHp;
         public int? Shield;
+        public int? MaxMp;
+        public int? Mp;
     }
 
     public sealed class BattleSetup
@@ -487,6 +531,12 @@ namespace SlotFive
         public Side? Turn;
         /// <summary>Grids forced on the first spins, in order. Each forced spin still draws 16 RNG numbers.</summary>
         public List<int[][]> Grids;
+        /// <summary>Match-3: opening board (7 x 7) instead of a generated one.</summary>
+        public int[][] Board;
+        /// <summary>Match-3: icons used first by the refills, in order.</summary>
+        public List<int> Refills;
+        /// <summary>Match-3: tiers of the opening board (1 normal, 2 Power, 3 Nova); null = all normal.</summary>
+        public int[][] Tiers;
     }
 
     public sealed class BattleState
@@ -498,6 +548,10 @@ namespace SlotFive
         public bool ExtraSpinNext;
         /// <summary>Free spins the side in Turn still has, the next one included.</summary>
         public int ExtraSpins;
+        /// <summary>Match-3: the side in Turn is taking an extra turn (its last move had a big chain, brief_match3 11).</summary>
+        public bool ExtraTurn;
+        /// <summary>Match-3: extra turns the side in Turn has taken in a row, this one included (0 on a normal turn).</summary>
+        public int ExtraTurnsInRow;
         public Fighter Player;
         public Fighter Foe;
     }

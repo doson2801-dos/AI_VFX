@@ -1,0 +1,75 @@
+{
+  "jobs": [
+    {
+      "id": "regen_icons_sq",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/regen_icons_sq.png",
+      "prompt": "Redraw this exact image in a flatter 2D game-art style: keep the same composition, every element's shape, position, size and proportions, and the same colour palette; replace the glossy 3D rendering with flat 2D illustration: clean even dark outlines, flat colour fills with simple two-tone cel shading, no glossy specular highlights, no bevels or embossed depth, no heavy gradients, no realistic texture. Crisp vector-like shapes, still rich and readable. No text. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/flat2d/regen_icons_sq.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_board",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/regen_board.png",
+      "prompt": "Redraw this exact image in a flatter 2D game-art style: keep the same composition, every element's shape, position, size and proportions, and the same colour palette; replace the glossy 3D rendering with flat 2D illustration: clean even dark outlines, flat colour fills with simple two-tone cel shading, no glossy specular highlights, no bevels or embossed depth, no heavy gradients, no realistic texture. Crisp vector-like shapes, still rich and readable. No text. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/flat2d/regen_board.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_bg_b_arena",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/regen_bg_b_arena.png",
+      "prompt": "Redraw this exact image in a flatter 2D game-art style: keep the same composition, every element's shape, position, size and proportions, and the same colour palette; replace the glossy 3D rendering with flat 2D illustration: clean even dark outlines, flat colour fills with simple two-tone cel shading, no glossy specular highlights, no bevels or embossed depth, no heavy gradients, no realistic texture. Crisp vector-like shapes, still rich and readable. No text.",
+      "out": "Docs/UI/slotfive-bg/generated/flat2d/regen_bg_b_arena.png"
+    },
+    {
+      "id": "regen_hero_player",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/regen_hero_player.png",
+      "prompt": "Redraw this exact image in a flatter 2D game-art style: keep the same composition, every element's shape, position, size and proportions, and the same colour palette; replace the glossy 3D rendering with flat 2D illustration: clean even dark outlines, flat colour fills with simple two-tone cel shading, no glossy specular highlights, no bevels or embossed depth, no heavy gradients, no realistic texture. Crisp vector-like shapes, still rich and readable. No text. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/flat2d/regen_hero_player.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_hero_foe",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/regen_hero_foe.png",
+      "prompt": "Redraw this exact image in a flatter 2D game-art style: keep the same composition, every element's shape, position, size and proportions, and the same colour palette; replace the glossy 3D rendering with flat 2D illustration: clean even dark outlines, flat colour fills with simple two-tone cel shading, no glossy specular highlights, no bevels or embossed depth, no heavy gradients, no realistic texture. Crisp vector-like shapes, still rich and readable. No text. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/flat2d/regen_hero_foe.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_panel_a",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/regen_panel_a.png",
+      "prompt": "Redraw this exact image in a flatter 2D game-art style: keep the same composition, every element's shape, position, size and proportions, and the same colour palette; replace the glossy 3D rendering with flat 2D illustration: clean even dark outlines, flat colour fills with simple two-tone cel shading, no glossy specular highlights, no bevels or embossed depth, no heavy gradients, no realistic texture. Crisp vector-like shapes, still rich and readable. No text. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/flat2d/regen_panel_a.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_buttons_a_v2",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/regen_buttons_a_v2.png",
+      "prompt": "Redraw this exact image in a flatter 2D game-art style: keep the same composition, every element's shape, position, size and proportions, and the same colour palette; replace the glossy 3D rendering with flat 2D illustration: clean even dark outlines, flat colour fills with simple two-tone cel shading, no glossy specular highlights, no bevels or embossed depth, no heavy gradients, no realistic texture. Crisp vector-like shapes, still rich and readable. No text. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/flat2d/regen_buttons_a_v2.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_hud",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/regen_hud.png",
+      "prompt": "Redraw this exact image in a flatter 2D game-art style: keep the same composition, every element's shape, position, size and proportions, and the same colour palette; replace the glossy 3D rendering with flat 2D illustration: clean even dark outlines, flat colour fills with simple two-tone cel shading, no glossy specular highlights, no bevels or embossed depth, no heavy gradients, no realistic texture. Crisp vector-like shapes, still rich and readable. No text. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/flat2d/regen_hud.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_legend",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/regen_legend.png",
+      "prompt": "Redraw this exact image in a flatter 2D game-art style: keep the same composition, every element's shape, position, size and proportions, and the same colour palette; replace the glossy 3D rendering with flat 2D illustration: clean even dark outlines, flat colour fills with simple two-tone cel shading, no glossy specular highlights, no bevels or embossed depth, no heavy gradients, no realistic texture. Crisp vector-like shapes, still rich and readable. No text. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/flat2d/regen_legend.png",
+      "background": "transparent"
+    }
+  ]
+}

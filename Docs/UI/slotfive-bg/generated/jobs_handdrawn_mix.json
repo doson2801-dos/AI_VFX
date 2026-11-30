@@ -1,0 +1,102 @@
+{
+  "jobs": [
+    {
+      "id": "regen_icons_sq",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/regen_icons_sq.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/style_test_ink_watercolor.png"
+      ],
+      "prompt": "Redraw this exact image as a blend of its current glossy fantasy game look and the hand-drawn style of the reference image: keep the same composition, every element's shape, position, size and proportions, the same colours and glows; add loose dark ink outlines with slightly uneven hand-drawn line weight, and soft watercolour wash texture with gentle pigment blooms and subtle paper grain inside the shapes. Keep colours vivid and readable, not washed out. No text. Keep the background fully transparent; no paper sheet behind the elements, no empty areas filled in.",
+      "out": "Docs/UI/slotfive-bg/generated/handdrawn/regen_icons_sq.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_board",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/regen_board.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/style_test_ink_watercolor.png"
+      ],
+      "prompt": "Redraw this exact image as a blend of its current glossy fantasy game look and the hand-drawn style of the reference image: keep the same composition, every element's shape, position, size and proportions, the same colours and glows; add loose dark ink outlines with slightly uneven hand-drawn line weight, and soft watercolour wash texture with gentle pigment blooms and subtle paper grain inside the shapes. Keep colours vivid and readable, not washed out. No text. Keep the background fully transparent; no paper sheet behind the elements, no empty areas filled in.",
+      "out": "Docs/UI/slotfive-bg/generated/handdrawn/regen_board.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_bg_b_arena",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/regen_bg_b_arena.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/style_test_ink_watercolor.png"
+      ],
+      "prompt": "Redraw this exact image as a blend of its current glossy fantasy game look and the hand-drawn style of the reference image: keep the same composition, every element's shape, position, size and proportions, the same colours and glows; add loose dark ink outlines with slightly uneven hand-drawn line weight, and soft watercolour wash texture with gentle pigment blooms and subtle paper grain inside the shapes. Keep colours vivid and readable, not washed out. No text.",
+      "out": "Docs/UI/slotfive-bg/generated/handdrawn/regen_bg_b_arena.png"
+    },
+    {
+      "id": "regen_hero_player",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/regen_hero_player.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/style_test_ink_watercolor.png"
+      ],
+      "prompt": "Redraw this exact image as a blend of its current glossy fantasy game look and the hand-drawn style of the reference image: keep the same composition, every element's shape, position, size and proportions, the same colours and glows; add loose dark ink outlines with slightly uneven hand-drawn line weight, and soft watercolour wash texture with gentle pigment blooms and subtle paper grain inside the shapes. Keep colours vivid and readable, not washed out. No text. Keep the background fully transparent; no paper sheet behind the elements, no empty areas filled in.",
+      "out": "Docs/UI/slotfive-bg/generated/handdrawn/regen_hero_player.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_hero_foe",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/regen_hero_foe.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/style_test_ink_watercolor.png"
+      ],
+      "prompt": "Redraw this exact image as a blend of its current glossy fantasy game look and the hand-drawn style of the reference image: keep the same composition, every element's shape, position, size and proportions, the same colours and glows; add loose dark ink outlines with slightly uneven hand-drawn line weight, and soft watercolour wash texture with gentle pigment blooms and subtle paper grain inside the shapes. Keep colours vivid and readable, not washed out. No text. Keep the background fully transparent; no paper sheet behind the elements, no empty areas filled in.",
+      "out": "Docs/UI/slotfive-bg/generated/handdrawn/regen_hero_foe.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_panel_a",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/regen_panel_a.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/style_test_ink_watercolor.png"
+      ],
+      "prompt": "Redraw this exact image as a blend of its current glossy fantasy game look and the hand-drawn style of the reference image: keep the same composition, every element's shape, position, size and proportions, the same colours and glows; add loose dark ink outlines with slightly uneven hand-drawn line weight, and soft watercolour wash texture with gentle pigment blooms and subtle paper grain inside the shapes. Keep colours vivid and readable, not washed out. No text. Keep the background fully transparent; no paper sheet behind the elements, no empty areas filled in.",
+      "out": "Docs/UI/slotfive-bg/generated/handdrawn/regen_panel_a.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_buttons_a_v2",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/regen_buttons_a_v2.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/style_test_ink_watercolor.png"
+      ],
+      "prompt": "Redraw this exact image as a blend of its current glossy fantasy game look and the hand-drawn style of the reference image: keep the same composition, every element's shape, position, size and proportions, the same colours and glows; add loose dark ink outlines with slightly uneven hand-drawn line weight, and soft watercolour wash texture with gentle pigment blooms and subtle paper grain inside the shapes. Keep colours vivid and readable, not washed out. No text. Keep the background fully transparent; no paper sheet behind the elements, no empty areas filled in.",
+      "out": "Docs/UI/slotfive-bg/generated/handdrawn/regen_buttons_a_v2.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_hud",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/regen_hud.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/style_test_ink_watercolor.png"
+      ],
+      "prompt": "Redraw this exact image as a blend of its current glossy fantasy game look and the hand-drawn style of the reference image: keep the same composition, every element's shape, position, size and proportions, the same colours and glows; add loose dark ink outlines with slightly uneven hand-drawn line weight, and soft watercolour wash texture with gentle pigment blooms and subtle paper grain inside the shapes. Keep colours vivid and readable, not washed out. No text. Keep the background fully transparent; no paper sheet behind the elements, no empty areas filled in.",
+      "out": "Docs/UI/slotfive-bg/generated/handdrawn/regen_hud.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_legend",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/regen_legend.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/style_test_ink_watercolor.png"
+      ],
+      "prompt": "Redraw this exact image as a blend of its current glossy fantasy game look and the hand-drawn style of the reference image: keep the same composition, every element's shape, position, size and proportions, the same colours and glows; add loose dark ink outlines with slightly uneven hand-drawn line weight, and soft watercolour wash texture with gentle pigment blooms and subtle paper grain inside the shapes. Keep colours vivid and readable, not washed out. No text. Keep the background fully transparent; no paper sheet behind the elements, no empty areas filled in.",
+      "out": "Docs/UI/slotfive-bg/generated/handdrawn/regen_legend.png",
+      "background": "transparent"
+    }
+  ]
+}

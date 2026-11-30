@@ -102,6 +102,7 @@ namespace SlotFive.Editor
             }
             else what = canvas != null ? "giữ UI có sẵn trong Hierarchy" : "dựng UI mới";
             if (canvas == null) game.BuildHierarchy();
+            what += "; " + EnsureMatch3Board(game);
 
             EditorUtility.SetDirty(game);
             EditorSceneManager.MarkSceneDirty(scene);
@@ -109,6 +110,52 @@ namespace SlotFive.Editor
             AddToBuildSettings();
             AssetDatabase.SaveAssets();
             Debug.Log($"[SlotFive] Scene built: {ScenePath} ({what})");
+        }
+
+        /// <summary>
+        /// Slot Five → Add Board UI (match-3): only adds the missing parts of the 7 x 7 board to the saved scene and hides
+        /// the old 4 x 4 reel UI; nothing else in the scene or on SlotFiveGame is touched.
+        /// </summary>
+        [MenuItem("Slot Five/Add Board UI (match-3)")]
+        public static void AddBoardUi()
+        {
+            if (EditorApplication.isPlaying) { Debug.LogWarning("[SlotFive] Thoát Play trước."); return; }
+            if (UnityEditor.SceneManagement.PrefabStageUtility.GetCurrentPrefabStage() != null)
+            {
+                Debug.LogWarning("[SlotFive] Đóng prefab đang mở trước.");
+                return;
+            }
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            var game = Object.FindObjectOfType<SlotFiveGame>();
+            if (game == null || game.transform.Find(SlotFiveGame.CanvasName) == null)
+            {
+                Debug.LogError("[SlotFive] Scene chưa có UI, chạy Slot Five → Build Scene trước.");
+                return;
+            }
+            SlotFiveUi.UseAssets(game.roundedSprite, game.circleSprite);
+            string what = EnsureMatch3Board(game);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene, ScenePath);
+            Debug.Log("[SlotFive] " + what);
+        }
+
+        /// <summary>
+        /// Match-3 board in the Hierarchy (art lead 2026-11-30, "đưa ui mới ra hiarachy luôn"): Board / Gems / Gem_x_y
+        /// with their parts, made only where missing (hand edits kept); the old 4 x 4 reel UI is set inactive, not deleted.
+        /// </summary>
+        public static string EnsureMatch3Board(SlotFiveGame game)
+        {
+            int made = game.EnsureBoard();
+            int mp = game.EnsureMpBars();
+            var stage = game.transform.Find(SlotFiveGame.CanvasName + "/Stage");
+            int hidden = 0;
+            foreach (var name in new[] { "ReelFrame", "GridFrame" })
+            {
+                var t = stage != null ? stage.Find(name) : null;
+                if (t != null && t.gameObject.activeSelf) { t.gameObject.SetActive(false); hidden++; }
+            }
+            return $"board match-3: {made} object mới, ẩn {hidden} object reel cũ; thanh MP: {mp} object mới";
         }
 
         private static void Backup()
@@ -215,6 +262,7 @@ namespace SlotFive.Editor
         }
 
         public const string SheetRoot = "Assets/SlotFive/Art/UISheet/";
+        public const string BoardArt = "Assets/SlotFive/Art/UI/T_SF_Board7.png";
 
         /// <summary>
         /// Layout v6 (2026-11-27): every piece of the art lead's UI sheet + demo mock-up, cut by
@@ -224,7 +272,7 @@ namespace SlotFive.Editor
         {
             Sprite S(string n, Vector4 border = default) => LoadSprite(SheetRoot + "T_SF_" + n + ".png", 1024, border);
 
-            var keys = new[] { null, "Volt", null, null, "Blade", "Heal", "Shield", "Lucky" };
+            var keys = IconKeys;
             game.iconSprites = new Sprite[keys.Length];
             for (int i = 0; i < keys.Length; i++)
                 if (keys[i] != null) game.iconSprites[i] = S("IconSq_" + keys[i]);
@@ -232,6 +280,9 @@ namespace SlotFive.Editor
             // v6.2: square grid with the slots drawn in, so no separate cell art (T_SF_ReelGrid / T_SF_Cell of v6.1
             // and the sheet icons T_SF_Icon_* stay in the folder, unused).
             game.reelBgSprite = S("ReelGridSq");
+            // Match-3 (2026-11-30, art lead picked variant A): 7 x 7 board with the slots drawn in.
+            game.boardSprite = LoadSprite(BoardArt, 1024);
+            AssignSpecialIcons(game);
             game.cellSprite = null;
             game.reelFrameSprite = null;
             // Layout 2 (2026-11-29): arena background, stone panel and buttons (set A), cleaned hero cut-outs.
@@ -253,6 +304,30 @@ namespace SlotFive.Editor
             game.spinBtnSprite = S("A_Spin");
             game.newBtnSprite = S("A_New");
             game.buttonArtHasCaption = false;
+        }
+
+        /// <summary>Art key per board icon index (fire, volt, frost, earth, blade, heal, shield, lucky, mana); null = no art.</summary>
+        public static readonly string[] IconKeys = { null, "Volt", null, null, "Blade", "Heal", "Shield", "Lucky", "Mana" };
+
+        public const string SpecialIconRoot = "Assets/SlotFive/Art/Icons/Special/";
+
+        /// <summary>
+        /// Match-3 special gem art (brief_match3 8), when present: Special/T_SF_IconPower_&lt;Key&gt;.png and
+        /// T_SF_IconNova_&lt;Key&gt;.png. Missing files leave the slot empty (the game draws a code placeholder).
+        /// </summary>
+        public static void AssignSpecialIcons(SlotFiveGame game)
+        {
+            var keys = IconKeys;
+            game.powerIcons = new Sprite[keys.Length];
+            game.novaIcons = new Sprite[keys.Length];
+            for (int i = 0; i < keys.Length; i++)
+            {
+                if (keys[i] == null) continue;
+                game.powerIcons[i] = LoadIfPresent(SpecialIconRoot + "T_SF_IconPower_" + keys[i] + ".png");
+                game.novaIcons[i] = LoadIfPresent(SpecialIconRoot + "T_SF_IconNova_" + keys[i] + ".png");
+            }
+
+            Sprite LoadIfPresent(string path) => AssetImporter.GetAtPath(path) is TextureImporter ? LoadSprite(path, 512) : null;
         }
 
         /// <summary>Imports a UI texture as a single Sprite (no mipmaps, optional 9-slice border) and loads it.</summary>

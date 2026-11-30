@@ -34,6 +34,8 @@ namespace SlotFive
         [Tune(1, 60, 1)] public int sfWHeal = 15;
         [Tune(1, 60, 1)] public int sfWShield = 15;
         [Tune(1, 60, 1)] public int sfWLucky = 12;
+        /// <summary>Match-3 mana icon weight (brief_match3 14); 0 = no mana icon (slot version, old tunings).</summary>
+        [Tune(0, 60, 1)] public int sfWMana = 0;
 
         // Base value of a 3-chain.
         [Tune(1, 120, 1)] public int sfBFire = 10;
@@ -44,6 +46,12 @@ namespace SlotFive
         [Tune(1, 120, 1)] public int sfBHeal = 50;
         [Tune(1, 120, 1)] public int sfBShield = 20;
         [Tune(1, 6, 1)] public int sfLen4Mult = 2;
+        /// <summary>MP of a 3-chain of mana (brief_match3 14).</summary>
+        [Tune(1, 120, 1)] public int sfBMana = 20;
+        /// <summary>Max MP of a fighter without progression stats.</summary>
+        [Tune(10, 1000, 10)] public int sfMaxMp = 100;
+        /// <summary>Critical hit damage, x (brief_match3 14).</summary>
+        [Tune(1, 4, 0.05f)] public float sfCritMult = 1.5f;
 
         // Fighters and match.
         [Tune(40, 2000, 10)] public int sfPlayerMaxHp = 450;
@@ -60,6 +68,24 @@ namespace SlotFive
         [Tune(0, 1500, 50)] public int sfFoeDelayMs = 500;
         /// <summary>Pause before the player's free spin from a lucky chain starts by itself.</summary>
         [Tune(0, 1500, 50)] public int sfBonusDelayMs = 600;
+
+        // Match-3 (Docs/SlotFive/brief_match3.md, 2026-11-30).
+        /// <summary>Cascade wave k multiplies its chain values by 1 + sfCascadeStep * k.</summary>
+        [Tune(0, 2, 0.05f)] public float sfCascadeStep = 0.5f;
+        /// <summary>Lucky blast: 0 = the two neighbouring lines over the chain's span, 1 = the whole neighbouring lines.</summary>
+        [Tune(0, 1, 1)] public int sfLuckyFullLine = 0;
+        [Tune(80, 500, 10)] public int sfSwapMs = 180;
+        [Tune(100, 800, 10)] public int sfInvalidSwapMs = 320;
+        [Tune(80, 800, 10)] public int sfClearMs = 260;
+        [Tune(80, 800, 10)] public int sfFallMs = 240;
+        /// <summary>Special gems (brief_match3 8): a chain holding a Power gem multiplies its value by this.</summary>
+        [Tune(1, 4, 1)] public int sfPowerMult = 2;
+        /// <summary>Extra turn (brief_match3 11), trigger (a): a match of at least this many gems in any wave (run of 4+, L / T / + group of 5+).</summary>
+        [Tune(3, 8, 1)] public int sfExtraTurnMatchLen = 4;
+        /// <summary>Extra turn trigger (b): a move with at least this many cascade waves (the first included).</summary>
+        [Tune(2, 8, 1)] public int sfExtraTurnCascades = 3;
+        /// <summary>Most extra turns one side can take in a row.</summary>
+        [Tune(0, 5, 1)] public int sfExtraTurnMax = 1;
 
         // Cast (brief 4.10): display only, never touches rules or the sim outcome.
         [Tune(0, 400, 10)] public int sfCastDelayMs = 150;
@@ -81,6 +107,7 @@ namespace SlotFive
                 case 5: return sfWHeal;
                 case 6: return sfWShield;
                 case 7: return sfWLucky;
+                case 8: return sfWMana;
                 default: return icon == sfElement ? sfWElement : 0;
             }
         }
@@ -97,6 +124,7 @@ namespace SlotFive
                 case 4: return sfBBlade;
                 case 5: return sfBHeal;
                 case 6: return sfBShield;
+                case 8: return sfBMana;
                 default: return 0;
             }
         }

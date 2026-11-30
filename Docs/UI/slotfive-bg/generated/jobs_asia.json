@@ -1,0 +1,99 @@
+{
+  "jobs": [
+    {
+      "id": "regen_hero_player",
+      "prompt": "Full-body chibi of the young swordsman from the reference character sheet (same face, long dark-brown ponytail with red ribbon and gold hair ornament, black and cream outfit with red scarf, cape and sash), in a ready battle stance facing right, three-quarter view, holding his katana drawn. in the art style of the reference image: soft ancient-Asian fantasy chibi anime, clean thin dark-brown lineart, soft flat cel shading with gentle gradients, muted warm low-saturation palette (cream, beige, deep red, charcoal, soft gold), calm and delicate. Single character only, no ground shadow, no text. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/ref_style_artlead_2026-11-30.png"
+      ],
+      "out": "Docs/UI/slotfive-bg/generated/asia/regen_hero_player.png",
+      "background": "transparent",
+      "size": "1024x1024"
+    },
+    {
+      "id": "regen_hero_foe",
+      "prompt": "Full-body chibi villain of the same world: a menacing dark sorcerer about 2.5 heads tall, long white hair, hooded charcoal and deep plum Taoist robes with deep red and soft gold trim, glowing violet eyes, holding a dark wooden staff topped with a glowing violet orb, standing facing left, three-quarter view. in the art style of the reference image: soft ancient-Asian fantasy chibi anime, clean thin dark-brown lineart, soft flat cel shading with gentle gradients, muted warm low-saturation palette (cream, beige, deep red, charcoal, soft gold), calm and delicate. Single character only, no ground shadow, no text. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/ref_style_artlead_2026-11-30.png"
+      ],
+      "out": "Docs/UI/slotfive-bg/generated/asia/regen_hero_foe.png",
+      "background": "transparent",
+      "size": "1024x1024"
+    },
+    {
+      "id": "regen_bg_b_arena",
+      "prompt": "Portrait 9:16 battle background for a mobile slot battle game in the art style of the reference image: soft ancient-Asian fantasy chibi anime, clean thin dark-brown lineart, soft flat cel shading with gentle gradients, muted warm low-saturation palette (cream, beige, deep red, charcoal, soft gold), calm and delicate. VERY SIMPLE and uncluttered, large calm flat areas, few details, soft pastel colours so characters and UI stand out. Composition: the upper half is a soft pale sky with a few simple clouds and faint distant misty mountains; the horizon sits at about 50% of the image height; the lower half is a wide flat ground of pale stone paving seen slightly from above, split into two clear sides by a narrow calm stream running straight down the middle: the left bank has one small blue banner, the right bank has one small red banner, and a single cherry tree at each outer edge. Leave the ground between 55% and 80% of the image height open and flat for two standing fighters. No characters, no text, no UI.",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/ref_style_artlead_2026-11-30.png"
+      ],
+      "out": "Docs/UI/slotfive-bg/generated/asia/regen_bg_b_arena.png",
+      "size": "1024x1536"
+    },
+    {
+      "id": "regen_icons_sq",
+      "prompt": "Redraw these five icon cards in the art style of the reference image: soft ancient-Asian fantasy chibi anime, clean thin dark-brown lineart, soft flat cel shading with gentle gradients, muted warm low-saturation palette (cream, beige, deep red, charcoal, soft gold), calm and delicate. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Same five items in the same order on square rounded cards; keep each card's identifying colour but softer. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/ref_style_artlead_2026-11-30.png"
+      ],
+      "out": "Docs/UI/slotfive-bg/generated/asia/regen_icons_sq.png",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/sd/regen_icons_sq.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_board",
+      "prompt": "Redraw this square reel board frame in the art style of the reference image: soft ancient-Asian fantasy chibi anime, clean thin dark-brown lineart, soft flat cel shading with gentle gradients, muted warm low-saturation palette (cream, beige, deep red, charcoal, soft gold), calm and delicate. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Frame in dark lacquered wood with soft gold trim; the inside an even solid deep charcoal-plum surface with no slots or icons. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/ref_style_artlead_2026-11-30.png"
+      ],
+      "out": "Docs/UI/slotfive-bg/generated/asia/regen_board.png",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/sd/regen_board.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_legend",
+      "prompt": "Redraw this square popup panel in the art style of the reference image: soft ancient-Asian fantasy chibi anime, clean thin dark-brown lineart, soft flat cel shading with gentle gradients, muted warm low-saturation palette (cream, beige, deep red, charcoal, soft gold), calm and delicate. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Dark lacquered wood frame with soft gold corners; the centre an even solid deep charcoal-plum surface for text. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/ref_style_artlead_2026-11-30.png"
+      ],
+      "out": "Docs/UI/slotfive-bg/generated/asia/regen_legend.png",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/sd/regen_legend.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_hud",
+      "prompt": "Redraw these HUD parts (dark health bar track, green bar fill, blue and red name tags) in the art style of the reference image: soft ancient-Asian fantasy chibi anime, clean thin dark-brown lineart, soft flat cel shading with gentle gradients, muted warm low-saturation palette (cream, beige, deep red, charcoal, soft gold), calm and delicate. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text.  Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/ref_style_artlead_2026-11-30.png"
+      ],
+      "out": "Docs/UI/slotfive-bg/generated/asia/regen_hud.png",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/sd/regen_hud.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_panel_a",
+      "prompt": "Redraw this wooden control panel in the art style of the reference image: soft ancient-Asian fantasy chibi anime, clean thin dark-brown lineart, soft flat cel shading with gentle gradients, muted warm low-saturation palette (cream, beige, deep red, charcoal, soft gold), calm and delicate. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Warm wood with soft gold corner caps, keep the empty flat centre area. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/ref_style_artlead_2026-11-30.png"
+      ],
+      "out": "Docs/UI/slotfive-bg/generated/asia/regen_panel_a.png",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/sd/regen_panel_a.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_buttons_a_v2",
+      "prompt": "Redraw these four wooden buttons in the art style of the reference image: soft ancient-Asian fantasy chibi anime, clean thin dark-brown lineart, soft flat cel shading with gentle gradients, muted warm low-saturation palette (cream, beige, deep red, charcoal, soft gold), calm and delicate. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Keep the question mark on the round button and the fast-forward symbol on the square button; the big third button is deep red lacquer with soft gold rim; the fourth button blank warm wood. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/ref_style_artlead_2026-11-30.png"
+      ],
+      "out": "Docs/UI/slotfive-bg/generated/asia/regen_buttons_a_v2.png",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/sd/regen_buttons_a_v2.png",
+      "background": "transparent"
+    }
+  ]
+}

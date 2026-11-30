@@ -173,6 +173,7 @@ namespace SlotFive
         {
             Hex(0xFF6A2B), Hex(0xA86BFF), Hex(0x6FE3FF), Hex(0xA77B4F),   // volt purple to match its card art
             Hex(0xC9CED9), Hex(0x4CD964), Hex(0x4F8DFF), Hex(0xB86BFF),
+            Hex(0x3FD0E0),                                                // mana (placeholder, no art yet)
         };
 
         /// <summary>
@@ -183,10 +184,11 @@ namespace SlotFive
         {
             Hex(0xFF6A2B), Hex(0x9C4DE0), Hex(0x6FE3FF), Hex(0xA77B4F),   // fire, volt (violet), frost, earth
             Hex(0x3A86FF), Hex(0x6EDC2A), Hex(0xF0A020), Hex(0xFFD84A),   // blade (blue), heal (green), shield (amber), lucky (star gold)
+            Hex(0x3FD0E0),                                                // mana (cyan)
         };
 
         /// <summary>Short glyph text on each icon tile.</summary>
-        public static readonly string[] Glyph = { "LỬA", "SÉT", "BĂNG", "ĐẤT", "KIẾM", "HỒI", "KHIÊN", "MAY" };
+        public static readonly string[] Glyph = { "LỬA", "SÉT", "BĂNG", "ĐẤT", "KIẾM", "HỒI", "KHIÊN", "MAY", "MP" };
 
         public static Color Hex(int rgb) => new Color(((rgb >> 16) & 255) / 255f, ((rgb >> 8) & 255) / 255f, (rgb & 255) / 255f, 1);
 

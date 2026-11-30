@@ -1,0 +1,80 @@
+{
+  "jobs": [
+    {
+      "id": "regen_icons_sq",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/sd/regen_icons_sq.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/ref_style_artlead_2026-11-30.png"
+      ],
+      "prompt": "Redraw it in the ART STYLE of the second image (the character sheet) ONLY: its clean thin lineart, soft anime cel shading and gentle highlights. KEEP THIS IMAGE'S OWN COLOURS EXACTLY: same hues, same saturation, same brightness and contrast; do NOT use the reference sheet's muted palette. Keep everything bold, vivid and easy to read at small size. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Five icon cards, same items in the same order, each card keeps its strong identifying colour. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "background": "transparent",
+      "out": "Docs/UI/slotfive-bg/generated/asia2/regen_icons_sq.png"
+    },
+    {
+      "id": "regen_board",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/sd/regen_board.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/ref_style_artlead_2026-11-30.png"
+      ],
+      "prompt": "Redraw it in the ART STYLE of the second image (the character sheet) ONLY: its clean thin lineart, soft anime cel shading and gentle highlights. KEEP THIS IMAGE'S OWN COLOURS EXACTLY: same hues, same saturation, same brightness and contrast; do NOT use the reference sheet's muted palette. Keep everything bold, vivid and easy to read at small size. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Square reel board frame; keep the inside an even solid dark violet surface with no slots or icons. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "background": "transparent",
+      "out": "Docs/UI/slotfive-bg/generated/asia2/regen_board.png"
+    },
+    {
+      "id": "regen_legend",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/sd/regen_legend.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/ref_style_artlead_2026-11-30.png"
+      ],
+      "prompt": "Redraw it in the ART STYLE of the second image (the character sheet) ONLY: its clean thin lineart, soft anime cel shading and gentle highlights. KEEP THIS IMAGE'S OWN COLOURS EXACTLY: same hues, same saturation, same brightness and contrast; do NOT use the reference sheet's muted palette. Keep everything bold, vivid and easy to read at small size. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Square popup panel; keep the centre an even solid dark violet surface for text. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "background": "transparent",
+      "out": "Docs/UI/slotfive-bg/generated/asia2/regen_legend.png"
+    },
+    {
+      "id": "regen_hud",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/sd/regen_hud.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/ref_style_artlead_2026-11-30.png"
+      ],
+      "prompt": "Redraw it in the ART STYLE of the second image (the character sheet) ONLY: its clean thin lineart, soft anime cel shading and gentle highlights. KEEP THIS IMAGE'S OWN COLOURS EXACTLY: same hues, same saturation, same brightness and contrast; do NOT use the reference sheet's muted palette. Keep everything bold, vivid and easy to read at small size. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Dark health bar track, bright green bar fill, blue and red name tags. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "background": "transparent",
+      "out": "Docs/UI/slotfive-bg/generated/asia2/regen_hud.png"
+    },
+    {
+      "id": "regen_panel_a",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/sd/regen_panel_a.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/ref_style_artlead_2026-11-30.png"
+      ],
+      "prompt": "Redraw it in the ART STYLE of the second image (the character sheet) ONLY: its clean thin lineart, soft anime cel shading and gentle highlights. KEEP THIS IMAGE'S OWN COLOURS EXACTLY: same hues, same saturation, same brightness and contrast; do NOT use the reference sheet's muted palette. Keep everything bold, vivid and easy to read at small size. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Wooden control panel with iron corners; keep the empty flat centre area. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "background": "transparent",
+      "out": "Docs/UI/slotfive-bg/generated/asia2/regen_panel_a.png"
+    },
+    {
+      "id": "regen_buttons_a_v2",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/sd/regen_buttons_a_v2.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/ref_style_artlead_2026-11-30.png"
+      ],
+      "prompt": "Redraw it in the ART STYLE of the second image (the character sheet) ONLY: its clean thin lineart, soft anime cel shading and gentle highlights. KEEP THIS IMAGE'S OWN COLOURS EXACTLY: same hues, same saturation, same brightness and contrast; do NOT use the reference sheet's muted palette. Keep everything bold, vivid and easy to read at small size. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Keep the question mark on the round button and the fast-forward symbol on the square button; keep the big red third button and the blank fourth button. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "background": "transparent",
+      "out": "Docs/UI/slotfive-bg/generated/asia2/regen_buttons_a_v2.png"
+    },
+    {
+      "id": "regen_bg_b_arena",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/sd/regen_bg_b_arena.png",
+        "Docs/UI/slotfive-bg/generated/ref_style_artlead_2026-11-30.png"
+      ],
+      "size": "1024x1536",
+      "out": "Docs/UI/slotfive-bg/generated/asia2/regen_bg_b_arena.png",
+      "prompt": "Portrait 9:16 battle background for a mobile slot battle game. Use the FIRST image for the scene and its COLOURS (violet trees, teal-blue night sky, glowing blue stream, purple stone paving, blue banners on the left, red banners on the right) and the SECOND image only for the art style (clean thin lineart, soft anime cel shading). Make it VERY SIMPLE and uncluttered: large calm areas, far fewer trees, leaves and props, so the characters and UI stand out. Composition: the upper half is calm sky with a moon and a few simple clouds; the horizon at about 50% of the image height with a soft line of distant trees; the lower half is a wide flat ground of stone paving seen slightly from above, split into two clear sides by a narrow glowing stream running straight down the middle; one blue banner on the left bank and one red banner on the right bank near the outer edges. Leave the ground between 55% and 80% of the image height open and flat for two standing fighters. No characters, no text, no UI."
+    }
+  ]
+}

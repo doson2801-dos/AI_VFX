@@ -1,0 +1,72 @@
+{
+  "jobs": [
+    {
+      "id": "icons",
+      "prompt": "Five square slot-machine icon cards for a mobile fantasy battle slot game, in the same glossy painted style, palette and rounded-card framing as the reference image, laid out in one horizontal row with generous empty space between them, each card a perfect square with rounded corners and a thin coloured rim: 1) violet card with a bright blue-white lightning bolt and purple crackles, 2) blue card with a steel sword with a gold crossguard and blue gem, 3) magenta card with a golden star circled by gold swirls and sparkles, 4) golden card with a blue and gold shield with a gold boss, 5) green card with a round green healing potion with a cork and white cross. No text, no numbers, nothing else in the image.",
+      "references": ["Docs/SlotFive/art_ref/fantasy-slot-preview.png"],
+      "background": "transparent",
+      "size": "1536x1024",
+      "out": "Docs/UI/slotfive-bg/generated/regen_icons_sq.png"
+    },
+    {
+      "id": "board",
+      "prompt": "Square reel board for a mobile fantasy slot game, seen straight on: a dark violet magical panel with soft purple swirls, framed by a thin ornate gold border with small purple gems in the middle of each side, same glossy style and palette as the reference image. The inside of the board is an even dark violet surface with no slots, no icons, no grid lines. No text.",
+      "references": ["Docs/SlotFive/art_ref/fantasy-slot-preview.png"],
+      "background": "transparent",
+      "size": "1024x1024",
+      "out": "Docs/UI/slotfive-bg/generated/regen_board.png"
+    },
+    {
+      "id": "arena",
+      "prompt": "Portrait 9:16 background for a mobile fantasy battle slot game: a fantasy stone arena at dusk seen from slightly above, circular arena floor of worn flagstones in the lower half where two fighters will stand, tall stone walls with banners and torches, violet and gold evening sky in the upper half, soft glowing magic particles. Painted glossy casual-game style matching the reference image palette (deep violets, warm golds). The upper half is calm and slightly dark so a slot reel board can sit on top. No characters, no text, no UI.",
+      "references": ["Docs/SlotFive/art_ref/fantasy-slot-preview.png"],
+      "size": "1024x1536",
+      "out": "Docs/UI/slotfive-bg/generated/regen_bg_b_arena.png"
+    },
+    {
+      "id": "hero_player",
+      "prompt": "Full-body chibi fantasy hero for a mobile battle slot game: a young knight in blue and silver armour with a gold trim cape, holding a sword, standing in a ready stance facing right, three-quarter view, glossy painted casual-game style matching the reference image palette. Single character only, no shadow on the ground, no text.",
+      "references": ["Docs/SlotFive/art_ref/fantasy-slot-preview.png"],
+      "background": "transparent",
+      "size": "1024x1024",
+      "out": "Docs/UI/slotfive-bg/generated/regen_hero_player.png"
+    },
+    {
+      "id": "hero_foe",
+      "prompt": "Full-body chibi fantasy villain for a mobile battle slot game: a hooded dark sorcerer in crimson and black robes with glowing violet eyes, holding a staff topped with a purple crystal, standing in a menacing stance facing left, three-quarter view, glossy painted casual-game style matching the reference image palette. Single character only, no shadow on the ground, no text.",
+      "references": ["Docs/SlotFive/art_ref/fantasy-slot-preview.png"],
+      "background": "transparent",
+      "size": "1024x1024",
+      "out": "Docs/UI/slotfive-bg/generated/regen_hero_foe.png"
+    },
+    {
+      "id": "panel",
+      "prompt": "Wide horizontal bottom control panel for a mobile fantasy game UI: a slab of ancient grey-blue carved stone with fine gold inlay lines along the border and small gold corner ornaments, flat even centre area, front view, glossy painted casual-game style. Aspect ratio about 3:1, the panel fills the image width. No buttons, no text.",
+      "background": "transparent",
+      "size": "1536x1024",
+      "out": "Docs/UI/slotfive-bg/generated/regen_panel_a.png"
+    },
+    {
+      "id": "buttons",
+      "prompt": "Four game UI buttons in one matching set, made of ancient grey-blue carved stone with gold inlay rims and a soft glossy top highlight, front view, laid out in one horizontal row with empty space between them: 1) a small round button, 2) a small square button with rounded corners, 3) a large wide rounded-rectangle main button with a warm golden glowing inset centre, 4) a medium wide rounded-rectangle button. The button faces are blank: no text, no letters, no symbols.",
+      "background": "transparent",
+      "size": "1536x1024",
+      "out": "Docs/UI/slotfive-bg/generated/regen_buttons_a.png"
+    },
+    {
+      "id": "hud",
+      "prompt": "Game HUD parts for a mobile fantasy battle game, glossy painted casual-game style, front view, arranged on separate rows with empty space between them: row 1) a long empty health bar track: a dark rounded capsule with a thin gold rim, row 2) a long glossy bright green health bar fill capsule with a light highlight on top, row 3) two small blank name tag plates side by side: one blue with a gold rim and one red with a gold rim. No text anywhere.",
+      "background": "transparent",
+      "size": "1536x1024",
+      "out": "Docs/UI/slotfive-bg/generated/regen_hud.png"
+    },
+    {
+      "id": "legend",
+      "prompt": "Square popup panel for a mobile fantasy game UI: a dark violet translucent-looking magic panel with rounded corners and an ornate thin gold border with small gem corners, even empty centre area for text, front view, glossy painted casual-game style matching the reference image palette. No text.",
+      "references": ["Docs/SlotFive/art_ref/fantasy-slot-preview.png"],
+      "background": "transparent",
+      "size": "1024x1024",
+      "out": "Docs/UI/slotfive-bg/generated/regen_legend.png"
+    }
+  ]
+}

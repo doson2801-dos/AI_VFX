@@ -88,21 +88,6 @@ namespace SlotFive.Tests
         }
 
         [Test]
-        public void MatchStartsTheFreeSpinByItself()
-        {
-            var m = new SlotFiveMatch(Brief());
-            m.LoadMatch(42, new BattleSetup { Grids = new System.Collections.Generic.List<int[][]> { Rows((0, Lucky)), B() } });
-            Assert.IsTrue(m.RequestSpin());
-            for (int i = 0; i < 2000 && m.Phase != Phase.BonusWait; i++) m.Tick(10);
-            Assert.AreEqual(Phase.BonusWait, m.Phase);
-            Assert.IsFalse(m.RequestSpin());            // it is coming by itself
-            for (int i = 0; i < 200 && m.Phase == Phase.BonusWait; i++) m.Tick(10);
-            Assert.AreEqual(Phase.Spinning, m.Phase);
-            Assert.IsTrue(m.LastSpin.ExtraSpin);
-            Assert.AreEqual(Side.Player, m.LastSide);
-        }
-
-        [Test]
         public void SimulationReportsFreeSpins()
         {
             var r = SlotFiveSim.Simulate(SlotFiveSim.SeedRange(1, 200), new SlotFiveTuning());

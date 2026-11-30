@@ -22,8 +22,9 @@ namespace SlotFive
         public static readonly Rect ReelFrame = new Rect(100, 18, 340, 340);
         /// <summary>Game px per art px of the reel panel (340 / 564).</summary>
         public const float ReelArtScale = 340f / 564f;
-        public static readonly Rect PlayerFloat = new Rect(18, 446, 160, 70);
-        public static readonly Rect FoeFloat = new Rect(362, 446, 160, 70);
+        // Match-3: the board reaches y 508, so the floats rise over the fighters' heads instead of above them.
+        public static readonly Rect PlayerFloat = new Rect(28, 512, 160, 70);
+        public static readonly Rect FoeFloat = new Rect(352, 512, 160, 70);
         public static readonly Rect PlayerFighter = new Rect(10, 516, 196, 180);
         public static readonly Rect FoeFighter = new Rect(334, 516, 196, 180);
         public static readonly Rect Vs = new Rect(235, 600, 70, 79);
@@ -50,10 +51,18 @@ namespace SlotFive
         /// <summary>Gap between the slot outline and the icon: the sample draws the 128 px icon in the 132 px slot.</summary>
         public const float IconInset = 2f * ReelArtScale;
 
-        /// <summary>Cell (x, y) center: about (147.0 + 82.0x, 65.0 + 82.0y).</summary>
+        // Match-3 board (brief_match3, 2026-11-30): 7 x 7 over the old reel area, ending above the fighters (y 516).
+        // The 4 x 4 reel panel art no longer fits; the board is drawn with plain slots until 7 x 7 art exists.
+        public static readonly Rect Board = new Rect(20, 8, 500, 500);
+        public const float BoardPad = 8f;
+        /// <summary>Distance between two cell centres (about 69.1 px).</summary>
+        public static float BoardPitch => (Board.width - 2f * BoardPad) / Match3Const.Size;
+        /// <summary>Gem art size inside a cell.</summary>
+        public static float GemSize => BoardPitch - 4f;
+
+        /// <summary>Board cell (x, y) center: about (62.6 + 69.1x, 50.6 + 69.1y).</summary>
         public static Vector2 CellCenter(int x, int y) =>
-            new Vector2(ReelFrame.x + CellOrigin.x + CellWidth / 2 + PitchX * x,
-                        ReelFrame.y + CellOrigin.y + CellHeight / 2 + PitchY * y);
+            new Vector2(Board.x + BoardPad + BoardPitch * (x + 0.5f), Board.y + BoardPad + BoardPitch * (y + 0.5f));
 
         public static Rect Fighter(Side side) => side == Side.Player ? PlayerFighter : FoeFighter;
         public static Rect Float(Side side) => side == Side.Player ? PlayerFloat : FoeFloat;

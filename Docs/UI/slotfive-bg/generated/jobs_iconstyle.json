@@ -1,0 +1,91 @@
+{
+  "jobs": [
+    {
+      "id": "regen_hero_player",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/asia2/regen_hero_player.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/asia2/regen_icons_sq.png"
+      ],
+      "prompt": "Redraw it to match the art style of the second image (the five icon cards) exactly: the same bold dark outlines, the same bright saturated colours, the same glossy cel shading with crisp white highlight shapes and soft inner glow, the same chunky cute game look. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Same character design (long dark-brown ponytail with red ribbon and gold ornament, black and cream outfit, red scarf and cape, katana), same pose facing right, chibi proportions, but rendered with the icons' bold outlines, vivid saturated colours and glossy highlights. Single character only, no ground shadow. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/iconstyle/regen_hero_player.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_hero_foe",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/asia2/regen_hero_foe.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/asia2/regen_icons_sq.png"
+      ],
+      "prompt": "Redraw it to match the art style of the second image (the five icon cards) exactly: the same bold dark outlines, the same bright saturated colours, the same glossy cel shading with crisp white highlight shapes and soft inner glow, the same chunky cute game look. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Same character design (hooded dark sorcerer, long white hair, dark robes with red and gold trim, staff with a violet orb), same pose facing left, chibi proportions, but rendered with the icons' bold outlines, vivid saturated colours (deep purple, crimson, gold) and glossy highlights. Single character only, no ground shadow. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/iconstyle/regen_hero_foe.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_bg_b_arena",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/asia2/regen_bg_b_arena.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/asia2/regen_icons_sq.png"
+      ],
+      "prompt": "Redraw it to match the art style of the second image (the five icon cards) exactly: the same bold dark outlines, the same bright saturated colours, the same glossy cel shading with crisp white highlight shapes and soft inner glow, the same chunky cute game look. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Keep the scene simple and uncluttered: sky with moon and few clouds, horizon at about half height, stone ground split by the glowing stream, one blue banner left and one red banner right. Keep the ground open and flat for the fighters.",
+      "out": "Docs/UI/slotfive-bg/generated/iconstyle/regen_bg_b_arena.png"
+    },
+    {
+      "id": "regen_board",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/asia2/regen_board.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/asia2/regen_icons_sq.png"
+      ],
+      "prompt": "Redraw it to match the art style of the second image (the five icon cards) exactly: the same bold dark outlines, the same bright saturated colours, the same glossy cel shading with crisp white highlight shapes and soft inner glow, the same chunky cute game look. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Square reel board frame; keep the inside an even solid dark violet surface with no slots or icons. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/iconstyle/regen_board.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_legend",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/asia2/regen_legend.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/asia2/regen_icons_sq.png"
+      ],
+      "prompt": "Redraw it to match the art style of the second image (the five icon cards) exactly: the same bold dark outlines, the same bright saturated colours, the same glossy cel shading with crisp white highlight shapes and soft inner glow, the same chunky cute game look. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Square popup panel; keep the centre an even solid dark violet surface for text. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/iconstyle/regen_legend.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_hud",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/asia2/regen_hud.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/asia2/regen_icons_sq.png"
+      ],
+      "prompt": "Redraw it to match the art style of the second image (the five icon cards) exactly: the same bold dark outlines, the same bright saturated colours, the same glossy cel shading with crisp white highlight shapes and soft inner glow, the same chunky cute game look. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Dark health bar track, bright green bar fill, blue and red name tags. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/iconstyle/regen_hud.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_panel_a",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/asia2/regen_panel_a.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/asia2/regen_icons_sq.png"
+      ],
+      "prompt": "Redraw it to match the art style of the second image (the five icon cards) exactly: the same bold dark outlines, the same bright saturated colours, the same glossy cel shading with crisp white highlight shapes and soft inner glow, the same chunky cute game look. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Wooden control panel with iron corners; keep the empty flat centre area. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/iconstyle/regen_panel_a.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_buttons_a_v2",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/asia2/regen_buttons_a_v2.png",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/asia2/regen_icons_sq.png"
+      ],
+      "prompt": "Redraw it to match the art style of the second image (the five icon cards) exactly: the same bold dark outlines, the same bright saturated colours, the same glossy cel shading with crisp white highlight shapes and soft inner glow, the same chunky cute game look. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Keep the question mark on the round button and the fast-forward symbol on the square button; keep the big red third button and the blank fourth button. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/iconstyle/regen_buttons_a_v2.png",
+      "background": "transparent"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "jobs": [
+    {
+      "id": "regen_hero_player",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/flat2d/regen_hero_player.png",
+      "prompt": "Redraw this character as an anime super-deformed chibi: about 2.5 heads tall, big head, huge sparkling anime eyes, tiny body and limbs, same outfit, colours, sword and ready stance facing right. Japanese anime super-deformed (SD / chibi) game-art style: bright saturated anime colours, crisp clean lineart, anime cel shading with soft highlight shapes, cute rounded chunky proportions, playful and lively. Single character only, no ground shadow, no text. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/sd/regen_hero_player.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_hero_foe",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/flat2d/regen_hero_foe.png",
+      "prompt": "Redraw this character as an anime super-deformed chibi: about 2.5 heads tall, big head, big glowing anime eyes under the hood, tiny body and limbs, same hooded robe, colours, crystal staff and menacing stance facing left. Japanese anime super-deformed (SD / chibi) game-art style: bright saturated anime colours, crisp clean lineart, anime cel shading with soft highlight shapes, cute rounded chunky proportions, playful and lively. Single character only, no ground shadow, no text. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/sd/regen_hero_foe.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_icons_sq",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/flat2d/regen_icons_sq.png",
+      "prompt": "Redraw these five icon cards in Japanese anime super-deformed (SD / chibi) game-art style: bright saturated anime colours, crisp clean lineart, anime cel shading with soft highlight shapes, cute rounded chunky proportions, playful and lively. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Same five items in the same order on square rounded cards. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/sd/regen_icons_sq.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_board",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/flat2d/regen_board.png",
+      "prompt": "Redraw this square reel board frame in Japanese anime super-deformed (SD / chibi) game-art style: bright saturated anime colours, crisp clean lineart, anime cel shading with soft highlight shapes, cute rounded chunky proportions, playful and lively. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Keep the inside an even dark violet surface with no slots or icons. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/sd/regen_board.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_legend",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/flat2d/regen_legend.png",
+      "prompt": "Redraw this square popup panel in Japanese anime super-deformed (SD / chibi) game-art style: bright saturated anime colours, crisp clean lineart, anime cel shading with soft highlight shapes, cute rounded chunky proportions, playful and lively. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Keep the centre an even solid dark violet surface for text. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/sd/regen_legend.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_hud",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/flat2d/regen_hud.png",
+      "prompt": "Redraw these HUD parts (dark health bar track, green bar fill, blue and red name tags) in Japanese anime super-deformed (SD / chibi) game-art style: bright saturated anime colours, crisp clean lineart, anime cel shading with soft highlight shapes, cute rounded chunky proportions, playful and lively. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text.  Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/sd/regen_hud.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_panel_a",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/variants/ui_1_wood_panel.png",
+      "prompt": "Redraw this wooden control panel with iron corners in Japanese anime super-deformed (SD / chibi) game-art style: bright saturated anime colours, crisp clean lineart, anime cel shading with soft highlight shapes, cute rounded chunky proportions, playful and lively. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Keep the empty flat centre area. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/sd/regen_panel_a.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_buttons_a_v2",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/variants/ui_1_wood_buttons.png",
+      "prompt": "Redraw these four wooden buttons in Japanese anime super-deformed (SD / chibi) game-art style: bright saturated anime colours, crisp clean lineart, anime cel shading with soft highlight shapes, cute rounded chunky proportions, playful and lively. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Keep the question mark on the round button and the fast-forward symbol on the square button; keep the big red third button and the blank fourth button. Keep the background fully transparent and keep the gaps between separate elements empty.",
+      "out": "Docs/UI/slotfive-bg/generated/sd/regen_buttons_a_v2.png",
+      "background": "transparent"
+    },
+    {
+      "id": "regen_bg_b_arena",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/variants/bg_1_forest_split.png",
+      "prompt": "Redraw this background in Japanese anime super-deformed (SD / chibi) game-art style: bright saturated anime colours, crisp clean lineart, anime cel shading with soft highlight shapes, cute rounded chunky proportions, playful and lively. Keep the same composition, every element's position, size and overall shape so it can be cut and placed exactly where the original was. No text. Keep the forest split into two sides by the glowing stream down the middle, blue banners on the left bank and red banners on the right bank.",
+      "out": "Docs/UI/slotfive-bg/generated/sd/regen_bg_b_arena.png"
+    }
+  ]
+}

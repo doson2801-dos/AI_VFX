@@ -1,0 +1,25 @@
+{
+  "jobs": [
+    {
+      "id": "ink_watercolor",
+      "prompt": "Five square slot-machine icon cards for a mobile fantasy battle slot game, hand-drawn storybook style: loose black ink outlines with slightly uneven line weight, soft watercolour washes with visible paper grain and pigment blooms, colours bleeding a little past the lines. One horizontal row with generous empty space between them, each card a square with rounded corners and an inked coloured rim: 1) violet card with a lightning bolt, 2) blue card with a sword with a gold crossguard, 3) magenta card with a golden star with swirls, 4) golden card with a blue and gold shield, 5) green card with a round healing potion with a cork and a cross. No text, no numbers.",
+      "background": "transparent",
+      "size": "1536x1024",
+      "out": "Docs/UI/slotfive-bg/generated/style_test_ink_watercolor.png"
+    },
+    {
+      "id": "pencil",
+      "prompt": "Five square slot-machine icon cards for a mobile fantasy battle slot game, hand-drawn coloured-pencil style: visible graphite sketch lines and construction strokes, cross-hatched shading, coloured pencil texture on warm paper, slightly imperfect hand-drawn shapes. One horizontal row with generous empty space between them, each card a square with rounded corners and a hand-drawn coloured rim: 1) violet card with a lightning bolt, 2) blue card with a sword with a gold crossguard, 3) magenta card with a golden star with swirls, 4) golden card with a blue and gold shield, 5) green card with a round healing potion with a cork and a cross. No text, no numbers.",
+      "background": "transparent",
+      "size": "1536x1024",
+      "out": "Docs/UI/slotfive-bg/generated/style_test_pencil.png"
+    },
+    {
+      "id": "gouache",
+      "prompt": "Five square slot-machine icon cards for a mobile fantasy battle slot game, hand-painted gouache style: thick visible brush strokes, matte opaque paint, bold confident hand-drawn dark outlines, painterly highlights, no glossy digital shine. One horizontal row with generous empty space between them, each card a square with rounded corners and a painted coloured rim: 1) violet card with a lightning bolt, 2) blue card with a sword with a gold crossguard, 3) magenta card with a golden star with swirls, 4) golden card with a blue and gold shield, 5) green card with a round healing potion with a cork and a cross. No text, no numbers.",
+      "background": "transparent",
+      "size": "1536x1024",
+      "out": "Docs/UI/slotfive-bg/generated/style_test_gouache.png"
+    }
+  ]
+}

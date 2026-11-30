@@ -1,0 +1,79 @@
+{
+  "jobs": [
+    {
+      "id": "bg_1_forest",
+      "prompt": "Portrait 9:16 background for a mobile fantasy battle slot game, seen from slightly above. Flat 2D game-art style matching the reference image: clean even dark outlines, flat colour fills with simple two-tone cel shading, no glossy highlights, no bevels, no realistic texture. Composition like the reference: the top half is calm open sky or soft distance so a square slot reel board can sit on top; a flat open ground area in the lower half where two small fighters will stand left and right; nothing important in the bottom fifth (a control panel covers it). No characters, no text, no UI. Scene: an enchanted forest clearing at dusk: giant twisted trees framing both sides, glowing blue mushrooms and fireflies, a mossy stone circle on the grassy ground, teal and violet sky with a big pale moon.",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/flat2d/regen_bg_b_arena.png"
+      ],
+      "size": "1024x1536",
+      "out": "Docs/UI/slotfive-bg/generated/variants/bg_1_forest.png"
+    },
+    {
+      "id": "bg_2_courtyard",
+      "prompt": "Portrait 9:16 background for a mobile fantasy battle slot game, seen from slightly above. Flat 2D game-art style matching the reference image: clean even dark outlines, flat colour fills with simple two-tone cel shading, no glossy highlights, no bevels, no realistic texture. Composition like the reference: the top half is calm open sky or soft distance so a square slot reel board can sit on top; a flat open ground area in the lower half where two small fighters will stand left and right; nothing important in the bottom fifth (a control panel covers it). No characters, no text, no UI. Scene: a bright sunny castle courtyard at midday: white stone walls with blue and gold banners, towers in the distance, a tiled courtyard floor with a gold emblem in the centre, light blue sky with soft clouds.",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/flat2d/regen_bg_b_arena.png"
+      ],
+      "size": "1024x1536",
+      "out": "Docs/UI/slotfive-bg/generated/variants/bg_2_courtyard.png"
+    },
+    {
+      "id": "bg_3_skycliff",
+      "prompt": "Portrait 9:16 background for a mobile fantasy battle slot game, seen from slightly above. Flat 2D game-art style matching the reference image: clean even dark outlines, flat colour fills with simple two-tone cel shading, no glossy highlights, no bevels, no realistic texture. Composition like the reference: the top half is calm open sky or soft distance so a square slot reel board can sit on top; a flat open ground area in the lower half where two small fighters will stand left and right; nothing important in the bottom fifth (a control panel covers it). No characters, no text, no UI. Scene: a floating rocky island high in the sky at sunset: other small floating islands and waterfalls in the distance, warm orange and pink sky with big clouds, a flat grassy stone plateau as the ground with ancient broken pillars at the edges.",
+      "references": [
+        "Docs/UI/slotfive-bg/generated/flat2d/regen_bg_b_arena.png"
+      ],
+      "size": "1024x1536",
+      "out": "Docs/UI/slotfive-bg/generated/variants/bg_3_skycliff.png"
+    },
+    {
+      "id": "ui_1_wood_panel",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/flat2d/regen_panel_a.png",
+      "prompt": "Restyle this wide bottom control panel. Flat 2D game-art style matching the reference image: clean even dark outlines, flat colour fills with simple two-tone cel shading, no glossy highlights, no bevels, no realistic texture. Keep exactly the same shape, size, proportions and the empty flat centre area; keep the transparent background. No text. New material: warm brown wooden planks with dark iron corner brackets and rivets.",
+      "background": "transparent",
+      "out": "Docs/UI/slotfive-bg/generated/variants/ui_1_wood_panel.png"
+    },
+    {
+      "id": "ui_1_wood_buttons",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/flat2d/regen_buttons_a_v2.png",
+      "prompt": "Restyle these four game buttons. Flat 2D game-art style matching the reference image: clean even dark outlines, flat colour fills with simple two-tone cel shading, no glossy highlights, no bevels, no realistic texture. Keep exactly the same four shapes, sizes, positions and spacing, keep the question mark on the round button and the fast-forward symbol on the square button, keep the third and fourth button faces blank, keep the transparent background. No text. New material: warm brown wood with dark iron rims and rivets; the big third button is bright red wood with a gold rim; the symbols are cream white.",
+      "background": "transparent",
+      "out": "Docs/UI/slotfive-bg/generated/variants/ui_1_wood_buttons.png"
+    },
+    {
+      "id": "ui_2_crystal_panel",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/flat2d/regen_panel_a.png",
+      "prompt": "Restyle this wide bottom control panel. Flat 2D game-art style matching the reference image: clean even dark outlines, flat colour fills with simple two-tone cel shading, no glossy highlights, no bevels, no realistic texture. Keep exactly the same shape, size, proportions and the empty flat centre area; keep the transparent background. No text. New material: dark violet enchanted crystal slab with a thin glowing cyan rune border and small crystal corner gems.",
+      "background": "transparent",
+      "out": "Docs/UI/slotfive-bg/generated/variants/ui_2_crystal_panel.png"
+    },
+    {
+      "id": "ui_2_crystal_buttons",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/flat2d/regen_buttons_a_v2.png",
+      "prompt": "Restyle these four game buttons. Flat 2D game-art style matching the reference image: clean even dark outlines, flat colour fills with simple two-tone cel shading, no glossy highlights, no bevels, no realistic texture. Keep exactly the same four shapes, sizes, positions and spacing, keep the question mark on the round button and the fast-forward symbol on the square button, keep the third and fourth button faces blank, keep the transparent background. No text. New material: dark violet crystal with thin glowing cyan rims; the big third button is a bright cyan-teal crystal; the symbols are glowing cyan.",
+      "background": "transparent",
+      "out": "Docs/UI/slotfive-bg/generated/variants/ui_2_crystal_buttons.png"
+    },
+    {
+      "id": "ui_3_royal_panel",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/flat2d/regen_panel_a.png",
+      "prompt": "Restyle this wide bottom control panel. Flat 2D game-art style matching the reference image: clean even dark outlines, flat colour fills with simple two-tone cel shading, no glossy highlights, no bevels, no realistic texture. Keep exactly the same shape, size, proportions and the empty flat centre area; keep the transparent background. No text. New material: white marble with royal blue enamel inlay and gold trim corners.",
+      "background": "transparent",
+      "out": "Docs/UI/slotfive-bg/generated/variants/ui_3_royal_panel.png"
+    },
+    {
+      "id": "ui_3_royal_buttons",
+      "mode": "edit",
+      "edit_target": "Docs/UI/slotfive-bg/generated/flat2d/regen_buttons_a_v2.png",
+      "prompt": "Restyle these four game buttons. Flat 2D game-art style matching the reference image: clean even dark outlines, flat colour fills with simple two-tone cel shading, no glossy highlights, no bevels, no realistic texture. Keep exactly the same four shapes, sizes, positions and spacing, keep the question mark on the round button and the fast-forward symbol on the square button, keep the third and fourth button faces blank, keep the transparent background. No text. New material: white marble with royal blue enamel rims and gold trim; the big third button is royal blue with a gold rim; the symbols are gold.",
+      "background": "transparent",
+      "out": "Docs/UI/slotfive-bg/generated/variants/ui_3_royal_buttons.png"
+    }
+  ]
+}
