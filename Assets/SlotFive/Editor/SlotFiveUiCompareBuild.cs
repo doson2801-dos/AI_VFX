@@ -36,7 +36,7 @@ namespace SlotFive.Editor
                 || file.StartsWith("T_SF_Reel") || file == "T_SF_Cell.png";
         }
 
-        [MenuItem("Slot Five/Build UI Compare Scenes")]
+        [MenuItem("Slot Five/Build Merged Scene")]
         public static void Build()
         {
             if (EditorApplication.isPlaying) { Debug.LogWarning("[SlotFive] Thoát Play trước."); return; }
@@ -47,15 +47,19 @@ namespace SlotFive.Editor
                 return;
             }
 
+            // Art lead 2026-12-01: only the merged scene is kept (Drive / Local scenes deleted) and it carries hand work
+            // (hero Spine, ring, panel off, background, layout): rebuilding it from SlotFive.unity throws that away.
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(MergedScene) != null &&
+                !EditorUtility.DisplayDialog("Slot Five",
+                    "Dựng lại " + MergedScene + " từ SlotFive.unity?\n\nMọi chỉnh sửa trong scene Merged (hero Spine, nền, " +
+                    "layout, panel ẩn…) sẽ mất.", "Dựng lại", "Huỷ"))
+                return;
             string import = MatchImportSettings();
-            MakeScene(DriveScene, swapToLocal: false, out _);
-            MakeScene(LocalScene, swapToLocal: true, out string swap);
             MakeScene(MergedScene, swapToLocal: true, out string merged, KeepDriveInMerged);
             AddToBuildSettings();
-            EditorSceneManager.OpenScene(SlotFiveSceneBuild.ScenePath, OpenSceneMode.Single);
+            EditorSceneManager.OpenScene(MergedScene, OpenSceneMode.Single);
             AssetDatabase.SaveAssets();
-            Debug.Log("[SlotFive] UI compare scenes: " + DriveScene + ", " + LocalScene + ", " + MergedScene + "\n" + import
-                      + "\n" + swap + "\nMerged: " + merged);
+            Debug.Log("[SlotFive] UI merged scene: " + MergedScene + "\n" + import + "\nMerged: " + merged);
         }
 
         // ------------------------------------------------------------ import settings
@@ -150,8 +154,7 @@ namespace SlotFive.Editor
             if (swapToLocal) report = SwapToLocal(scene, keepDrive);
             ShowFullUi(game);
 
-            var gate = new GameObject("SlotFivePlayGate").AddComponent<SlotFivePlayGate>();
-            gate.game = game;
+            // 2026-12-01: no PLAY gate any more ("bỏ chữ play đi"), the match starts right away.
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, path);
         }
@@ -161,16 +164,24 @@ namespace SlotFive.Editor
         /// panel, its buttons and the turn banner (saved inactive in the Drive scene). The old 4x4 reel frame stays hidden:
         /// match-3 hides it on purpose; the spare reel cells, shield bars and legend are driven by the game.
         /// </summary>
+        /// <summary>Bottom panel objects: its frame, turn banner and the ? / Nhanh / hint / Trận mới buttons.</summary>
+        public static readonly string[] BottomPanel = { "Panel", "TurnBanner", "sf-help", "sf-fast", "sf-spin", "sf-new" };
+
         private static void ShowFullUi(SlotFiveGame game)
         {
             var stage = game.transform.Find(SlotFiveGame.CanvasName + "/Stage");
             if (stage == null) return;
-            foreach (var name in new[] { "BackgroundClip", "PlayerHud", "PlayerTag", "FoeHud", "FoeTag", "Panel",
-                                         "sf-help", "sf-fast", "sf-spin", "sf-new", "TurnBanner" })
+            foreach (var name in new[] { "BackgroundClip", "PlayerHud", "PlayerTag", "FoeHud", "FoeTag" })
             {
                 var t = stage.Find(name);
                 if (t != null) t.gameObject.SetActive(true);
                 else Debug.LogWarning("[SlotFive] compare scenes: không thấy " + name);
+            }
+            // Art lead 2026-12-01: no bottom panel any more ("không cần board ui bên dưới nữa"); keys still work.
+            foreach (var name in BottomPanel)
+            {
+                var t = stage.Find(name);
+                if (t != null) t.gameObject.SetActive(false);
             }
         }
 
@@ -230,10 +241,7 @@ namespace SlotFive.Editor
         {
             var scenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
             scenes.RemoveAll(s => s.path == DriveScene || s.path == LocalScene || s.path == MergedScene);
-            int at = scenes.FindIndex(s => s.path == SlotFiveSceneBuild.ScenePath) + 1;   // 0 when the main scene is missing
-            scenes.Insert(at, new EditorBuildSettingsScene(MergedScene, true));
-            scenes.Insert(at, new EditorBuildSettingsScene(LocalScene, true));
-            scenes.Insert(at, new EditorBuildSettingsScene(DriveScene, true));
+            scenes.Insert(0, new EditorBuildSettingsScene(MergedScene, true));   // the game's only scene (2026-12-01)
             EditorBuildSettings.scenes = scenes.ToArray();
         }
     }

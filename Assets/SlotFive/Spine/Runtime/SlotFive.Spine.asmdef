@@ -1,0 +1,14 @@
+{
+    "name": "SlotFive.Spine",
+    "rootNamespace": "SlotFive.SpineHero",
+    "references": ["SlotFive.Runtime", "spine-unity", "spine-csharp"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

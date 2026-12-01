@@ -1,0 +1,31 @@
+{
+  "_doc": "Initial placement guesses (original-image pixels, y down, rot = degrees clockwise). fit=false keeps the guess (hidden parts).",
+  "order": ["katana", "hair_back", "coat_back", "arm_upper_L", "arm_lower_L", "hand_L",
+            "leg_upper_L", "leg_lower_L", "foot_L", "leg_upper_R", "leg_lower_R", "foot_R",
+            "arm_upper_R", "arm_lower_R", "torso", "coat_front", "saya", "belt", "gourd",
+            "head", "hair_front", "hand_R"],
+  "parts": {
+    "hair_back":   {"cx": 380, "cy": 370, "rot": 0,   "sx": 1.75, "sy": 1.75},
+    "head":        {"cx": 515, "cy": 585, "rot": 0,   "sx": 1.6,  "sy": 1.6},
+    "hair_front":  {"cx": 560, "cy": 470, "rot": 0,   "sx": 1.5,  "sy": 1.5},
+    "torso":       {"cx": 450, "cy": 850, "rot": 0,   "sx": 1.6,  "sy": 1.2},
+    "belt":        {"cx": 490, "cy": 1060, "rot": 0,  "sx": 1.1,  "sy": 1.1},
+    "coat_front":  {"cx": 470, "cy": 1205, "rot": 0,  "sx": 1.55, "sy": 1.45},
+    "coat_back":   {"cx": 470, "cy": 1200, "rot": 0,  "sx": 1.55, "sy": 1.45},
+    "arm_upper_L": {"cx": 638, "cy": 890, "rot": -14.5, "sx": 1.05, "sy": 1.05},
+    "arm_lower_L": {"cx": 678, "cy": 1065, "rot": -9, "sx": 1.0,  "sy": 1.0},
+    "hand_L":      {"cx": 690, "cy": 1195, "rot": 0,  "sx": 1.0,  "sy": 1.0},
+    "arm_upper_R": {"cx": 325, "cy": 870, "rot": 17,  "sx": 1.0,  "sy": 1.0},
+    "arm_lower_R": {"cx": 270, "cy": 895, "rot": 151, "sx": 1.0,  "sy": 0.8},
+    "hand_R":      {"cx": 233, "cy": 767, "rot": 0,   "sx": 1.0,  "sy": 1.0},
+    "leg_upper_L": {"cx": 575, "cy": 1260, "rot": -2, "sx": 1.35, "sy": 1.7, "fit": false},
+    "leg_lower_L": {"cx": 597, "cy": 1570, "rot": -3, "sx": 1.1,  "sy": 1.1},
+    "foot_L":      {"cx": 667, "cy": 1722, "rot": 0,  "sx": 1.0,  "sy": 1.0},
+    "leg_upper_R": {"cx": 322, "cy": 1260, "rot": 2,  "sx": 1.35, "sy": 1.7, "fit": false},
+    "leg_lower_R": {"cx": 313, "cy": 1570, "rot": 0,  "sx": 1.1,  "sy": 1.1},
+    "foot_R":      {"cx": 260, "cy": 1722, "rot": 0,  "sx": 1.0,  "sy": 1.0, "flip": true},
+    "katana":      {"cx": 520, "cy": 729, "rot": -9.8, "sx": 1.13, "sy": 1.13},
+    "saya":        {"cx": 606, "cy": 1166, "rot": 72.7, "sx": 0.8, "sy": 0.8},
+    "gourd":       {"cx": 573, "cy": 1145, "rot": 0,  "sx": 0.95, "sy": 0.95}
+  }
+}

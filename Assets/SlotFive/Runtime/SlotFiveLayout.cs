@@ -23,16 +23,18 @@ namespace SlotFive
         /// <summary>Game px per art px of the reel panel (340 / 564).</summary>
         public const float ReelArtScale = 340f / 564f;
         // Match-3: the board reaches y 508, so the floats rise over the fighters' heads instead of above them.
-        public static readonly Rect PlayerFloat = new Rect(28, 512, 160, 70);
-        public static readonly Rect FoeFloat = new Rect(352, 512, 160, 70);
-        public static readonly Rect PlayerFighter = new Rect(10, 516, 196, 180);
-        public static readonly Rect FoeFighter = new Rect(334, 516, 196, 180);
-        public static readonly Rect Vs = new Rect(235, 600, 70, 79);
+        // 2026-12-01: bottom panel removed, the fighters / HUD / tags / floats / VS moved 150 px down to fill it.
+        // 2026-12-01: fighters scaled x0.85 and raised 30 px (PlayerFighter / FoeFighter / floats / VS y -30); HP bars and tags unchanged.
+        public static readonly Rect PlayerFloat = new Rect(28, 632, 160, 70);
+        public static readonly Rect FoeFloat = new Rect(352, 632, 160, 70);
+        public static readonly Rect PlayerFighter = new Rect(10, 636, 196, 180);
+        public static readonly Rect FoeFighter = new Rect(334, 636, 196, 180);
+        public static readonly Rect Vs = new Rect(235, 720, 70, 79);
         /// <summary>HP track (the tag pill overlaps its outer end).</summary>
-        public static readonly Rect PlayerHud = new Rect(60, 718, 178, 30);
-        public static readonly Rect FoeHud = new Rect(290, 718, 178, 30);
-        public static readonly Rect PlayerTag = new Rect(14, 714, 64, 38);
-        public static readonly Rect FoeTag = new Rect(462, 714, 64, 38);
+        public static readonly Rect PlayerHud = new Rect(60, 868, 178, 30);
+        public static readonly Rect FoeHud = new Rect(290, 868, 178, 30);
+        public static readonly Rect PlayerTag = new Rect(14, 864, 64, 38);
+        public static readonly Rect FoeTag = new Rect(462, 864, 64, 38);
         public static readonly Rect Panel = new Rect(0, 778, 540, 180);
         public static readonly Rect TurnBanner = new Rect(110, 802, 320, 40);
         public static readonly Rect HelpBtn = new Rect(20, 858, 72, 72);
@@ -57,8 +59,11 @@ namespace SlotFive
         public const float BoardPad = 8f;
         /// <summary>Distance between two cell centres (about 69.1 px).</summary>
         public static float BoardPitch => (Board.width - 2f * BoardPad) / Match3Const.Size;
-        /// <summary>Gem art size inside a cell.</summary>
-        public static float GemSize => BoardPitch - 4f;
+        /// <summary>
+        /// Gem art size inside a cell (about 62 px). 2026-12-01: the board art (tools/slotfive_ui/make_board7.py --gem 62) draws
+        /// each slot as this size + 1 px, so the icon covers its slot (thin edge only) and the gold frame stays outside.
+        /// </summary>
+        public static float GemSize => BoardPitch - 7f;
 
         /// <summary>Board cell (x, y) center: about (62.6 + 69.1x, 50.6 + 69.1y).</summary>
         public static Vector2 CellCenter(int x, int y) =>

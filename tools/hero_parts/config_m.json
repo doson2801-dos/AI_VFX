@@ -1,0 +1,15 @@
+{
+  "character": "m",
+  "original": "Docs/UI/hero-chibi/T_SF_HeroPlayer_M_CNL.png",
+  "out_dir": "Docs/UI/hero-chibi/parts/m",
+  "sheets": [
+    {
+      "path": "Docs/UI/hero-chibi/parts/m/generated/sheet_a.png",
+      "names": ["hair_back", "head", "hair_front",
+                "torso", "belt", "coat_front", "coat_back",
+                "arm_upper_L", "arm_lower_L", "hand_L", "arm_upper_R", "arm_lower_R", "hand_R",
+                "leg_upper_L", "leg_lower_L", "foot_L", "leg_upper_R", "leg_lower_R", "foot_R",
+                "katana", "saya", "gourd"]
+    }
+  ]
+}

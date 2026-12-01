@@ -90,6 +90,9 @@ namespace SlotFive
         [Range(0f, 300f)] public float matchPopStaggerMs = 90f;
         [Tooltip("Đòn đánh vào nhân vật chờ thêm chừng này (ms) sau khi ô cuối cùng nổ rồi mới phóng (tăng tốc theo chế độ Nhanh).")]
         [Range(0f, 2000f)] public float castAfterPopMs = 200f;
+        [Tooltip("Art lead 2026-12-01 (\"nổ lần nào bay lần đó\"): each wave's casts fly as soon as that wave has popped, " +
+                 "during the cascade, instead of all of them after the board settles.")]
+        public bool castsPerWave = true;
         [Tooltip("Volt (Sét) cast: bolt from the chain to the target fighter, replaces the volt projectile and hit. " +
                  "Root at the chain, bolt on local +X; children At* go to the fighter, AtFeet* to its feet.")]
         public GameObject voltStrikePrefab;
@@ -299,6 +302,7 @@ namespace SlotFive
             ApplyBackground();
             HandleKeys();
             HandlePointer();
+            if (Match != null) Match.CastsPerWave = castsPerWave;
             Step(Time.deltaTime * 1000f);
         }
 
@@ -921,7 +925,7 @@ namespace SlotFive
 
         private void OnResolveStarted()
         {
-            foreach (var cast in Match.LastCasts) if (IsSwordRain(cast)) SpawnSwords(cast);
+            if (!Match.CastsPerWave) foreach (var cast in Match.LastCasts) if (IsSwordRain(cast)) SpawnSwords(cast);
             var mv = Match.LastMove;
             if (mv != null && mv.ExtraTurn)
             {
@@ -1048,7 +1052,7 @@ namespace SlotFive
                 {
                     From = CellCenterPx(cells[i].X, cells[i].Y),
                     To = centre,                                             // every sword stabs the same spot
-                    End = Match.Clock + c.ImpactMs - (n - 1 - i) * gap,
+                    End = Match.CastBase + c.ImpactMs - (n - 1 - i) * gap,
                     Final = last,
                     Trail = HitTier(c.Tier).trailScale,
                     Impact = HitTier(c.Tier).impactScale * CritImpact(c),
@@ -1058,7 +1062,7 @@ namespace SlotFive
                 s.Start = s.End - fly;
                 // Called when resolving starts: the sword forms in its cell before the cast launches.
                 float appear = swordAppearMs * TimeScale;
-                s.Appear = Match.Clock + c.LaunchMs - appear + (n > 1 ? i * Mathf.Min(70f * TimeScale, appear * 0.5f / (n - 1)) : 0f);
+                s.Appear = Match.CastBase + c.LaunchMs - appear + (n > 1 ? i * Mathf.Min(70f * TimeScale, appear * 0.5f / (n - 1)) : 0f);
                 var d = s.To - s.From;
                 s.Angle = Mathf.Atan2(-d.y, d.x) * Mathf.Rad2Deg;
                 s.Go = SpawnVfx(swordProjPrefab, s.From, s.Angle, -1, null);
@@ -1532,12 +1536,12 @@ namespace SlotFive
         {
             var m = Match;
             int n = 0;
-            if (m.Phase == Phase.Resolving)
+            if (m.Phase == Phase.Resolving || (m.CastsPerWave && m.Phase == Phase.Spinning))
             {
                 foreach (var c in m.LastCasts)
                 {
                     if (!c.Launched || c.Impacted || IsStrike(c) || IsSwordRain(c)) continue;
-                    float p = Mathf.Clamp01((float)((m.PhaseElapsed - c.LaunchMs) / Mathf.Max(1, c.ImpactMs - c.LaunchMs)));
+                    float p = Mathf.Clamp01((float)((m.CastElapsed - c.LaunchMs) / Mathf.Max(1, c.ImpactMs - c.LaunchMs)));
                     var at = Vector2.Lerp(CastFrom(c), CastTo(c), p);
                     if (_liveProjectiles.TryGetValue(c, out var vfx) && vfx != null)
                     {
@@ -1766,6 +1770,7 @@ namespace SlotFive
                         SlotFiveUi.Center(root, BoardPx(x, y), Vector2.one * SlotFiveLayout.GemSize);
                         made++;
                     }
+                    root.sizeDelta = Vector2.one * SlotFiveLayout.GemSize;   // gems saved in the scene follow a GemSize change
                     if (root.Find("Glow") == null)
                     {
                         var glow = Part("Glow", root, SlotFiveUi.Rounded, new Color(1, 1, 1, 0), 5f);
@@ -1941,6 +1946,8 @@ namespace SlotFive
             MoveGem(gb, BoardPx(a.X, a.Y), Match.Timing.SwapMs, 0);
             _gemAt[a.X, a.Y] = gb;
             _gemAt[b.X, b.Y] = ga;
+            // Casts per wave: the swords are scheduled now (they appear in their cells when their wave pops).
+            if (Match.CastsPerWave) foreach (var cast in Match.LastCasts) if (IsSwordRain(cast)) SpawnSwords(cast);
         }
 
         /// <summary>A swap without a run: both gems nudge toward each other and come back; input waits for it.</summary>

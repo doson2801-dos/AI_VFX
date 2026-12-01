@@ -123,6 +123,17 @@ namespace SlotFive
         /// <summary>Elapsed ms in the current phase.</summary>
         public double PhaseElapsed => Clock - _phaseStart;
 
+        /// <summary>
+        /// Art lead 2026-12-01 ("nổ lần nào bay lần đó"): each chain's cast launches right after its own wave clears,
+        /// during the cascade, instead of all casts waiting for the board to settle. Off = brief 4.10 schedule.
+        /// Cast.LaunchMs / ImpactMs stay relative to the (planned) resolve start, so early casts have negative times.
+        /// </summary>
+        public bool CastsPerWave;
+        /// <summary>Match clock of the move's (planned) resolve start: Cast.LaunchMs / ImpactMs are relative to it.</summary>
+        public double CastBase { get; private set; }
+        /// <summary>Cast time now (ms from CastBase): use it with Cast.LaunchMs / ImpactMs in any phase.</summary>
+        public double CastElapsed => Clock - CastBase;
+
         // ------------------------------------------------------------ events for the view
 
         public event Action MatchStarted;
@@ -245,9 +256,12 @@ namespace SlotFive
             switch (Phase)
             {
                 case Phase.Spinning:
-                    return _nextBoard < _board.Count ? _phaseStart + _board[_nextBoard].time : _phaseStart + LastSpinMs;
+                {
+                    double board = _nextBoard < _board.Count ? _phaseStart + _board[_nextBoard].time : _phaseStart + LastSpinMs;
+                    return Math.Min(board, NextCastDeadline());
+                }
                 case Phase.Resolving:
-                    return _nextEvent < _events.Count ? _phaseStart + _events[_nextEvent].time : _phaseStart + LastResolveMs;
+                    return _nextEvent < _events.Count ? CastBase + _events[_nextEvent].time : _phaseStart + LastResolveMs;
                 case Phase.FoeWait:
                     return _phaseStart + LastFoeDelayMs;
                 default:
@@ -255,14 +269,23 @@ namespace SlotFive
             }
         }
 
+        /// <summary>Next cast event that may fire before the resolve starts (CastsPerWave only).</summary>
+        private double NextCastDeadline() =>
+            CastsPerWave && _nextEvent < _events.Count && _events[_nextEvent].time < 0 ? CastBase + _events[_nextEvent].time
+                : double.PositiveInfinity;
+
         private void FireDeadline()
         {
             switch (Phase)
             {
                 case Phase.Spinning:
-                    if (_nextBoard < _board.Count) FireBoardEvent(_board[_nextBoard++]);
+                {
+                    double board = _nextBoard < _board.Count ? _phaseStart + _board[_nextBoard].time : _phaseStart + LastSpinMs;
+                    if (NextCastDeadline() < board) FireCastEvent(_events[_nextEvent++]);   // a wave's cast, mid-cascade
+                    else if (_nextBoard < _board.Count) FireBoardEvent(_board[_nextBoard++]);
                     else BeginResolving(_phaseStart + LastSpinMs);
                     break;
+                }
                 case Phase.Resolving:
                     if (_nextEvent < _events.Count) FireCastEvent(_events[_nextEvent++]);
                     else EndResolving(_phaseStart + LastResolveMs);
@@ -354,10 +377,18 @@ namespace SlotFive
             _board.Add((time, 2, -1));
             LastSpinMs = time;
 
+            CastBase = at + LastSpinMs;
             BuildCasts(side);
             var held = t;
             held.CastDelayMs = FirstLaunchMs();
             LastResolveMs = SlotFiveCast.ResolveMs(LastMove.Chains, held);
+            if (CastsPerWave)
+            {
+                // Casts already flying during the cascade: resolving only waits for what is left.
+                int last = int.MinValue;
+                foreach (var c in LastCasts) last = Math.Max(last, c.ImpactMs);
+                LastResolveMs = LastCasts.Count == 0 ? LastResolveMs : Math.Max(t.ResolveMs, last + t.CastTailMs);
+            }
             SwapStarted?.Invoke(side, a, b);
         }
 
@@ -395,6 +426,7 @@ namespace SlotFive
             var order = SlotFiveCast.Order(chains);
             var t = Timing;
             int firstLaunch = FirstLaunchMs();
+            var perWave = CastsPerWave ? WaveLaunchMs(order) : null;
             for (int k = 0; k < order.Count; k++)
             {
                 var chain = chains[order[k]];
@@ -402,7 +434,7 @@ namespace SlotFive
                 foreach (var c in chain.Cells) from += SlotFiveLayout.CellCenter(c.X, c.Y);
                 from /= chain.Cells.Length;
                 var target = chain.Kind == Kind.Damage ? Battle.Other(side) : side;
-                int launch = firstLaunch + k * t.CastStaggerMs;
+                int launch = perWave != null ? perWave[k] : firstLaunch + k * t.CastStaggerMs;
                 LastCasts.Add(new Cast
                 {
                     ChainIndex = order[k], Kind = chain.Kind, Icon = chain.Icon, Target = target,
@@ -417,6 +449,33 @@ namespace SlotFive
             }
             // Chronological; on a tie a launch (false) goes before an impact, then by cast order.
             _events.Sort((a, b) => a.time != b.time ? a.time - b.time : a.impact != b.impact ? (a.impact ? 1 : -1) : a.cast - b.cast);
+        }
+
+        /// <summary>
+        /// CastsPerWave: launch of each fired chain (index in order), ms from the resolve start: its wave's clear on
+        /// the board timeline + the view's cast hold for that wave's chains (or sfCastDelayMs), staggered within a wave.
+        /// </summary>
+        private int[] WaveLaunchMs(List<int> order)
+        {
+            var t = Timing;
+            var chains = LastMove.Chains;
+            var clearAt = new Dictionary<int, int>();
+            foreach (var e in _board) if (e.kind == 0 && !clearAt.ContainsKey(e.wave)) clearAt[e.wave] = e.time;
+            var launch = new int[order.Count];
+            var countInWave = new Dictionary<int, int>();
+            for (int k = 0; k < order.Count; k++)
+            {
+                var chain = chains[order[k]];
+                int wave = chain.Cascade;
+                if (!clearAt.TryGetValue(wave, out int clear)) clear = LastSpinMs;   // not on the board timeline: at the end
+                var waveChains = new List<Chain>();
+                foreach (var c in chains) if (c.Cascade == wave) waveChains.Add(c);
+                int hold = CastHoldMs != null ? (int)(CastHoldMs(waveChains) * LastTimeScale) : 0;
+                countInWave.TryGetValue(wave, out int i);
+                countInWave[wave] = i + 1;
+                launch[k] = clear + Math.Max(t.CastDelayMs, hold) + i * t.CastStaggerMs - LastSpinMs;
+            }
+            return launch;
         }
 
         private void BeginResolving(double at)

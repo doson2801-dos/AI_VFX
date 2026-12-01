@@ -1,0 +1,493 @@
+{
+  "skeleton": {
+    "hash": "slotfive_hero_m_parts_v1",
+    "spine": "4.2",
+    "x": -391.97,
+    "y": -10.0,
+    "width": 884,
+    "height": 1773,
+    "images": "./images/",
+    "audio": ""
+  },
+  "bones": [
+    {
+      "name": "root"
+    },
+    {
+      "name": "hip",
+      "parent": "root",
+      "x": 33.101,
+      "y": 679.032,
+      "rotation": 90.0
+    },
+    {
+      "name": "torso",
+      "parent": "hip",
+      "length": 309.72,
+      "rotation": -3.086
+    },
+    {
+      "name": "head",
+      "parent": "torso",
+      "length": 442.74,
+      "x": 309.716,
+      "rotation": 4.604
+    },
+    {
+      "name": "hair_back",
+      "parent": "head",
+      "x": 621.119,
+      "y": 4.763,
+      "rotation": -1.518
+    },
+    {
+      "name": "hair_front",
+      "parent": "head",
+      "x": 442.739,
+      "rotation": -1.518
+    },
+    {
+      "name": "arm_upper_R",
+      "parent": "torso",
+      "length": 171.97,
+      "x": 206.567,
+      "y": 109.668,
+      "rotation": 155.106
+    },
+    {
+      "name": "arm_lower_R",
+      "parent": "arm_upper_R",
+      "length": 149.98,
+      "x": 171.973,
+      "rotation": -120.39
+    },
+    {
+      "name": "hand_R",
+      "parent": "arm_lower_R",
+      "length": 100.1,
+      "x": 149.981,
+      "rotation": -24.144
+    },
+    {
+      "name": "leg_upper_R",
+      "parent": "hip",
+      "length": 294.88,
+      "x": -113.133,
+      "y": 134.732,
+      "rotation": 175.792
+    },
+    {
+      "name": "leg_lower_R",
+      "parent": "leg_upper_R",
+      "length": 212.98,
+      "x": 294.88,
+      "rotation": -6.134
+    },
+    {
+      "name": "foot_R",
+      "parent": "leg_lower_R",
+      "length": 50.75,
+      "x": 212.982,
+      "rotation": -14.451
+    },
+    {
+      "name": "arm_upper_L",
+      "parent": "torso",
+      "length": 170.31,
+      "x": 177.316,
+      "y": -166.272,
+      "rotation": -164.364
+    },
+    {
+      "name": "arm_lower_L",
+      "parent": "arm_upper_L",
+      "length": 121.25,
+      "x": 170.312,
+      "rotation": -5.491
+    },
+    {
+      "name": "hand_L",
+      "parent": "arm_lower_L",
+      "length": 110.84,
+      "x": 121.25,
+      "rotation": -9.353
+    },
+    {
+      "name": "leg_upper_L",
+      "parent": "hip",
+      "length": 297.45,
+      "x": -114.961,
+      "y": -95.027,
+      "rotation": 177.881
+    },
+    {
+      "name": "leg_lower_L",
+      "parent": "leg_upper_L",
+      "length": 214.46,
+      "x": 297.447,
+      "rotation": 12.216
+    },
+    {
+      "name": "foot_L",
+      "parent": "leg_lower_L",
+      "length": 49.35,
+      "x": 214.464,
+      "rotation": 34.793
+    },
+    {
+      "name": "coat_front",
+      "parent": "hip",
+      "rotation": -180.0
+    },
+    {
+      "name": "coat_back",
+      "parent": "hip",
+      "rotation": -180.0
+    },
+    {
+      "name": "belt",
+      "parent": "hip",
+      "rotation": -90.0
+    },
+    {
+      "name": "saya",
+      "parent": "hip",
+      "length": 440.86,
+      "x": 8.026,
+      "y": -69.659,
+      "rotation": -163.512
+    },
+    {
+      "name": "gourd",
+      "parent": "belt",
+      "x": 65.46,
+      "y": -32.786,
+      "rotation": -90.0
+    },
+    {
+      "name": "katana",
+      "parent": "hand_R",
+      "length": 744.48,
+      "x": 50.051,
+      "rotation": -85.364
+    }
+  ],
+  "slots": [
+    {
+      "name": "coat_back",
+      "bone": "coat_back",
+      "attachment": "coat_back"
+    },
+    {
+      "name": "hair_back",
+      "bone": "hair_back",
+      "attachment": "hair_back"
+    },
+    {
+      "name": "katana",
+      "bone": "katana",
+      "attachment": "katana"
+    },
+    {
+      "name": "arm_upper_L",
+      "bone": "arm_upper_L",
+      "attachment": "arm_upper_L"
+    },
+    {
+      "name": "arm_lower_L",
+      "bone": "arm_lower_L",
+      "attachment": "arm_lower_L"
+    },
+    {
+      "name": "hand_L",
+      "bone": "hand_L",
+      "attachment": "hand_L"
+    },
+    {
+      "name": "leg_lower_L",
+      "bone": "leg_lower_L",
+      "attachment": "leg_lower_L"
+    },
+    {
+      "name": "foot_L",
+      "bone": "foot_L",
+      "attachment": "foot_L"
+    },
+    {
+      "name": "leg_upper_L",
+      "bone": "leg_upper_L",
+      "attachment": "leg_upper_L"
+    },
+    {
+      "name": "leg_lower_R",
+      "bone": "leg_lower_R",
+      "attachment": "leg_lower_R"
+    },
+    {
+      "name": "foot_R",
+      "bone": "foot_R",
+      "attachment": "foot_R"
+    },
+    {
+      "name": "leg_upper_R",
+      "bone": "leg_upper_R",
+      "attachment": "leg_upper_R"
+    },
+    {
+      "name": "arm_upper_R",
+      "bone": "arm_upper_R",
+      "attachment": "arm_upper_R"
+    },
+    {
+      "name": "arm_lower_R",
+      "bone": "arm_lower_R",
+      "attachment": "arm_lower_R"
+    },
+    {
+      "name": "torso",
+      "bone": "torso",
+      "attachment": "torso"
+    },
+    {
+      "name": "coat_front",
+      "bone": "coat_front",
+      "attachment": "coat_front"
+    },
+    {
+      "name": "belt",
+      "bone": "belt",
+      "attachment": "belt"
+    },
+    {
+      "name": "saya",
+      "bone": "saya",
+      "attachment": "saya"
+    },
+    {
+      "name": "gourd",
+      "bone": "gourd",
+      "attachment": "gourd"
+    },
+    {
+      "name": "head",
+      "bone": "head",
+      "attachment": "head"
+    },
+    {
+      "name": "hair_front",
+      "bone": "hair_front",
+      "attachment": "hair_front"
+    },
+    {
+      "name": "hand_R",
+      "bone": "hand_R",
+      "attachment": "hand_R"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "coat_back": {
+          "coat_back": {
+            "x": 204.75,
+            "y": 38.31,
+            "rotation": 90.563,
+            "width": 396,
+            "height": 476
+          }
+        },
+        "hair_back": {
+          "hair_back": {
+            "x": -230.4,
+            "y": 0.35,
+            "rotation": -90.088,
+            "width": 844,
+            "height": 768
+          }
+        },
+        "katana": {
+          "katana": {
+            "x": 292.5,
+            "y": 4.9,
+            "rotation": -0.621,
+            "width": 904,
+            "height": 121
+          }
+        },
+        "arm_upper_L": {
+          "arm_upper_L": {
+            "x": 112.35,
+            "y": -5.33,
+            "rotation": 87.285,
+            "width": 138,
+            "height": 296
+          }
+        },
+        "arm_lower_L": {
+          "arm_lower_L": {
+            "x": 30.09,
+            "y": 2.56,
+            "rotation": 88.393,
+            "width": 114,
+            "height": 228
+          }
+        },
+        "hand_L": {
+          "hand_L": {
+            "x": 55.42,
+            "y": -0.0,
+            "rotation": 94.4,
+            "width": 121,
+            "height": 128
+          }
+        },
+        "leg_lower_L": {
+          "leg_lower_L": {
+            "x": 115.68,
+            "y": -1.53,
+            "rotation": 90.886,
+            "width": 126,
+            "height": 260
+          }
+        },
+        "foot_L": {
+          "foot_L": {
+            "x": 24.67,
+            "y": 0.0,
+            "rotation": 24.807,
+            "width": 170,
+            "height": 85
+          }
+        },
+        "leg_upper_L": {
+          "leg_upper_L": {
+            "x": 146.16,
+            "y": 0.3,
+            "rotation": 90.119,
+            "width": 202,
+            "height": 348
+          }
+        },
+        "leg_lower_R": {
+          "leg_lower_R": {
+            "x": 111.9,
+            "y": -0.23,
+            "rotation": 90.128,
+            "width": 124,
+            "height": 266
+          }
+        },
+        "foot_R": {
+          "foot_R": {
+            "x": 25.37,
+            "y": -0.0,
+            "rotation": 136.413,
+            "width": 163,
+            "height": 81
+          }
+        },
+        "leg_upper_R": {
+          "leg_upper_R": {
+            "x": 148.26,
+            "y": 0.54,
+            "rotation": 90.208,
+            "width": 214,
+            "height": 353
+          }
+        },
+        "arm_upper_R": {
+          "arm_upper_R": {
+            "x": 84.69,
+            "y": -2.99,
+            "rotation": 87.98,
+            "width": 127,
+            "height": 223
+          }
+        },
+        "arm_lower_R": {
+          "arm_lower_R": {
+            "x": 72.82,
+            "y": -2.35,
+            "rotation": 91.746,
+            "width": 122,
+            "height": 193
+          }
+        },
+        "torso": {
+          "torso": {
+            "x": 106.01,
+            "y": -2.39,
+            "rotation": -89.328,
+            "width": 346,
+            "height": 463
+          }
+        },
+        "coat_front": {
+          "coat_front": {
+            "x": 204.09,
+            "y": -32.14,
+            "rotation": 90.799,
+            "width": 471,
+            "height": 398
+          }
+        },
+        "belt": {
+          "belt": {
+            "x": 0.71,
+            "y": -81.6,
+            "rotation": 0.496,
+            "width": 192,
+            "height": 255
+          }
+        },
+        "saya": {
+          "saya": {
+            "x": 206.36,
+            "y": 0.0,
+            "rotation": 0.0,
+            "width": 469,
+            "height": 57
+          }
+        },
+        "gourd": {
+          "gourd": {
+            "x": 93.19,
+            "y": 12.67,
+            "rotation": 97.741,
+            "width": 101,
+            "height": 209
+          }
+        },
+        "head": {
+          "head": {
+            "x": 182.74,
+            "y": -0.06,
+            "rotation": -89.987,
+            "width": 435,
+            "height": 520
+          }
+        },
+        "hair_front": {
+          "hair_front": {
+            "x": -142.04,
+            "y": -37.41,
+            "rotation": -88.298,
+            "width": 693,
+            "height": 492
+          }
+        },
+        "hand_R": {
+          "hand_R": {
+            "x": 50.05,
+            "y": 0.0,
+            "rotation": -90.994,
+            "width": 134,
+            "height": 121
+          }
+        }
+      }
+    }
+  ],
+  "animations": {}
+}

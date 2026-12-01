@@ -1,0 +1,50 @@
+{
+  "_doc": "Manual overrides merged over work/layout_fit.json by build_parts.py: semantic draw order (back -> front) and hidden thighs.",
+  "order": [
+    "coat_back",
+    "hair_back",
+    "katana",
+    "arm_upper_L",
+    "arm_lower_L",
+    "hand_L",
+    "leg_lower_L",
+    "foot_L",
+    "leg_upper_L",
+    "leg_lower_R",
+    "foot_R",
+    "leg_upper_R",
+    "arm_upper_R",
+    "arm_lower_R",
+    "torso",
+    "coat_front",
+    "belt",
+    "saya",
+    "gourd",
+    "head",
+    "hair_front",
+    "hand_R"
+  ],
+  "parts": {
+    "leg_upper_L": {
+      "cx": 515,
+      "cy": 1345,
+      "rot": 2,
+      "sx": 1.25,
+      "sy": 1.75
+    },
+    "leg_upper_R": {
+      "cx": 280,
+      "cy": 1345,
+      "rot": 4,
+      "sx": 1.25,
+      "sy": 1.75
+    },
+    "arm_upper_R": {
+      "cx": 285,
+      "cy": 945,
+      "rot": 30,
+      "sx": 1.1,
+      "sy": 1.15
+    }
+  }
+}
