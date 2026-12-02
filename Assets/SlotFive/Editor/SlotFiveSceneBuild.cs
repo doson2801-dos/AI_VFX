@@ -13,8 +13,9 @@ namespace SlotFive.Editor
     public static class SlotFiveSceneBuild
     {
         public const string Root = "Assets/SlotFive";
-        public const string ScenePath = Root + "/Scenes/SlotFive.unity";
-        public const string BackupDir = Root + "/Scenes/_Backup";
+        public const string ScenePath = Root + "/Scenes/SlotFive_Match3.unity";
+        /// <summary>Scene backups live outside Assets/ (project root SceneBackups/SlotFive) so Unity never imports them.</summary>
+        public static string BackupDir => System.IO.Path.Combine(System.IO.Directory.GetParent(Application.dataPath).FullName, "SceneBackups", "SlotFive");
         public const string TuningPath = Root + "/SlotFiveTuning.asset";
         public const string GeneratedRoot = Root + "/Art/Generated";
 
@@ -160,13 +161,13 @@ namespace SlotFive.Editor
 
         private static void Backup()
         {
-            if (!AssetDatabase.IsValidFolder(BackupDir)) AssetDatabase.CreateFolder(Root + "/Scenes", "_Backup");
-            string dst = $"{BackupDir}/SlotFive_{System.DateTime.Now:yyyyMMdd_HHmmss}.unity";
-            AssetDatabase.CopyAsset(ScenePath, dst);
+            System.IO.Directory.CreateDirectory(BackupDir);
+            string dst = System.IO.Path.Combine(BackupDir, $"SlotFive_{System.DateTime.Now:yyyyMMdd_HHmmss}.unity");
+            System.IO.File.Copy(ScenePath, dst, true);
             // Keep the 5 newest backups.
             var old = System.IO.Directory.GetFiles(BackupDir, "SlotFive_*.unity");
             System.Array.Sort(old);
-            for (int i = 0; i < old.Length - 5; i++) AssetDatabase.DeleteAsset(old[i].Replace('\\', '/'));
+            for (int i = 0; i < old.Length - 5; i++) System.IO.File.Delete(old[i]);
             Debug.Log("[SlotFive] Backup: " + dst);
         }
 

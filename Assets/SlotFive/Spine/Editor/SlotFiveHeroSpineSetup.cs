@@ -109,13 +109,13 @@ namespace SlotFive.SpineHero.Editor
         }
 
         /// <summary>2026-12-01: the merged scene is the only Slot Five scene left.</summary>
-        public static readonly string[] Scenes = { "Assets/SlotFive/Scenes/SlotFive_UI_Merged.unity" };
+        public static readonly string[] Scenes = { "Assets/SlotFive/Scenes/SlotFive_Match3.unity" };
 
         /// <summary>
         /// Menu Slot Five → Put Hero Spine In Scenes (art lead 2026-12-01: "để luôn ra hierarchy"): in every Slot Five
         /// scene, a HeroSpine prefab instance under PlayerFighter and FoeFighter (foe: Initial Flip X) and one
         /// <see cref="SlotFiveHeroSpine"/> per side on the game object; the old fighter picture is made transparent.
-        /// Re-runnable (replaces what it placed before). Slot Five → Build Scene / Build UI Compare Scenes rebuild the
+        /// Re-runnable (replaces what it placed before). Slot Five → Build Scene / Rebuild UI rebuild the
         /// scenes without them: run this menu again afterwards.
         /// </summary>
         [MenuItem("Slot Five/Put Hero Spine In Scenes")]

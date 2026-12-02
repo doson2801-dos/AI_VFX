@@ -30,7 +30,7 @@ Khoảng cast từ đáy bảng (358) tới đỉnh nhân vật (516) là 158 px
 | `Assets/SlotFive/Art/UISheet/T_SF_HeroPlayer_Clean.png`, `T_SF_HeroFoe_Clean.png` (mới) | Bản bỏ ô mờ quanh hero, giữ sprite gốc |
 | `Assets/SlotFive/Runtime/SlotFiveLayout.cs` | Toạ độ theo bảng trên |
 | `Assets/SlotFive/Editor/SlotFiveSceneBuild.cs` | Gán nền và hero mới; thêm menu **Slot Five → Apply Layout**: chỉ đổi vị trí, cỡ, sprite của object theo tên, sao lưu scene trước, không xoá chỉnh tay khác |
-| `Assets/SlotFive/Scenes/SlotFive.unity` | Cập nhật qua menu trên |
+| `Assets/SlotFive/Scenes/SlotFive_Match3.unity` | Cập nhật qua menu trên |
 | `Assets/SlotFive/Tests/EditMode/SlotFiveMatchTests.cs` | Toạ độ tâm ô ghi cứng |
 | `Docs/SlotFive/brief.md` mục 4.9, `MAP.md` | Ghi layout và file mới |
 
@@ -46,6 +46,6 @@ Trạng thái khoá, Nhanh bật, Trận mới làm nổi dùng tint đang có t
 
 ## Rủi ro cần biết
 - **Phiên khác đang sửa** (2026-11-29 20:00): `SlotFiveGame.cs`, `SlotFiveSceneBuild.cs`, `SlotFiveMatch.cs` có thay đổi chưa commit (VFX kiếm `Assets/VFX/SF_SwordRain/`). Hai file đầu nằm trong kế hoạch này. Chờ việc đó xong và commit rồi mới lắp.
-- Chỉnh tay trong Hierarchy ở các object bị dời (vị trí, cỡ) sẽ bị ghi đè; bản sao lưu ở `Scenes/_Backup/`.
+- Chỉnh tay trong Hierarchy ở các object bị dời (vị trí, cỡ) sẽ bị ghi đè; bản sao lưu ở `SceneBackups/SlotFive/` (gốc project, ngoài Assets).
 - Ô nhỏ đi còn 81% nên hiệu ứng nổ ô và tia nối ô có thể to quá; cần xem khi chạy, chỉnh `matchPopScale` nếu cần.
 - Unity đang mở và phiên này không nối được UnityMCP: sau khi ghi, cần bạn bấm **Slot Five → Apply Layout**, hoặc kiểm trên bản sao bằng `tools/unity_build.py`.

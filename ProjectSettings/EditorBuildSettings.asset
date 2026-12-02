@@ -6,6 +6,6 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/SlotFive/Scenes/SlotFive_UI_Merged.unity
-    guid: 7800e267e56436040a926503cf3717bb
+    path: Assets/SlotFive/Scenes/SlotFive_Match3.unity
+    guid: f94eecc1b01cac743a18b9623882b050
   m_configObjects: {}
