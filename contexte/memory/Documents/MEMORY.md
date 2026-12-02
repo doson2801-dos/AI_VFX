@@ -7,3 +7,6 @@
 - [VFX version archive rule](vfx-version-archive-rule.md) — save previous VFX prefab versions to VFX_Versions~ before each change
 - [frolvy approve form hook](frolvy-approve-form-hook.md) — Elicitation hook answers rig_job approve from chat; no jq; do not echo settings token
 - [Frost skill VFX batch](frost-skill-vfx-batch.md) — 12 ice/wind VFX list, batch plan, unity-mcp setup, folder rules
+- [Noel gift box = Spine BoxNoel](noel-giftbox-spine.md) — which gift box, its Spine animations, Timeline limits, unity-mcp tips
+- [Noel gift-box open VFX](noel-giftbox-open-vfx.md) — VFX_UI_NoelGiftOpen build, placement, do-not-overwrite M_UI_Glow
+- [VFX root = empty ParticleSystem rule](vfx-root-particle-system-rule.md) — every VFX prefab root needs an empty ParticleSystem (art lead)

@@ -150,3 +150,8 @@ User (2026-11-30) gave the Hammer lightning skill table and asked to build it **
 - Round 102 (Smash): added layer DarkBase (dark soft pad under the crack; material M_Light_DarkBase, y 0.02 < crack y 0.04, size 2.3 R, colour (0.03,0.02,0.01) alpha 1, life 1.0 = same as the crack, alpha fade (0.6,0.9)). First try (alpha 0.7, 2.6 R, brown) was almost invisible on the grass; verified a darker patch under the crack at 0.5 s. (Shell gotcha: backticks inside echo "..." run as commands - use a heredoc.)
 - Round 103 (Smash): DarkBase pad 50% bigger (2.3 R -> 3.45 R; user said 'to hơn 50%' right after asking for the dark layer, read as that layer).
 - Note r103: at 3.45 R the DarkBase quad shows a faint rotated-square edge (T_Frost_Glow alpha not 0 at the corners) - if the user complains, use a rounder soft texture or lower size.
+
+## Round 104 (Judgment Smash)
+- Dome alpha 0.16 -> 0.34 (denser sphere); Cracks 2.2R -> 1.9R (9.5 m), intensity 2.0.
+- The "faint square" under the crack was the crack texture's grey haze (values 8-46 out to the quad edge) shown additively over the dark pad. Fix: M_Light_Crack010 gets `_AlphaTex` = library `Duong/Texture/Radials/TX_VFX_Radials10.png` (round mask, .r), so the haze fades radially (it also shrinks the visible crack). DarkBase stays 3.45R, now round.
+- Draw order matters: pad must be drawn BEFORE the crack (default); sortingOrder above the crack dims the crack.
