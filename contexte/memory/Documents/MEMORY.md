@@ -1,0 +1,9 @@
+- [rpg-game VFX asset locations](rpg-game-vfx-asset-locations.md) — default folders for textures/materials/prefabs + demo scene
+- [Revive Halo VFX](revive-halo-vfx.md) — contents of VFX_Revive_Halo and how it is generated
+- [UI chest open VFX](ui-chest-open-vfx.md) — 3 UI chests + RPG_UI scene, UI particle conventions
+- [UI pet summon VFX](ui-pet-summon-vfx.md) — essence egg summon VFX in RPG_UI + sandbox tooling in ~/.cache
+- [AI_Anim repo](ai-anim-repo.md) — repo anim ~/Documents/AI_Anim, tài liệu chính + hook auto-pull
+- [AI_Anim VFX knowledge](ai-anim-vfx-knowledge.md) — luật art lead, skill vfx-maker/shader/code, Docs/VFX (commit 28ed04f)
+- [VFX version archive rule](vfx-version-archive-rule.md) — save previous VFX prefab versions to VFX_Versions~ before each change
+- [frolvy approve form hook](frolvy-approve-form-hook.md) — Elicitation hook answers rig_job approve from chat; no jq; do not echo settings token
+- [Frost skill VFX batch](frost-skill-vfx-batch.md) — 12 ice/wind VFX list, batch plan, unity-mcp setup, folder rules

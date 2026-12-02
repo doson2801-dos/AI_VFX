@@ -1,0 +1,4 @@
+- [VFX root PS + Timeline rule](vfx-prefab-root-and-timeline-rule.md) — empty ParticleSystem on prefab root; Timeline (no scripts) for projectile flight
+- [Lightning hammer VFX batches](lightning-hammer-vfx-batches.md) — hammer lightning skill set: batch plan, builder, batch 1 done
+- [AI_VFX texture library](ai-vfx-texture-library.md) — external texture library path, categories, copy-in workflow
+- [EOD sync rule](eod-sync-rule.md) — 17:30 daily: memory -> AI_VFX git, delete Claude screenshots, all projects

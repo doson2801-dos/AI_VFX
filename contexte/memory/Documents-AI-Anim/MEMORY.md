@@ -1,0 +1,1 @@
+- [Idle frame-0 pose to match in the attack scene](char_main_t2_idle_f0_pose.md) — user-edited idle f0 pose saved as JSON; attack scene frame 0 must copy it
