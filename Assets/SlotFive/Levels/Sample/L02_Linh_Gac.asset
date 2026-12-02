@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bee142b45f2e6e07960d1953143ad7c, type: 3}
+  m_Name: L02_Linh_Gac
+  m_EditorClassIdentifier: 
+  title: "2 L\xEDnh g\xE1c"
+  targetWinRatePct: 75
+  notes: "\u0110\u1ECBch n\u1EEDa s\u1ED1 n\u01B0\u1EDBc ng\u1EABu nhi\xEAn."
+  playerMaxHp:
+    use: 0
+    value: 0
+  foeMaxHp:
+    use: 0
+    value: 0
+  foeDamageMult: 1
+  foeHealMult: 1
+  foeShieldMult: 1
+  foeSkill: 0.5
+  foeSeesSpecials: 1
+  wElement:
+    use: 0
+    value: 0
+  wBlade:
+    use: 0
+    value: 0
+  wHeal:
+    use: 0
+    value: 0
+  wShield:
+    use: 0
+    value: 0
+  wLucky:
+    use: 0
+    value: 0
+  cascadeStep:
+    use: 0
+    value: 0
+  powerMult:
+    use: 0
+    value: 0
+  extraTurnMatchLen:
+    use: 0
+    value: 0
+  extraTurnCascades:
+    use: 0
+    value: 0
+  extraTurnMax:
+    use: 0
+    value: 0
+  seed:
+    use: 0
+    value: 0
+  startBoard: []

@@ -3,6 +3,7 @@
     "rootNamespace": "SlotFive.Tests",
     "references": [
         "SlotFive.Runtime",
+        "UnityEngine.UI",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

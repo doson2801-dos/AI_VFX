@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bee142b45f2e6e07960d1953143ad7c, type: 3}
+  m_Name: L03_Ky_Si
+  m_EditorClassIdentifier: 
+  title: "3 K\u1EF5 s\u0129"
+  targetWinRatePct: 60
+  notes: "\u0110\u1ECBch ch\u1ECDn n\u01B0\u1EDBc t\u1ED1t 80%."
+  playerMaxHp:
+    use: 0
+    value: 0
+  foeMaxHp:
+    use: 0
+    value: 0
+  foeDamageMult: 1
+  foeHealMult: 1
+  foeShieldMult: 1
+  foeSkill: 0.8
+  foeSeesSpecials: 1
+  wElement:
+    use: 0
+    value: 0
+  wBlade:
+    use: 0
+    value: 0
+  wHeal:
+    use: 0
+    value: 0
+  wShield:
+    use: 0
+    value: 0
+  wLucky:
+    use: 0
+    value: 0
+  cascadeStep:
+    use: 0
+    value: 0
+  powerMult:
+    use: 0
+    value: 0
+  extraTurnMatchLen:
+    use: 0
+    value: 0
+  extraTurnCascades:
+    use: 0
+    value: 0
+  extraTurnMax:
+    use: 0
+    value: 0
+  seed:
+    use: 0
+    value: 0
+  startBoard: []

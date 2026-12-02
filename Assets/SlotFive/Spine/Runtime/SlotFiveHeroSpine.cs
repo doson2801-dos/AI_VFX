@@ -27,6 +27,12 @@ namespace SlotFive.SpineHero
     /// The fighter Image stays in place (shake, dodge, layout) but is made transparent; its hit flash / defeated grey
     /// tint is copied onto the skeleton.
     /// Prefab: Resources/HeroSpine/HeroSpineGraphic (SkeletonGraphic + SkeletonAnimation, SkeletonGraphicDefault material).
+    /// Sprite mode (2026-12-02, <see cref="spriteSet"/> set, player side: Kimono B): same movement and timing, the
+    /// skeleton is hidden and an Image (HeroSprite) plays the clips: idle; glide in run_start + run, attack x2 (frame
+    /// from the match clock, hit at <see cref="spriteAtkHitTime"/>); glide back = run_stop / run / run_start played
+    /// backwards facing the foe; jump_atk = skill (flight frames between <see cref="spriteJumpMoveFrom"/> and
+    /// <see cref="spriteJumpMoveTo"/>, back by the same frames reversed, then crouch -> stand reversed); hit on a
+    /// jolt / damage impact; die on defeat; idle on a new match.
     /// </summary>
     [DefaultExecutionOrder(1000)]
     public sealed class SlotFiveHeroSpine : MonoBehaviour
@@ -120,6 +126,42 @@ namespace SlotFive.SpineHero
         [Tooltip("Whole jolt length, seconds (fast out, ease back).")]
         public float joltTime = 0.22f;
 
+        [Header("Sprite mode (Kimono B, 2026-12-02)")]
+        [Tooltip("Set: this side shows these frame-by-frame clips on an Image (child HeroSprite of the fighter) instead " +
+                 "of the Spine skeleton; all the movement / timing above stays. Empty: Spine.")]
+        public SpriteAnimSet spriteSet;
+        [Tooltip("Sprite standing height / Spine height on screen (measured from the skeleton's mesh at start).")]
+        public float spriteHeightScale = 1f;
+        [Tooltip("Hit time inside the sprite attack clip, s. kb_attack.json: frame 3 (the 33 ms blade-arc frame, " +
+                 "starts 83+67+83 = 233 ms) is where the sabre crosses; frame 4 (266 ms) is the follow-through.")]
+        public float spriteAtkHitTime = 0.233f;
+        [Tooltip("Hit time inside the sprite skill clip, s. kb_skill.json: frame 4 = the dive-slash, sabre coming down " +
+                 "(starts 83+200+100+183 = 566 ms, 33 ms long: skipped at 60 fps unless held), so the hit is on its start " +
+                 "and jumpHitStop holds it; frame 5 (599 ms) lands with the sabre out.")]
+        public float spriteJumpHitTime = 0.566f;
+        [Tooltip("Sprite skill: clip time the hero leaves home (frame 2, take-off, starts 83+200 = 283 ms).")]
+        public float spriteJumpMoveFrom = 0.283f;
+        [Tooltip("Sprite skill: clip time the hero is in front of the foe (frame 4 start, the slash, 566 ms).")]
+        public float spriteJumpMoveTo = 0.566f;
+        [Tooltip("Sprite skill: code arc height (the take-off / apex frames already lift the body in the frame).")]
+        public float spriteJumpArcHeight = 60f;
+        public const string SpriteChildName = "HeroSprite";
+
+        private SpriteSheetAnimator _spr;
+        private Image _sprImg;
+        private bool _built;
+        private double _atkStart, _backStart, _lastClock = double.NaN, _joltSeen = double.MinValue;
+        private Color _tint = Color.white;
+        private bool UseSprite => _spr != null;
+        private float AtkHit => UseSprite ? spriteAtkHitTime : atkHitTime;
+        private float JumpHit => UseSprite ? spriteJumpHitTime : jumpHitTime;
+        private float MoveFrom => UseSprite ? spriteJumpMoveFrom : jumpMoveFrom;
+        private float MoveTo => UseSprite ? spriteJumpMoveTo : jumpMoveTo;
+        private float ArcHeight => UseSprite ? spriteJumpArcHeight : jumpArcHeight;
+        /// <summary>The Image showing the sprite hero (null in Spine mode).</summary>
+        public Image SpriteImage => _sprImg;
+        public SpriteSheetAnimator SpriteAnimator => _spr;
+
         private SlotFiveGame _game;
         private SlotFiveMatch _match;
         private Image _fighter;
@@ -182,7 +224,9 @@ namespace SlotFive.SpineHero
             foreach (var game in FindObjectsOfType<SlotFiveGame>(true))
             {
                 if (game.GetComponent<SlotFiveHeroSpine>() != null) continue;
-                game.gameObject.AddComponent<SlotFiveHeroSpine>().side = Side.Player;
+                var p = game.gameObject.AddComponent<SlotFiveHeroSpine>();
+                p.side = Side.Player;
+                p.spriteSet = Resources.Load<SpriteAnimSet>("SlotFive/PlayerSpriteAnim");
                 if (onFoeToo) game.gameObject.AddComponent<SlotFiveHeroSpine>().side = Side.Foe;
             }
         }
@@ -258,17 +302,62 @@ namespace SlotFive.SpineHero
             return true;
         }
 
+        /// <summary>
+        /// Sprite mode: an Image child of the fighter (HeroSprite) takes the skeleton's place and becomes the moved
+        /// rect. Pivot = the frames' foot origin, at the skeleton's origin (feet, bottom centre of the box); size so
+        /// the standing pose (standHeightPx) is as tall as the skeleton's idle mesh. The skeleton is hidden. Waits
+        /// until the skeleton has a mesh to measure (first frames).
+        /// </summary>
+        private bool BuildSprite()
+        {
+            var clip = spriteSet.Get(spriteSet.defaultClip);
+            if (clip == null || clip.frames == null || clip.frames.Length == 0) { spriteSet = null; return true; }
+            var mesh = _graphic.GetCurrentMesh();
+            if (mesh == null || mesh.vertexCount == 0) return false;
+            float spineTop = mesh.bounds.max.y * _heroRt.localScale.y;   // feet (origin) -> top, fighter units
+            if (spineTop < 1f) return false;
+            var fighterT = _fighter.transform;
+            var old = fighterT.Find(SpriteChildName);
+            var go = old != null ? old.gameObject : new GameObject(SpriteChildName, typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(fighterT, false);
+            go.transform.SetSiblingIndex(_heroRt.GetSiblingIndex() + 1);
+            _sprImg = go.GetComponent<Image>();
+            _sprImg.raycastTarget = false;
+            _sprImg.preserveAspect = false;
+            var rt = (RectTransform)go.transform;
+            float size = spriteSet.frameSize * spineTop * spriteHeightScale / Mathf.Max(1f, spriteSet.standHeightPx);
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0f);
+            rt.pivot = new Vector2(spriteSet.originPx.x / spriteSet.frameSize, 1f - spriteSet.originPx.y / spriteSet.frameSize);
+            rt.sizeDelta = new Vector2(size, size);
+            rt.anchoredPosition = _heroRt.anchoredPosition;
+            rt.localRotation = Quaternion.identity;
+            rt.localScale = new Vector3(FacingSign(), 1f, 1f);   // frames face right: flip with scale x, not the art
+            _spr = go.GetComponent<SpriteSheetAnimator>() ?? go.AddComponent<SpriteSheetAnimator>();
+            _spr.set = spriteSet;
+            _spr.target = _sprImg;
+            _spr.ResetTo(spriteSet.defaultClip);
+            _heroRt.gameObject.SetActive(false);
+            _heroRt = rt;
+            return true;
+        }
+
         private void LateUpdate()
         {
             if (_game == null) return;
             if (_graphic == null && !Build()) return;
+            if (!_built)
+            {
+                if (spriteSet != null && !BuildSprite()) return;
+                _built = true;
+            }
             if (_game.Match != _match) Hook(_game.Match);
             if (_match != null) { Step(); FireHit(); ApplyJolt(); }
+            if (UseSprite) TickSprite();
             if (_shadow != null)
             {
                 // The shadow stays on the ground: slides in x only, smaller / fainter while the hero is up.
                 _shadow.anchoredPosition = new Vector2(_heroRt.anchoredPosition.x, _shadow.anchoredPosition.y);
-                float up = jumpArcHeight > 0f ? Mathf.Clamp01(_heroRt.anchoredPosition.y / jumpArcHeight) : 0f;
+                float up = ArcHeight > 0f ? Mathf.Clamp01(_heroRt.anchoredPosition.y / ArcHeight) : 0f;
                 float k = Mathf.Lerp(1f, jumpShadowMin, up);
                 _shadow.localScale = _shadowScale * k;
                 if (_shadowGraphic != null)
@@ -282,9 +371,16 @@ namespace SlotFive.SpineHero
 
         private void Hook(SlotFiveMatch m)
         {
-            if (_match != null) { _match.SwapStarted -= OnMoveStarted; _match.MatchStarted -= OnMatchStarted; }
+            if (_match != null)
+            {
+                _match.SwapStarted -= OnMoveStarted; _match.MatchStarted -= OnMatchStarted; _match.CastImpacted -= OnCastImpacted;
+            }
             _match = m;
-            if (_match != null) { _match.SwapStarted += OnMoveStarted; _match.MatchStarted += OnMatchStarted; }
+            _lastClock = double.NaN;
+            if (_match != null)
+            {
+                _match.SwapStarted += OnMoveStarted; _match.MatchStarted += OnMatchStarted; _match.CastImpacted += OnCastImpacted;
+            }
         }
 
         private void OnDestroy() => Hook(null);
@@ -292,8 +388,53 @@ namespace SlotFive.SpineHero
         private void OnMatchStarted()
         {
             _bursts.Clear();
+            if (UseSprite && _spr.Current == "die") _spr.ResetTo("idle");   // new match: up again
             if (_state != State.Idle) StartGlide(toFoe: false);
         }
+
+        // ------------------------------------------------------------ sprite mode
+
+        /// <summary>Sprite mode: a damage cast landing on this side (not dodged) plays hit (sword chains also jolt).</summary>
+        private void OnCastImpacted(Cast c, int hpDelta, int shieldDelta)
+        {
+            if (!UseSprite || c.Target != side || c.Dodged || c.Kind != Kind.Damage) return;
+            SpriteHit();
+        }
+
+        /// <summary>
+        /// hit at once (does not wait for idle's end frame: the jolt / impact is now). Only while standing at home;
+        /// a hit already in its first frames is not restarted.
+        /// </summary>
+        private void SpriteHit()
+        {
+            if (_state != State.Idle || _heroRt.anchoredPosition.sqrMagnitude > 1f) return;
+            string cur = _spr.Current;
+            if (cur == "die" || (cur == "hit" && _spr.Frame < 2)) return;
+            if (cur != "idle" && cur != "hit") return;   // still settling from a run: keep the pose chain
+            _spr.speed = 1f;
+            _spr.Cut("hit");
+        }
+
+        /// <summary>Advances the self-running clips (idle / run / hit / die) on the match clock; jolt -> hit; die.</summary>
+        private void TickSprite()
+        {
+            double now = _match != null ? _match.Clock : 0;
+            float dt = _match == null ? Time.deltaTime * 1000f
+                : double.IsNaN(_lastClock) ? 0f : (float)System.Math.Max(0, now - _lastClock);
+            _lastClock = now;
+            if (_joltAt != _joltSeen) { _joltSeen = _joltAt; SpriteHit(); }
+            if (_match != null && _match.Phase == Phase.Ended && _match.DisplayHp(side) == 0 && _spr.Current != "die")
+            {
+                // From idle at once (its end frame can be 1 s away); else at the end of the clip playing (hit).
+                if (_spr.Current == "idle") { _spr.speed = 1f; _spr.Cut("die"); }
+                else _spr.Play("die");
+            }
+            string cur = _spr.Current;
+            if (cur == "idle" || cur == "hit" || cur == "die") _spr.speed = 1f;
+            _spr.Tick(dt);
+        }
+
+        private float SpriteClipSec(string clip) => _spr.ClipMs(clip) / 1000f;
 
         // ------------------------------------------------------------ bursts
 
@@ -364,12 +505,13 @@ namespace SlotFive.SpineHero
             return _match.CastBase + best;
         }
 
-        private bool HasJump => _anim != null && _anim.AnimationState.Data.SkeletonData.FindAnimation(jumpAttackAnim) != null;
+        private bool HasJump => UseSprite ? spriteSet.Get("skill") != null
+            : _anim != null && _anim.AnimationState.Data.SkeletonData.FindAnimation(jumpAttackAnim) != null;
 
         /// <summary>Time from the start of the burst's (first) attack anim to its hit, ms at speed 1.</summary>
         private double HitLeadMs(bool jump) => jump
-            ? jumpHitTime * 1000.0 / Mathf.Max(0.1f, jumpSpeed)
-            : atkHitTime * 1000.0 / Mathf.Max(0.1f, atkSpeed);
+            ? JumpHit * 1000.0 / Mathf.Max(0.1f, jumpSpeed)
+            : AtkHit * 1000.0 / Mathf.Max(0.1f, atkSpeed);
 
         /// <summary>Dequeues the next burst into the current one.</summary>
         private void TakeBurst()
@@ -408,6 +550,7 @@ namespace SlotFive.SpineHero
                         _to = FrontOfFoeOffset();
                         DrawOverFoe();
                         BeginBurstAttacks();
+                        if (UseSprite) StepSpriteAttack(now);
                         break;
                     }
                     // Lead and glide at the speed the burst will play at, so the first hit still lands on the sword.
@@ -426,17 +569,24 @@ namespace SlotFive.SpineHero
                     float u = Mathf.Clamp01((float)((now - _moveStart) / System.Math.Max(1.0, _moveEnd - _moveStart)));
                     _heroRt.anchoredPosition = Vector2.LerpUnclamped(_from, _to, u * u * (3f - 2f * u));
                     if (u < 1f) break;
-                    if (_state == State.GlideIn) BeginBurstAttacks();
+                    if (_state == State.GlideIn)
+                    {
+                        BeginBurstAttacks();
+                        if (UseSprite) StepSpriteAttack(now);   // attack frame 0 on the arrival frame
+                    }
                     else
                     {
                         _state = State.Idle;
                         _heroRt.anchoredPosition = Vector2.zero;
-                        _anim.AnimationState.SetAnimation(0, idleAnim, true);
+                        // Sprite: backing off ends with run_start reversed (R1 -> stand), then idle by itself.
+                        if (UseSprite) { _spr.ClearQueue(); _spr.Then("run_start", reverse: true); }
+                        else _anim.AnimationState.SetAnimation(0, idleAnim, true);
                     }
                     break;
                 }
                 case State.Attack:
                 case State.JumpBack:
+                    if (UseSprite) { StepSpriteAttack(now); break; }
                     if (_state == State.Attack && _jump && _attackEntry != null)
                     {
                         // Forward jump_atk: its time is set here from the match clock through the warp (TimeScale 0).
@@ -461,15 +611,79 @@ namespace SlotFive.SpineHero
                     {
                         // _from (home) -> _to (foe) between jumpMoveFrom and jumpMoveTo of the pose shown (anim seconds,
                         // TimeScale in); the reversed jump back runs the same frames from jumpMoveTo down to jumpMoveFrom.
-                        float u = Mathf.Clamp01((JumpPoseTime(_attackEntry) - jumpMoveFrom) / Mathf.Max(0.01f, jumpMoveTo - jumpMoveFrom));
-                        float e = u * u * (3f - 2f * u);
-                        // Arc only when it really travels (a chained jump_atk in front stays on the ground).
-                        float arc = (_to - _from).sqrMagnitude > 1f ? jumpArcHeight * 4f * e * (1f - e) : 0f;
-                        _heroRt.anchoredPosition = Vector2.LerpUnclamped(_from, _to, e) + new Vector2(0f, arc);
+                        PlaceJump(JumpPoseTime(_attackEntry));
                     }
                     else _heroRt.anchoredPosition = _to;
                     break;
             }
+        }
+
+        /// <summary>
+        /// _from (home) -> _to (foe) between MoveFrom and MoveTo of the pose shown (anim seconds), with the arc; the
+        /// jump back runs the same poses from MoveTo down to MoveFrom.
+        /// </summary>
+        private void PlaceJump(float poseTime)
+        {
+            float u = Mathf.Clamp01((poseTime - MoveFrom) / Mathf.Max(0.01f, MoveTo - MoveFrom));
+            float e = u * u * (3f - 2f * u);
+            // Arc only when it really travels (a chained jump_atk in front stays on the ground).
+            float arc = (_to - _from).sqrMagnitude > 1f ? ArcHeight * 4f * e * (1f - e) : 0f;
+            _heroRt.anchoredPosition = Vector2.LerpUnclamped(_from, _to, e) + new Vector2(0f, arc);
+        }
+
+        /// <summary>
+        /// Sprite mode, Attack / JumpBack: the attack / skill frame is set from the match clock (like the Spine
+        /// jump_atk's TrackTime), so the hit frame lands on the sword impact whatever the frame rate. Ends call the
+        /// same burst logic as the Spine Complete callbacks.
+        /// </summary>
+        private void StepSpriteAttack(double now)
+        {
+            if (_state == State.Attack && !_jump)
+            {
+                float t = (float)(now - _atkStart) * Mathf.Max(0.1f, atkSpeed) * _speed;
+                _heroRt.anchoredPosition = _to;
+                if (t < _spr.ClipMs("attack")) { _spr.ShowAt("attack", t); return; }
+                OnAttackComplete();
+                if (_state == State.Attack) StepSpriteAttack(now);   // next atk starts on its frame 0 now
+                return;
+            }
+            if (_state == State.Attack)
+            {
+                float r = (float)((now - _jumpStart) / 1000.0) * Mathf.Max(0.1f, jumpSpeed) * _speed;
+                float t = WarpJumpTime(r);
+                if (t >= SpriteClipSec("skill"))
+                {
+                    if (ChainNextBurst(now) && !_bursts.Peek().Jump)
+                    {
+                        _speed = CatchUpSpeed(now);
+                        TakeBurst();
+                        _from = _to;
+                        BeginBurstAttacks();
+                        StepSpriteAttack(now);
+                    }
+                    else { StartJumpBack(); StepSpriteAttack(now); }
+                    return;
+                }
+                _spr.ShowAt("skill", t * 1000f);
+                PlaceJump(t);
+                return;
+            }
+            // JumpBack: the flight frames backwards (MoveTo -> MoveFrom) while moving home.
+            float back = MoveTo - (float)((now - _backStart) / 1000.0) * Mathf.Max(0.1f, jumpSpeed) * _speed;
+            if (back > MoveFrom)
+            {
+                _spr.ShowAt("skill", back * 1000f);
+                PlaceJump(back);
+                return;
+            }
+            _state = State.Idle;
+            _heroRt.anchoredPosition = Vector2.zero;
+            // Land: the frames before take-off backwards (crouch -> stand), then idle by itself.
+            var skill = spriteSet.Get("skill");
+            int fa = SpriteSheetAnimator.FrameAt(skill, MoveFrom * 1000f);
+            _spr.speed = Mathf.Max(0.1f, jumpSpeed) * _speed;
+            if (fa >= 1) _spr.Cut("skill", reverse: true, frame: skill.frames.Length - fa);
+            else _spr.Cut("idle");
         }
 
         private void StartGlide(bool toFoe)
@@ -483,6 +697,15 @@ namespace SlotFive.SpineHero
                 _moveEnd = _moveStart + glideOutTime * 1000.0 / _speed;
             }
             if (toFoe) DrawOverFoe();
+            if (UseSprite)
+            {
+                // In: run_start (stand -> run) then run. Back: still facing the foe, the same run played backwards:
+                // run_stop reversed (stand -> run), run reversed; at home run_start reversed (run -> stand).
+                _spr.speed = _speed;
+                if (toFoe) { _spr.Cut("run_start"); _spr.Then("run"); }
+                else { _spr.Cut("run_stop", reverse: true); _spr.Then("run", reverse: true); }
+                return;
+            }
             _anim.AnimationState.SetAnimation(0, glideAnim, true).TimeScale = _speed;
         }
 
@@ -493,7 +716,7 @@ namespace SlotFive.SpineHero
         /// </summary>
         public float WarpJumpTime(float r)
         {
-            float a = Mathf.Max(0f, jumpMoveFrom), h = Mathf.Max(a + 0.001f, jumpHitTime);
+            float a = Mathf.Max(0f, MoveFrom), h = Mathf.Max(a + 0.001f, JumpHit);
             if (r <= a) return r;
             if (r < h)
             {
@@ -517,6 +740,7 @@ namespace SlotFive.SpineHero
         {
             _state = State.JumpBack;
             _from = Vector2.zero;   // home; _to stays the spot in front of the foe
+            if (UseSprite) { _backStart = _match != null ? _match.Clock : 0; return; }   // frames set by StepSpriteAttack
             var entry = _anim.AnimationState.SetAnimation(0, jumpAttackAnim, false);
             float d = entry.Animation.Duration;
             entry.Reverse = true;
@@ -547,12 +771,19 @@ namespace SlotFive.SpineHero
         /// </summary>
         private float CatchUpSpeed(double now)
         {
-            var sk = _anim.AnimationState.Data.SkeletonData;
-            var atk = sk.FindAnimation(attackAnim);
-            var jump = sk.FindAnimation(jumpAttackAnim);
+            float atkDur, jumpDur;
+            if (UseSprite) { atkDur = SpriteClipSec("attack"); jumpDur = SpriteClipSec("skill"); }
+            else
+            {
+                var sk = _anim.AnimationState.Data.SkeletonData;
+                var atk = sk.FindAnimation(attackAnim);
+                var jump = sk.FindAnimation(jumpAttackAnim);
+                atkDur = atk != null ? atk.Duration : 0.4f;
+                jumpDur = jump != null ? jump.Duration : 0.8f;
+            }
             double glide = (glideInTime + glideOutTime) * 1000.0;
-            double atkBurst = glide + atksPerBurst * (atk != null ? atk.Duration : 0.4f) * 1000.0 / Mathf.Max(0.1f, atkSpeed);
-            double jumpBurst = ((jump != null ? jump.Duration : 0.8f) + jumpHitStop + Mathf.Max(0f, jumpMoveTo - jumpMoveFrom)) * 1000.0
+            double atkBurst = glide + atksPerBurst * atkDur * 1000.0 / Mathf.Max(0.1f, atkSpeed);
+            double jumpBurst = (jumpDur + jumpHitStop + Mathf.Max(0f, MoveTo - MoveFrom)) * 1000.0
                                / Mathf.Max(0.1f, jumpSpeed);   // jump_atk + its jump part reversed (no glide)
             double need = 0;
             foreach (var b in _bursts) need += b.Jump ? jumpBurst : atkBurst;
@@ -573,25 +804,32 @@ namespace SlotFive.SpineHero
         {
             _state = State.Attack;
             _atksLeft--;
+            _jumpStart = _atkStart = _match != null ? _match.Clock : 0;
+            _hitAt = (_match != null ? _match.Clock : 0) + HitLeadMs(_jump) / _speed;
+            if (UseSprite) { _attackEntry = null; return; }   // frames set by StepSpriteAttack from the clock
             var entry = _anim.AnimationState.SetAnimation(0, _jump ? jumpAttackAnim : attackAnim, false);
             entry.TimeScale = _jump ? 0f : Mathf.Max(0.1f, atkSpeed) * _speed;   // jump_atk: time set by Step (warp)
-            _jumpStart = _match != null ? _match.Clock : 0;
             _attackEntry = entry;
-            _hitAt = (_match != null ? _match.Clock : 0) + HitLeadMs(_jump) / _speed;
             entry.Complete += _ =>
             {
                 if (_state != State.Attack || _jump) return;   // jump_atk ends from Step (its time is driven)
-                if (_atksLeft > 0) { PlayAttack(); return; }
-                double now = _match != null ? _match.Clock : 0;
-                if (ChainNextBurst(now))
-                {
-                    _speed = CatchUpSpeed(now);
-                    TakeBurst();
-                    _from = _to;                 // already in front: a chained jump_atk does not move
-                    BeginBurstAttacks();
-                }
-                else StartGlide(toFoe: false);
+                OnAttackComplete();
             };
+        }
+
+        /// <summary>An atk ended: the next atk of the burst, a chained burst in place, or back home.</summary>
+        private void OnAttackComplete()
+        {
+            if (_atksLeft > 0) { PlayAttack(); return; }
+            double now = _match != null ? _match.Clock : 0;
+            if (ChainNextBurst(now))
+            {
+                _speed = CatchUpSpeed(now);
+                TakeBurst();
+                _from = _to;                 // already in front: a chained jump_atk does not move
+                BeginBurstAttacks();
+            }
+            else StartGlide(toFoe: false);
         }
 
         /// <summary>
@@ -657,9 +895,12 @@ namespace SlotFive.SpineHero
             var c = _fighter.color;
             if (c.a > 0.001f)
             {
+                _tint = c;
                 _graphic.color = c;
                 _fighter.color = new Color(c.r, c.g, c.b, 0f);
             }
+            // Sprite: hit flash tint, opaque; no grey-out on defeat (the die clip shows it).
+            if (UseSprite) _sprImg.color = _spr.Current == "die" ? Color.white : new Color(_tint.r, _tint.g, _tint.b, 1f);
         }
     }
 }

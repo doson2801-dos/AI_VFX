@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e6b8e0a11cce0745b94d692c8d028f8, type: 3}
+  m_Name: PlayerSpriteAnim
+  m_EditorClassIdentifier: 
+  clips:
+  - name: idle
+    frames:
+    - {fileID: -4706180320200557865, guid: 5ea92f434676e7f47ae7de33abeb6313, type: 3}
+    - {fileID: 8575773001624299432, guid: 5ea92f434676e7f47ae7de33abeb6313, type: 3}
+    - {fileID: 1655677153317420692, guid: 5ea92f434676e7f47ae7de33abeb6313, type: 3}
+    - {fileID: -2176790864825597722, guid: 5ea92f434676e7f47ae7de33abeb6313, type: 3}
+    - {fileID: 7789675423448787748, guid: 5ea92f434676e7f47ae7de33abeb6313, type: 3}
+    durationsMs: 7d000000fa000000fa000000fa0000007d000000
+    loop: 1
+    enterPose: N
+    exitPose: N
+  - name: run_start
+    frames:
+    - {fileID: -82671898151197620, guid: fb9b0f091170e73449268bf61ab24b1f, type: 3}
+    - {fileID: 4084778721892580072, guid: fb9b0f091170e73449268bf61ab24b1f, type: 3}
+    - {fileID: -7585912386250225299, guid: fb9b0f091170e73449268bf61ab24b1f, type: 3}
+    - {fileID: 423095426439142506, guid: fb9b0f091170e73449268bf61ab24b1f, type: 3}
+    durationsMs: 53000000530000005300000053000000
+    loop: 0
+    enterPose: N
+    exitPose: R1
+  - name: run
+    frames:
+    - {fileID: -8339577408218699697, guid: dbf25d24e0ffee74992629144a469ba9, type: 3}
+    - {fileID: 5421010187087041332, guid: dbf25d24e0ffee74992629144a469ba9, type: 3}
+    - {fileID: 3775098835300577996, guid: dbf25d24e0ffee74992629144a469ba9, type: 3}
+    - {fileID: 630460040244917311, guid: dbf25d24e0ffee74992629144a469ba9, type: 3}
+    - {fileID: -8299105079554611842, guid: dbf25d24e0ffee74992629144a469ba9, type: 3}
+    - {fileID: -8923942558774805264, guid: dbf25d24e0ffee74992629144a469ba9, type: 3}
+    - {fileID: 4374303931238091838, guid: dbf25d24e0ffee74992629144a469ba9, type: 3}
+    durationsMs: 2a000000530000005300000053000000530000005300000029000000
+    loop: 1
+    enterPose: R1
+    exitPose: R1
+  - name: run_stop
+    frames:
+    - {fileID: 4567507724149672217, guid: a3a7a90afd7bec04f9cb108e436c590a, type: 3}
+    - {fileID: -121780111446067777, guid: a3a7a90afd7bec04f9cb108e436c590a, type: 3}
+    - {fileID: 7226146172825877829, guid: a3a7a90afd7bec04f9cb108e436c590a, type: 3}
+    - {fileID: 2700665325464381872, guid: a3a7a90afd7bec04f9cb108e436c590a, type: 3}
+    durationsMs: 53000000530000007d00000053000000
+    loop: 0
+    enterPose: R1
+    exitPose: N
+  - name: attack
+    frames:
+    - {fileID: -5018745527308770846, guid: 82fa843893fb14c47a8d4683460c7b20, type: 3}
+    - {fileID: -6985998696227487722, guid: 82fa843893fb14c47a8d4683460c7b20, type: 3}
+    - {fileID: -3874799095376524479, guid: 82fa843893fb14c47a8d4683460c7b20, type: 3}
+    - {fileID: -6447422954456660487, guid: 82fa843893fb14c47a8d4683460c7b20, type: 3}
+    - {fileID: -7850684826651957393, guid: 82fa843893fb14c47a8d4683460c7b20, type: 3}
+    - {fileID: 7130285198287191687, guid: 82fa843893fb14c47a8d4683460c7b20, type: 3}
+    - {fileID: 7347637653947815794, guid: 82fa843893fb14c47a8d4683460c7b20, type: 3}
+    - {fileID: 9160700987288454661, guid: 82fa843893fb14c47a8d4683460c7b20, type: 3}
+    durationsMs: 5300000043000000530000002100000064000000850000008500000085000000
+    loop: 0
+    enterPose: N
+    exitPose: N
+  - name: skill
+    frames:
+    - {fileID: -5559182645751217374, guid: 5f9599e699489fd46b2ec0590b250b90, type: 3}
+    - {fileID: 5600339133426679489, guid: 5f9599e699489fd46b2ec0590b250b90, type: 3}
+    - {fileID: -1970300283679713631, guid: 5f9599e699489fd46b2ec0590b250b90, type: 3}
+    - {fileID: 7046052156825021931, guid: 5f9599e699489fd46b2ec0590b250b90, type: 3}
+    - {fileID: -4390636652635808029, guid: 5f9599e699489fd46b2ec0590b250b90, type: 3}
+    - {fileID: -1314169534834067472, guid: 5f9599e699489fd46b2ec0590b250b90, type: 3}
+    - {fileID: 3655403686801025854, guid: 5f9599e699489fd46b2ec0590b250b90, type: 3}
+    - {fileID: 1693335212757379059, guid: 5f9599e699489fd46b2ec0590b250b90, type: 3}
+    - {fileID: -1338596107323928278, guid: 5f9599e699489fd46b2ec0590b250b90, type: 3}
+    - {fileID: 5556138994047495528, guid: 5f9599e699489fd46b2ec0590b250b90, type: 3}
+    durationsMs: 53000000c800000064000000b700000021000000210000002c010000a7000000a7000000a7000000
+    loop: 0
+    enterPose: N
+    exitPose: N
+  - name: hit
+    frames:
+    - {fileID: 888999596608954194, guid: dc10ef57b90662247b01f02756270a9c, type: 3}
+    - {fileID: 2703527009939681256, guid: dc10ef57b90662247b01f02756270a9c, type: 3}
+    - {fileID: -2606944345945544409, guid: dc10ef57b90662247b01f02756270a9c, type: 3}
+    - {fileID: 3819934365619808490, guid: dc10ef57b90662247b01f02756270a9c, type: 3}
+    durationsMs: 53000000a7000000a7000000a7000000
+    loop: 0
+    enterPose: N
+    exitPose: N
+  - name: die
+    frames:
+    - {fileID: 6009520272805746212, guid: f6b089b7bedb0cc4db9b3b9e6d588dca, type: 3}
+    - {fileID: 557220995947006708, guid: f6b089b7bedb0cc4db9b3b9e6d588dca, type: 3}
+    - {fileID: -6112131905539561257, guid: f6b089b7bedb0cc4db9b3b9e6d588dca, type: 3}
+    - {fileID: 8112927743653236596, guid: f6b089b7bedb0cc4db9b3b9e6d588dca, type: 3}
+    - {fileID: -123313108715201968, guid: f6b089b7bedb0cc4db9b3b9e6d588dca, type: 3}
+    - {fileID: 7056400630235805054, guid: f6b089b7bedb0cc4db9b3b9e6d588dca, type: 3}
+    durationsMs: 7d0000007d0000007d000000a7000000fa000000f4010000
+    loop: 0
+    enterPose: N
+    exitPose: end
+  frameSize: 512
+  originPx: {x: 236, y: 476}
+  standHeightPx: 306
+  defaultClip: idle

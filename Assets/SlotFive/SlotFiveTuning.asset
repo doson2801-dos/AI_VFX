@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e8ff2f368e5c56c385c4dba72e0d114, type: 3}
+  m_Name: SlotFiveTuning
+  m_EditorClassIdentifier: 
+  tuning:
+    sfElement: 1
+    sfWElement: 22
+    sfWBlade: 36
+    sfWHeal: 15
+    sfWShield: 15
+    sfWLucky: 12
+    sfWMana: 12
+    sfBFire: 10
+    sfBVolt: 15
+    sfBFrost: 15
+    sfBEarth: 10
+    sfBBlade: 5
+    sfBHeal: 50
+    sfBShield: 20
+    sfLen4Mult: 2
+    sfBMana: 20
+    sfMaxMp: 100
+    sfCritMult: 1.5
+    sfPlayerMaxHp: 450
+    sfFoeMaxHp: 440
+    sfSeed: 777
+    sfSpinBaseMs: 700
+    sfReelStopGapMs: 180
+    sfStopBounceMs: 120
+    sfReelSpeed: 2.4
+    sfResolveMs: 900
+    sfBlankResolveMs: 300
+    sfFoeDelayMs: 500
+    sfBonusDelayMs: 600
+    sfCascadeStep: 0.5
+    sfLuckyFullLine: 0
+    sfSwapMs: 180
+    sfInvalidSwapMs: 320
+    sfClearMs: 260
+    sfFallMs: 240
+    sfPowerMult: 2
+    sfExtraTurnMatchLen: 4
+    sfExtraTurnCascades: 3
+    sfExtraTurnMax: 1
+    sfCastDelayMs: 150
+    sfCastStaggerMs: 120
+    sfCastFlightMs: 350
+    sfCastTailMs: 250
+    sfFastFactor: 0.35

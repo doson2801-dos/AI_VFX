@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ced083a855cc68339ac8dfa22c839c89, type: 3}
+  m_Name: Progression
+  m_EditorClassIdentifier: 
+  rules:
+    hpGrowthPct: 2
+    attackGrowthPct: 2
+    healGrowthPct: 2
+    shieldGrowthPct: 2
+    monsterPower: 1
+    bands:
+    - difficulty: 0
+      title: "D\u1EC5"
+      minGap: -2147483648
+      targetWinPct: 95
+      foeSkill: 0.1
+      foeSeesSpecials: 0
+    - difficulty: 1
+      title: "Th\u01B0\u1EDDng"
+      minGap: -5
+      targetWinPct: 85
+      foeSkill: 0.4
+      foeSeesSpecials: 0
+    - difficulty: 2
+      title: "Trung b\xECnh"
+      minGap: 6
+      targetWinPct: 60
+      foeSkill: 0.5
+      foeSeesSpecials: 1
+    - difficulty: 3
+      title: "Kh\xF3"
+      minGap: 11
+      targetWinPct: 35
+      foeSkill: 0.6
+      foeSeesSpecials: 1
+    - difficulty: 4
+      title: "C\u1EF1c kh\xF3"
+      minGap: 21
+      targetWinPct: 10
+      foeSkill: 1
+      foeSeesSpecials: 1

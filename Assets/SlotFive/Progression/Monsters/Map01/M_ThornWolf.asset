@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ed12f9492f9efd48a46542334f2cf35, type: 3}
+  m_Name: M_ThornWolf
+  m_EditorClassIdentifier: 
+  title: "S\xF3i Gai"
+  notes: "Map 1, ch\xED m\u1EA1ng +25%: d\u1EA1y m\xE1u / khi\xEAn / gi\xE1p. Docs/SlotFive/monsters/map01.md"
+  hpMult: 0.8
+  attackMult: 1.25
+  critPct: 25
+  accuracyPct: 0
+  dodgePct: 0
+  armor: 0
+  isBoss: 0
