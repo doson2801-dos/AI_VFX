@@ -18,70 +18,145 @@
    "y": 0,
    "w": 512,
    "h": 512,
-   "duration_ms": 83
+   "duration_ms": 83,
+   "name": "f0"
   },
   {
    "x": 512,
    "y": 0,
    "w": 512,
    "h": 512,
-   "duration_ms": 200
+   "duration_ms": 130,
+   "name": "f1"
   },
   {
    "x": 1024,
    "y": 0,
    "w": 512,
    "h": 512,
-   "duration_ms": 100
+   "duration_ms": 70,
+   "name": "sk_1_2"
   },
   {
    "x": 1536,
    "y": 0,
    "w": 512,
    "h": 512,
-   "duration_ms": 183
+   "duration_ms": 100,
+   "name": "f2"
   },
   {
    "x": 2048,
    "y": 0,
    "w": 512,
    "h": 512,
-   "duration_ms": 33
+   "duration_ms": 110,
+   "name": "f3"
   },
   {
    "x": 2560,
    "y": 0,
    "w": 512,
    "h": 512,
-   "duration_ms": 33
+   "duration_ms": 73,
+   "name": "sk_3_4"
   },
   {
    "x": 3072,
    "y": 0,
    "w": 512,
    "h": 512,
-   "duration_ms": 300
+   "duration_ms": 33,
+   "name": "sk_fix_4"
   },
   {
    "x": 3584,
    "y": 0,
    "w": 512,
    "h": 512,
-   "duration_ms": 167
+   "duration_ms": 33,
+   "name": "sk_4_5"
   },
   {
-   "x": 4096,
-   "y": 0,
+   "x": 0,
+   "y": 512,
    "w": 512,
    "h": 512,
-   "duration_ms": 167
+   "duration_ms": 33,
+   "name": "f5"
   },
   {
-   "x": 4608,
-   "y": 0,
+   "x": 512,
+   "y": 512,
    "w": 512,
    "h": 512,
-   "duration_ms": 167
+   "duration_ms": 177,
+   "name": "f6"
+  },
+  {
+   "x": 1024,
+   "y": 512,
+   "w": 512,
+   "h": 512,
+   "duration_ms": 90,
+   "name": "sk_6_7"
+  },
+  {
+   "x": 1536,
+   "y": 512,
+   "w": 512,
+   "h": 512,
+   "duration_ms": 167,
+   "name": "f7"
+  },
+  {
+   "x": 2048,
+   "y": 512,
+   "w": 512,
+   "h": 512,
+   "duration_ms": 167,
+   "name": "f8"
+  },
+  {
+   "x": 2560,
+   "y": 512,
+   "w": 512,
+   "h": 512,
+   "duration_ms": 167,
+   "name": "f9"
   }
+ ],
+ "markers": [
+  {
+   "name": "crouch",
+   "ms": 83
+  },
+  {
+   "name": "takeoff",
+   "ms": 283
+  },
+  {
+   "name": "apex",
+   "ms": 383
+  },
+  {
+   "name": "hit",
+   "ms": 566
+  },
+  {
+   "name": "land",
+   "ms": 632
+  },
+  {
+   "name": "rise",
+   "ms": 932
+  }
+ ],
+ "inbetweens": [
+  "sk_1_2",
+  "sk_3_4",
+  "sk_4_5",
+  "sk_6_7",
+  "sk_fix_4"
  ]
 }

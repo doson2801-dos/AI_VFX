@@ -6617,6 +6617,7 @@ RectTransform:
   - {fileID: 128747432}
   - {fileID: 788750913}
   - {fileID: 1866000353}
+  - {fileID: 2087195422}
   m_Father: {fileID: 164772525}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
@@ -11540,6 +11541,81 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 628184178}
+  m_CullTransparentMesh: 1
+--- !u!1 &633239807
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 633239808}
+  - component: {fileID: 633239810}
+  - component: {fileID: 633239809}
+  m_Layer: 0
+  m_Name: HeroSlash
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &633239808
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 633239807}
+  m_LocalRotation: {x: 0, y: 0, z: 0.22495104, w: 0.97437006}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2087195422}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.4609375, y: 0.0703125}
+  m_AnchorMax: {x: 0.4609375, y: 0.0703125}
+  m_AnchoredPosition: {x: 6.956261, y: 87.45014}
+  m_SizeDelta: {x: 210.20372, y: 210.20372}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &633239809
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 633239807}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.9, g: 0.97, b: 1, a: 0}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: cbb8d834f6b53224caf23d67192a6694, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &633239810
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 633239807}
   m_CullTransparentMesh: 1
 --- !u!1 &639535653
 GameObject:
@@ -28225,6 +28301,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HeroSpine
       objectReference: {fileID: 0}
+    - target: {fileID: 5340825567459086614, guid: 47f6e9c0961049c4d84098723d494710, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -31556,6 +31636,99 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2086945906}
   m_CullTransparentMesh: 1
+--- !u!1 &2087195421
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2087195422}
+  - component: {fileID: 2087195425}
+  - component: {fileID: 2087195424}
+  - component: {fileID: 2087195423}
+  m_Layer: 0
+  m_Name: HeroSprite
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2087195422
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087195421}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 633239808}
+  m_Father: {fileID: 346302807}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 254.4004, y: 254.4004}
+  m_Pivot: {x: 0.4609375, y: 0.0703125}
+--- !u!114 &2087195423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087195421}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 998cf68037d8a054d95145daa34cecfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  set: {fileID: 11400000, guid: 38d028fa0231c9543b73216f6cbb96b0, type: 2}
+  target: {fileID: 2087195424}
+  speed: 1
+  holdClip: 
+--- !u!114 &2087195424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087195421}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -4706180320200557865, guid: 5ea92f434676e7f47ae7de33abeb6313, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &2087195425
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087195421}
+  m_CullTransparentMesh: 1
 --- !u!1 &2088874805
 GameObject:
   m_ObjectHideFlags: 0
@@ -32278,6 +32451,49 @@ MonoBehaviour:
   spriteJumpMoveFrom: 0.283
   spriteJumpMoveTo: 0.566
   spriteJumpArcHeight: 60
+  spriteSecondaryMotion: 1
+  secAmount: 1
+  secSpringHz: 12
+  secSpringDamping: 0.5
+  atkWindSquash: 0.05
+  atkWindLean: 4
+  atkWindBack: 3
+  atkSlashStretch: 0.08
+  atkSlashLean: 6
+  atkSlashLunge: 8
+  skillCrouchSquash: 0.08
+  skillLaunchStretch: 0.08
+  skillDiveStretch: 0.08
+  skillDiveLean: 8
+  skillDiveLunge: 6
+  skillLandSquash: 0.1
+  runBob: 3
+  runSquash: 0.02
+  runLean: 2
+  hitKick: 5
+  hitLean: 5
+  hitSquash: 0.04
+  idleBreath: 0
+  idleSingleFrame: 1
+  idleBreathY: 0.025
+  idleBreathX: 0.008
+  idleBreathPeriod: 1.6
+  idleSway: 0
+  idleBlendMs: 80
+  spriteHitLateMs: 400
+  spriteSmear: 1
+  smearSprite: {fileID: 21300000, guid: cbb8d834f6b53224caf23d67192a6694, type: 3}
+  smearColor: {r: 0.9, g: 0.97, b: 1, a: 0.95}
+  smearIn: 20
+  smearHold: 60
+  smearOut: 120
+  smearGrow: 1.08
+  smearAtkCenterPx: {x: 250, y: 300}
+  smearAtkRadiusPx: 195
+  smearAtkAngle: 26
+  smearSkillCenterPx: {x: 300, y: 300}
+  smearSkillRadiusPx: 175
+  smearSkillAngle: 25
 --- !u!114 &2127373181
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32329,6 +32545,49 @@ MonoBehaviour:
   spriteJumpMoveFrom: 0.283
   spriteJumpMoveTo: 0.566
   spriteJumpArcHeight: 60
+  spriteSecondaryMotion: 1
+  secAmount: 1
+  secSpringHz: 12
+  secSpringDamping: 0.5
+  atkWindSquash: 0.05
+  atkWindLean: 4
+  atkWindBack: 3
+  atkSlashStretch: 0.08
+  atkSlashLean: 6
+  atkSlashLunge: 8
+  skillCrouchSquash: 0.08
+  skillLaunchStretch: 0.08
+  skillDiveStretch: 0.08
+  skillDiveLean: 8
+  skillDiveLunge: 6
+  skillLandSquash: 0.1
+  runBob: 3
+  runSquash: 0.02
+  runLean: 2
+  hitKick: 5
+  hitLean: 5
+  hitSquash: 0.04
+  idleBreath: 0
+  idleSingleFrame: 0
+  idleBreathY: 0
+  idleBreathX: 0
+  idleBreathPeriod: 1.6
+  idleSway: 0
+  idleBlendMs: 80
+  spriteHitLateMs: 400
+  spriteSmear: 1
+  smearSprite: {fileID: 21300000, guid: cbb8d834f6b53224caf23d67192a6694, type: 3}
+  smearColor: {r: 0.9, g: 0.97, b: 1, a: 0.95}
+  smearIn: 20
+  smearHold: 60
+  smearOut: 120
+  smearGrow: 1.08
+  smearAtkCenterPx: {x: 250, y: 300}
+  smearAtkRadiusPx: 195
+  smearAtkAngle: 26
+  smearSkillCenterPx: {x: 300, y: 300}
+  smearSkillRadiusPx: 175
+  smearSkillAngle: 25
 --- !u!1 &2132655437
 GameObject:
   m_ObjectHideFlags: 0

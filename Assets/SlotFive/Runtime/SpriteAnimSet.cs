@@ -19,6 +19,18 @@ namespace SlotFive
             public int[] durationsMs;
             public bool loop;
             public string enterPose, exitPose;   // "N" stand, "R1" run, "end" (die)
+            [Tooltip("Named clip times (ms, start of a key frame: attack hit / follow / recover, skill crouch / " +
+                     "takeoff / apex / hit / land / rise), from kb_*.json markers; lets code follow frame inserts.")]
+            public string[] markerNames = new string[0];
+            public int[] markerMs = new int[0];
+
+            /// <summary>Clip time (ms) of the named marker, or <paramref name="fallback"/> when the clip has none.</summary>
+            public float Marker(string markerName, float fallback)
+            {
+                if (markerNames == null || markerMs == null) return fallback;
+                int i = Array.IndexOf(markerNames, markerName);
+                return i >= 0 && i < markerMs.Length ? markerMs[i] : fallback;
+            }
         }
 
         public List<Clip> clips = new List<Clip>();

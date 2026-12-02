@@ -40,6 +40,26 @@ namespace SlotFive.Tests
             return seen;
         }
 
+        // idleSingleFrame (2026-12-02): idle held on frame 0, other clips step, a request starts at once.
+        [Test]
+        public void HoldClip_IdleAlwaysFrame0_OthersStep_RequestStartsAtOnce()
+        {
+            var (a, img) = Make();
+            a.holdClip = "idle";
+            CollectionAssert.AreEqual(new[] { "idle:N", "idle:N", "idle:N", "idle:N", "idle:N" }, Run(a, img, 5, 70));
+            Assert.AreEqual(0, a.Frame);
+            a.Play("attack");                          // N == attack's enter pose: no wait for idle's end
+            CollectionAssert.AreEqual(new[] { "attack:a1", "attack:a2", "attack:N", "idle:N", "idle:N" }, Run(a, img, 5));
+            a.Play("run");                             // bridge run_start first, still at once
+            CollectionAssert.AreEqual(new[] { "run_start:rs1", "run_start:R1", "run:r1" }, Run(a, img, 3));
+            a.Play("idle");
+            var seen = Run(a, img, 6);
+            CollectionAssert.Contains(seen, "run_stop:re1");
+            Assert.AreEqual("idle:N", seen[seen.Count - 1]);
+            a.Cut("hit");
+            CollectionAssert.AreEqual(new[] { "hit:h1", "hit:N", "idle:N" }, Run(a, img, 3));
+        }
+
         [Test]
         public void Speed_ScalesFrameTime()
         {

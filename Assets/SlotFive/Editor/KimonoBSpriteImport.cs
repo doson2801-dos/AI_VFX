@@ -15,8 +15,9 @@ namespace SlotFive.Editor
         static readonly string[] Clips = { "idle", "run_start", "run", "run_stop", "attack", "skill", "hit", "die" };
 
         [System.Serializable] class FrameJ { public int x, y, w, h, duration_ms; }
+        [System.Serializable] class MarkerJ { public string name; public int ms; }
         [System.Serializable] class OriginJ { public float x, y; }
-        [System.Serializable] class ClipJ { public bool loop; public string enter_pose, exit_pose; public OriginJ origin; public int[] frame_size; public FrameJ[] frames; }
+        [System.Serializable] class ClipJ { public bool loop; public string enter_pose, exit_pose; public OriginJ origin; public int[] frame_size; public FrameJ[] frames; public MarkerJ[] markers; }
 
         [MenuItem("Slot Five/Import Kimono B Sprite Anim")]
         public static void Build()
@@ -70,6 +71,9 @@ namespace SlotFive.Editor
                     name = name, loop = j.loop, enterPose = j.enter_pose, exitPose = j.exit_pose,
                     frames = new Sprite[j.frames.Length], durationsMs = new int[j.frames.Length],
                 };
+                var mk = j.markers ?? new MarkerJ[0];
+                clip.markerNames = System.Array.ConvertAll(mk, m => m.name);
+                clip.markerMs = System.Array.ConvertAll(mk, m => m.ms);
                 for (int i = 0; i < j.frames.Length; i++)
                 {
                     clip.frames[i] = sprites[$"kb_{name}_{i:00}"];

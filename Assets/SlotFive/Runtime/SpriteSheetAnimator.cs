@@ -18,6 +18,10 @@ namespace SlotFive
         public Image target;
         [Tooltip("Play speed (x the JSON durations).")]
         public float speed = 1f;
+        [Tooltip("While this clip plays only its frame 0 is shown (no frame stepping), and a requested clip starts at " +
+                 "once (frame 0 is that clip's boundary pose). Hero idle as one still image + breathing scale " +
+                 "(SlotFiveHeroSpine.idleSingleFrame, 2026-12-02). Empty: every clip plays its frames.")]
+        public string holdClip;
 
         private struct Req { public string name; public bool reverse, raw; }
 
@@ -32,6 +36,20 @@ namespace SlotFive
         public int Frame => _frame;
         public bool Reversed => _reverse;
         public bool Busy => _clip != null && !_clip.loop;
+        /// <summary>Clip time (ms, JSON durations, clip order) of the pose shown, continuous between frames: the
+        /// ShowAt time when driven, else frame start + time spent in the frame (reversed: counted back from its end).
+        /// Used by the hero's secondary motion to move smoothly while the frames step.</summary>
+        public float ClipTimeMs
+        {
+            get
+            {
+                if (_clip == null) return 0f;
+                if (_driven) return _drivenMs;
+                float d = Dur(_clip, _frame), t = Mathf.Clamp(_t, 0f, d);
+                return FrameStartMs(_clip, _frame) + (_reverse ? d - t : t);
+            }
+        }
+        private float _drivenMs;
 
         public void ResetTo(string clipName)
         {
@@ -89,6 +107,7 @@ namespace SlotFive
             _reverse = false;
             _clip = c;
             _frame = FrameAt(c, timeMs);
+            _drivenMs = Mathf.Clamp(timeMs, 0f, ClipMs(c));
             _t = 0;
             Apply();
         }
@@ -129,6 +148,18 @@ namespace SlotFive
             if (set == null) return;
             if (_clip == null) ResetTo(set.defaultClip);
             if (_driven) { Apply(); return; }
+            if (Held)
+            {
+                // Still image: no frame stepping; its frame 0 == its boundary pose, so a queued clip starts now.
+                _t = 0;
+                if (_queue.Count > 0)
+                {
+                    var next = Next(out bool rev);
+                    if (next != null && next != _clip) { _reverse = rev; Begin(next, 1); }
+                }
+                Apply();
+                return;
+            }
             _t += dtMs * Mathf.Max(0f, speed);
             int guard = 64;
             while (guard-- > 0 && _t >= Dur(_clip, _frame))
@@ -179,8 +210,12 @@ namespace SlotFive
             Apply();
         }
 
+        /// <summary>The current clip is shown as its frame 0 only (<see cref="holdClip"/>).</summary>
+        public bool Held => _clip != null && !_driven && !string.IsNullOrEmpty(holdClip) && _clip.name == holdClip;
+
         private void Apply()
         {
+            if (Held) { _frame = 0; _reverse = false; }
             if (target != null && _clip != null && _clip.frames.Length > 0) target.sprite = _clip.frames[_frame];
         }
     }

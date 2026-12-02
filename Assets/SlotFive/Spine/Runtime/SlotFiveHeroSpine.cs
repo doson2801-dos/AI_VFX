@@ -132,20 +132,123 @@ namespace SlotFive.SpineHero
         public SpriteAnimSet spriteSet;
         [Tooltip("Sprite standing height / Spine height on screen (measured from the skeleton's mesh at start).")]
         public float spriteHeightScale = 1f;
-        [Tooltip("Hit time inside the sprite attack clip, s. kb_attack.json: frame 3 (the 33 ms blade-arc frame, " +
-                 "starts 83+67+83 = 233 ms) is where the sabre crosses; frame 4 (266 ms) is the follow-through.")]
+        [Tooltip("Hit time inside the sprite attack clip, s. kb_attack.json marker 'hit': the 33 ms blade-arc frame " +
+                 "(233 ms; original f3, index 4 since the 2026-12-02 in-betweens, which take time from the frame before " +
+                 "them so this start time stays) is where the sabre crosses; 'follow' (266 ms) is the follow-through.")]
         public float spriteAtkHitTime = 0.233f;
-        [Tooltip("Hit time inside the sprite skill clip, s. kb_skill.json: frame 4 = the dive-slash, sabre coming down " +
-                 "(starts 83+200+100+183 = 566 ms, 33 ms long: skipped at 60 fps unless held), so the hit is on its start " +
-                 "and jumpHitStop holds it; frame 5 (599 ms) lands with the sabre out.")]
+        [Tooltip("Hit time inside the sprite skill clip, s. kb_skill.json marker 'hit' = the dive-slash, sabre coming " +
+                 "down (566 ms, 33 ms long: skipped at 60 fps unless held), so the hit is on its start and jumpHitStop " +
+                 "holds it; marker 'land' (632 ms since the in-betweens: a falling-chop frame comes before it) lands.")]
         public float spriteJumpHitTime = 0.566f;
-        [Tooltip("Sprite skill: clip time the hero leaves home (frame 2, take-off, starts 83+200 = 283 ms).")]
+        [Tooltip("Sprite skill: clip time the hero leaves home (marker 'takeoff', 283 ms).")]
         public float spriteJumpMoveFrom = 0.283f;
-        [Tooltip("Sprite skill: clip time the hero is in front of the foe (frame 4 start, the slash, 566 ms).")]
+        [Tooltip("Sprite skill: clip time the hero is in front of the foe (marker 'hit', the slash, 566 ms).")]
         public float spriteJumpMoveTo = 0.566f;
         [Tooltip("Sprite skill: code arc height (the take-off / apex frames already lift the body in the frame).")]
         public float spriteJumpArcHeight = 60f;
         public const string SpriteChildName = "HeroSprite";
+
+        [Header("Sprite secondary motion (2026-12-02: \"anim sprite giật vì ít frame\")")]
+        [Tooltip("Squash / stretch / lean / small offset by code on top of HeroSprite's placement, from the clip time " +
+                 "(continuous, not the frame) through a spring, so the steps between the few frames read smoother. " +
+                 "Off: scale / rotation / position are exactly what the movement logic sets.")]
+        public bool spriteSecondaryMotion = true;
+        [Tooltip("x all the amplitudes below.")]
+        [Range(0f, 2f)] public float secAmount = 1f;
+        [Tooltip("Spring frequency, Hz of anim time (higher = follows the pose targets faster). The spring runs at the play speed (catch-up x2-3), so the poses keep up with the sped-up frames.")]
+        [Range(2f, 25f)] public float secSpringHz = 12f;
+        [Tooltip("Spring damping ratio (< 1 overshoots: the 'lò xo' settle).")]
+        [Range(0.2f, 1.5f)] public float secSpringDamping = 0.5f;
+        [Tooltip("attack, frames 1-2 (wind-up): scaleY -= this, scaleX += 0.8 x this.")]
+        public float atkWindSquash = 0.05f;
+        [Tooltip("attack wind-up: lean back (deg) and step back (units).")]
+        public float atkWindLean = 4f, atkWindBack = 3f;
+        [Tooltip("attack, frame 3 (slash): scaleX += this, scaleY -= 0.375 x this.")]
+        public float atkSlashStretch = 0.08f;
+        [Tooltip("attack slash: lean forward (deg) and lunge forward (fighter box units).")]
+        public float atkSlashLean = 6f, atkSlashLunge = 8f;
+        [Tooltip("skill frame 1 (crouch): scaleY -= this, scaleX += 0.75 x this; also the landing squash at home.")]
+        public float skillCrouchSquash = 0.08f;
+        [Tooltip("skill frame 2 (take-off): scaleY += this, scaleX -= 0.5 x this (kept a bit through the apex / jump back).")]
+        public float skillLaunchStretch = 0.08f;
+        [Tooltip("skill frame 4 (dive slash): scaleX += this, scaleY -= 0.6 x this.")]
+        public float skillDiveStretch = 0.08f;
+        [Tooltip("skill dive: lean forward (deg), lunge forward (units).")]
+        public float skillDiveLean = 8f, skillDiveLunge = 6f;
+        [Tooltip("skill frame 5 (lands in front of the foe): scaleY -= this, scaleX += 0.6 x this, springs back.")]
+        public float skillLandSquash = 0.1f;
+        [Tooltip("run: bob height (units) per step, and the squash at the foot contact (scale).")]
+        public float runBob = 3f, runSquash = 0.02f;
+        [Tooltip("run: lean toward the foe (deg; half, backwards, while backing off).")]
+        public float runLean = 2f;
+        [Tooltip("hit: kick back (units), lean back (deg), squash (scale), then spring back.")]
+        public float hitKick = 5f, hitLean = 5f, hitSquash = 0.04f;
+        [Tooltip("idle: breathing, scaleY goes 1 -> 1 + this -> 1 once per idle loop (locked to the idle clip time: low on " +
+                 "the breathe-out frame f1, high on the breathe-in frame f3). Pivot at the feet: the feet do not move. 0 = none. " +
+                 "Keep 0 with the breath + blink idle sheet (the breath is drawn in the frames; this would add it twice).")]
+        [Range(0f, 0.05f)] public float idleBreath = 0f;
+
+        [Header("Idle mode (2026-12-02): sheet = breath + blink drawn from frame 0 (tools/slotfive_ui/make_idle_breath.py)")]
+        [Tooltip("Off (default): the idle sheet plays: 2 breaths of 1.6 s warped from frame 0 + one blink per 3.2 s loop " +
+                 "(set idleBreath / idleBreathY / idleBreathX to 0). On: the older one-image idle: only idle frame 0 is " +
+                 "shown and it breathes by scale around the feet pivot (idleBreathY / X / Period / Sway, real time); a " +
+                 "requested clip starts at once. To go back to it: on + idleBreathY 0.0125, idleBreathX 0.004, period 1.6.")]
+        public bool idleSingleFrame = false;
+        [Tooltip("1 image idle: scaleY = 1 + this x sin (around 1, sine ease in-out at both ends).")]
+        [Range(0f, 0.08f)] public float idleBreathY = 0.0125f;
+        [Tooltip("1 image idle: scaleX = 1 - this x sin (opposite phase: the volume stays about the same).")]
+        [Range(0f, 0.05f)] public float idleBreathX = 0.004f;
+        [Tooltip("1 image idle: one breath, s.")]
+        [Range(0.3f, 5f)] public float idleBreathPeriod = 1.6f;
+        [Tooltip("1 image idle: lean (deg) with the breath, around the feet; 0 = none.")]
+        [Range(0f, 5f)] public float idleSway = 0f;
+        [Tooltip("Leaving idle (run_start / attack / hit / die ...): the breath scale eases back to 1 in this many ms " +
+                 "(at once when it is already within 0.002 of 1). Back on idle the breath starts at phase 0 (scale 1).")]
+        [Range(0f, 300f)] public float idleBlendMs = 80f;
+        [Tooltip("A hit received while the hero is away (glide / attack / jump, not cut) is played when it is home again " +
+                 "within this many ms (match clock) of the impact; later it is dropped.")]
+        [Min(0f)] public float spriteHitLateMs = 400f;
+
+        [Header("Sprite slash smear")]
+        [Tooltip("A light arc (smearSprite) on the attack slash frame (diagonal) and the skill dive frame (downward chop).")]
+        public bool spriteSmear = true;
+        [Tooltip("T_SF_SlashArc.png: arc around the texture centre, radius 118/256, from +90 deg (faint tail) clockwise " +
+                 "to -70 deg (bright head).")]
+        public Sprite smearSprite;
+        public Color smearColor = new Color(0.9f, 0.97f, 1f, 0.95f);
+        [Tooltip("Fade in / hold / fade out, ms (match clock).")]
+        public float smearIn = 20f, smearHold = 60f, smearOut = 120f;
+        [Tooltip("Scale growth while fading out (1.08 = +8 %).")]
+        public float smearGrow = 1.08f;
+        [Tooltip("attack arc: centre (frame px from the top-left of the 512 frame), radius (frame px), rotation (deg, " +
+                 "texture arc centred on +10 deg). Measured on kb_attack: blade tip f2 (61,82) -> f3 (394,440).")]
+        public Vector2 smearAtkCenterPx = new Vector2(250f, 300f);
+        public float smearAtkRadiusPx = 195f, smearAtkAngle = 26f;
+        [Tooltip("skill arc: measured on kb_skill: blade tip f4 (474,186) -> f5 (467,403), chop from overhead.")]
+        public Vector2 smearSkillCenterPx = new Vector2(300f, 300f);
+        public float smearSkillRadiusPx = 175f, smearSkillAngle = 25f;
+        public const string SmearChildName = "HeroSlash";
+        private const float SmearTexRadius = 118f / 256f;
+
+        private struct Pose
+        {
+            public float sx, sy, lean, ox, oy;   // scale deltas, lean forward deg, offset forward / up (units)
+            public static Pose operator +(Pose a, Pose b) => new Pose { sx = a.sx + b.sx, sy = a.sy + b.sy, lean = a.lean + b.lean, ox = a.ox + b.ox, oy = a.oy + b.oy };
+            public static Pose operator -(Pose a, Pose b) => new Pose { sx = a.sx - b.sx, sy = a.sy - b.sy, lean = a.lean - b.lean, ox = a.ox - b.ox, oy = a.oy - b.oy };
+            public static Pose operator *(Pose a, float k) => new Pose { sx = a.sx * k, sy = a.sy * k, lean = a.lean * k, ox = a.ox * k, oy = a.oy * k };
+            public float Mag => Mathf.Abs(sx) + Mathf.Abs(sy) + Mathf.Abs(lean) * 0.01f + Mathf.Abs(ox) * 0.01f + Mathf.Abs(oy) * 0.01f;
+        }
+        private Pose _sec, _secVel;
+        private Vector2 _secApplied;          // offset added to HeroSprite's anchoredPosition last frame
+        private string _secClip;
+        private int _secFrame = -1;
+        private Image _smear;
+        private double _smearAt = double.MinValue;
+        private bool _smearSkill;
+        /// <summary>Secondary pose applied this frame (debug / tests): scale x / y (1 = none), lean (deg forward).</summary>
+        public Vector3 SecondaryPose => new Vector3(1f + _sec.sx, 1f + _sec.sy, _sec.lean);
+        /// <summary>Smear alpha this frame (debug / tests).</summary>
+        public float SmearAlpha => _smear != null && _smear.enabled ? _smear.color.a : 0f;
 
         private SpriteSheetAnimator _spr;
         private Image _sprImg;
@@ -283,6 +386,9 @@ namespace SlotFive.SpineHero
                 _graphic.Initialize(false);
                 if (flipX != (side == Side.Foe)) _graphic.Skeleton.ScaleX = -_graphic.Skeleton.ScaleX;
             }
+            // Sprite mode with HeroSprite already placed in the scene (2026-12-02): the skeleton stays hidden as
+            // authored (inactive, never initialised), so its animation state is not touched.
+            if (spriteSet != null && fighterT.Find(SpriteChildName) != null && _graphic != null) return true;
             if (_graphic == null || _anim == null)
             {
                 Debug.LogWarning("[SlotFive] hero Spine: " + ChildName + " has no SkeletonGraphic / SkeletonAnimation");
@@ -312,6 +418,26 @@ namespace SlotFive.SpineHero
         {
             var clip = spriteSet.Get(spriteSet.defaultClip);
             if (clip == null || clip.frames == null || clip.frames.Length == 0) { spriteSet = null; return true; }
+            var placed = _fighter.transform.Find(SpriteChildName);
+            if (placed != null && placed.GetComponent<Image>() != null)
+            {
+                // Placed in the scene (pivot at the feet, size, idle frame 0, smear child): used as authored, so
+                // edits in the Hierarchy / Inspector are kept. Only the facing sign is set (frames face right).
+                _sprImg = placed.GetComponent<Image>();
+                var prt = (RectTransform)placed;
+                var ps = prt.localScale;
+                prt.localScale = new Vector3(Mathf.Abs(ps.x) * FacingSign(), ps.y, ps.z);
+                _spr = placed.GetComponent<SpriteSheetAnimator>() ?? placed.gameObject.AddComponent<SpriteSheetAnimator>();
+                _spr.set = spriteSet;
+                _spr.target = _sprImg;
+                _spr.ResetTo(spriteSet.defaultClip);
+                var sm = prt.Find(SmearChildName);
+                if (sm != null) { _smear = sm.GetComponent<Image>(); if (_smear != null) _smear.enabled = false; }
+                if (_heroRt != prt) _heroRt.gameObject.SetActive(false);
+                _heroRt = prt;
+                return true;
+            }
+            // Fallback (scene without HeroSprite): built here, sized from the skeleton's mesh.
             var mesh = _graphic.GetCurrentMesh();
             if (mesh == null || mesh.vertexCount == 0) return false;
             float spineTop = mesh.bounds.max.y * _heroRt.localScale.y;   // feet (origin) -> top, fighter units
@@ -366,6 +492,7 @@ namespace SlotFive.SpineHero
                     _shadowGraphic.color = new Color(sc.r, sc.g, sc.b, _shadowAlpha * k);
                 }
             }
+            if (UseSprite) { ApplySecondary(_match != null ? _sprDtMs : Time.deltaTime * 1000f); UpdateSmear(); }
             MirrorFighterTint();
         }
 
@@ -394,25 +521,71 @@ namespace SlotFive.SpineHero
 
         // ------------------------------------------------------------ sprite mode
 
-        /// <summary>Sprite mode: a damage cast landing on this side (not dodged) plays hit (sword chains also jolt).</summary>
+        /// <summary>
+        /// A cast on <paramref name="side"/> that must play the hit clip: every damage cast that lands on it and is not
+        /// dodged, any icon (sword, volt / sét, the other elements), also when the shield takes it all.
+        /// </summary>
+        public static bool CastWantsHit(Cast c, Side side) =>
+            c != null && c.Target == side && !c.Dodged && c.Kind == Kind.Damage;
+
+        public enum HitAction { Cut, AfterBridge, Pending, AlreadyHit, Ignore }
+
+        /// <summary>
+        /// What a hit request does (2026-12-02 "chạy anim hit cho cả các tác động của nguyên tố"):
+        /// at home on idle / a hit past its recover frame: Cut (hit at once, the impact is now); at home in the first
+        /// frames of a hit: AlreadyHit (not restarted, it already shows the blow); at home still settling from a run
+        /// (run_stop / run_start back): AfterBridge (Play: queued at that bridge's end, ≤ ~0.1 s); away (glide /
+        /// attack / jump): Pending (the move is not cut; played when the hero is home again within
+        /// spriteHitLateMs, else dropped); dead: Ignore.
+        /// </summary>
+        public static HitAction DecideHit(bool atHome, string current, float clipMs, float recoverMs)
+        {
+            if (current == "die") return HitAction.Ignore;
+            if (!atHome) return HitAction.Pending;
+            if (current == "hit") return clipMs < recoverMs ? HitAction.AlreadyHit : HitAction.Cut;
+            if (current == "idle" || current == null) return HitAction.Cut;
+            return HitAction.AfterBridge;
+        }
+
+        /// <summary>Hit requests counted (debug / tests): every CastWantsHit cast and jolt on this side.</summary>
+        public int HitRequests { get; private set; }
+        /// <summary>Last hit request's action (debug / tests).</summary>
+        public HitAction LastHitAction { get; private set; } = HitAction.Ignore;
+        private double _pendingHitAt = double.MinValue;
+
+        /// <summary>Sprite mode: every damage cast landing on this side (not dodged; volt / elements too) plays hit.
+        /// Fired by SlotFiveMatch at the cast's impact time = when the volt bolt reaches the hero (SpawnBolt scales
+        /// the bolt so it strikes at ImpactMs).</summary>
         private void OnCastImpacted(Cast c, int hpDelta, int shieldDelta)
         {
-            if (!UseSprite || c.Target != side || c.Dodged || c.Kind != Kind.Damage) return;
+            if (!UseSprite || !CastWantsHit(c, side)) return;
             SpriteHit();
         }
 
-        /// <summary>
-        /// hit at once (does not wait for idle's end frame: the jolt / impact is now). Only while standing at home;
-        /// a hit already in its first frames is not restarted.
-        /// </summary>
+        private bool AtHome => _state == State.Idle && BasePos.sqrMagnitude <= 1f;
+
+        /// <summary>Hit request (cast impact / jolt): see <see cref="DecideHit"/>.</summary>
         private void SpriteHit()
         {
-            if (_state != State.Idle || _heroRt.anchoredPosition.sqrMagnitude > 1f) return;
-            string cur = _spr.Current;
-            if (cur == "die" || (cur == "hit" && _spr.Frame < 2)) return;
-            if (cur != "idle" && cur != "hit") return;   // still settling from a run: keep the pose chain
-            _spr.speed = 1f;
-            _spr.Cut("hit");
+            HitRequests++;
+            var act = DecideHit(AtHome, _spr.Current, _spr.ClipTimeMs, SpriteMarker("hit", "recover", 250f));
+            LastHitAction = act;
+            switch (act)
+            {
+                case HitAction.Cut: _spr.speed = 1f; _spr.Cut("hit"); _pendingHitAt = double.MinValue; break;
+                case HitAction.AfterBridge: _spr.Play("hit"); _pendingHitAt = double.MinValue; break;
+                case HitAction.Pending: _pendingHitAt = _match != null ? _match.Clock : 0; break;
+            }
+        }
+
+        /// <summary>A hit received while away: played once home if it is recent enough, else dropped.</summary>
+        private void FlushPendingHit()
+        {
+            if (_pendingHitAt == double.MinValue || !AtHome) return;
+            double now = _match != null ? _match.Clock : 0;
+            bool fresh = now - _pendingHitAt <= spriteHitLateMs;
+            _pendingHitAt = double.MinValue;
+            if (fresh && _spr.Current != "die") { _spr.Play("hit"); LastHitAction = HitAction.AfterBridge; }
         }
 
         /// <summary>Advances the self-running clips (idle / run / hit / die) on the match clock; jolt -> hit; die.</summary>
@@ -423,6 +596,7 @@ namespace SlotFive.SpineHero
                 : double.IsNaN(_lastClock) ? 0f : (float)System.Math.Max(0, now - _lastClock);
             _lastClock = now;
             if (_joltAt != _joltSeen) { _joltSeen = _joltAt; SpriteHit(); }
+            FlushPendingHit();
             if (_match != null && _match.Phase == Phase.Ended && _match.DisplayHp(side) == 0 && _spr.Current != "die")
             {
                 // From idle at once (its end frame can be 1 s away); else at the end of the clip playing (hit).
@@ -431,10 +605,283 @@ namespace SlotFive.SpineHero
             }
             string cur = _spr.Current;
             if (cur == "idle" || cur == "hit" || cur == "die") _spr.speed = 1f;
+            _spr.holdClip = idleSingleFrame ? "idle" : null;
             _spr.Tick(dt);
+            _sprDtMs = dt;
         }
 
         private float SpriteClipSec(string clip) => _spr.ClipMs(clip) / 1000f;
+
+        /// <summary>Frame index of the sprite clip at clip time <paramref name="ms"/> (-1 without the clip).</summary>
+        private int SpriteFrameAt(string clip, float ms)
+        {
+            var c = spriteSet != null ? spriteSet.Get(clip) : null;
+            return c != null ? SpriteSheetAnimator.FrameAt(c, ms) : -1;
+        }
+
+        /// <summary>Named key-frame time (ms) of a sprite clip from kb_*.json markers, else the given original time.</summary>
+        private float SpriteMarker(string clip, string marker, float fallbackMs)
+        {
+            var c = spriteSet != null ? spriteSet.Get(clip) : null;
+            return c != null ? c.Marker(marker, fallbackMs) : fallbackMs;
+        }
+
+        private float _sprDtMs;
+        /// <summary>HeroSprite's position without the secondary offset added last frame (the movement logic's own).</summary>
+        private Vector2 BasePos => _heroRt.anchoredPosition - _secApplied;
+
+        private static float Smooth01(float x) { x = Mathf.Clamp01(x); return x * x * (3f - 2f * x); }
+
+        /// <summary>
+        /// Target secondary pose of the sprite shown, from its clip time (continuous): wind-up / slash for attack,
+        /// crouch / take-off / dive / land for skill, bob for run, kick for hit, breath for idle.
+        /// </summary>
+        private Pose SecondaryTarget()
+        {
+            string clip = _spr.Current;
+            float tau = _spr.ClipTimeMs;
+            var p = new Pose();
+            switch (clip)
+            {
+                case "attack":
+                {
+                    // Key times from kb_attack.json markers (fallback: the original 8-frame clip).
+                    float hit = SpriteMarker("attack", "hit", 233f), rel = hit + 107f;
+                    if (tau < hit)
+                    {
+                        float w = Smooth01((tau - 40f) / (hit - 63f));
+                        p.sy = -atkWindSquash * w; p.sx = atkWindSquash * 0.8f * w;
+                        p.lean = -atkWindLean * w; p.ox = -atkWindBack * w;
+                    }
+                    else
+                    {
+                        float k = tau < rel ? 1f : 1f - Smooth01((tau - rel) / 220f);
+                        p.sx = atkSlashStretch * k; p.sy = -atkSlashStretch * 0.375f * k;
+                        p.lean = atkSlashLean * k; p.ox = atkSlashLunge * k;
+                    }
+                    break;
+                }
+                case "skill":
+                {
+                    if (_state == State.JumpBack)
+                    {
+                        // Flying home on the flight frames backwards: a light stretch, no dive / landing poses.
+                        p.sy = skillLaunchStretch * 0.5f; p.sx = -skillLaunchStretch * 0.25f;
+                        break;
+                    }
+                    // Key times from kb_skill.json markers (fallback: the original 10-frame clip).
+                    float off = SpriteMarker("skill", "takeoff", 283f), apex = SpriteMarker("skill", "apex", 383f);
+                    float dive = SpriteMarker("skill", "hit", 566f), land = SpriteMarker("skill", "land", 599f);
+                    if (tau < off)
+                    {
+                        // Crouch (also the landing at home: the crouch frames played backwards).
+                        float c = Smooth01((tau - 40f) / (off - 83f));
+                        p.sy = -skillCrouchSquash * c; p.sx = skillCrouchSquash * 0.75f * c;
+                    }
+                    else if (tau < dive)
+                    {
+                        float s = tau < apex ? 1f : Mathf.Lerp(1f, 0.35f, Smooth01((tau - apex) / Mathf.Max(1f, dive - apex)));
+                        p.sy = skillLaunchStretch * s; p.sx = -skillLaunchStretch * 0.5f * s;
+                    }
+                    else if (tau < land)
+                    {
+                        p.sx = skillDiveStretch; p.sy = -skillDiveStretch * 0.6f;
+                        p.lean = skillDiveLean; p.ox = skillDiveLunge;
+                    }
+                    else
+                    {
+                        float k = tau < land + 41f ? 1f : 1f - Smooth01((tau - land - 41f) / 200f);
+                        p.sy = -skillLandSquash * k; p.sx = skillLandSquash * 0.6f * k;
+                        p.lean = skillDiveLean * 0.3f * k;
+                    }
+                    break;
+                }
+                case "run":
+                {
+                    float T = Mathf.Max(1f, _spr.ClipMs("run"));
+                    float w = -Mathf.Cos(4f * Mathf.PI * tau / T);   // two steps per loop: -1 contact, +1 up
+                    p.oy = runBob * (w + 1f) * 0.5f;
+                    p.sy = runSquash * w; p.sx = -runSquash * 0.7f * w;
+                    p.lean = _spr.Reversed ? -runLean * 0.5f : runLean;
+                    break;
+                }
+                case "hit":
+                {
+                    float k = tau < 50f ? Smooth01(tau / 50f) : 1f - Smooth01((tau - 50f) / 250f);
+                    p.ox = -hitKick * k; p.lean = -hitLean * k;
+                    p.sx = hitSquash * k; p.sy = -hitSquash * k;
+                    break;
+                }
+                case "idle":
+                {
+                    if (!idleSingleFrame) p.sy = IdleBreathScale(_spr.set != null ? _spr.set.Get("idle") : null, tau, idleBreath);
+                    break;
+                }
+            }
+            return p * secAmount;
+        }
+
+        /// <summary>
+        /// Idle breath (scaleY delta) at idle clip time <paramref name="tauMs"/>: one cosine per idle loop. The loop
+        /// replays frames 1..last (frame 0 == last frame, the shared N pose, is skipped), so the phase runs over that
+        /// span and wraps on the seam (continuous): lowest (0) at 1/4 of the loop (breathe-out frame f1), highest (amp) at
+        /// 3/4 (breathe-in frame f3).
+        /// </summary>
+        public static float IdleBreathScale(SpriteAnimSet.Clip idle, float tauMs, float amp)
+        {
+            if (amp <= 0f || idle == null || idle.frames == null || idle.frames.Length < 2) return 0f;
+            float s0 = SpriteSheetAnimator.FrameStartMs(idle, 1), T = SpriteSheetAnimator.ClipMs(idle) - s0;
+            if (T <= 1f) return 0f;
+            float ph = Mathf.Repeat((tauMs - s0) / T, 1f);
+            return amp * 0.5f * (1f - Mathf.Cos(2f * Mathf.PI * (ph - 0.25f)));
+        }
+
+        /// <summary>
+        /// After the movement logic (Step / jolt / shadow): spring the secondary pose toward its target in real
+        /// (match clock) time and add it to HeroSprite: scale around the feet pivot, lean, offset. Settled at rest
+        /// it is exactly zero.
+        /// </summary>
+        private void ApplySecondary(float dtMs)
+        {
+            float f = FacingSign();
+            bool on = spriteSecondaryMotion && _match != null && _spr.Current != "die";
+            var target = on ? SecondaryTarget() : new Pose();
+            if (!on) { _sec = new Pose(); _secVel = new Pose(); }
+            else
+            {
+                float w = 2f * Mathf.PI * Mathf.Max(0.1f, secSpringHz), z = Mathf.Max(0.05f, secSpringDamping);
+                float play = _state == State.Idle ? Mathf.Max(1f, _spr.speed) : Mathf.Max(1f, _speed);
+                float left = Mathf.Clamp(dtMs * play / 1000f, 0f, 0.3f);
+                while (left > 1e-6f)
+                {
+                    float h = Mathf.Min(left, 1f / 240f);
+                    left -= h;
+                    var acc = (target - _sec) * (w * w) - _secVel * (2f * z * w);
+                    _secVel = _secVel + acc * h;
+                    _sec = _sec + _secVel * h;
+                }
+                if ((target - _sec).Mag < 1e-4f && _secVel.Mag < 1e-3f) { _sec = target; _secVel = new Pose(); }
+            }
+            var br = IdleBreathStep(Time.deltaTime * 1000f);
+            _heroRt.localScale = new Vector3(f * (1f + _sec.sx) * (1f + br.x), (1f + _sec.sy) * (1f + br.y), 1f);
+            if (_match == null) { _secApplied = Vector2.zero; return; }   // Step does not reset the position then
+            _secApplied = new Vector2(f * _sec.ox, _sec.oy);
+            _heroRt.anchoredPosition += _secApplied;
+            float lean = _sec.lean + br.z;
+            if (Mathf.Abs(lean) > 1e-4f)
+                _heroRt.localRotation = Quaternion.Euler(0f, 0f, -f * lean) * _heroRt.localRotation;
+        }
+
+        private bool _breathOn;
+        private float _breathT, _breathOut;
+        private Vector3 _breathFrom, _breath;
+        /// <summary>Breath applied this frame (debug / tests): x = scaleX delta, y = scaleY delta, z = sway deg.</summary>
+        public Vector3 IdleBreathNow => _breath;
+
+        /// <summary>
+        /// One-image idle breath at <paramref name="tMs"/> since idle began: sine from phase 0 (scale 1), scaleY up by
+        /// ampY, scaleX down by ampX (opposite phase), sway in phase with Y.
+        /// </summary>
+        public static Vector3 IdleBreathAt(float tMs, float ampY, float ampX, float periodS, float swayDeg)
+        {
+            float s = Mathf.Sin(2f * Mathf.PI * tMs / Mathf.Max(1f, periodS * 1000f));
+            return new Vector3(-ampX * s, ampY * s, swayDeg * s);
+        }
+
+        /// <summary>
+        /// Real-time breath of the one-image idle (Time.deltaTime, smooth each rendered frame). Starts at phase 0 when
+        /// idle (held frame 0) begins; when idle ends, the last value eases out to 0 in idleBlendMs (dropped at once
+        /// when it is already near 1), so the image never jumps in size.
+        /// </summary>
+        private Vector3 IdleBreathStep(float dtMs)
+        {
+            bool idleNow = idleSingleFrame && _spr != null && _spr.Held && _spr.Current == "idle";
+            var v = Vector3.zero;
+            if (idleNow)
+            {
+                if (!_breathOn) { _breathOn = true; _breathT = 0f; }
+                else _breathT += dtMs;
+                v = IdleBreathAt(_breathT, idleBreathY, idleBreathX, idleBreathPeriod, idleSway);
+            }
+            else if (_breathOn)
+            {
+                _breathOn = false;
+                _breathFrom = _breath;
+                _breathOut = Mathf.Abs(_breath.y) < 0.002f && Mathf.Abs(_breath.x) < 0.002f && Mathf.Abs(_breath.z) < 0.05f ? 0f : 1f;
+            }
+            if (_breathOut > 0f)
+            {
+                if (!idleNow) _breathOut = Mathf.Max(0f, _breathOut - dtMs / Mathf.Max(1f, idleBlendMs));
+                v += _breathFrom * Smooth01(_breathOut);
+                if (idleNow) _breathOut = Mathf.Max(0f, _breathOut - dtMs / Mathf.Max(1f, idleBlendMs));
+            }
+            _breath = v;
+            return v;
+        }
+
+        /// <summary>
+        /// Slash smear: starts when the attack reaches its slash frame (the one shown at spriteAtkHitTime) or the skill
+        /// (going in) its dive frame (at spriteJumpHitTime),
+        /// also when the frame step skips over it; child of HeroSprite so it follows / flips with the hero.
+        /// </summary>
+        private void UpdateSmear()
+        {
+            string clip = _spr.Current;
+            int fr = _spr.Frame;
+            bool sameClip = clip == _secClip;
+            // Slash / dive frame index from the hit time (2026-12-02: in-between frames shift the indices).
+            int atkF = SpriteFrameAt("attack", AtkHit * 1000f), skF = SpriteFrameAt("skill", JumpHit * 1000f);
+            if (clip == "attack" && !_spr.Reversed && fr >= atkF && (!sameClip || _secFrame < atkF)) StartSmear(false);
+            else if (clip == "skill" && _state == State.Attack && fr >= skF && (!sameClip || _secFrame < skF)) StartSmear(true);
+            _secClip = clip;
+            _secFrame = fr;
+            if (_smear == null) return;
+            double now = _match != null ? _match.Clock : 0;
+            float t = (float)(now - _smearAt);
+            float total = smearIn + smearHold + smearOut;
+            if (!spriteSmear || _match == null || t < 0f || t >= total) { _smear.enabled = false; return; }
+            float a = t < smearIn ? t / Mathf.Max(1f, smearIn)
+                : t < smearIn + smearHold ? 1f : 1f - (t - smearIn - smearHold) / Mathf.Max(1f, smearOut);
+            float grow = t < smearIn + smearHold ? 1f : Mathf.Lerp(1f, smearGrow, 1f - a);
+            _smear.enabled = true;
+            _smear.color = new Color(smearColor.r, smearColor.g, smearColor.b, smearColor.a * a);
+            PlaceSmear(_smearSkill, grow);
+        }
+
+        private void StartSmear(bool skill)
+        {
+            if (!spriteSmear || smearSprite == null || _match == null) return;
+            if (_smear == null)
+            {
+                var old = _heroRt.Find(SmearChildName);
+                var go = old != null ? old.gameObject : new GameObject(SmearChildName, typeof(RectTransform), typeof(Image));
+                go.transform.SetParent(_heroRt, false);
+                _smear = go.GetComponent<Image>();
+                _smear.raycastTarget = false;
+                _smear.sprite = smearSprite;
+                _smear.preserveAspect = true;
+            }
+            if (_smear.sprite == null) _smear.sprite = smearSprite;
+            _smearSkill = skill;
+            _smearAt = _match.Clock;
+        }
+
+        /// <summary>Arc centre / radius / rotation in the frame's px, to HeroSprite local units (pivot = feet).</summary>
+        private void PlaceSmear(bool skill, float grow)
+        {
+            var rt = (RectTransform)_smear.transform;
+            float unit = _heroRt.rect.width / Mathf.Max(1f, spriteSet.frameSize);
+            Vector2 c = skill ? smearSkillCenterPx : smearAtkCenterPx;
+            float r = skill ? smearSkillRadiusPx : smearAtkRadiusPx;
+            float side = 2f * r / (2f * SmearTexRadius) * unit;   // texture side so its arc radius is r
+            rt.anchorMin = rt.anchorMax = new Vector2(spriteSet.originPx.x / spriteSet.frameSize,
+                                                      1f - spriteSet.originPx.y / spriteSet.frameSize);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(side, side);
+            rt.anchoredPosition = new Vector2((c.x - spriteSet.originPx.x) * unit, (spriteSet.originPx.y - c.y) * unit);
+            rt.localRotation = Quaternion.Euler(0f, 0f, skill ? smearSkillAngle : smearAtkAngle);
+            rt.localScale = new Vector3(grow, grow, 1f);
+        }
 
         // ------------------------------------------------------------ bursts
 
@@ -689,7 +1136,7 @@ namespace SlotFive.SpineHero
         private void StartGlide(bool toFoe)
         {
             _state = toFoe ? State.GlideIn : State.GlideOut;
-            _from = _heroRt.anchoredPosition;
+            _from = BasePos;
             _to = toFoe ? FrontOfFoeOffset() : Vector2.zero;
             if (!toFoe)
             {
