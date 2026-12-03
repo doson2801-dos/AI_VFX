@@ -84,8 +84,21 @@ namespace SlotFive
         [Tune(3, 8, 1)] public int sfExtraTurnMatchLen = 4;
         /// <summary>Extra turn trigger (b): a move with at least this many cascade waves (the first included).</summary>
         [Tune(2, 8, 1)] public int sfExtraTurnCascades = 3;
-        /// <summary>Most extra turns one side can take in a row.</summary>
+        /// <summary>Most extra turns one side can take in a row (sfExtraTurnStack 0), or the most moves one side can
+        /// have banked (sfExtraTurnStack 1).</summary>
         [Tune(0, 5, 1)] public int sfExtraTurnMax = 1;
+        /// <summary>1 = extra turns stack (brief_match3 16, 2026-12-03, like the art lead's reference video: "Còn 1 lượt"
+        /// then a combo during it gives "Còn 2 lượt"). Every qualifying move adds to a bank of moves (capped at
+        /// sfExtraTurnMax), each move spends one. 0 = the old rule (at most sfExtraTurnMax extra turns in a row).</summary>
+        [Tune(0, 1, 1)] public int sfExtraTurnStack = 0;
+        /// <summary>Stacking only: moves a big move adds (a Nova went off or was made, a match of 5+, or
+        /// sfExtraTurnBigCascades+ waves). A plain qualifying move adds 1.</summary>
+        [Tune(1, 3, 1)] public int sfExtraTurnBigGain = 2;
+        /// <summary>Stacking only: waves (the first included) that make a move "big".</summary>
+        [Tune(3, 10, 1)] public int sfExtraTurnBigCascades = 5;
+        /// <summary>Stacking only: most moves in one turn (the first included); then the turn passes and the bank is
+        /// dropped. 0 = no limit. Art lead 2026-12-03: 4 (without it bot turns ran to 8-12 moves).</summary>
+        [Tune(0, 10, 1)] public int sfExtraTurnTurnMax = 0;
 
         // Cast (brief 4.10): display only, never touches rules or the sim outcome.
         [Tune(0, 400, 10)] public int sfCastDelayMs = 150;

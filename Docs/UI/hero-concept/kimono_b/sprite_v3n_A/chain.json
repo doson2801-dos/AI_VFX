@@ -1,0 +1,49 @@
+{
+ "poses": {
+  "N": "stand (idle frame 0)",
+  "R1": "run (run frame 0)"
+ },
+ "anims": {
+  "idle": {
+   "enter": "N",
+   "exit": "N",
+   "loop": true
+  },
+  "run_start": {
+   "enter": "N",
+   "exit": "R1",
+   "loop": false
+  },
+  "run": {
+   "enter": "R1",
+   "exit": "R1",
+   "loop": true
+  },
+  "run_stop": {
+   "enter": "R1",
+   "exit": "N",
+   "loop": false
+  },
+  "attack": {
+   "enter": "N",
+   "exit": "N",
+   "loop": false
+  },
+  "skill": {
+   "enter": "N",
+   "exit": "N",
+   "loop": false
+  },
+  "hit": {
+   "enter": "N",
+   "exit": "N",
+   "loop": false
+  },
+  "die": {
+   "enter": "N",
+   "exit": "end",
+   "loop": false
+  }
+ },
+ "rule": "switch anims only at a frame whose pose equals the next anim's enter pose: idle/attack/skill/hit end on N; go idle -> run via run_start, run -> idle via run_stop; die ends the chain"
+}

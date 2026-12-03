@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "attack_b",
+   "mode": "generate",
+   "references": [
+    "master.png",
+    "sheet_attack_a.png"
+   ],
+   "prompt": "Image 1 is the master design of this character and Image 2 is the start of his attack (same character, same size). Draw the next part of the attack as a 2D game sprite sheet of EXACTLY this character: same style, colours, proportions, head size, line weight and cel shading, no added or removed details. Details that must stay: messy red hair with the small ponytail and its gold hair tie; amber eyes; black kimono with the red flame crest on the sleeve; white inner collar; white sash with its knot and hanging ends; brown leather wrist guards with gold studs; black hakama; white tabi socks and straw sandals; NO charm or tassel. The sabre is exactly as in Image 1 (round gold pommel, dark leather hilt, ONE square gold guard, long broad steel blade with a black outline, bright edge bevel and darker spine line, same length), held in the same hand. He faces RIGHT in the same 3/4 view, full body in every frame. Layout: 4 frames side by side in ONE row, the character the same size as in Image 2 and the same size in every frame, wide empty margins, all on the same thin grey ground line, plain pure white background, no grid lines, no numbers, no text, no shadows. Do NOT add any effects: no slash trail, no motion lines, no dust, no sparks. This is a diagonal downward SLASH arc, NOT a thrust or a stab: the arm SWINGS ACROSS and the blade travels along a curved arc from high above down to low in front, the cutting edge leading. During the slash he LEANS FORWARD: head and shoulders in front of the hips, weight on the front foot, HIPS HIGH, not crouching, not leaning back; the front leg takes a long step, the back leg is straight and pushing. Frames left to right: 1 mid-arc: stepping forward, the blade sweeping down in front of his head at shoulder height, still angled up; 2 the cut: the blade crossing diagonally in front of his chest going down, the elbow bending as the arm swings across; 3 end of the arc: the blade low in front of his front knee pointing diagonally down and forward, the arm across his body, still leaning forward with hips high; 4 EXACTLY the pose of Image 1 (relaxed stand).",
+   "out": "sheet_attack_b.png"
+  }
+ ]
+}

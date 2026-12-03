@@ -135,9 +135,9 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f48604e388ed34c80800000000000000
+      spriteID: 223ceecf801d30ae0bdb490cb73e1923
       internalID: -8339577408218699697
       vertices: []
       indices: 
@@ -156,9 +156,9 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 433d81d1b0c4b3b40800000000000000
+      spriteID: 8fc08e2fe72a90a50009a130d54c8996
       internalID: 5421010187087041332
       vertices: []
       indices: 
@@ -177,9 +177,9 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cc2f41ea368d36430800000000000000
+      spriteID: 38a16317e2f5a9edb0d1fc4a1b9c54f1
       internalID: 3775098835300577996
       vertices: []
       indices: 
@@ -198,9 +198,9 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f3470e7f018dfb800800000000000000
+      spriteID: 03f0fe590555a060a1e377bcbaf9abaf
       internalID: 630460040244917311
       vertices: []
       indices: 
@@ -219,9 +219,9 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e75e18396e7a3dc80800000000000000
+      spriteID: 35e21f341539e8f890561250201a546c
       internalID: -8299105079554611842
       vertices: []
       indices: 
@@ -240,9 +240,9 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0fcbc3c1689c72480800000000000000
+      spriteID: f195b4dbf6d74da8184242200f4304ec
       internalID: -8923942558774805264
       vertices: []
       indices: 
@@ -261,9 +261,9 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e3c8a09df36a4bc30800000000000000
+      spriteID: 1ea4381ecf670d825c6e94884df870e9
       internalID: 4374303931238091838
       vertices: []
       indices: 
@@ -282,10 +282,10 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 00000000000000000800000000000000
-      internalID: 0
+      spriteID: 217b6489ded61d4144dc0e607b4e2162
+      internalID: 1809779926
       vertices: []
       indices: 
       edges: []
@@ -303,10 +303,10 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 00000000000000000800000000000000
-      internalID: 0
+      spriteID: 0d993c2405a8b7245a4bee25bd5b23f8
+      internalID: -62113819
       vertices: []
       indices: 
       edges: []
@@ -324,10 +324,10 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 00000000000000000800000000000000
-      internalID: 0
+      spriteID: 7e09c75e33fd3403d97f46cc6f917d24
+      internalID: -1515035694
       vertices: []
       indices: 
       edges: []
@@ -335,7 +335,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 777c3a686a5616a08b7ae0c0f62c704f
     internalID: 0
     vertices: []
     indices: 
@@ -350,9 +350,9 @@ TextureImporter:
       kb_run_04: -8299105079554611842
       kb_run_05: -8923942558774805264
       kb_run_06: 4374303931238091838
-      kb_run_07: 0
-      kb_run_08: 0
-      kb_run_09: 0
+      kb_run_07: 1809779926
+      kb_run_08: -62113819
+      kb_run_09: -1515035694
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

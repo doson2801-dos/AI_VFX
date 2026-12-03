@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "attack_a",
+   "mode": "edit",
+   "edit_target": "v_before_strong/sheet_attack_a.png",
+   "references": [
+    "master.png"
+   ],
+   "prompt": "Edit Image 1, a sprite sheet of this character (Image 2 is the master design: keep the same character, details, colours, proportions, sabre and art style exactly). Make the attack feel much MORE POWERFUL. Keep the same number of frames, the same layout, cell positions, character size and ground line, plain pure white background, no text, same canvas size. The sabre keeps exactly its design and size from Image 2 and always points FORWARD (to the right), never backward. Frame 1 stays EXACTLY as it is (the master stand pose). Frame 2: gathering power, body crouching lower and leaning back, the sabre pulled further back and up. Frame 3: full anticipation, body coiled back and low, weight on the back foot, the sabre raised high behind the head, clearly drawn back.",
+   "out": "sheet_attack_a.png"
+  },
+  {
+   "id": "attack_b",
+   "mode": "edit",
+   "edit_target": "v_before_strong/sheet_attack_b.png",
+   "references": [
+    "master.png"
+   ],
+   "prompt": "Edit Image 1, a sprite sheet of this character (Image 2 is the master design: keep the same character, details, colours, proportions, sabre and art style exactly). Make the attack feel much MORE POWERFUL. Keep the same number of frames, the same layout, cell positions, character size and ground line, plain pure white background, no text, same canvas size. The sabre keeps exactly its design and size from Image 2 and always points FORWARD (to the right), never backward. Frame 1 (the cut): a huge lunge forward, the torso leaning strongly forward about 30 degrees toward the right, the front leg taking a long step with the knee deeply bent, the back leg straight and pushing, the weight on the front leg; the sword arm fully extended straight forward and the sabre reaching as far forward as possible, the blade sweeping down and forward with its tip far in front of the body. Frame 2 (follow-through): still deep in the lunge, body leaning forward, arm extended, the sabre low and far in front near the ground. Frame 3 stays EXACTLY as it is (the master stand pose).",
+   "out": "sheet_attack_b.png"
+  },
+  {
+   "id": "skill_a",
+   "mode": "edit",
+   "edit_target": "v_before_strong/sheet_skill_a.png",
+   "references": [
+    "master.png"
+   ],
+   "prompt": "Edit Image 1, a sprite sheet of this character (Image 2 is the master design: keep the same character, details, colours, proportions, sabre and art style exactly). Make the attack feel much MORE POWERFUL. Keep the same number of frames, the same layout, cell positions, character size and ground line, plain pure white background, no text, same canvas size. The sabre keeps exactly its design and size from Image 2 and always points FORWARD (to the right), never backward. Frame 1 stays EXACTLY as it is (the master stand pose). Frame 2: a much deeper crouch, body coiled, the sabre pulled back low behind. Frame 3: an explosive jump forward and up, the body stretched, the sabre swung high above and behind the head. Frame 4: top of the jump, body arched back, the sabre held high and drawn back for the slam.",
+   "out": "sheet_skill_a.png"
+  },
+  {
+   "id": "skill_b",
+   "mode": "edit",
+   "edit_target": "v_before_strong/sheet_skill_b.png",
+   "references": [
+    "master.png"
+   ],
+   "prompt": "Edit Image 1, a sprite sheet of this character (Image 2 is the master design: keep the same character, details, colours, proportions, sabre and art style exactly). Make the attack feel much MORE POWERFUL. Keep the same number of frames, the same layout, cell positions, character size and ground line, plain pure white background, no text, same canvas size. The sabre keeps exactly its design and size from Image 2 and always points FORWARD (to the right), never backward. Frame 1: diving down, torso leaning strongly forward, both arms swinging the sabre over the head toward the front. Frame 2 (impact): landing in a very deep lunge, front knee deeply bent, back leg stretched, torso leaning far forward about 35 degrees, the sword arm fully extended and the sabre smashing into the ground far in front of him, tip far away from the body. Frame 3: holding that deep, extended impact pose. Frame 4 stays EXACTLY as it is (the master stand pose).",
+   "out": "sheet_skill_b.png"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "attack_b",
+   "mode": "edit",
+   "edit_target": "v_before_v3j/sheet_attack_b.png",
+   "references": [
+    "master.png"
+   ],
+   "prompt": "Edit Image 1, a 4-frame sprite sheet of the strike of this character (Image 2 is the master design; keep character, details, colours, outline thickness and size exactly). Keep frame 4 (relaxed stand) EXACTLY as it is. In frames 1, 2 and 3 change ONLY the legs: the FRONT foot (the right one, toward the direction he faces) stays planted in exactly the same place in all three frames, front foot planted in place; the BACK foot is dragged forward following the body: frame 1 the back foot still behind but closer than now, frame 2 closer, frame 3 the back foot just behind the front foot (a narrow stance). The hips therefore sit over the front leg or slightly in front of it, with a fluid line from the back foot through the hips to the shoulders. Keep the strong forward lean of the torso and head, the arms, the same hand holding the sabre (the arm with the red flame crest) and the same blade direction as now in each frame. Same cell positions, character size and ground line, plain pure white background, no text, no slash trail, no effects, same canvas size.",
+   "out": "sheet_attack_b.png"
+  }
+ ]
+}

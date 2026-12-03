@@ -25,5 +25,7 @@ namespace SlotFive
         [Min(0)] public int armor;
         [Tooltip("Boss: shown as a boss; a map is passed by beating its boss.")]
         public bool isBoss;
+        [Tooltip("Portrait on the Home screen (2026-12-03, concept art of Docs/UI/monsters-map01); empty = name only.")]
+        public Sprite portrait;
     }
 }

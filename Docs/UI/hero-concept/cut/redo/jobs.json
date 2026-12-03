@@ -1,0 +1,75 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "hair",
+   "mode": "edit",
+   "edit_target": "hair_in.png",
+   "out": "hair_gen.png",
+   "prompt": "This is one body part cut out of a finished chibi character illustration, for 2D skeletal animation: the spiky red hair mass of the character (the hair only, no face, no skin, no ponytail). Complete the inner area that was hidden by the face so the hair is one solid hair shape seen from the front, keep every outer spike exactly. Only clean and complete it: keep the same art style, colours, shading and thin dark outline, the same size, position and framing in the image, and do not redraw or restyle the parts that are already clean. Plain white background, nothing else in the image, no text."
+  },
+  {
+   "id": "head",
+   "mode": "edit",
+   "edit_target": "head_in.png",
+   "out": "head_gen.png",
+   "prompt": "This is one body part cut out of a finished chibi character illustration, for 2D skeletal animation: a bald head with face and ear, no hair. Remove every hair strand and hair outline line lying on the face and forehead, leave clean skin there; keep the mouth smile, nose, ear, chin and neck exactly; no eyes, no eyebrows. Only clean and complete it: keep the same art style, colours, shading and thin dark outline, the same size, position and framing in the image, and do not redraw or restyle the parts that are already clean. Plain white background, nothing else in the image, no text."
+  },
+  {
+   "id": "weapon",
+   "mode": "edit",
+   "edit_target": "weapon_in.png",
+   "out": "weapon_gen.png",
+   "prompt": "This is one body part cut out of a finished chibi character illustration, for 2D skeletal animation: a single broad single-edged dadao saber with ring pommel, wrapped handle and round gold guard. Draw it as one complete clean weapon: remove all pieces of hand, scarf and hair stuck on it, complete the blade and handle where they were hidden, keep its exact outline, length, width, angle and tip shape. Only clean and complete it: keep the same art style, colours, shading and thin dark outline, the same size, position and framing in the image, and do not redraw or restyle the parts that are already clean. Plain white background, nothing else in the image, no text."
+  },
+  {
+   "id": "torso",
+   "mode": "edit",
+   "edit_target": "torso_in.png",
+   "out": "torso_gen.png",
+   "prompt": "This is one body part cut out of a finished chibi character illustration, for 2D skeletal animation: a sleeveless cream vest torso with navy inner shirt and the navy scarf collar. Complete it as one clean torso piece, keep shape, patches and stitches exactly. Only clean and complete it: keep the same art style, colours, shading and thin dark outline, the same size, position and framing in the image, and do not redraw or restyle the parts that are already clean. Plain white background, nothing else in the image, no text."
+  },
+  {
+   "id": "scarf_neck",
+   "mode": "edit",
+   "edit_target": "scarf_neck_in.png",
+   "out": "scarf_neck_gen.png",
+   "prompt": "This is one body part cut out of a finished chibi character illustration, for 2D skeletal animation: the navy scarf wrapped around the neck. Remove the lavender blade fragments, make it one clean scarf wrap, keep its shape exactly. Only clean and complete it: keep the same art style, colours, shading and thin dark outline, the same size, position and framing in the image, and do not redraw or restyle the parts that are already clean. Plain white background, nothing else in the image, no text."
+  },
+  {
+   "id": "upperarm_L",
+   "mode": "edit",
+   "edit_target": "upperarm_L_in.png",
+   "out": "upperarm_L_gen.png",
+   "prompt": "This is one body part cut out of a finished chibi character illustration, for 2D skeletal animation: a bare upper arm with a cream cloth wrap around the elbow. Remove the navy band at the shoulder, complete the shoulder end as bare skin with a rounded top, keep shape exactly. Only clean and complete it: keep the same art style, colours, shading and thin dark outline, the same size, position and framing in the image, and do not redraw or restyle the parts that are already clean. Plain white background, nothing else in the image, no text."
+  },
+  {
+   "id": "leg_L",
+   "mode": "edit",
+   "edit_target": "leg_L_in.png",
+   "out": "leg_L_gen.png",
+   "prompt": "This is one body part cut out of a finished chibi character illustration, for 2D skeletal animation: one leg: baggy navy torn trouser leg (with a brown waistband at the top) ending in a cream ankle wrap and a brown boot tied with rope. Remove all beige jacket-cloth fragments stuck on the trousers, make it one complete clean leg, keep shape, tears and outline exactly. Only clean and complete it: keep the same art style, colours, shading and thin dark outline, the same size, position and framing in the image, and do not redraw or restyle the parts that are already clean. Plain white background, nothing else in the image, no text."
+  },
+  {
+   "id": "leg_R",
+   "mode": "edit",
+   "edit_target": "leg_R_in.png",
+   "out": "leg_R_gen.png",
+   "prompt": "This is one body part cut out of a finished chibi character illustration, for 2D skeletal animation: one leg: baggy navy torn trouser leg with a sewn patch (brown waistband at the top) ending in a cream ankle wrap and a brown boot tied with rope. Remove all beige jacket-cloth fragments stuck on the trousers, make it one complete clean leg, keep shape, tears and outline exactly. Only clean and complete it: keep the same art style, colours, shading and thin dark outline, the same size, position and framing in the image, and do not redraw or restyle the parts that are already clean. Plain white background, nothing else in the image, no text."
+  },
+  {
+   "id": "hem_L",
+   "mode": "edit",
+   "edit_target": "hem_L_in.png",
+   "out": "hem_L_gen.png",
+   "prompt": "This is one body part cut out of a finished chibi character illustration, for 2D skeletal animation: a torn beige jacket flap. Remove stray skin and outline fragments, complete it as one clean flap, keep the torn edges exactly. Only clean and complete it: keep the same art style, colours, shading and thin dark outline, the same size, position and framing in the image, and do not redraw or restyle the parts that are already clean. Plain white background, nothing else in the image, no text."
+  },
+  {
+   "id": "hem_R",
+   "mode": "edit",
+   "edit_target": "hem_R_in.png",
+   "out": "hem_R_gen.png",
+   "prompt": "This is one body part cut out of a finished chibi character illustration, for 2D skeletal animation: a torn beige jacket flap with a sewn navy patch. Remove stray fragments and white holes that are not tears, complete it as one clean flap, keep the torn edges exactly. Only clean and complete it: keep the same art style, colours, shading and thin dark outline, the same size, position and framing in the image, and do not redraw or restyle the parts that are already clean. Plain white background, nothing else in the image, no text."
+  }
+ ]
+}

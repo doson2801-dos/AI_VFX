@@ -1,7 +1,7 @@
 {
     "name": "SlotFive.Editor",
     "rootNamespace": "SlotFive.Editor",
-    "references": ["SlotFive.Runtime"],
+    "references": ["SlotFive.Runtime", "Unity.2D.Sprite.Editor"],
     "includePlatforms": ["Editor"],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "grip2-hit",
+   "mode": "edit",
+   "edit_target": "v_before_hand/sheet_hit.png",
+   "references": [
+    "ref_grip_stand.png"
+   ],
+   "prompt": "Edit this sprite sheet of a chibi swordsman. IMPORTANT CHANGE: he must hold the sabre in his OTHER hand. Image 2 shows the correct grip: the hand of the arm whose black sleeve has the RED FLAME CREST holds the hilt, and the blade hangs down in front of his body. In Image 1 the sabre is held by the hand on the far side of his body (the arm WITHOUT the crest, at the right edge of the figure) in these frames: all four frames. Redraw those frames so the crest arm's hand holds the sabre instead, the blade crossing in front of his body like Image 2, and the other hand (no crest) is an empty fist or open hand. Do not change any other frame. Keep every pose, face, hair, outfit, colours, outlines, cel shading, character size and position, ground lines and the plain pure white background. Same canvas size, same grid, no text.",
+   "out": "sheet_hit.png"
+  },
+  {
+   "id": "grip2-die",
+   "mode": "edit",
+   "edit_target": "v_before_hand/sheet_die.png",
+   "references": [
+    "ref_grip_stand.png"
+   ],
+   "prompt": "Edit this sprite sheet of a chibi swordsman. IMPORTANT CHANGE: he must hold the sabre in his OTHER hand. Image 2 shows the correct grip: the hand of the arm whose black sleeve has the RED FLAME CREST holds the hilt, and the blade hangs down in front of his body. In Image 1 the sabre is held by the hand on the far side of his body (the arm WITHOUT the crest, at the right edge of the figure) in these frames: frames 1, 2, 3 and 4 (in frames 5 and 6 the sabre lies on the ground, keep them). Redraw those frames so the crest arm's hand holds the sabre instead, the blade crossing in front of his body like Image 2, and the other hand (no crest) is an empty fist or open hand. Do not change any other frame. Keep every pose, face, hair, outfit, colours, outlines, cel shading, character size and position, ground lines and the plain pure white background. Same canvas size, same grid, no text.",
+   "out": "sheet_die.png"
+  },
+  {
+   "id": "grip2-skill",
+   "mode": "edit",
+   "edit_target": "v_before_hand/sheet_skill.png",
+   "references": [
+    "ref_grip_stand.png"
+   ],
+   "prompt": "Edit this sprite sheet of a chibi swordsman. IMPORTANT CHANGE: he must hold the sabre in his OTHER hand. Image 2 shows the correct grip: the hand of the arm whose black sleeve has the RED FLAME CREST holds the hilt, and the blade hangs down in front of his body. In Image 1 the sabre is held by the hand on the far side of his body (the arm WITHOUT the crest, at the right edge of the figure) in these frames: frame 1 (standing, top row left), frame 2 (crouching) and frame 8 (standing, bottom row right). Redraw those frames so the crest arm's hand holds the sabre instead, the blade crossing in front of his body like Image 2, and the other hand (no crest) is an empty fist or open hand. Do not change any other frame. Keep every pose, face, hair, outfit, colours, outlines, cel shading, character size and position, ground lines and the plain pure white background. Same canvas size, same grid, no text.",
+   "out": "sheet_skill.png"
+  },
+  {
+   "id": "grip2-transitions",
+   "mode": "edit",
+   "edit_target": "v_before_hand/sheet_transitions.png",
+   "references": [
+    "ref_grip_stand.png"
+   ],
+   "prompt": "Edit this sprite sheet of a chibi swordsman. IMPORTANT CHANGE: he must hold the sabre in his OTHER hand. Image 2 shows the correct grip: the hand of the arm whose black sleeve has the RED FLAME CREST holds the hilt, and the blade hangs down in front of his body. In Image 1 the sabre is held by the hand on the far side of his body (the arm WITHOUT the crest, at the right edge of the figure) in these frames: frame 1 (top row left, standing) and frame 8 (bottom row right, standing); also frames 6 and 7 of the bottom row if the sabre is in the hand without the crest. Redraw those frames so the crest arm's hand holds the sabre instead, the blade crossing in front of his body like Image 2, and the other hand (no crest) is an empty fist or open hand. Do not change any other frame. Keep every pose, face, hair, outfit, colours, outlines, cel shading, character size and position, ground lines and the plain pure white background. Same canvas size, same grid, no text.",
+   "out": "sheet_transitions.png"
+  }
+ ]
+}

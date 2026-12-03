@@ -1,0 +1,62 @@
+{
+ "idle": {
+  "frames": 21,
+  "enter_ok": true,
+  "exit_ok": true,
+  "edge": []
+ },
+ "run_start": {
+  "frames": 4,
+  "enter_ok": true,
+  "exit_ok": true,
+  "edge": []
+ },
+ "run": {
+  "frames": 18,
+  "enter_ok": true,
+  "exit_ok": true,
+  "edge": []
+ },
+ "run_stop": {
+  "frames": 5,
+  "enter_ok": true,
+  "exit_ok": true,
+  "edge": []
+ },
+ "attack": {
+  "frames": 11,
+  "enter_ok": true,
+  "exit_ok": true,
+  "edge": []
+ },
+ "skill": {
+  "frames": 19,
+  "enter_ok": true,
+  "exit_ok": true,
+  "edge": [
+   8
+  ]
+ },
+ "hit": {
+  "frames": 7,
+  "enter_ok": true,
+  "exit_ok": true,
+  "edge": []
+ },
+ "die": {
+  "frames": 19,
+  "enter_ok": true,
+  "exit_ok": true,
+  "edge": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ]
+ }
+}

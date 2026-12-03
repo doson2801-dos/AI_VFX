@@ -552,6 +552,8 @@ namespace SlotFive
         public bool ExtraTurn;
         /// <summary>Match-3: extra turns the side in Turn has taken in a row, this one included (0 on a normal turn).</summary>
         public int ExtraTurnsInRow;
+        /// <summary>Match-3, stacking extra turns: moves the side in Turn still has, the next one included ("Còn N lượt"; 0 on a normal turn).</summary>
+        public int ExtraTurnsLeft;
         public Fighter Player;
         public Fighter Foe;
     }

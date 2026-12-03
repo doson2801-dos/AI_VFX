@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "attack_a",
+   "mode": "edit",
+   "edit_target": "v_before_v3f/sheet_attack_a_try1.png",
+   "references": [
+    "master.png",
+    "ref_f0_f2.png"
+   ],
+   "prompt": "Edit Image 1, a 3-frame sprite sheet. Change ONLY the MIDDLE frame; the left and right frames stay exactly as they are. In the middle frame the sabre is held by the wrong hand. Fix it: the sabre must be held by the SAME hand as in the left and right frames, the arm on the LEFT side of the picture (the sleeve with the red flame crest), with the same grip. That hand is raised to his LEFT shoulder (picture left), the hilt next to the shoulder, the blade pointing UP and BACKWARD toward the upper left behind his head at about 45 degrees, the same sabre length as the other frames. The other hand is an empty fist at his side like in the left frame. Keep his body, head, face, narrow stance, colours, outline thickness and size exactly matching the left and right frames (Image 3 shows them; Image 2 is the master design). Same ground line, plain pure white background, no text, no effects, same canvas size.",
+   "out": "sheet_attack_a.png"
+  }
+ ]
+}

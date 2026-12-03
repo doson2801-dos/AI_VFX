@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "hero-wanderer-a",
+      "mode": "edit",
+      "edit_target": "../source/hero_concept_v0.png",
+      "prompt": "Redraw this chibi swordsman character keeping the exact same face, spiky brown hair with top ponytail and small gold clip, amber eyes, confident smirk, pose, chibi proportions, line quality and painted anime game-art style. Change the outfit to a weathered travelling wanderer look (phong tran): a rough, faded off-white short travelling cloak / half-cape over the shoulders with frayed torn edges, the robe now faded and dusty with sewn-on cloth patches, navy hakama faded and torn at the hem with dirt stains, worn brown leather straps and a simple cloth sash with a small pouch instead of the ornate rope belt, simple worn cloth arm wraps, scuffed dusty boots with cloth leg wraps. Remove the ornate cloud embroidery, tassels and charm; practical and rugged, not ceremonial. Keep the navy and off-white palette, just weathered and faded. Replace the slim katana with a single-edged broad Chinese-style short saber (dadao / doan dao): a heavy, noticeably wider blade that widens toward the tip, slightly longer than before, worn steel with a few nicks, simple wrapped grip and round guard, still resting on the shoulder in the same hand grip. Plain white background, full body, no text.",
+      "out": "hero_wanderer_a.png"
+    },
+    {
+      "id": "hero-wanderer-b",
+      "mode": "edit",
+      "edit_target": "../source/hero_concept_v0.png",
+      "prompt": "Redraw this chibi swordsman character keeping the exact same face, spiky brown hair with top ponytail and small gold clip, amber eyes, confident smirk, pose, chibi proportions, line quality and painted anime game-art style. Make him a dusty roaming swordsman (phong tran): a long tattered navy scarf wrapped around the neck with ragged ends blowing behind, a sleeveless faded off-white travel jacket with rolled sleeves underneath, frayed hems, visible stitched patches and road dust, a wide worn leather belt with buckles and a rope-tied gourd, faded navy hakama shortened and ripped at the knee, bandaged forearms with worn leather bracers, straw-tied sandal boots caked with dirt. Practical rough clothing, no ornate embroidery, tassels or charms. Keep the navy and off-white palette, just weathered and faded. Replace the slim katana with a single-edged broad heavy short saber (dadao style): a wide, chunky blade with a slightly curved edge and squared or clipped tip, a bit longer than the old katana, battle-worn steel, cloth-wrapped handle with a ring pommel, still resting on the shoulder in the same hand grip. Plain white background, full body, no text.",
+      "out": "hero_wanderer_b.png"
+    }
+  ]
+}

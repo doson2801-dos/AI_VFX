@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "attack_c",
+   "mode": "edit",
+   "edit_target": "sheet_attack_b.png",
+   "references": [
+    "master.png"
+   ],
+   "prompt": "Edit Image 1, a sprite sheet of this character (Image 2 is the master design: keep the same character, details, colours, proportions, sabre and art style exactly). Keep 4 frames in one row, the same character size, cell positions and ground line, plain pure white background, no text, same canvas size, no effects. Turn it into the RECOVERY after the slash, back to the master stand. The FRONT foot (the right one) stays in the same place in all frames; the back foot keeps coming forward. Left to right: frame 1 EXACTLY frame 3 of Image 1; frame 2 straightening up, the back foot next to the front foot, the sabre coming back toward the hip; frame 3 almost upright, the sabre at the hip pointing diagonally down and forward like Image 2; frame 4 EXACTLY the pose of Image 2 (relaxed master stand). The sabre stays in the hand with the red flame crest and always points forward.",
+   "out": "sheet_attack_c.png"
+  }
+ ]
+}

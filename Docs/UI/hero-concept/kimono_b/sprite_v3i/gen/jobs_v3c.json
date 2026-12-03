@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "attack_a",
+   "mode": "edit",
+   "edit_target": "v_before_v3c/sheet_attack_a.png",
+   "references": [
+    "master.png"
+   ],
+   "prompt": "Edit Image 1, a sprite sheet of this character (Image 2 is the master design: keep the same character, details, colours, proportions, sabre and art style exactly). Keep the same number of frames, layout, cell positions, character size and ground line, plain pure white background, no text, same canvas size. The sabre keeps its design and size and always points FORWARD (to the right). Do NOT add any effects: no dust, no rocks, no debris, no sparks, no motion lines. Frame 1 stays EXACTLY as it is (the master stand pose). Frames 2 and 3 are the anticipation: standing upright with the hips HIGH, NOT crouching and NOT sitting low; frame 2 raising the sabre forward and up, frame 3 the sabre held high above and behind the head, the upper body twisted slightly back, feet in a normal standing stance.",
+   "out": "sheet_attack_a.png"
+  },
+  {
+   "id": "attack_b",
+   "mode": "edit",
+   "edit_target": "v_before_v3c/sheet_attack_b.png",
+   "references": [
+    "master.png"
+   ],
+   "prompt": "Edit Image 1, a sprite sheet of this character (Image 2 is the master design: keep the same character, details, colours, proportions, sabre and art style exactly). Keep the same number of frames, layout, cell positions, character size and ground line, plain pure white background, no text, same canvas size. The sabre keeps its design and size and always points FORWARD (to the right). Do NOT add any effects: no dust, no rocks, no debris, no sparks, no motion lines. Frames 1 and 2 are the strike: the body LEANS FORWARD strongly, head and shoulders far in front of the hips, hips HIGH, not crouching, not sitting, not leaning back; a long step forward with the front leg carrying the weight (front knee only slightly bent), the back leg straight behind pushing off; the sword arm fully extended forward and the sabre reaching far forward. Frame 1: the blade sweeping diagonally down in front at chest-to-waist height. Frame 2: follow-through, still leaning forward with the weight on the front foot, the blade far in front at knee height. Frame 3 stays EXACTLY as it is (the master stand pose).",
+   "out": "sheet_attack_b.png"
+  },
+  {
+   "id": "skill_b",
+   "mode": "edit",
+   "edit_target": "v_before_v3c/sheet_skill_b.png",
+   "references": [
+    "master.png"
+   ],
+   "prompt": "Edit Image 1, a sprite sheet of this character (Image 2 is the master design: keep the same character, details, colours, proportions, sabre and art style exactly). Keep the same number of frames, layout, cell positions, character size and ground line, plain pure white background, no text, same canvas size. The sabre keeps its design and size and always points FORWARD (to the right). Do NOT add any effects: no dust, no rocks, no debris, no sparks, no motion lines. Remove all the dust, rocks and debris from every frame. This slam hits an ENEMY'S BODY, not the ground: in frames 2 and 3 keep the same deep forward lunge pose, but the sabre ends at the height of an enemy's waist to knee in front of him, the blade in the air, NOT touching or entering the ground. Frame 1 keeps its pose. Frame 4 stays EXACTLY as it is (the master stand pose).",
+   "out": "sheet_skill_b.png"
+  },
+  {
+   "id": "skill_c",
+   "mode": "edit",
+   "edit_target": "v_before_v3c/sheet_skill_b.png",
+   "references": [
+    "master.png"
+   ],
+   "prompt": "Edit Image 1, a sprite sheet of this character (Image 2 is the master design: keep the same character, details, colours, proportions, sabre and art style exactly). Keep the same number of frames, layout, cell positions, character size and ground line, plain pure white background, no text, same canvas size. The sabre keeps its design and size and always points FORWARD (to the right). Do NOT add any effects: no dust, no rocks, no debris, no sparks, no motion lines. Turn this sheet into a 4-frame RECOVERY from the slam back to the master stand pose, left to right: frame 1 the deep forward lunge of frame 3 of Image 1 with the sabre held in the air at knee height in front (no ground contact, no debris); frame 2 rising halfway, the back foot coming forward, the sabre lifting a little; frame 3 almost upright, the sabre lowered to the hip and pointing diagonally down and forward like Image 2; frame 4 EXACTLY the pose of Image 2 (the master stand pose).",
+   "out": "sheet_skill_c.png"
+  }
+ ]
+}

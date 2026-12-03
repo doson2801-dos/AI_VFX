@@ -1,0 +1,55 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "grip-idle",
+   "mode": "edit",
+   "edit_target": "v_before_hand/sheet_idle.png",
+   "references": [
+    "ref_grip.png"
+   ],
+   "prompt": "Edit this sprite sheet of a chibi swordsman. Image 2 shows how he must hold the sabre: in the arm whose black sleeve has the RED FLAME CREST (his near arm, on the left side of his body in the picture). In every frame of Image 1 where the sabre is held in the OTHER hand (the far arm, the sleeve without the crest, on the right side of his body), move the sabre to the crest arm: that hand grips the leather hilt and the blade keeps about the same angle and position relative to the body (standing relaxed, the blade hanging down in front of his near leg with the tip near the ground); the far hand becomes an empty relaxed fist. Frames where the crest arm already holds the sabre stay unchanged. Keep everything else exactly the same: every pose, face, hair, outfit, colours, thick outlines, cel shading, the size and position of the character in every cell, the ground lines and the plain pure white background. Same canvas size, no text.",
+   "out": "sheet_idle.png"
+  },
+  {
+   "id": "grip-hit",
+   "mode": "edit",
+   "edit_target": "v_before_hand/sheet_hit.png",
+   "references": [
+    "ref_grip.png"
+   ],
+   "prompt": "Edit this sprite sheet of a chibi swordsman. Image 2 shows how he must hold the sabre: in the arm whose black sleeve has the RED FLAME CREST (his near arm, on the left side of his body in the picture). In every frame of Image 1 where the sabre is held in the OTHER hand (the far arm, the sleeve without the crest, on the right side of his body), move the sabre to the crest arm: that hand grips the leather hilt and the blade keeps about the same angle and position relative to the body (the blade hanging down near his near leg); the far hand becomes an empty relaxed fist. Frames where the crest arm already holds the sabre stay unchanged. Keep everything else exactly the same: every pose, face, hair, outfit, colours, thick outlines, cel shading, the size and position of the character in every cell, the ground lines and the plain pure white background. Same canvas size, no text.",
+   "out": "sheet_hit.png"
+  },
+  {
+   "id": "grip-die",
+   "mode": "edit",
+   "edit_target": "v_before_hand/sheet_die.png",
+   "references": [
+    "ref_grip.png"
+   ],
+   "prompt": "Edit this sprite sheet of a chibi swordsman. Image 2 shows how he must hold the sabre: in the arm whose black sleeve has the RED FLAME CREST (his near arm, on the left side of his body in the picture). In every frame of Image 1 where the sabre is held in the OTHER hand (the far arm, the sleeve without the crest, on the right side of his body), move the sabre to the crest arm: that hand grips the leather hilt and the blade keeps about the same angle and position relative to the body (the blade hanging down near his near leg, or falling out of that hand); the far hand becomes an empty relaxed fist. Frames where the crest arm already holds the sabre stay unchanged. Keep everything else exactly the same: every pose, face, hair, outfit, colours, thick outlines, cel shading, the size and position of the character in every cell, the ground lines and the plain pure white background. Same canvas size, no text.",
+   "out": "sheet_die.png"
+  },
+  {
+   "id": "grip-skill",
+   "mode": "edit",
+   "edit_target": "v_before_hand/sheet_skill.png",
+   "references": [
+    "ref_grip.png"
+   ],
+   "prompt": "Edit this sprite sheet of a chibi swordsman. Image 2 shows how he must hold the sabre: in the arm whose black sleeve has the RED FLAME CREST (his near arm, on the left side of his body in the picture). In every frame of Image 1 where the sabre is held in the OTHER hand (the far arm, the sleeve without the crest, on the right side of his body), move the sabre to the crest arm: that hand grips the leather hilt and the blade keeps about the same angle and position relative to the body ; the far hand becomes an empty relaxed fist. Frames where the crest arm already holds the sabre stay unchanged. Keep everything else exactly the same: every pose, face, hair, outfit, colours, thick outlines, cel shading, the size and position of the character in every cell, the ground lines and the plain pure white background. Same canvas size, no text.",
+   "out": "sheet_skill.png"
+  },
+  {
+   "id": "grip-transitions",
+   "mode": "edit",
+   "edit_target": "v_before_hand/sheet_transitions.png",
+   "references": [
+    "ref_grip.png"
+   ],
+   "prompt": "Edit this sprite sheet of a chibi swordsman. Image 2 shows how he must hold the sabre: in the arm whose black sleeve has the RED FLAME CREST (his near arm, on the left side of his body in the picture). In every frame of Image 1 where the sabre is held in the OTHER hand (the far arm, the sleeve without the crest, on the right side of his body), move the sabre to the crest arm: that hand grips the leather hilt and the blade keeps about the same angle and position relative to the body ; the far hand becomes an empty relaxed fist. Frames where the crest arm already holds the sabre stay unchanged. Keep everything else exactly the same: every pose, face, hair, outfit, colours, thick outlines, cel shading, the size and position of the character in every cell, the ground lines and the plain pure white background. Same canvas size, no text.",
+   "out": "sheet_transitions.png"
+  }
+ ]
+}

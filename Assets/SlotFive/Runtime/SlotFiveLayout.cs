@@ -25,23 +25,55 @@ namespace SlotFive
         // Match-3: the board reaches y 508, so the floats rise over the fighters' heads instead of above them.
         // 2026-12-01: bottom panel removed, the fighters / HUD / tags / floats / VS moved 150 px down to fill it.
         // 2026-12-01: fighters scaled x0.85 and raised 30 px (PlayerFighter / FoeFighter / floats / VS y -30); HP bars and tags unchanged.
-        public static readonly Rect PlayerFloat = new Rect(28, 632, 160, 70);
-        public static readonly Rect FoeFloat = new Rect(352, 632, 160, 70);
-        public static readonly Rect PlayerFighter = new Rect(10, 636, 196, 180);
-        public static readonly Rect FoeFighter = new Rect(334, 636, 196, 180);
-        public static readonly Rect Vs = new Rect(235, 720, 70, 79);
+        // 2026-12-03 (art lead "đổi bảng chơi xuống dưới, sân đấu lên trên"): arena on top (fighters / HUD / tags / floats / VS
+        // up), board 500 x 500 at the bottom (y 395..895, art lead: not too low), legend over the board. Fighters stand on the floor of
+        // T_SF_StageBg_Swap (y 160..337 with stageBgOffset y 40) below its scenery, which stays fully visible (art lead: "hậu cảnh vẫn cần hiển thị đầy đủ"). Mockup: Docs/UI/match3-settings/mockup/layout_swap.png.
+        public static readonly Rect PlayerFloat = new Rect(28, 126, 160, 70);
+        public static readonly Rect FoeFloat = new Rect(352, 126, 160, 70);
+        public static readonly Rect PlayerFighter = new Rect(10, 130, 196, 180);
+        public static readonly Rect FoeFighter = new Rect(334, 130, 196, 180);
+        public static readonly Rect Vs = new Rect(235, 214, 70, 79);
         /// <summary>HP track (the tag pill overlaps its outer end).</summary>
-        public static readonly Rect PlayerHud = new Rect(60, 868, 178, 30);
-        public static readonly Rect FoeHud = new Rect(290, 868, 178, 30);
-        public static readonly Rect PlayerTag = new Rect(14, 864, 64, 38);
-        public static readonly Rect FoeTag = new Rect(462, 864, 64, 38);
+        public static readonly Rect PlayerHud = new Rect(60, 336, 178, 30);
+        public static readonly Rect FoeHud = new Rect(290, 336, 178, 30);
+        public static readonly Rect PlayerTag = new Rect(14, 332, 64, 38);
+        public static readonly Rect FoeTag = new Rect(462, 332, 64, 38);
         public static readonly Rect Panel = new Rect(0, 778, 540, 180);
         public static readonly Rect TurnBanner = new Rect(110, 802, 320, 40);
         public static readonly Rect HelpBtn = new Rect(20, 858, 72, 72);
         public static readonly Rect FastBtn = new Rect(95, 856, 76, 76);
         public static readonly Rect SpinBtn = new Rect(175, 838, 190, 104);
         public static readonly Rect NewBtn = new Rect(374, 858, 146, 72);
-        public static readonly Rect Legend = new Rect(60, 64, 420, 420);   // rows are laid out for 420 px
+        public static readonly Rect Legend = new Rect(60, 435, 420, 420);   // rows are laid out for 420 px
+
+        // Settings popup + Home (2026-12-03, Docs/UI/match3-settings/ux-spec.md). The gear sits in the free strip above
+        // the board (board starts at y 70). Window children are relative to the window's top-left.
+        public static readonly Rect SettingsBtn = new Rect(482, 10, 50, 50);
+        public static readonly Rect SettingsWindow = new Rect(80, 270, 380, 400);
+        public static readonly Rect SettingsTitle = new Rect(60, -22, 260, 44);
+        public static readonly Rect ReplayBtn = new Rect(55, 54, 270, 90);
+        public static readonly Rect HomeBtn = new Rect(55, 154, 270, 90);
+        public static readonly Rect SettingsCloseBtn = new Rect(112, 256, 156, 86);
+        public static readonly Rect SettingsInfo = new Rect(20, 348, 340, 34);
+        public static readonly Rect HomeCard = new Rect(80, 34, 380, 140);
+        public static readonly Rect HomeMapTag = new Rect(60, -22, 260, 44);
+        public static readonly Rect HomeStageText = new Rect(20, 30, 340, 50);
+        public static readonly Rect HomeHeroText = new Rect(20, 84, 340, 34);
+        /// <summary>Diamond stud on the window edges (kit_B), centred on the left / right / bottom edge.</summary>
+        public static readonly Vector2 PopupStud = new Vector2(11, 20);
+        /// <summary>Gold ornament on the top / bottom centre of the v3 frame (T_SF_Set_StudTop / Bottom: 87 x 45 art px at 200 px per unit).</summary>
+        public static readonly Vector2 PopupEdgeStud = new Vector2(43.5f, 22.5f);
+        // Home v2 (2026-12-03, art lead: forest path, stage card moved up, monster in the middle box).
+        // No frame (art lead: the monster stands on the path): portrait bottom-aligned on a ground shadow, name / info under it.
+        public static readonly Rect HomeMonster = new Rect(120, 360, 300, 330);
+        public static readonly Rect HomeMonsterArt = new Rect(35, 25, 230, 215);       // feet at y 240 of the box (stage y 600)
+        public static readonly Rect HomeMonsterShadow = new Rect(40, 218, 220, 44);
+        public static readonly Rect HomeMonsterMist = new Rect(-10, 210, 320, 48);
+        public static readonly Rect HomeMonsterName = new Rect(0, 268, 300, 34);
+        public static readonly Rect HomeMonsterInfo = new Rect(0, 298, 300, 26);
+        /// <summary>Where the forest path vanishes on the Home background (0..1 of the stage, from the top-left).</summary>
+        public static readonly Vector2 HomePathVanish = new Vector2(0.5f, 0.35f);
+        public static readonly Rect PlayBtn = new Rect(110, 708, 320, 105);
 
         // Measured on T_SF_ReelGridSq (art px): square slots 132 x 132 (outline to outline), first at (12, 12), step 136.
         public const float CellWidth = 132f * ReelArtScale;     // 79.6
@@ -55,7 +87,7 @@ namespace SlotFive
 
         // Match-3 board (brief_match3, 2026-11-30): 7 x 7 over the old reel area, ending above the fighters (y 516).
         // The 4 x 4 reel panel art no longer fits; the board is drawn with plain slots until 7 x 7 art exists.
-        public static readonly Rect Board = new Rect(20, 8, 500, 500);
+        public static readonly Rect Board = new Rect(20, 395, 500, 500);
         public const float BoardPad = 8f;
         /// <summary>Distance between two cell centres (about 69.1 px).</summary>
         public static float BoardPitch => (Board.width - 2f * BoardPad) / Match3Const.Size;

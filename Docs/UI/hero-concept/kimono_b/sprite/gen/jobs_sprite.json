@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "idle",
+   "mode": "generate",
+   "references": [
+    "ref_right.png"
+   ],
+   "prompt": "Image 1 is the character: a chibi swordsman with messy red hair and a small ponytail, black kimono and black hakama, white sash, leather wrist guards, red flame crest on the sleeve, a wooden charm with a red tassel on the sash, straw sandals, holding a broad single-edged dao sabre (dark leather hilt, square gold guard) in ONE hand. Draw a 2D game animation sprite sheet of EXACTLY this same character (same face, hair, outfit, colours, thick dark outlines, cel shading, same proportions), facing RIGHT in a 3/4 side view, full body in every frame. Layout: 4 frames in a grid of 4 columns x 1 rows, every cell the same size, the character the same size in every frame and standing on the same ground line in every cell, frames read left to right, top to bottom, plain pure white background, no grid lines, no numbers, no text, no shadows, no effects. Animation: idle breathing loop: standing relaxed, the dao hanging down in front with the tip near the ground; frame 1 neutral, frame 2 body slightly lower and shoulders down, frame 3 neutral, frame 4 slightly up; tiny movement only.",
+   "out": "sheet_idle.png"
+  },
+  {
+   "id": "run",
+   "mode": "generate",
+   "references": [
+    "ref_right.png"
+   ],
+   "prompt": "Image 1 is the character: a chibi swordsman with messy red hair and a small ponytail, black kimono and black hakama, white sash, leather wrist guards, red flame crest on the sleeve, a wooden charm with a red tassel on the sash, straw sandals, holding a broad single-edged dao sabre (dark leather hilt, square gold guard) in ONE hand. Draw a 2D game animation sprite sheet of EXACTLY this same character (same face, hair, outfit, colours, thick dark outlines, cel shading, same proportions), facing RIGHT in a 3/4 side view, full body in every frame. Layout: 6 frames in a grid of 3 columns x 2 rows, every cell the same size, the character the same size in every frame and standing on the same ground line in every cell, frames read left to right, top to bottom, plain pure white background, no grid lines, no numbers, no text, no shadows, no effects. Animation: run cycle loop, running to the right: body leaning forward, legs in a clear running stride (contact, down, passing, up for each leg), the free arm swinging, the dao held low and trailing behind him.",
+   "out": "sheet_run.png"
+  },
+  {
+   "id": "attack",
+   "mode": "generate",
+   "references": [
+    "ref_right.png"
+   ],
+   "prompt": "Image 1 is the character: a chibi swordsman with messy red hair and a small ponytail, black kimono and black hakama, white sash, leather wrist guards, red flame crest on the sleeve, a wooden charm with a red tassel on the sash, straw sandals, holding a broad single-edged dao sabre (dark leather hilt, square gold guard) in ONE hand. Draw a 2D game animation sprite sheet of EXACTLY this same character (same face, hair, outfit, colours, thick dark outlines, cel shading, same proportions), facing RIGHT in a 3/4 side view, full body in every frame. Layout: 6 frames in a grid of 3 columns x 2 rows, every cell the same size, the character the same size in every frame and standing on the same ground line in every cell, frames read left to right, top to bottom, plain pure white background, no grid lines, no numbers, no text, no shadows, no effects. Animation: basic slash: 1 ready stance, 2 raising the dao up and back over the shoulder, 3 fully wound up, 4 fast diagonal downward slash forward with a step, 5 follow-through with the dao low in front, 6 recovering to stance.",
+   "out": "sheet_attack.png"
+  },
+  {
+   "id": "skill",
+   "mode": "generate",
+   "references": [
+    "ref_right.png"
+   ],
+   "prompt": "Image 1 is the character: a chibi swordsman with messy red hair and a small ponytail, black kimono and black hakama, white sash, leather wrist guards, red flame crest on the sleeve, a wooden charm with a red tassel on the sash, straw sandals, holding a broad single-edged dao sabre (dark leather hilt, square gold guard) in ONE hand. Draw a 2D game animation sprite sheet of EXACTLY this same character (same face, hair, outfit, colours, thick dark outlines, cel shading, same proportions), facing RIGHT in a 3/4 side view, full body in every frame. Layout: 8 frames in a grid of 4 columns x 2 rows, every cell the same size, the character the same size in every frame and standing on the same ground line in every cell, frames read left to right, top to bottom, plain pure white background, no grid lines, no numbers, no text, no shadows, no effects. Animation: power skill, leaping overhead slam: 1 ready, 2 deep crouch to load, 3 jumping up and forward with the dao raised high behind the head, 4 top of the jump, 5 coming down swinging the dao over the head, 6 the dao smashes into the ground in front, body low, 7 holding the impact pose, 8 standing back up.",
+   "out": "sheet_skill.png"
+  },
+  {
+   "id": "hit",
+   "mode": "generate",
+   "references": [
+    "ref_right.png"
+   ],
+   "prompt": "Image 1 is the character: a chibi swordsman with messy red hair and a small ponytail, black kimono and black hakama, white sash, leather wrist guards, red flame crest on the sleeve, a wooden charm with a red tassel on the sash, straw sandals, holding a broad single-edged dao sabre (dark leather hilt, square gold guard) in ONE hand. Draw a 2D game animation sprite sheet of EXACTLY this same character (same face, hair, outfit, colours, thick dark outlines, cel shading, same proportions), facing RIGHT in a 3/4 side view, full body in every frame. Layout: 4 frames in a grid of 4 columns x 1 rows, every cell the same size, the character the same size in every frame and standing on the same ground line in every cell, frames read left to right, top to bottom, plain pure white background, no grid lines, no numbers, no text, no shadows, no effects. Animation: taking a hit: 1 neutral stance, 2 knocked back, upper body bent backward, eyes shut in pain, 3 staggering, 4 recovering to stance.",
+   "out": "sheet_hit.png"
+  },
+  {
+   "id": "die",
+   "mode": "generate",
+   "references": [
+    "ref_right.png"
+   ],
+   "prompt": "Image 1 is the character: a chibi swordsman with messy red hair and a small ponytail, black kimono and black hakama, white sash, leather wrist guards, red flame crest on the sleeve, a wooden charm with a red tassel on the sash, straw sandals, holding a broad single-edged dao sabre (dark leather hilt, square gold guard) in ONE hand. Draw a 2D game animation sprite sheet of EXACTLY this same character (same face, hair, outfit, colours, thick dark outlines, cel shading, same proportions), facing RIGHT in a 3/4 side view, full body in every frame. Layout: 6 frames in a grid of 3 columns x 2 rows, every cell the same size, the character the same size in every frame and standing on the same ground line in every cell, frames read left to right, top to bottom, plain pure white background, no grid lines, no numbers, no text, no shadows, no effects. Animation: death: 1 hit and staggering back, 2 knees giving way, 3 falling backward, 4 hitting the ground on his back, 5 lying flat on the ground, the dao fallen next to him, 6 lying still, eyes closed.",
+   "out": "sheet_die.png"
+  }
+ ]
+}

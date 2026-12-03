@@ -1,0 +1,25 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "attack_a",
+   "mode": "generate",
+   "references": [
+    "master.png",
+    "arc_notes.png"
+   ],
+   "prompt": "Image 1 is the master design of this character. Image 2 is the art lead's note on the current attack: the MAGENTA lines show the direction and reach of the sabre blade, measured from the hand, in each frame (frames 1 to 5 of Image 2). Draw a 2D game sprite sheet of EXACTLY the character of Image 1: same style, colours, proportions, head size, line weight and cel shading, no added or removed details. Details that must stay: messy red hair with the small ponytail and its gold hair tie; amber eyes; black kimono with the red flame crest on the sleeve; white inner collar; white sash with its knot and hanging ends; brown leather wrist guards with gold studs; black hakama; white tabi socks and straw sandals; NO charm or tassel. The sabre is exactly as in Image 1 (round gold pommel, dark leather hilt, ONE square gold guard, long broad steel blade with a black outline, bright edge bevel and darker spine line, same length), held in the same hand, and it must reach FAR from the body like the long magenta lines, not hugging the body. He faces RIGHT in the same 3/4 view, full body in every frame. Layout: 3 frames side by side in ONE row, the character as large as possible and the same size in every frame, wide empty margins, all on the same thin grey ground line, plain pure white background, no grid lines, no numbers, no text, no shadows. Do NOT add any effects: no slash trail, no motion lines, no dust, no sparks. This is a big overhead chopping SLASH arc from behind, over the head, then down to the front, the cutting edge leading, NOT a thrust. Frames left to right: 1 EXACTLY the pose of Image 1 (relaxed stand); 2 wind-up like magenta line 1: the sabre swung back over the shoulder, the blade pointing UP and BACKWARD behind his head, body twisted back a little, standing upright; 3 like magenta line 2: the sabre raised high above the head, the blade pointing straight UP to the sky, arms high, standing tall on the toes of the back foot.",
+   "out": "sheet_attack_a.png"
+  },
+  {
+   "id": "attack_b",
+   "mode": "generate",
+   "references": [
+    "master.png",
+    "arc_notes.png"
+   ],
+   "prompt": "Image 1 is the master design of this character. Image 2 is the art lead's note on the current attack: the MAGENTA lines show the direction and reach of the sabre blade, measured from the hand, in each frame (frames 1 to 5 of Image 2). Draw a 2D game sprite sheet of EXACTLY the character of Image 1: same style, colours, proportions, head size, line weight and cel shading, no added or removed details. Details that must stay: messy red hair with the small ponytail and its gold hair tie; amber eyes; black kimono with the red flame crest on the sleeve; white inner collar; white sash with its knot and hanging ends; brown leather wrist guards with gold studs; black hakama; white tabi socks and straw sandals; NO charm or tassel. The sabre is exactly as in Image 1 (round gold pommel, dark leather hilt, ONE square gold guard, long broad steel blade with a black outline, bright edge bevel and darker spine line, same length), held in the same hand, and it must reach FAR from the body like the long magenta lines, not hugging the body. He faces RIGHT in the same 3/4 view, full body in every frame. Layout: 4 frames side by side in ONE row, the character as large as possible and the same size in every frame, wide empty margins, all on the same thin grey ground line, plain pure white background, no grid lines, no numbers, no text, no shadows. Do NOT add any effects: no slash trail, no motion lines, no dust, no sparks. This is a big overhead chopping SLASH arc from behind, over the head, then down to the front, the cutting edge leading, NOT a thrust. Frames left to right: 1 like magenta line 3: starting the chop, the blade pointing UP and FORWARD at about 45 degrees above the head, leaning strongly FORWARD: head and shoulders in front of the hips, weight on the front foot, HIPS HIGH, not crouching, not leaning back; a long step with the front leg, the back leg straight and pushing; 2 like magenta line 4: the blade nearly horizontal pointing FORWARD at head / shoulder height, the arm fully extended far forward, leaning strongly FORWARD: head and shoulders in front of the hips, weight on the front foot, HIPS HIGH, not crouching, not leaning back; a long step with the front leg, the back leg straight and pushing; 3 like magenta line 5: end of the arc, the blade pointing DOWN and FORWARD at about 40 degrees, the arm still extended forward, the tip far in front of the front foot, leaning strongly FORWARD: head and shoulders in front of the hips, weight on the front foot, HIPS HIGH, not crouching, not leaning back; a long step with the front leg, the back leg straight and pushing; 4 EXACTLY the pose of Image 1 (relaxed stand).",
+   "out": "sheet_attack_b.png"
+  }
+ ]
+}

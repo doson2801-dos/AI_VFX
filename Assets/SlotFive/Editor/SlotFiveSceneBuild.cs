@@ -149,6 +149,7 @@ namespace SlotFive.Editor
         {
             int made = game.EnsureBoard();
             int mp = game.EnsureMpBars();
+            int settings = game.EnsureSettingsUi();
             var stage = game.transform.Find(SlotFiveGame.CanvasName + "/Stage");
             int hidden = 0;
             foreach (var name in new[] { "ReelFrame", "GridFrame" })
@@ -156,7 +157,7 @@ namespace SlotFive.Editor
                 var t = stage != null ? stage.Find(name) : null;
                 if (t != null && t.gameObject.activeSelf) { t.gameObject.SetActive(false); hidden++; }
             }
-            return $"board match-3: {made} object mới, ẩn {hidden} object reel cũ; thanh MP: {mp} object mới";
+            return $"board match-3: {made} object mới, ẩn {hidden} object reel cũ; thanh MP: {mp} object mới; Setting / Home: {settings} khối mới";
         }
 
         private static void Backup()
@@ -305,6 +306,124 @@ namespace SlotFive.Editor
             game.spinBtnSprite = S("A_Spin");
             game.newBtnSprite = S("A_New");
             game.buttonArtHasCaption = false;
+            AssignSettingsArtV3(game);   // art lead approved 2026-12-03 (kit B + C set: AssignSettingsArt, kept for reference)
+            AssignHomeArt(game);
+        }
+
+        /// <summary>
+        /// Settings popup + Home art (2026-12-03, Docs/UI/match3-settings/): frame / header / stud from ChatGPT kit B, buttons
+        /// and gear from kit C, cut by tools/slotfive_ui/settings_kit.py at half the kit size, imported at 200 px per unit.
+        /// </summary>
+        public static void AssignSettingsArt(SlotFiveGame game)
+        {
+            Sprite S(string n, Vector4 border = default)
+            {
+                string path = SheetRoot + "T_SF_" + n + ".png";
+                var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (importer == null) { Debug.LogWarning("[SlotFive] missing " + path); return null; }
+                if (importer.textureType != TextureImporterType.Sprite || importer.mipmapEnabled || importer.spritePixelsPerUnit != 200f
+                    || importer.spriteBorder != border || importer.textureCompression != TextureImporterCompression.Uncompressed)
+                {
+                    importer.textureType = TextureImporterType.Sprite;
+                    importer.spriteImportMode = SpriteImportMode.Single;
+                    importer.alphaIsTransparency = true;
+                    importer.mipmapEnabled = false;
+                    importer.spritePixelsPerUnit = 200f;
+                    importer.spriteBorder = border;
+                    importer.textureCompression = TextureImporterCompression.Uncompressed;
+                    importer.SaveAndReimport();
+                }
+                return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            }
+            game.settingsBtnSprite = S("BtnSettings");
+            game.popupFrameSprite = S("PopupFrame", new Vector4(60, 60, 60, 60));
+            game.popupHeaderSprite = S("PopupHeader");
+            game.popupStudSprite = S("PopupStud");
+            game.replayBtnSprite = S("BtnPrimary");
+            game.homeBtnSprite = S("BtnSecondary");
+            game.closeBtnSprite = S("BtnClose");
+            game.playBtnSprite = S("BtnPrimary");
+            game.popupStudTopSprite = game.popupStudBottomSprite = null;
+            game.iconCaptionStart = 0f;
+            game.playCaptionDark = false;
+        }
+
+        /// <summary>
+        /// Home v2 art (2026-12-03, approved): forest path background, soft ellipse for the monster shadow / mist, and the
+        /// hero-style monster portraits on the Map01 MonsterDef assets (tools/slotfive_ui/home_path.py).
+        /// </summary>
+        public static void AssignHomeArt(SlotFiveGame game)
+        {
+            Sprite S(string path, int maxSize, bool compress)
+            {
+                var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (importer == null) { Debug.LogWarning("[SlotFive] missing " + path); return null; }
+                var comp = compress ? TextureImporterCompression.Compressed : TextureImporterCompression.Uncompressed;
+                if (importer.textureType != TextureImporterType.Sprite || importer.mipmapEnabled || importer.maxTextureSize != maxSize
+                    || importer.textureCompression != comp)
+                {
+                    importer.textureType = TextureImporterType.Sprite;
+                    importer.spriteImportMode = SpriteImportMode.Single;
+                    importer.alphaIsTransparency = true;
+                    importer.mipmapEnabled = false;
+                    importer.maxTextureSize = maxSize;
+                    importer.textureCompression = comp;
+                    importer.SaveAndReimport();
+                }
+                return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            }
+            game.homeBgSprite = S(Root + "/Art/UI/T_SF_HomePath.png", 2048, true);
+            game.softEllipseSprite = S(Root + "/Art/UI/T_SF_SoftEllipse.png", 256, false);
+            foreach (var key in new[] { "MistCap", "WispFly", "MossShell", "ThornWolf", "LeafMantis", "Boss_MistStag" })
+            {
+                var mon = AssetDatabase.LoadAssetAtPath<MonsterDef>(Root + "/Progression/Monsters/Map01/M_" + key + ".asset");
+                var art = S(Root + "/Art/Monsters/Map01/T_SF_Mon_" + key + ".png", 512, false);
+                if (mon == null || art == null) continue;
+                mon.portrait = art;
+                EditorUtility.SetDirty(mon);
+            }
+        }
+
+        /// <summary>
+        /// Settings / Home art v3 (2026-12-03, art lead "bố cục ổn nhưng cần vẽ lại asset"): built from the button set in
+        /// use (Art_Local: violet stone, gold filigree corners) by tools/slotfive_ui/settings_kit_v3.py. Approved 2026-12-03;
+        /// AssignUiSheet assigns it.
+        /// </summary>
+        public static void AssignSettingsArtV3(SlotFiveGame game)
+        {
+            Sprite S(string n, Vector4 border = default)
+            {
+                string path = SheetRoot + "T_SF_Set_" + n + ".png";
+                var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (importer == null) { Debug.LogWarning("[SlotFive] missing " + path); return null; }
+                if (importer.textureType != TextureImporterType.Sprite || importer.mipmapEnabled || importer.spritePixelsPerUnit != 200f
+                    || importer.spriteBorder != border || importer.textureCompression != TextureImporterCompression.Uncompressed)
+                {
+                    importer.textureType = TextureImporterType.Sprite;
+                    importer.spriteImportMode = SpriteImportMode.Single;
+                    importer.alphaIsTransparency = true;
+                    importer.mipmapEnabled = false;
+                    importer.spritePixelsPerUnit = 200f;
+                    importer.spriteBorder = border;
+                    importer.textureCompression = TextureImporterCompression.Uncompressed;
+                    importer.SaveAndReimport();
+                }
+                return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            }
+            game.settingsBtnSprite = S("Gear");
+            game.popupFrameSprite = S("Frame", new Vector4(77, 77, 77, 77));
+            game.popupHeaderSprite = S("Header", new Vector4(32, 0, 32, 0));
+            game.popupStudSprite = null;
+            game.popupStudTopSprite = S("StudTop");
+            game.popupStudBottomSprite = S("StudBottom");
+            // Art lead 2026-12-03 ("chữ ko nằm trong khung chữ, bỏ mấy cái icon đi"): plain stone, centred caption.
+            // "làm cho 3 nút này khác biệt nhau": same stone, recoloured (green replay, blue home, red close).
+            game.replayBtnSprite = S("BtnGreen");
+            game.homeBtnSprite = S("BtnBlue");
+            game.closeBtnSprite = S("BtnRed");
+            game.playBtnSprite = S("Play");
+            game.iconCaptionStart = 0f;
+            game.playCaptionDark = true;
         }
 
         /// <summary>Art key per board icon index (fire, volt, frost, earth, blade, heal, shield, lucky, mana); null = no art.</summary>

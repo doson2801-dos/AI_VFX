@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "attack_b",
+   "mode": "edit",
+   "edit_target": "v_before_v3m/sheet_attack_b.png",
+   "references": [
+    "master.png",
+    "lunge_notes.png"
+   ],
+   "prompt": "Edit Image 1, a 4-frame sprite sheet of the strike of this character (Image 2 is the master design; keep character, details, colours, outline thickness and size exactly). Image 3 is the art lead's note on frame 2: the magenta stick figure above the character shows the wanted body: a long straight back leg going down-back, the hips LOW, the front knee bent, and the torso continuing the line of the back leg up to the shoulders and the sword arm; the magenta arrow at the hips points forward and DOWN. Keep frame 4 (relaxed stand) EXACTLY as it is. In frames 1, 2 and 3 draw a deep forward lunge: front knee strongly bent with the thigh nearly parallel to the ground, hips LOW and forward over the front foot, back leg extended straight behind (long, the back foot far behind on its toes), torso leaning forward in one line with the back leg, not just bending at the waist, not squatting on both knees; the front foot stays in place (same position as now). The sword arm and sabre keep the same hand (the arm with the red flame crest) and the same blade direction as now (frame 1 up and forward, frame 2 nearly horizontal forward, frame 3 down and forward), reaching far forward. Same cell positions, character size and ground line, plain pure white background, no text, no slash trail, no effects, same canvas size.",
+   "out": "sheet_attack_b.png"
+  }
+ ]
+}

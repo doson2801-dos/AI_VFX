@@ -135,9 +135,9 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9194bce431c036f30800000000000000
+      spriteID: db9c8d66d9c5ea98189a250cd978ae7d
       internalID: 4567507724149672217
       vertices: []
       indices: 
@@ -156,9 +156,9 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fb5bc8442a95f4ef0800000000000000
+      spriteID: 4df64a212def13cfe8f93179ee6dcb1c
       internalID: -121780111446067777
       vertices: []
       indices: 
@@ -177,9 +177,9 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 54db55e88ad684460800000000000000
+      spriteID: e3b8c466f082498f7f1ca70af5224d5d
       internalID: 7226146172825877829
       vertices: []
       indices: 
@@ -198,9 +198,9 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0b9e4850ec0ba7520800000000000000
+      spriteID: 898fd6b9889f39e47a67490a9888942e
       internalID: 2700665325464381872
       vertices: []
       indices: 
@@ -219,10 +219,10 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 00000000000000000800000000000000
-      internalID: 0
+      spriteID: fd17cd9447f837bc32a7d4fa16953288
+      internalID: 1603157192
       vertices: []
       indices: 
       edges: []
@@ -230,7 +230,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 77458da33a3f9f072918784983df4a2c
     internalID: 0
     vertices: []
     indices: 
@@ -242,7 +242,7 @@ TextureImporter:
       kb_run_stop_01: -121780111446067777
       kb_run_stop_02: 7226146172825877829
       kb_run_stop_03: 2700665325464381872
-      kb_run_stop_04: 0
+      kb_run_stop_04: 1603157192
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

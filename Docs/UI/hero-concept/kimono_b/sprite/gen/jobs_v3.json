@@ -1,0 +1,68 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "idle",
+   "mode": "generate",
+   "references": [
+    "ref_demo.png"
+   ],
+   "prompt": "Image 1 is the character, APPROVED design: a chibi swordsman with messy red hair and a small ponytail with a gold tie, amber eyes, black kimono and black hakama, white inner collar, white sash tied at the waist (NOTHING hanging from the sash: no charm, no tassel), brown leather wrist guards, red flame crest on one sleeve, white tabi socks and straw sandals. He holds ONE long heavy single-edged dao sabre in the hand of the arm with the flame crest: dark leather-wrapped hilt with a round gold pommel, ONE square gold guard, a broad steel blade widening toward the clipped tip, the curved cutting edge, total length about 75 percent of his height, exactly as in Image 1. Draw a 2D game animation sprite sheet of EXACTLY this character and sabre (same face, hair, outfit, colours, thick dark outlines, cel shading, proportions; the sabre keeps the same size and shape in every frame and stays in the same hand), facing RIGHT in a 3/4 side view, full body in every frame, nothing cut off. Layout: 4 frames in a grid of 4 columns x 1 rows, every cell the same size with wide empty margins between cells, the character the same size in every frame and standing on the same thin grey ground line in every cell, frames read left to right, top to bottom, plain pure white background, no grid lines, no numbers, no text, no shadows, no motion lines, no effects. Animation: idle breathing loop. Frame 1 is EXACTLY the pose of Image 1 (relaxed standing, the sabre held low at the hip pointing diagonally down and forward in front of his legs, edge down, tip above the ground). Frame 2 body slightly lower, frame 3 like frame 1, frame 4 slightly higher; tiny movement only, the sabre follows the hand.",
+   "out": "sheet_idle.png"
+  },
+  {
+   "id": "run",
+   "mode": "generate",
+   "references": [
+    "ref_demo.png"
+   ],
+   "prompt": "Image 1 is the character, APPROVED design: a chibi swordsman with messy red hair and a small ponytail with a gold tie, amber eyes, black kimono and black hakama, white inner collar, white sash tied at the waist (NOTHING hanging from the sash: no charm, no tassel), brown leather wrist guards, red flame crest on one sleeve, white tabi socks and straw sandals. He holds ONE long heavy single-edged dao sabre in the hand of the arm with the flame crest: dark leather-wrapped hilt with a round gold pommel, ONE square gold guard, a broad steel blade widening toward the clipped tip, the curved cutting edge, total length about 75 percent of his height, exactly as in Image 1. Draw a 2D game animation sprite sheet of EXACTLY this character and sabre (same face, hair, outfit, colours, thick dark outlines, cel shading, proportions; the sabre keeps the same size and shape in every frame and stays in the same hand), facing RIGHT in a 3/4 side view, full body in every frame, nothing cut off. Layout: 6 frames in a grid of 3 columns x 2 rows, every cell the same size with wide empty margins between cells, the character the same size in every frame and standing on the same thin grey ground line in every cell, frames read left to right, top to bottom, plain pure white background, no grid lines, no numbers, no text, no shadows, no motion lines, no effects. Animation: run cycle loop, running to the right: body leaning forward, legs in a clear running stride, the free arm swinging, the sabre held low in the same hand and trailing behind him, edge down.",
+   "out": "sheet_run.png"
+  },
+  {
+   "id": "attack",
+   "mode": "generate",
+   "references": [
+    "ref_demo.png"
+   ],
+   "prompt": "Image 1 is the character, APPROVED design: a chibi swordsman with messy red hair and a small ponytail with a gold tie, amber eyes, black kimono and black hakama, white inner collar, white sash tied at the waist (NOTHING hanging from the sash: no charm, no tassel), brown leather wrist guards, red flame crest on one sleeve, white tabi socks and straw sandals. He holds ONE long heavy single-edged dao sabre in the hand of the arm with the flame crest: dark leather-wrapped hilt with a round gold pommel, ONE square gold guard, a broad steel blade widening toward the clipped tip, the curved cutting edge, total length about 75 percent of his height, exactly as in Image 1. Draw a 2D game animation sprite sheet of EXACTLY this character and sabre (same face, hair, outfit, colours, thick dark outlines, cel shading, proportions; the sabre keeps the same size and shape in every frame and stays in the same hand), facing RIGHT in a 3/4 side view, full body in every frame, nothing cut off. Layout: 6 frames in a grid of 3 columns x 2 rows, every cell the same size with wide empty margins between cells, the character the same size in every frame and standing on the same thin grey ground line in every cell, frames read left to right, top to bottom, plain pure white background, no grid lines, no numbers, no text, no shadows, no motion lines, no effects. Animation: diagonal downward slash: 1 EXACTLY the pose of Image 1; 2 raising the sabre up over the back shoulder; 3 fully wound up, the sabre high above and behind the head, body twisted back; 4 the cut: stepping forward, the blade sweeping diagonally down across the front of the body; 5 follow-through, the blade low in front near the front knee; 6 back to EXACTLY the pose of Image 1.",
+   "out": "sheet_attack.png"
+  },
+  {
+   "id": "skill",
+   "mode": "generate",
+   "references": [
+    "ref_demo.png"
+   ],
+   "prompt": "Image 1 is the character, APPROVED design: a chibi swordsman with messy red hair and a small ponytail with a gold tie, amber eyes, black kimono and black hakama, white inner collar, white sash tied at the waist (NOTHING hanging from the sash: no charm, no tassel), brown leather wrist guards, red flame crest on one sleeve, white tabi socks and straw sandals. He holds ONE long heavy single-edged dao sabre in the hand of the arm with the flame crest: dark leather-wrapped hilt with a round gold pommel, ONE square gold guard, a broad steel blade widening toward the clipped tip, the curved cutting edge, total length about 75 percent of his height, exactly as in Image 1. Draw a 2D game animation sprite sheet of EXACTLY this character and sabre (same face, hair, outfit, colours, thick dark outlines, cel shading, proportions; the sabre keeps the same size and shape in every frame and stays in the same hand), facing RIGHT in a 3/4 side view, full body in every frame, nothing cut off. Layout: 8 frames in a grid of 4 columns x 2 rows, every cell the same size with wide empty margins between cells, the character the same size in every frame and standing on the same thin grey ground line in every cell, frames read left to right, top to bottom, plain pure white background, no grid lines, no numbers, no text, no shadows, no motion lines, no effects. Animation: power skill, leaping overhead slam: 1 EXACTLY the pose of Image 1; 2 deep crouch to load; 3 jumping up and forward with the sabre raised high behind the head; 4 top of the jump; 5 coming down swinging the sabre over the head; 6 the sabre smashes into the ground in front, body low; 7 holding the impact pose; 8 back to EXACTLY the pose of Image 1.",
+   "out": "sheet_skill.png"
+  },
+  {
+   "id": "hit",
+   "mode": "generate",
+   "references": [
+    "ref_demo.png"
+   ],
+   "prompt": "Image 1 is the character, APPROVED design: a chibi swordsman with messy red hair and a small ponytail with a gold tie, amber eyes, black kimono and black hakama, white inner collar, white sash tied at the waist (NOTHING hanging from the sash: no charm, no tassel), brown leather wrist guards, red flame crest on one sleeve, white tabi socks and straw sandals. He holds ONE long heavy single-edged dao sabre in the hand of the arm with the flame crest: dark leather-wrapped hilt with a round gold pommel, ONE square gold guard, a broad steel blade widening toward the clipped tip, the curved cutting edge, total length about 75 percent of his height, exactly as in Image 1. Draw a 2D game animation sprite sheet of EXACTLY this character and sabre (same face, hair, outfit, colours, thick dark outlines, cel shading, proportions; the sabre keeps the same size and shape in every frame and stays in the same hand), facing RIGHT in a 3/4 side view, full body in every frame, nothing cut off. Layout: 4 frames in a grid of 4 columns x 1 rows, every cell the same size with wide empty margins between cells, the character the same size in every frame and standing on the same thin grey ground line in every cell, frames read left to right, top to bottom, plain pure white background, no grid lines, no numbers, no text, no shadows, no motion lines, no effects. Animation: taking a hit: 1 EXACTLY the pose of Image 1; 2 knocked back, upper body bent backward, eyes shut in pain, the sabre still in the hand; 3 staggering; 4 back to EXACTLY the pose of Image 1.",
+   "out": "sheet_hit.png"
+  },
+  {
+   "id": "die",
+   "mode": "generate",
+   "references": [
+    "ref_demo.png"
+   ],
+   "prompt": "Image 1 is the character, APPROVED design: a chibi swordsman with messy red hair and a small ponytail with a gold tie, amber eyes, black kimono and black hakama, white inner collar, white sash tied at the waist (NOTHING hanging from the sash: no charm, no tassel), brown leather wrist guards, red flame crest on one sleeve, white tabi socks and straw sandals. He holds ONE long heavy single-edged dao sabre in the hand of the arm with the flame crest: dark leather-wrapped hilt with a round gold pommel, ONE square gold guard, a broad steel blade widening toward the clipped tip, the curved cutting edge, total length about 75 percent of his height, exactly as in Image 1. Draw a 2D game animation sprite sheet of EXACTLY this character and sabre (same face, hair, outfit, colours, thick dark outlines, cel shading, proportions; the sabre keeps the same size and shape in every frame and stays in the same hand), facing RIGHT in a 3/4 side view, full body in every frame, nothing cut off. Layout: 6 frames in a grid of 3 columns x 2 rows, every cell the same size with wide empty margins between cells, the character the same size in every frame and standing on the same thin grey ground line in every cell, frames read left to right, top to bottom, plain pure white background, no grid lines, no numbers, no text, no shadows, no motion lines, no effects. Animation: death: 1 EXACTLY the pose of Image 1; 2 hit and staggering back; 3 knees giving way; 4 falling backward; 5 lying flat on his back on the ground, the sabre fallen next to him; 6 lying still, eyes closed.",
+   "out": "sheet_die.png"
+  },
+  {
+   "id": "transitions",
+   "mode": "generate",
+   "references": [
+    "ref_demo.png"
+   ],
+   "prompt": "Image 1 is the character, APPROVED design: a chibi swordsman with messy red hair and a small ponytail with a gold tie, amber eyes, black kimono and black hakama, white inner collar, white sash tied at the waist (NOTHING hanging from the sash: no charm, no tassel), brown leather wrist guards, red flame crest on one sleeve, white tabi socks and straw sandals. He holds ONE long heavy single-edged dao sabre in the hand of the arm with the flame crest: dark leather-wrapped hilt with a round gold pommel, ONE square gold guard, a broad steel blade widening toward the clipped tip, the curved cutting edge, total length about 75 percent of his height, exactly as in Image 1. Draw a 2D game animation sprite sheet of EXACTLY this character and sabre (same face, hair, outfit, colours, thick dark outlines, cel shading, proportions; the sabre keeps the same size and shape in every frame and stays in the same hand), facing RIGHT in a 3/4 side view, full body in every frame, nothing cut off. Layout: 8 frames in a grid of 4 columns x 2 rows, every cell the same size with wide empty margins between cells, the character the same size in every frame and standing on the same thin grey ground line in every cell, frames read left to right, top to bottom, plain pure white background, no grid lines, no numbers, no text, no shadows, no motion lines, no effects. Animation: two short transitions. Row 1 = START RUNNING: frame 1 EXACTLY the pose of Image 1, frame 2 leaning forward, frame 3 first push-off step with the sabre swinging back, frame 4 full running pose, sabre trailing behind. Row 2 = STOP RUNNING: frame 5 full running pose, sabre trailing behind, frame 6 braking with the front foot planted, frame 7 straightening up, frame 8 EXACTLY the pose of Image 1.",
+   "out": "sheet_transitions.png"
+  }
+ ]
+}

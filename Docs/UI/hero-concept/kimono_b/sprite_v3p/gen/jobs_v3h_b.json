@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "attack_b",
+   "mode": "edit",
+   "edit_target": "v_before_v3h/sheet_attack_b.png",
+   "references": [
+    "master.png",
+    "ref_f2.png"
+   ],
+   "prompt": "Edit Image 1, a 4-frame sprite sheet of the strike of this character (Image 2 is the master design, Image 3 is the frame just before the strike: match its head size, hair, face, outline thickness, colours and details exactly). Keep frame 4 (the relaxed stand) EXACTLY as it is. In frames 1, 2 and 3 make him LEAN MUCH FURTHER FORWARD: the torso and shoulders tilted strongly forward toward the right, the head clearly in front of the toes of the front foot; hips stay HIGH, not crouching, not sitting, not leaning back; the front leg takes a long step with the knee bent, the back leg is fully straight, pushing. The sabre stays in the SAME hand (the arm with the red flame crest) and keeps the SAME blade direction as now in each frame (frame 1 pointing up and forward, frame 2 nearly horizontal forward, frame 3 pointing down and forward); because the arm goes further forward the sabre reaches further. Same sabre design and length. Same cell positions, character size and ground line, plain pure white background, no text, no slash trail, no effects, same canvas size.",
+   "out": "sheet_attack_b.png"
+  }
+ ]
+}

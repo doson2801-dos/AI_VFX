@@ -51,7 +51,7 @@ Trả lời art lead bằng tiếng Việt. Mỗi bước có **điểm dừng**
 
 ## Bước 6. Nhập Unity, chụp trong game
 - Trước khi chạy test qua MCP: kiểm `PrefabStageUtility.GetCurrentPrefabStage()` (art lead không mở prefab). Editor của project đang đóng thì chạy batch.
-- Chép `sprite/<clip>.png|json` → `Assets/SlotFive/Art/Characters/<Tên>/<prefix>_<clip>.*`. Importer: chép `assets/CharSpriteImport.cs.example` → `Assets/SlotFive/Editor/<Tên>SpriteImport.cs`, đổi `Dir`, `SetPath`, tên menu, prefix (đọc `frame_size` từ JSON, pivot = origin). Runtime dùng chung: `SpriteAnimSet`, `SpriteSheetAnimator`, `SlotFiveSpriteAnim.cs` (bản sao ở `assets/`).
+- Chép `sprite/<clip>.png|json` → `Assets/SlotFive/Art/Characters/<Tên>/<prefix>_<clip>.*`. Importer: chép `assets/CharSpriteImport.cs.example` → `Assets/SlotFive/Editor/<Tên>SpriteImport.cs`, đổi `Dir`, `SetPath`, tên menu, prefix (đọc `frame_size` từ JSON, pivot = origin). Asmdef Editor phải tham chiếu `Unity.2D.Sprite.Editor` (package `com.unity.2d.sprite`): importer ghi sprite qua `ISpriteEditorDataProvider` với spriteID cố định theo tên, frame trùng ô dùng chung sprite. **Không dùng `imp.spritesheet = ...`**: sprite mới bị spriteID 0, mỗi lần import Unity sinh ID khác, máy khác clone về bị frame rỗng → nhân vật nháy trắng (lỗi 2026-12-03). Runtime dùng chung: `SpriteAnimSet`, `SpriteSheetAnimator`, `SlotFiveSpriteAnim.cs` (bản sao ở `assets/`).
 - `Unity -batchmode -projectPath <AI_VFX> -executeMethod SlotFive.Editor.<Tên>SpriteImport.BuildBatch`, rồi `-runTests -testPlatform EditMode` và `-testPlatform PlayMode -testFilter SpriteAnimInGameCapture` (env `SF_CAPTURE_DIR`) → ảnh trong game.
 - **Ra:** `ingame/*.png|gif`. **Dừng:** art lead duyệt trong game.
 

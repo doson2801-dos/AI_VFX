@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "attack_a",
+   "mode": "edit",
+   "edit_target": "v_before_v3p/sheet_attack_a.png",
+   "references": [
+    "master.png",
+    "ref_diag_sketch.png"
+   ],
+   "prompt": "Edit Image 1, a 3-frame sprite sheet of this character (Image 2 is the master design; keep character, details, colours, outline thickness and size exactly). Keep frames 1 and 2 EXACTLY as they are. Redraw ONLY frame 3 (the right one, the top of the wind-up) as a clean drawing: the sabre is raised over his shoulder and tilted BACK at about 45 degrees, blade pointing up and backward toward the upper left (like the left frame of Image 3, which is a rough cut-and-rotate sketch of the wanted direction). The arm holding it (the arm with the red flame crest) and the shoulders turn with the sabre, the hand grips the hilt properly, the sabre the same length and design as in Image 2. Standing pose and feet as now. Same cell positions, character size and ground line, plain pure white background, no text, no effects, no stray bits, same canvas size.",
+   "out": "sheet_attack_a.png"
+  },
+  {
+   "id": "attack_b",
+   "mode": "edit",
+   "edit_target": "v_before_v3p/sheet_attack_b.png",
+   "references": [
+    "master.png",
+    "ref_diag_sketch.png"
+   ],
+   "prompt": "Edit Image 1, a 4-frame sprite sheet of the strike of this character (Image 2 is the master design; keep character, details, colours, outline thickness and size exactly). Image 3 is a rough cut-and-rotate sketch of the wanted blade directions: a DIAGONAL slash from high behind the shoulder down to low in front. Keep frame 1 and frame 4 EXACTLY as they are. Keep the deep forward lunge of frames 2 and 3 exactly (hips low, front knee bent, front foot in the same place, back leg extended straight behind). Redraw the sword arm, shoulders and sabre in frames 2 and 3 as clean drawings: frame 2 is the MIDDLE of the diagonal cut: the blade cutting diagonally DOWN across the front of the body, steeper and higher than frame 3, about 50 degrees below horizontal, the hand at chest height; frame 3 is the END of the diagonal: the blade low in front, pointing down and forward about 30 degrees below horizontal, arm extended. The arm (with the red flame crest) and shoulders follow the diagonal swing, the hand grips the hilt properly, same sabre length and design. No slash trail, no effects. Same cell positions, character size and ground line, plain pure white background, no text, same canvas size.",
+   "out": "sheet_attack_b.png"
+  }
+ ]
+}

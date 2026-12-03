@@ -232,12 +232,7 @@ namespace SlotFive
             var tuning = tuningAsset != null ? tuningAsset.tuning : (_fallbackTuning = new SlotFiveTuning());
             Match = new SlotFiveMatch(tuning);
             if (level != null) Match.LoadLevel(level);
-            if (map != null)
-            {
-                var st = mapStage < 0 || mapStage >= map.stages.Length ? map.boss : map.stages[mapStage];
-                Match.LoadEncounter(new Encounter(progression != null ? progression.rules : null, new HeroProfile(heroLevel), st.monster, st.level,
-                    mapStage < 0, st.title));
-            }
+            if (map != null) Match.LoadEncounter(SelectedEncounter());   // same path as Chơi lại (SlotFiveGame.Settings.cs)
             // Nothing flies at a fighter until the match pops have played.
             // The pops already played wave by wave on the board; only the sword qi forming in the cells holds the casts.
             Match.CastHoldMs = chains =>
@@ -300,6 +295,7 @@ namespace SlotFive
         private void Update()
         {
             ApplyBackground();
+            if (HandleSettingsKeys()) return;   // popup / Home up: the match is frozen
             HandleKeys();
             HandlePointer();
             if (Match != null) Match.CastsPerWave = castsPerWave;
@@ -328,7 +324,6 @@ namespace SlotFive
             if (Input.GetKeyDown(KeyCode.R)) Match.NewMatch();
             if (Input.GetKeyDown(KeyCode.F)) Match.ToggleFast();
             if (Input.GetKeyDown(KeyCode.H) || Input.inputString.Contains("?")) Match.ToggleLegend();
-            if (Input.GetKeyDown(KeyCode.Escape)) Match.CloseLegend();
         }
 
         // ------------------------------------------------------------ build
@@ -813,6 +808,7 @@ namespace SlotFive
             }
             _vfxLayer.localScale = Vector3.one * pxPerMetre;
 
+            BindSettings();
             ApplyBackground();
         }
 
@@ -934,7 +930,17 @@ namespace SlotFive
                 string who = mv.Side == Side.Player ? "Thêm lượt!" : "Đối thủ thêm lượt!";
                 // Why: "Ăn 4+" (a match of 4+), "Liên hoàn xN" (3+ waves), or both.
                 string why = mv.ByMatch && mv.ByCascade ? $"Ăn 4+ · Liên hoàn x{mv.Steps.Count}"
-                    : mv.ByMatch ? "Ăn 4+" : $"Liên hoàn x{mv.Steps.Count}";
+                    : mv.ByMatch ? "Ăn 4+" : mv.ByCascade ? $"Liên hoàn x{mv.Steps.Count}" : "";
+                if (Match.MatchTuning.sfExtraTurnStack != 0)
+                {
+                    // Stacking (brief_match3 16): big "Còn N lượt" in the middle of the board, the reason under it.
+                    string gain = mv.ExtraGain > 1 ? $"Combo lớn +{mv.ExtraGain}" : mv.ExtraGain == 1 ? "+1" : "";
+                    string head = mv.Side == Side.Player ? $"Còn {mv.ExtraTurnsLeft} lượt" : $"Đối thủ còn {mv.ExtraTurnsLeft} lượt";
+                    string sub = why.Length > 0 && gain.Length > 0 ? $"{why} · {gain}" : why + gain;
+                    SpawnBoardFloat(new Vector2(b.center.x, b.center.y), sub.Length > 0 ? $"{head}  ({sub})" : head,
+                        new Color(0.45f, 1f, 0.55f), 38);
+                    return;
+                }
                 SpawnBoardFloat(new Vector2(b.center.x, b.center.y), $"{who} {why}{ExtraCount(mv.ExtraTurnsInRow)}",
                     new Color(0.45f, 1f, 0.55f), 34);
             }
@@ -1492,7 +1498,8 @@ namespace SlotFive
             {
                 case Phase.Ended: banner = s.Status == BattleStatus.Won ? "Bạn thắng!" : "Bạn thua!"; break;
                 case Phase.FoeWait:
-                    banner = s.ExtraTurn ? $"Đối thủ được thêm lượt{ExtraCount(s.ExtraTurnsInRow)}..." : "Đối thủ đang nghĩ...";
+                    banner = s.ExtraTurnsLeft > 0 ? $"Đối thủ còn {s.ExtraTurnsLeft} lượt..."
+                        : s.ExtraTurn ? $"Đối thủ được thêm lượt{ExtraCount(s.ExtraTurnsInRow)}..." : "Đối thủ đang nghĩ...";
                     break;
                 default:
                     int waves = m.LastMove != null ? m.LastMove.Steps.Count : 0;
@@ -1500,7 +1507,8 @@ namespace SlotFive
                     string combo = m.Phase == Phase.Spinning && m.WavesCleared > 1 && m.WavesCleared <= waves
                         ? $"  Dây chuyền x{m.LastMove.Steps[m.WavesCleared - 1].Multiplier:0.##}!" : "";
                     banner = m.Phase == Phase.Idle
-                        ? (s.ExtraTurn ? $"Thêm lượt{ExtraCount(s.ExtraTurnsInRow)}: đổi chỗ 2 viên" : "Lượt của bạn: đổi chỗ 2 viên")
+                        ? (s.ExtraTurnsLeft > 0 ? $"Còn {s.ExtraTurnsLeft} lượt: đổi chỗ 2 viên"
+                            : s.ExtraTurn ? $"Thêm lượt{ExtraCount(s.ExtraTurnsInRow)}: đổi chỗ 2 viên" : "Lượt của bạn: đổi chỗ 2 viên")
                         : (m.LastSide == Side.Foe ? "Lượt đối thủ" : "Bạn ra đòn") + combo;
                     break;
             }

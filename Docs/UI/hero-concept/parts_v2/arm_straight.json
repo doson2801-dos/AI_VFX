@@ -1,0 +1,47 @@
+{
+ "source": "generated/arm_straight_v4_gen.png, refit -> arm_straight_v4_fit.png (ChatGPT edit of source/arm_fist_raised.png)",
+ "canvas": [
+  78,
+  291
+ ],
+ "scale_note": "same pixel scale as source/arm_fist_raised.png",
+ "draw_order_front_to_back": [
+  "arm_straight_fore",
+  "arm_straight_fist",
+  "arm_straight_upper"
+ ],
+ "pivots_canvas_px": {
+  "shoulder": [
+   35.0,
+   282.0
+  ],
+  "elbow": [
+   35.0,
+   175.75
+  ],
+  "wrist": [
+   35.0,
+   68.25
+  ]
+ },
+ "parts": {
+  "arm_straight_upper": {
+   "x": 2,
+   "y": 167,
+   "w": 74,
+   "h": 124
+  },
+  "arm_straight_fore": {
+   "x": 1,
+   "y": 65,
+   "w": 64,
+   "h": 119
+  },
+  "arm_straight_fist": {
+   "x": 0,
+   "y": 0,
+   "w": 78,
+   "h": 77
+  }
+ }
+}

@@ -17,7 +17,7 @@ MonoBehaviour:
     sfWElement: 22
     sfWBlade: 36
     sfWHeal: 15
-    sfWShield: 15
+    sfWShield: 10
     sfWLucky: 12
     sfWMana: 12
     sfBFire: 10
@@ -26,7 +26,7 @@ MonoBehaviour:
     sfBEarth: 10
     sfBBlade: 5
     sfBHeal: 50
-    sfBShield: 20
+    sfBShield: 12
     sfLen4Mult: 2
     sfBMana: 20
     sfMaxMp: 100
@@ -51,7 +51,11 @@ MonoBehaviour:
     sfPowerMult: 2
     sfExtraTurnMatchLen: 4
     sfExtraTurnCascades: 3
-    sfExtraTurnMax: 1
+    sfExtraTurnMax: 2
+    sfExtraTurnStack: 1
+    sfExtraTurnBigGain: 2
+    sfExtraTurnBigCascades: 5
+    sfExtraTurnTurnMax: 4
     sfCastDelayMs: 150
     sfCastStaggerMs: 120
     sfCastFlightMs: 350

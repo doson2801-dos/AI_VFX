@@ -1,0 +1,3 @@
+{"version":1,"jobs":[
+{"id":"arm-seam","mode":"edit","edit_target":"arm_straight_v3_fit.png","prompt":"Edit this image of a game character's straight arm with a raised fist. Just below the brown leather bracer there is a hard horizontal seam where the cream cloth wraps do not line up. Redraw only that small band so the cloth wraps continue smoothly and naturally across it, with the same thick dark outline on both sides of the arm. Change nothing else: keep the fist, the bracer with gold buckle, the elbow bump on the right side, the loose sleeve below it, the shoulder cuff, every position, height, length and width, the colours, outlines and cel shading exactly as they are. Plain pure white background, no text, same canvas size.","out":"arm_straight_v3b_gen.png"}
+]}

@@ -1,0 +1,80 @@
+{
+ "weapon": {
+  "err": 38.5,
+  "scale": 1.0,
+  "ox": 0,
+  "oy": -1
+ },
+ "hair": {
+  "err": 13.2,
+  "scale": 1.0,
+  "ox": 0,
+  "oy": -1
+ },
+ "torso": {
+  "err": 47.0,
+  "scale": 1.0,
+  "ox": -1,
+  "oy": 0
+ },
+ "thigh_L": {
+  "err": 22.1,
+  "scale": 0.985,
+  "ox": 0,
+  "oy": 3
+ },
+ "thigh_R": {
+  "err": 15.8,
+  "scale": 0.97,
+  "ox": 3,
+  "oy": 7
+ },
+ "hem_L": {
+  "err": 33.1,
+  "scale": 0.98,
+  "ox": 1,
+  "oy": 3
+ },
+ "hem_R": {
+  "err": 26.1,
+  "scale": 0.995,
+  "ox": -4,
+  "oy": 4
+ },
+ "upperarm_L": {
+  "err": 24.2,
+  "scale": 1.025,
+  "ox": -3,
+  "oy": -1
+ },
+ "upperarm_R": {
+  "err": 37.0,
+  "scale": 1.0,
+  "ox": 0,
+  "oy": 0
+ },
+ "forearm_R": {
+  "err": 22.7,
+  "scale": 0.98,
+  "ox": 1,
+  "oy": 1
+ },
+ "scarf_tail": {
+  "err": 10.4,
+  "scale": 0.995,
+  "ox": 0,
+  "oy": 0
+ },
+ "scarf_neck": {
+  "err": 15.5,
+  "scale": 0.955,
+  "ox": 6,
+  "oy": 4
+ },
+ "forearm_L": {
+  "err": 23.6,
+  "scale": 1.03,
+  "ox": -3,
+  "oy": -2
+ }
+}

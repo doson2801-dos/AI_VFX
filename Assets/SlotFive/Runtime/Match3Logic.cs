@@ -143,6 +143,12 @@ namespace SlotFive
         public bool WasExtraTurn;
         /// <summary>Extra turns in a row after this move (1..sfExtraTurnMax when ExtraTurn, else 0).</summary>
         public int ExtraTurnsInRow;
+        /// <summary>Stacking extra turns: moves this move added to the bank (0, 1, or sfExtraTurnBigGain).</summary>
+        public int ExtraGain;
+        /// <summary>Stacking extra turns: the move was "big" (Nova, match of 5+, or sfExtraTurnBigCascades+ waves).</summary>
+        public bool ByBig;
+        /// <summary>Stacking extra turns: moves the mover still has after this one ("Còn N lượt"; 0 = the turn passes).</summary>
+        public int ExtraTurnsLeft;
         /// <summary>Board after the last wave, before any reshuffle.</summary>
         public int[][] BoardSettled;
         /// <summary>Board the next turn starts from (after the reshuffle, if any).</summary>
@@ -518,8 +524,12 @@ namespace SlotFive
         private readonly int _extraTurnMatchLen;
         private readonly int _extraTurnCascades;
         private readonly int _extraTurnMax;
+        private readonly bool _extraStack;
+        private readonly int _extraBigGain, _extraBigCascades, _extraTurnTurnMax;
         /// <summary>Extra turns the side in _turn has taken in a row (0 when the turn just passed).</summary>
         private int _extraInRow;
+        /// <summary>Stacking: moves the side in _turn still has banked, the next one included (0 on a normal turn).</summary>
+        private int _extraBank;
 
         /// <summary>
         /// Level difficulty (brief_match3 12): every chain value of a foe move is multiplied by these (rounded, after
@@ -552,6 +562,10 @@ namespace SlotFive
             _extraTurnMatchLen = tuning.sfExtraTurnMatchLen;
             _extraTurnCascades = tuning.sfExtraTurnCascades;
             _extraTurnMax = tuning.sfExtraTurnMax;
+            _extraStack = tuning.sfExtraTurnStack != 0;
+            _extraBigGain = Math.Max(1, tuning.sfExtraTurnBigGain);
+            _extraBigCascades = tuning.sfExtraTurnBigCascades;
+            _extraTurnTurnMax = tuning.sfExtraTurnTurnMax;
             _critMult = tuning.sfCritMult;
             _combatRng = new Rng(Rng.StreamSeed(seed, Match3Combat.StreamCombat));
             _board = new Match3Board(seed, gridConfig, setup.Board, setup.Tiers);
@@ -575,7 +589,7 @@ namespace SlotFive
         public BattleState GetState() => new BattleState
         {
             Status = _status, Turn = _turn, SpinIndex = _moves,
-            ExtraTurn = _extraInRow > 0, ExtraTurnsInRow = _extraInRow,
+            ExtraTurn = _extraInRow > 0, ExtraTurnsInRow = _extraInRow, ExtraTurnsLeft = _extraStack ? _extraBank : 0,
             Player = _player.Clone(), Foe = _foe.Clone(),
         };
 
@@ -610,6 +624,7 @@ namespace SlotFive
             //    side has not attacked yet, so the shield stays.
             move.WasExtraTurn = _extraInRow > 0;
             if (!move.WasExtraTurn) p.Shield = 0;
+            if (_extraStack && _extraBank > 0) _extraBank--;              // this move spends one banked move
             // 3. Swap and resolve every cascade wave.
             bool combo = Match3Rules.IsCombo(_board.Tiers, a, b);
             _board.Swap(a, b);
@@ -629,6 +644,8 @@ namespace SlotFive
             move.TiersSettled = GetTiers();
             move.ByMatch = move.Steps.Any(st => st.MaxMatch >= _extraTurnMatchLen);
             move.ByCascade = move.Steps.Count >= _extraTurnCascades;
+            move.ByBig = move.Steps.Count >= _extraBigCascades
+                || move.Steps.Any(st => st.MaxMatch >= 5 || st.Novas.Count > 0 || st.Created.Any(c => c.Tier == Match3Const.TierNova));
             // 4. Heal, capped at maxHp.
             move.Healed = Math.Min(p.MaxHp - p.Hp, fx.Heal);
             p.Hp += move.Healed;
@@ -647,8 +664,32 @@ namespace SlotFive
             if (q.Hp == 0) _status = side == Side.Player ? BattleStatus.Won : BattleStatus.Lost;
             else
             {
+                if (_extraStack)
+                {
+                    // Stacking (brief_match3 16): a match of 4+ or 3+ waves adds 1 banked move, a big move adds
+                    // _extraBigGain; the bank is capped at _extraTurnMax; the mover keeps the turn while it has some.
+                    if (move.ByMatch || move.ByCascade || move.ByBig)
+                    {
+                        move.ExtraGain = move.ByBig ? _extraBigGain : 1;
+                        _extraBank = Math.Min(_extraTurnMax, _extraBank + move.ExtraGain);
+                    }
+                    // Most moves in one turn: this one was move _extraInRow + 1 of the turn.
+                    if (_extraTurnTurnMax > 0) _extraBank = Math.Min(_extraBank, Math.Max(0, _extraTurnTurnMax - (_extraInRow + 1)));
+                    if (_extraBank > 0)
+                    {
+                        _extraInRow++;
+                        move.ExtraTurn = true;
+                        move.ExtraTurnsInRow = _extraInRow;
+                        move.ExtraTurnsLeft = _extraBank;
+                    }
+                    else
+                    {
+                        _extraInRow = 0;
+                        _turn = Battle.Other(side);
+                    }
+                }
                 // A match of 4+ or 3+ waves keeps the turn, at most _extraTurnMax times in a row (brief_match3 11).
-                if ((move.ByMatch || move.ByCascade) && _extraInRow < _extraTurnMax)
+                else if ((move.ByMatch || move.ByCascade) && _extraInRow < _extraTurnMax)
                 {
                     _extraInRow++;
                     move.ExtraTurn = true;

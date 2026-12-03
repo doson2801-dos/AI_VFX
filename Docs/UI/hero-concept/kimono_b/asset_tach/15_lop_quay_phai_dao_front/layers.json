@@ -1,0 +1,192 @@
+{
+ "source": "generated/kb_white.png (crop of ../generated/kimono_swordsman_b_dao.png), mirrored: faces right; dao moved to screen-left fist (front)",
+ "canvas": [
+  670,
+  1006
+ ],
+ "order_back_to_front": [
+  "leg_L",
+  "leg_R",
+  "body",
+  "sash_tail",
+  "dao",
+  "charm",
+  "arm_L",
+  "face",
+  "eye_open_L",
+  "eye_open_R",
+  "eye_closed_L",
+  "eye_closed_R",
+  "mouth",
+  "hair",
+  "arm_R"
+ ],
+ "parts": {
+  "leg_L": {
+   "x": 95,
+   "y": 546,
+   "w": 181,
+   "h": 455,
+   "source": "GPT (L_legs)",
+   "pivot": [
+    191,
+    640
+   ]
+  },
+  "leg_R": {
+   "x": 290,
+   "y": 547,
+   "w": 179,
+   "h": 446,
+   "source": "GPT (L_legs)",
+   "pivot": [
+    339,
+    640
+   ]
+  },
+  "body": {
+   "x": 88,
+   "y": 329,
+   "w": 379,
+   "h": 671,
+   "source": "GPT (L_body)",
+   "pivot": [
+    264,
+    600
+   ]
+  },
+  "sash_tail": {
+   "x": 264,
+   "y": 569,
+   "w": 99,
+   "h": 124,
+   "source": "cắt từ gốc",
+   "pivot": [
+    297,
+    572
+   ]
+  },
+  "charm": {
+   "x": 170,
+   "y": 529,
+   "w": 73,
+   "h": 230,
+   "source": "cắt từ gốc",
+   "pivot": [
+    221,
+    538
+   ]
+  },
+  "arm_L": {
+   "x": 53,
+   "y": 353,
+   "w": 158,
+   "h": 339,
+   "source": "GPT (L_arms_v2)",
+   "pivot": [
+    149,
+    395
+   ]
+  },
+  "face": {
+   "x": 120,
+   "y": 61,
+   "w": 260,
+   "h": 310,
+   "source": "GPT (L_face_bald)",
+   "pivot": [
+    264,
+    300
+   ]
+  },
+  "eye_open_L": {
+   "x": 210,
+   "y": 204,
+   "w": 93,
+   "h": 57,
+   "source": "GPT (L_eyes_mouth)",
+   "pivot": [
+    264,
+    300
+   ]
+  },
+  "eye_open_R": {
+   "x": 328,
+   "y": 236,
+   "w": 43,
+   "h": 39,
+   "source": "GPT (L_eyes_mouth)",
+   "pivot": [
+    264,
+    300
+   ]
+  },
+  "eye_closed_L": {
+   "x": 215,
+   "y": 210,
+   "w": 100,
+   "h": 51,
+   "source": "GPT (L_eyes_closed)",
+   "pivot": [
+    264,
+    300
+   ]
+  },
+  "eye_closed_R": {
+   "x": 330,
+   "y": 242,
+   "w": 35,
+   "h": 26,
+   "source": "GPT (L_eyes_closed)",
+   "pivot": [
+    264,
+    300
+   ]
+  },
+  "mouth": {
+   "x": 252,
+   "y": 286,
+   "w": 64,
+   "h": 31,
+   "source": "GPT (L_eyes_mouth)",
+   "pivot": [
+    264,
+    300
+   ]
+  },
+  "hair": {
+   "x": 31,
+   "y": 10,
+   "w": 428,
+   "h": 363,
+   "source": "GPT (L_hair)",
+   "pivot": [
+    259,
+    170
+   ]
+  },
+  "arm_R": {
+   "x": 275,
+   "y": 352,
+   "w": 228,
+   "h": 237,
+   "source": "GPT (L_arms_v2)",
+   "pivot": [
+    324,
+    410
+   ]
+  },
+  "dao": {
+   "x": 27,
+   "y": 562,
+   "w": 530,
+   "h": 433,
+   "source": "GPT (L_dao)",
+   "pivot": [
+    113,
+    643
+   ],
+   "note": "moved into screen-left fist, front, rotated 36.6 deg (length kept)"
+  }
+ }
+}

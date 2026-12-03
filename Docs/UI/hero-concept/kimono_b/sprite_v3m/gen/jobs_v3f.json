@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "attack_a",
+   "mode": "edit",
+   "edit_target": "v_before_v3f/sheet_attack_a.png",
+   "references": [
+    "master.png",
+    "ref_f0_f2.png"
+   ],
+   "prompt": "Edit Image 1, a 3-frame sprite sheet. Change ONLY the MIDDLE frame (frame 2 of 3); the left and right frames stay exactly as they are. The middle frame does not match the style of the others. Redraw it so it looks like the SAME drawing as the left and right frames of Image 1 and the two frames in Image 3 (same head size and hair shape, same face angle and expression, same body proportions, same outline thickness, same colours and brightness, same flame crest, wrist guards, sash and sandals, same sabre size; Image 2 is the master design). Pose of the middle frame: the in-between of the left and right frames: standing in the SAME narrow stance and feet position as the left frame (do not widen the legs), body upright, facing right in the same 3/4 view; he lifts the sabre with the same hand and swings it back over his shoulder: the hand near his shoulder, the blade pointing UP and BACKWARD behind his head at about 45 degrees (toward the upper left), the sabre the same length as in the other frames. Same character size and ground line, plain pure white background, no text, no effects, same canvas size.",
+   "out": "sheet_attack_a.png"
+  }
+ ]
+}

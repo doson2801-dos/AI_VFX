@@ -1,0 +1,238 @@
+{
+ "sheet": "../generated/parts_sheet_v1.png",
+ "parts": [
+  {
+   "name": "head",
+   "file": "head.png",
+   "sheet_x": 11,
+   "sheet_y": 66,
+   "w": 235,
+   "h": 268,
+   "note": "eyes + brows erased by ChatGPT edit (generated/head_noeyes.png), cut to the same size; mouth still drawn on"
+  },
+  {
+   "name": "hair_front",
+   "file": "hair_front.png",
+   "sheet_x": 251,
+   "sheet_y": 36,
+   "w": 336,
+   "h": 293
+  },
+  {
+   "name": "hair_back",
+   "file": "hair_back.png",
+   "sheet_x": 592,
+   "sheet_y": 12,
+   "w": 328,
+   "h": 333
+  },
+  {
+   "name": "ponytail",
+   "file": "ponytail.png",
+   "sheet_x": 925,
+   "sheet_y": 40,
+   "w": 277,
+   "h": 222
+  },
+  {
+   "name": "eye_open_L",
+   "file": "eye_open_L.png",
+   "sheet_x": 14,
+   "sheet_y": 404,
+   "w": 80,
+   "h": 75
+  },
+  {
+   "name": "eye_open_R",
+   "file": "eye_open_R.png",
+   "sheet_x": 108,
+   "sheet_y": 403,
+   "w": 111,
+   "h": 76
+  },
+  {
+   "name": "mouth",
+   "file": "mouth.png",
+   "sheet_x": 469,
+   "sheet_y": 428,
+   "w": 89,
+   "h": 45
+  },
+  {
+   "name": "scarf_neck",
+   "file": "scarf_neck.png",
+   "sheet_x": 573,
+   "sheet_y": 373,
+   "w": 235,
+   "h": 150
+  },
+  {
+   "name": "scarf_tail",
+   "file": "scarf_tail.png",
+   "sheet_x": 819,
+   "sheet_y": 328,
+   "w": 377,
+   "h": 260
+  },
+  {
+   "name": "torso",
+   "file": "torso.png",
+   "sheet_x": 16,
+   "sheet_y": 554,
+   "w": 232,
+   "h": 247
+  },
+  {
+   "name": "upperarm_R",
+   "file": "upperarm_R.png",
+   "sheet_x": 884,
+   "sheet_y": 590,
+   "w": 127,
+   "h": 208
+  },
+  {
+   "name": "upperarm_L",
+   "file": "upperarm_L.png",
+   "sheet_x": 1054,
+   "sheet_y": 596,
+   "w": 125,
+   "h": 202
+  },
+  {
+   "name": "belt_gourd",
+   "file": "belt_gourd.png",
+   "sheet_x": 259,
+   "sheet_y": 630,
+   "w": 278,
+   "h": 207
+  },
+  {
+   "name": "forearm_R",
+   "file": "forearm_R.png",
+   "sheet_x": 46,
+   "sheet_y": 842,
+   "w": 125,
+   "h": 189
+  },
+  {
+   "name": "forearm_L",
+   "file": "forearm_L.png",
+   "sheet_x": 234,
+   "sheet_y": 833,
+   "w": 108,
+   "h": 200
+  },
+  {
+   "name": "hand_grip_R",
+   "file": "hand_grip_R.png",
+   "sheet_x": 425,
+   "sheet_y": 885,
+   "w": 135,
+   "h": 133
+  },
+  {
+   "name": "fist_L",
+   "file": "fist_L.png",
+   "sheet_x": 637,
+   "sheet_y": 892,
+   "w": 130,
+   "h": 122
+  },
+  {
+   "name": "hips",
+   "file": "hips.png",
+   "sheet_x": 836,
+   "sheet_y": 834,
+   "w": 279,
+   "h": 218
+  },
+  {
+   "name": "thigh_L",
+   "file": "thigh_L.png",
+   "sheet_x": 9,
+   "sheet_y": 1062,
+   "w": 163,
+   "h": 223
+  },
+  {
+   "name": "thigh_R",
+   "file": "thigh_R.png",
+   "sheet_x": 186,
+   "sheet_y": 1063,
+   "w": 150,
+   "h": 222
+  },
+  {
+   "name": "shin_boot_L",
+   "file": "shin_boot_L.png",
+   "sheet_x": 336,
+   "sheet_y": 1059,
+   "w": 156,
+   "h": 231
+  },
+  {
+   "name": "shin_boot_R",
+   "file": "shin_boot_R.png",
+   "sheet_x": 512,
+   "sheet_y": 1060,
+   "w": 151,
+   "h": 230
+  },
+  {
+   "name": "weapon_dadao",
+   "file": "weapon_dadao.png",
+   "sheet_x": 669,
+   "sheet_y": 1127,
+   "w": 532,
+   "h": 101
+  },
+  {
+   "name": "eye_closed_L",
+   "file": "eye_closed_L.png",
+   "sheet_x": 243,
+   "sheet_y": 408,
+   "w": 78,
+   "h": 70
+  },
+  {
+   "name": "eye_closed_R",
+   "file": "eye_closed_R.png",
+   "sheet_x": 338,
+   "sheet_y": 407,
+   "w": 96,
+   "h": 71
+  },
+  {
+   "name": "hem_L",
+   "file": "hem_L.png",
+   "sheet_x": 545,
+   "sheet_y": 595,
+   "w": 131,
+   "h": 221
+  },
+  {
+   "name": "hem_R",
+   "file": "hem_R.png",
+   "sheet_x": 693,
+   "sheet_y": 601,
+   "w": 169,
+   "h": 226
+  },
+  {
+   "name": "head_with_eyes",
+   "file": "head_with_eyes.png",
+   "note": "original head from the parts sheet, eyes + brows painted on"
+  }
+ ],
+ "eye_offsets_on_head": {
+  "eye_open_L": [
+   8,
+   128
+  ],
+  "eye_open_R": [
+   78,
+   110
+  ],
+  "note": "top-left px of eye_open_* on head.png (rough fit by eye, see generated/head_test.png); eye_closed_* centred on the same box, +2 px down"
+ }
+}

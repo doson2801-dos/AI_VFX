@@ -1,0 +1,26 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "attack_a",
+   "mode": "edit",
+   "edit_target": "v_before_v3e/sheet_attack_a_try1.png",
+   "references": [
+    "master.png",
+    "arc_notes.png"
+   ],
+   "prompt": "Edit Image 1, a 3-frame sprite sheet of this character (Image 2 is the master design: keep character, details, colours, sabre and style exactly). Change ONLY frame 2 (the middle one): the wind-up must point the other way. The sabre is swung back over his shoulder, held near his head, the blade pointing UP and BACKWARD behind his head (toward the LEFT and up, like the magenta line of frame 1 in Image 3), the tip far behind him, the body twisted back a little, standing upright, hips high. Frames 1 and 3 stay exactly as they are. Same layout, character size and ground line, plain pure white background, no text, no effects, same canvas size.",
+   "out": "sheet_attack_a.png"
+  },
+  {
+   "id": "attack_c",
+   "mode": "edit",
+   "edit_target": "sheet_attack_b.png",
+   "references": [
+    "master.png"
+   ],
+   "prompt": "Edit Image 1, a sprite sheet of this character (Image 2 is the master design: keep the same character, details, colours, proportions, sabre and art style exactly). Keep 4 frames in one row, the same character size, cell positions and ground line, plain pure white background, no text, same canvas size. Do NOT add any effects. Turn it into the RECOVERY after the slash, back to the master stand, left to right: frame 1 EXACTLY frame 3 of Image 1 (end of the slash: leaning forward, blade pointing down and forward); frame 2 rising, the back foot stepping forward, the sabre coming back toward the hip; frame 3 almost upright, the sabre at the hip pointing diagonally down and forward like Image 2; frame 4 EXACTLY the pose of Image 2 (relaxed master stand). The sabre always points forward.",
+   "out": "sheet_attack_c.png"
+  }
+ ]
+}

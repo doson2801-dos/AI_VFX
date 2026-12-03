@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "attack_a",
+   "mode": "edit",
+   "edit_target": "v_before_v3g/sheet_attack_a.png",
+   "references": [
+    "master.png",
+    "ref_f0_f2.png"
+   ],
+   "prompt": "Edit Image 1, a 3-frame sprite sheet. Redraw ONLY the MIDDLE frame completely from scratch; the left and right frames stay exactly as they are. Image 2 is the master design, Image 3 shows the left and right frames cut out: the middle frame must look like the SAME drawing (same head size and hair block, same face angle, same body proportions, outline thickness, colours and brightness, same narrow stance with the feet exactly like the left frame). Body orientation exactly like the left and right frames: facing RIGHT in 3/4 view, the red flame crest on the sleeve of the arm on the LEFT side of the picture, NOT in the middle of the chest. The sabre is held by that LEFT-side arm (the arm with the flame crest), the same grip as in the left and right frames. Pose: the wind-up between the two: that arm is raised and held OUT AWAY from the body, the hand at the height of his shoulder and clearly to the LEFT of his head (not pressed against the head or shoulder), and the sabre goes from the hand diagonally UP and BACKWARD toward the upper LEFT at about 45 degrees, the whole blade away from the head, same sabre length as in the other frames. The other hand is an empty fist at his side. Same ground line, plain pure white background, no text, no effects, same canvas size.",
+   "out": "sheet_attack_a.png"
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
+using UnityEditor.U2D.Sprites;
 using UnityEngine;
 
 namespace SlotFive.Editor
@@ -47,21 +48,43 @@ namespace SlotFive.Editor
                 imp.npotScale = TextureImporterNPOTScale.None;
                 var tex = new Texture2D(2, 2); tex.LoadImage(File.ReadAllBytes(png));
                 int texH = tex.height; Object.DestroyImmediate(tex);
-                var metas = new List<SpriteMetaData>();
+                // One sprite per distinct cell. Frames that repeat a cell (idle breath / blink holds) share its sprite:
+                // two sprites with the same rect get non-deterministic IDs ("Importer generated inconsistent result"),
+                // so after a fresh import on another machine the anim set pointed at missing sprites and the hero
+                // flashed white (2026-12-03).
+                // Sprites are written through the sprite data provider with a spriteID derived from the sprite name,
+                // so the IDs stored in the .meta (and the anim set's references) are the same on every machine and
+                // every reimport. The old `imp.spritesheet = ...` left new sprites with spriteID / internalID 0, Unity
+                // made random ones on each import, and a fresh checkout showed white frames (2026-12-03).
+                var rects = new List<SpriteRect>();
+                var cellOf = new string[j.frames.Length];
+                var byRect = new Dictionary<string, string>();
                 for (int i = 0; i < j.frames.Length; i++)
                 {
                     var f = j.frames[i];
-                    metas.Add(new SpriteMetaData
+                    string key = $"{f.x},{f.y},{f.w},{f.h}";
+                    if (byRect.TryGetValue(key, out var shared)) { cellOf[i] = shared; continue; }
+                    string sn = $"kb_{name}_{i:00}";
+                    byRect[key] = cellOf[i] = sn;
+                    rects.Add(new SpriteRect
                     {
-                        name = $"kb_{name}_{i:00}",
+                        name = sn,
+                        spriteID = StableId(sn),
                         rect = new Rect(f.x, texH - f.y - f.h, f.w, f.h),
-                        alignment = (int)SpriteAlignment.Custom,
+                        alignment = SpriteAlignment.Custom,
                         pivot = new Vector2(j.origin.x / f.w, 1f - j.origin.y / f.h),
                     });
                 }
-#pragma warning disable 618
-                imp.spritesheet = metas.ToArray();
-#pragma warning restore 618
+                imp.SaveAndReimport();                       // apply the importer settings first (Multiple mode)
+                var factory = new SpriteDataProviderFactories();
+                factory.Init();
+                var dp = factory.GetSpriteEditorDataProviderFromObject(imp);
+                dp.InitSpriteEditorDataProvider();
+                dp.SetSpriteRects(rects.ToArray());
+                var names = dp.GetDataProvider<ISpriteNameFileIdDataProvider>();
+                if (names != null)
+                    names.SetNameFileIdPairs(rects.ConvertAll(r => new SpriteNameFileIdPair(r.name, r.spriteID)));
+                dp.Apply();
                 imp.SaveAndReimport();
                 var sprites = new Dictionary<string, Sprite>();
                 foreach (var o in AssetDatabase.LoadAllAssetsAtPath(png))
@@ -76,7 +99,7 @@ namespace SlotFive.Editor
                 clip.markerMs = System.Array.ConvertAll(mk, m => m.ms);
                 for (int i = 0; i < j.frames.Length; i++)
                 {
-                    clip.frames[i] = sprites[$"kb_{name}_{i:00}"];
+                    clip.frames[i] = sprites[cellOf[i]];
                     clip.durationsMs[i] = j.frames[i].duration_ms;
                 }
                 set.clips.Add(clip);
@@ -89,6 +112,16 @@ namespace SlotFive.Editor
             EditorUtility.SetDirty(set);
             AssetDatabase.SaveAssets();
             Debug.Log($"KimonoBSpriteImport: {set.clips.Count} clips -> {SetPath}");
+        }
+
+        /// <summary>Same GUID for the same sprite name on every machine.</summary>
+        static GUID StableId(string spriteName)
+        {
+            using (var md5 = System.Security.Cryptography.MD5.Create())
+            {
+                var h = md5.ComputeHash(System.Text.Encoding.UTF8.GetBytes("SlotFive.KimonoB/" + spriteName));
+                return new GUID(System.BitConverter.ToString(h).Replace("-", "").ToLowerInvariant());
+            }
         }
 
         public static void BuildBatch()

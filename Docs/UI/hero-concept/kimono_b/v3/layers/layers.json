@@ -1,0 +1,139 @@
+{
+ "source": "gen/master_white.png (source/demo_v3_master.png + 40/30 px white pad)",
+ "canvas": [
+  640,
+  1040
+ ],
+ "order_back_to_front": [
+  "leg_F",
+  "leg_D",
+  "upperarm_F",
+  "forearm_F",
+  "body",
+  "hair_back",
+  "face",
+  "eye_open_back",
+  "eye_open_front",
+  "eye_closed_back",
+  "eye_closed_front",
+  "mouth",
+  "hair_front",
+  "upperarm_D",
+  "dao",
+  "forearm_D"
+ ],
+ "parts": {
+  "leg_F": {
+   "x": 314,
+   "y": 560,
+   "w": 163,
+   "h": 440,
+   "source": "L_legs"
+  },
+  "leg_D": {
+   "x": 125,
+   "y": 560,
+   "w": 179,
+   "h": 442,
+   "source": "L_legs"
+  },
+  "upperarm_F": {
+   "x": 318,
+   "y": 405,
+   "w": 100,
+   "h": 156,
+   "source": "L_arms"
+  },
+  "forearm_F": {
+   "x": 325,
+   "y": 545,
+   "w": 107,
+   "h": 169,
+   "source": "L_arms"
+  },
+  "body": {
+   "x": 132,
+   "y": 358,
+   "w": 310,
+   "h": 644,
+   "source": "L_body"
+  },
+  "hair_back": {
+   "x": 91,
+   "y": 66,
+   "w": 394,
+   "h": 344,
+   "source": "L_hair"
+  },
+  "face": {
+   "x": 149,
+   "y": 94,
+   "w": 261,
+   "h": 313,
+   "source": "L_face"
+  },
+  "eye_open_back": {
+   "x": 253,
+   "y": 250,
+   "w": 85,
+   "h": 52,
+   "source": "L_eyes"
+  },
+  "eye_open_front": {
+   "x": 361,
+   "y": 281,
+   "w": 38,
+   "h": 36,
+   "source": "L_eyes"
+  },
+  "eye_closed_back": {
+   "x": 254,
+   "y": 277,
+   "w": 76,
+   "h": 33,
+   "source": "L_eyes"
+  },
+  "eye_closed_front": {
+   "x": 354,
+   "y": 290,
+   "w": 47,
+   "h": 24,
+   "source": "L_eyes"
+  },
+  "mouth": {
+   "x": 293,
+   "y": 324,
+   "w": 56,
+   "h": 27,
+   "source": "L_eyes"
+  },
+  "hair_front": {
+   "x": 145,
+   "y": 90,
+   "w": 269,
+   "h": 274,
+   "source": "master (hair over the face)"
+  },
+  "upperarm_D": {
+   "x": 166,
+   "y": 393,
+   "w": 81,
+   "h": 55,
+   "source": "L_arms"
+  },
+  "dao": {
+   "x": 74,
+   "y": 602,
+   "w": 515,
+   "h": 386,
+   "source": "L_dao"
+  },
+  "forearm_D": {
+   "x": 122,
+   "y": 432,
+   "w": 125,
+   "h": 271,
+   "source": "L_arms"
+  }
+ }
+}

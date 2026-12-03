@@ -1,0 +1,61 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "L_face",
+   "mode": "edit",
+   "edit_target": "master_white.png",
+   "prompt": "Edit this image: keep ONLY the boy's bald head and neck exactly where they are (same head shape, face outline, ears, neck, skin colour and shading, same position and size). Remove ALL the hair, the two eyes and the mouth: where the eyes and mouth were draw smooth skin, keep the eyebrows and the small white cheek mark; where hair covered the skull and forehead, continue the bald skull with the same outline. Erase everything else (clothes, arms, sword, body) to plain pure white. Plain pure white background, no text, same canvas size.",
+   "out": "L_face.png"
+  },
+  {
+   "id": "L_hair",
+   "mode": "edit",
+   "edit_target": "master_white.png",
+   "prompt": "Edit this image: keep ONLY the red hair (the whole hair mass, bangs, side strands and the small ponytail with its gold tie) exactly where it is, same shape, size, colours and outlines, and erase everything else (face, skin, ears, eyes, mouth, clothes, arms, sword, body) to plain pure white. Where the head covered the hair behind it, draw the hidden back part of the hair so the hair is complete. Plain pure white background, no text, same canvas size.",
+   "out": "L_hair.png"
+  },
+  {
+   "id": "L_eyes_mouth",
+   "mode": "edit",
+   "edit_target": "master_white.png",
+   "prompt": "Edit this image: keep ONLY the two eyes (without the eyebrows) and the mouth exactly where they are, same position, shape, size and colours, and erase everything else to plain pure white. Draw both eyes complete, including any part hidden by strands of hair. Plain pure white background, no text, same canvas size.",
+   "out": "L_eyes_mouth.png"
+  },
+  {
+   "id": "L_eyes_closed",
+   "mode": "edit",
+   "edit_target": "master_white.png",
+   "prompt": "Edit this image: the boy closes both eyes (each eye becomes one curved closed-eyelid line with a small lash at the outer corner, same place and width as the open eye). Keep ONLY these two closed eyes and erase everything else to plain pure white. Plain pure white background, no text, same canvas size.",
+   "out": "L_eyes_closed.png"
+  },
+  {
+   "id": "L_dao",
+   "mode": "edit",
+   "edit_target": "master_white.png",
+   "prompt": "Edit this image: keep ONLY the sabre (round gold pommel, dark leather-wrapped hilt, square gold guard with its pattern, the whole broad steel blade with its dark outline, bright edge bevel and spine line) exactly where it is, same position, angle, size and colours, and erase everything else (the boy, his hand, clothes, body) to plain pure white. Draw the hilt complete where the hand covered it, with the same leather wrap. Plain pure white background, no text, same canvas size.",
+   "out": "L_dao.png"
+  },
+  {
+   "id": "L_arms",
+   "mode": "edit",
+   "edit_target": "master_white.png",
+   "prompt": "Edit this image: keep ONLY the boy's two arms exactly where they are: each wide black kimono sleeve from the shoulder (the left one in the picture with the red flame crest), the bare forearm, the brown leather wrist guard with studs and the hand. The hand on the left of the picture stays a closed gripping fist exactly as now but WITHOUT the sword hilt (an empty fist with a hole where the hilt was). Draw both sleeves complete up to rounded shoulder tops. Erase everything else (head, hair, torso, white sash, hakama, legs, sword) to plain pure white. Same position, size, colours and outlines. Plain pure white background, no text, same canvas size.",
+   "out": "L_arms.png"
+  },
+  {
+   "id": "L_body",
+   "mode": "edit",
+   "edit_target": "master_white.png",
+   "prompt": "Edit this image: remove the head and neck, the hair, both arms with their sleeves, and the sword. Keep ONLY the body exactly where it is: the black kimono top with the white inner collar (complete where the arms and sleeves covered it, shoulders closed off cleanly), the white sash with its knot and hanging ends, the black hakama trousers complete where the sword and arms covered them, the white tabi socks and the straw sandals. Same position, size, colours, folds and outlines. Plain pure white background, no text, same canvas size.",
+   "out": "L_body.png"
+  },
+  {
+   "id": "L_legs",
+   "mode": "edit",
+   "edit_target": "master_white.png",
+   "prompt": "Edit this image: keep ONLY the two legs below the waist exactly where they are: each leg of the black hakama trousers from the hip down as a separate wide trouser leg, the white tabi socks and the straw sandals. Draw each trouser leg complete and separate, including the parts hidden behind the other leg or the sword, as two clearly separate trouser legs from hip to ankle. Erase everything else to plain pure white. Plain pure white background, no text, same canvas size.",
+   "out": "L_legs.png"
+  }
+ ]
+}

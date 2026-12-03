@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "attack_b",
+   "mode": "edit",
+   "edit_target": "v_before_v3k/sheet_attack_b.png",
+   "references": [
+    "master.png",
+    "ref_v3i_strike.png"
+   ],
+   "prompt": "Edit Image 1, a 4-frame sprite sheet of the strike of this character (Image 2 is the master design; keep character, details, colours, outline thickness and size exactly). Image 3 shows the SAME strike with the wanted strong forward lean of the body (copy its torso lean and reach, but NOT its long back leg). Keep frame 4 (relaxed stand) EXACTLY as it is. In frames 1, 2 and 3 of Image 1: the FRONT foot (right one) stays exactly in place, same position as now; the hips and buttocks move forward over the planted front foot and stay HIGH, the torso leans far forward like Image 3 (head and shoulders well past the toes of the front foot, the back a straight diagonal line from the back foot to the shoulders), NOT squatting, NOT crouching, NOT sitting; the front knee only moderately bent; the back leg trails behind, dragged along, heel lifted or only the toes touching the ground, NOT folded under the body. The sword arm and sabre reach far forward with the body, the same hand (the arm with the red flame crest) and the same blade direction as now in each frame (frame 1 up and forward, frame 2 nearly horizontal forward, frame 3 down and forward). Same cell positions, character size and ground line, plain pure white background, no text, no slash trail, no effects, same canvas size.",
+   "out": "sheet_attack_b.png"
+  }
+ ]
+}

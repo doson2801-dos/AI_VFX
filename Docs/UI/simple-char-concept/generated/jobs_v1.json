@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "dir-a-cat-wanderer",
+      "mode": "generate",
+      "prompt": "Original character concept for a casual mobile roguelike game. A chubby round calico cat adventurer, wandering ronin theme: very big round head, tiny round body, stubby short arms and legs (chibi, head about 60% of total height), simple dot eyes with a small highlight, tiny smile, soft pink blush. Wears a wide woven straw hat with a small chip, a long navy scarf trailing behind, a short cream travel vest with one patch, and a small brown belt pouch. Holds a short wooden practice sword over the shoulder. Style: clean flat vector game art, uniform medium-thick dark brown outline, flat colours with only 2-3 tones per area (base + one soft shadow + tiny highlight), no texture, no gradients, very few details, bright cheerful saturated palette, soft rounded shapes everywhere, highly readable silhouette at small phone size. Full body, standing, slight 3/4 front view, centered, plain white background, no text, no logo.",
+      "out": "dir_a_cat_wanderer.png"
+    },
+    {
+      "id": "dir-b-swordgirl",
+      "mode": "generate",
+      "prompt": "Original character concept for a casual mobile roguelike game. A simplified cute wandering swordswoman girl: very big round head, small soft body, short limbs (chibi, head about half of total height), big simple oval eyes with one highlight, small confident smile, rosy cheeks. Auburn hair in a high bouncy ponytail tied with a small gold clip, short side bangs. Outfit kept very simple: a long navy scarf flowing behind, a short sleeveless cream travel coat with one small patch, a wide brown belt with a round brass buckle and a tiny gourd, navy shorts, cloth-wrapped forearms, simple brown boots. Carries a broad single-edged short saber resting on her shoulder, drawn as a simple rounded shape. Style: clean flat vector game art, uniform medium-thick dark brown outline, flat colours with only 2-3 tones per area (base + one soft shadow + tiny highlight), no texture, no gradients, minimal details, bright cheerful palette, soft rounded shapes, highly readable silhouette at small phone size. Full body, standing, slight 3/4 front view, centered, plain white background, no text, no logo.",
+      "out": "dir_b_swordgirl.png"
+    },
+    {
+      "id": "dir-c-mochi-knight",
+      "mode": "generate",
+      "prompt": "Original character concept for a casual mobile roguelike game. A tiny round mochi-dumpling spirit knight: a soft white squishy rounded body that is also the head, slightly flattened at the bottom, two tiny nub feet and little nub hands, simple black bean eyes with a highlight, small open happy mouth, pink blush. Wears an upside-down small copper cooking pot as a helmet with a short red cloth tassel, a little red scarf, and carries a round wooden pot-lid as a shield and a short wooden spoon as a sword. Style: clean flat vector game art, uniform medium-thick dark brown outline, flat colours with only 2-3 tones per area (base + one soft shadow + tiny highlight), no texture, no gradients, very few details, bright cheerful saturated palette, soft rounded shapes everywhere, highly readable silhouette at small phone size. Full body, standing, slight 3/4 front view, centered, plain white background, no text, no logo.",
+      "out": "dir_c_mochi_knight.png"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "dir-a-cat-sheet",
+      "mode": "generate",
+      "prompt": "Character model sheet of exactly this calico cat wanderer from the reference image, same design, colours, outline weight and flat vector game-art style (uniform dark brown outline, flat 2-3 tone colours, no texture, no gradients). Top row: full-body turnaround, three views side by side at the same size and height: front view, 3/4 view, back view (back view shows the straw hat, the navy scarf knot and tail, the calico back pattern and the curled tail, the wooden sword strapped across the back). Bottom row: four head-and-shoulders expression busts of the same cat in the same hat and scarf: happy laughing with closed eyes, determined angry with furrowed brows ready to fight, hurt with a dizzy swirl-eyed teary face, surprised with wide eyes and small open mouth. Keep proportions identical across all views. Plain white background, evenly spaced, no text, no labels, no logo.",
+      "out": "/home/sondh/Game_AI/AI_VFX/Docs/UI/simple-char-concept/generated/dir_a_cat_sheet.png",
+      "references": [
+        "/home/sondh/Game_AI/AI_VFX/Docs/UI/simple-char-concept/generated/dir_a_cat_wanderer.png"
+      ]
+    }
+  ]
+}

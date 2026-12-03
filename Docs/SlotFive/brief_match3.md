@@ -301,3 +301,42 @@ Thêm icon thứ 6 làm nổ dây chuyền hiếm hẳn, nên hồi máu 50 bù 
 - View (2026-11-30, `Runtime/SlotFiveFighterFx.cs`): art icon Năng lượng = giọt năng lượng xanh ngọc (art lead chọn phương án C; `T_SF_IconSq_Mana`, `T_SF_IconPower_Mana`, `T_SF_IconNova_Mana`). Thanh MP dưới thanh máu mỗi bên ("MP n/max"), đầy dần khi đòn Năng lượng chạm, sáng lên khi đầy. Chí mạng: va chạm to x1,5, vòng vàng + chớp trắng, nhân vật rung x2,2; số vàng to "CHÍ MẠNG -N" bật vào. Né: không có va chạm, vệt đòn bay trượt qua chỗ trống, nhân vật lùi một bước (34 px) ngay trước khi đòn tới rồi về chỗ, chữ "Né!". Số chỉnh trong Inspector của `SlotFiveGame` (mục "Fighter stats view").
 - Test `Match3CombatTests.cs` (7): công thức, né 100%, chính xác triệt né, chí mạng 100%, giáp 100, tỉ lệ chí mạng 30% tất định, icon Năng lượng và trần MP. EditMode 152/152.
 
+
+## 15. Giảm khiên (2026-12-03)
+
+Art lead: "giảm tỉ lệ ra khiên xuống và giảm hiệu lực khiên, hiện tại sát thương đang nhỏ hơn lượng khiên nhận được". Chọn phương án **B**: `sfWShield` 15 → **10**, `sfBShield` 20 → **12** (trong `Assets/SlotFive/SlotFiveTuning.asset`; mặc định trong code `SlotFiveTuning.cs` giữ nguyên vì test cân bằng cũ dựa trên nó).
+
+Đo bằng bot tham lam hai bên, 40 trận, fighter trơn (không level):
+
+| | Trọng số / chuỗi 3 | Khiên mỗi lần ăn | Sát thương / lượt | Khiên chặn | Lượt / trận |
+|---|---|---|---|---|---|
+| Cũ | 15 / 20 | ~28 | 25 | 23% | ~222 |
+| A | 15 / 12 | ~18 | 25 | 16% | ~190 |
+| **B (chốt)** | 10 / 12 | ~15 | 31 | 11% | ~110 |
+| C | 10 / 10 | ~13 | 30 | 9% | ~136 |
+| D | 8 / 10 | ~11 | 33 | 7% | ~74 |
+
+Map 1 sau khi đổi (40 trận mỗi màn, dao động ±6%): 1-1 85%, 1-2 88%, 1-3 90%, 1-4 93%, 1-5 83%, 1-6 83% (mục tiêu 85%); trùm 45% (mục tiêu 35%, trước 34%). Trùm dễ hơn mục tiêu, 1-4 hơi dễ: chỉnh chỉ số quái nếu art lead muốn.
+
+## 16. Thêm lượt cộng dồn (2026-12-03)
+
+Theo video tham khảo của art lead (game ghép 3 có "Còn 1 lượt", ăn combo trong lượt đó thành "Còn 2 lượt"; đọc code client thì số lượt thêm do server gửi và **cộng dồn** vào bộ đếm). Art lead: "ok làm đi", chọn **trần 2, tối đa 4 nước một lượt**.
+
+Luật (bật bằng `sfExtraTurnStack = 1`; 0 = luật mục 11):
+- Mỗi nước đủ điều kiện (ăn 4+ hoặc liên hoàn `sfExtraTurnCascades`+) cộng **+1** lượt vào bộ đếm; nước **lớn** (Nova nổ / tạo Nova, ăn 5+, hoặc liên hoàn `sfExtraTurnBigCascades` = 5+) cộng **`sfExtraTurnBigGain` = 2**.
+- Bộ đếm tối đa `sfExtraTurnMax` = **2**; mỗi nước tiêu 1; còn thì đi tiếp, hết thì chuyển lượt.
+- Một lượt tối đa `sfExtraTurnTurnMax` = **4** nước (kể cả nước đầu); tới 4 là chuyển lượt, bộ đếm bỏ.
+- Khiên: lượt thêm giữ khiên như mục 11.
+- Hiển thị: giữa bàn "Còn N lượt (Ăn 4+ · +1)" / "(Combo lớn +2)"; banner "Còn N lượt: đổi chỗ 2 viên", lượt đối thủ "Đối thủ còn N lượt...".
+
+Đo bot tham lam hai bên, 60 trận, tuning hiện tại (khiên mục 15):
+
+| | Nước thêm lượt | Nước / lượt | Lượt dài nhất | Lượt 3+ nước | Nước / trận | Bên đi trước thắng |
+|---|---|---|---|---|---|---|
+| Luật cũ (mục 11) | 28% | 1,38 | 2 | 0% | 102 | 60% |
+| Cộng dồn, trần 2, không giới hạn | 49% | 1,96 | 11 | 23% | 36 | 53% |
+| **Cộng dồn, trần 2, tối đa 4 (chốt)** | 41% | 1,68 | 4 | 21% | 65 | 60% |
+
+Map 1 sau khi bật (40 trận mỗi màn, ±6%): 1-1 73%, 1-2 88%, 1-3 85%, 1-4 78%, 1-5 75%, 1-6 78% (mục tiêu 85%); trùm 48% (mục tiêu 35%). Màn thường khó hơn mục tiêu, trùm dễ hơn: cần chỉnh chỉ số quái.
+
+Code: `SlotFiveTuning` (`sfExtraTurnStack`, `sfExtraTurnBigGain`, `sfExtraTurnBigCascades`, `sfExtraTurnTurnMax`), `Match3Battle.MakeMove` bước 7, `Match3Move.ExtraGain / ByBig / ExtraTurnsLeft`, `BattleState.ExtraTurnsLeft`, view `SlotFiveGame.OnResolveStarted` + banner. Test `Match3ExtraTurnStackTests` (6). EditMode 190/190.

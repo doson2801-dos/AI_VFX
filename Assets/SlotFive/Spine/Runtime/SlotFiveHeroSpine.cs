@@ -109,6 +109,14 @@ namespace SlotFive.SpineHero
                  "to end with the move's last cast; when even that is not enough the hero stays in front and chains the " +
                  "next burst's atks without gliding home and back.")]
         public float maxCatchUpSpeed = 3f;
+        [Tooltip("Art lead 2026-12-03: \"combo xong, máu đã trừ nhưng anim vẫn đang chém... cảm giác ko phản hồi / lag\". " +
+                 "On: once the move has finished resolving (every hit shown), no new atk starts: the extra atks of a " +
+                 "burst and the bursts still queued are dropped and the hero glides home after the atk it is in; an " +
+                 "extra atk of a burst is also skipped when its hit would land after that.")]
+        public bool stopWhenResolved = true;
+        [Tooltip("Blade chains whose impacts are closer than this (ms) share one burst: one slash covers them instead " +
+                 "of queueing slashes the hero cannot reach in time. 0 = one burst per chain.")]
+        [Min(0f)] public float burstMergeMs = 250f;
         [Tooltip("Steady play speed of a normal burst (glide + atk), x the export: catch-up only goes above it. Measured " +
                  "2026-12-01: catch-up was 2.2-3.0 on most moves but fell to 1.07-1.6 when the move resolved long (cascades), " +
                  "which read as \"đôi lúc chậm hơn bình thường\".")]
@@ -912,6 +920,17 @@ namespace SlotFive.SpineHero
                 impacts.Add(new Burst { Hit = _match.CastBase + c.ImpactMs, Cells = cells, Jump = false, Jolt = true });
             }
             impacts.Sort((x, y) => x.Hit.CompareTo(y.Hit));
+            // Normal bursts landing within burstMergeMs of the previous one share it (one slash, the earlier hit).
+            if (burstMergeMs > 0f)
+                for (int i = impacts.Count - 1; i > 0; i--)
+                    if (!impacts[i].Jump && !impacts[i - 1].Jump && impacts[i].Hit - impacts[i - 1].Hit < burstMergeMs)
+                    {
+                        var keep = impacts[i - 1];
+                        keep.Cells = System.Math.Max(keep.Cells, impacts[i].Cells);
+                        keep.Jolt |= impacts[i].Jolt;
+                        impacts[i - 1] = keep;
+                        impacts.RemoveAt(i);
+                    }
             // Combo with several 5+ chains (user 2026-12-01: "chỉ nhảy lần đầu, các lần sau quay về đòn thường"): only
             // the first one of the move jumps, the others stay as normal bursts (glide + atks). Reset every move.
             bool jumped = false;
@@ -982,6 +1001,7 @@ namespace SlotFive.SpineHero
             {
                 case State.Idle:
                     _heroRt.anchoredPosition = Vector2.zero;
+                    if (stopWhenResolved && _bursts.Count > 0 && now >= _deadline) _bursts.Clear();   // too late: hits shown
                     if (_bursts.Count == 0) break;
                     // Leave so the first atk's hit lands on the sword; a late burst leaves at once.
                     var next = _bursts.Peek();
@@ -1243,8 +1263,11 @@ namespace SlotFive.SpineHero
         }
 
         /// <summary>Behind even at full catch-up speed: chain the next burst in place instead of gliding home.</summary>
-        private bool ChainNextBurst(double now) =>
-            _bursts.Count > 0 && (_speed >= maxCatchUpSpeed - 0.01f || _bursts.Peek().Hit - HitLeadMs(_bursts.Peek().Jump) <= now);
+        private bool ChainNextBurst(double now)
+        {
+            if (stopWhenResolved && now >= _deadline) _bursts.Clear();   // every hit shown: no more slashes (2026-12-03)
+            return _bursts.Count > 0 && (_speed >= maxCatchUpSpeed - 0.01f || _bursts.Peek().Hit - HitLeadMs(_bursts.Peek().Jump) <= now);
+        }
 
         /// <summary>One atk (or the jump_atk) to its end, then the next of the burst, then back home.</summary>
         private void PlayAttack()
@@ -1267,8 +1290,14 @@ namespace SlotFive.SpineHero
         /// <summary>An atk ended: the next atk of the burst, a chained burst in place, or back home.</summary>
         private void OnAttackComplete()
         {
-            if (_atksLeft > 0) { PlayAttack(); return; }
             double now = _match != null ? _match.Clock : 0;
+            if (stopWhenResolved)
+            {
+                // Every hit of the move is shown: no slash without damage after it (2026-12-03).
+                if (now >= _deadline) { _atksLeft = 0; _bursts.Clear(); }
+                else if (_atksLeft > 0 && now + HitLeadMs(_jump) / Mathf.Max(0.1f, _speed) > _deadline) _atksLeft = 0;
+            }
+            if (_atksLeft > 0) { PlayAttack(); return; }
             if (ChainNextBurst(now))
             {
                 _speed = CatchUpSpeed(now);

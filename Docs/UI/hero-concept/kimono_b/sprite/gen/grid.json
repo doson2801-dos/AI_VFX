@@ -1,0 +1,1 @@
+{"idle": {"n": 4, "cols": 4, "rows": 1}, "run": {"n": 6, "cols": 3, "rows": 2}, "attack": {"n": 6, "cols": 3, "rows": 2}, "skill": {"n": 8, "cols": 4, "rows": 2}, "hit": {"n": 4, "cols": 4, "rows": 1}, "die": {"n": 6, "cols": 3, "rows": 2}}

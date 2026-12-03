@@ -1,0 +1,75 @@
+{
+ "source": "source/hero_concept_v2.png",
+ "canvas": [
+  1867,
+  1200
+ ],
+ "order_front_to_back": [
+  "hand_R",
+  "hair",
+  "mouth",
+  "eye_open_L",
+  "eye_closed_L",
+  "eye_open_R",
+  "eye_closed_R",
+  "body",
+  "dao"
+ ],
+ "note": "eye_closed_* are alternative attachments of the eye slots (hidden in setup)",
+ "parts": {
+  "hand_R": {
+   "x": 710,
+   "y": 518,
+   "w": 86,
+   "h": 139
+  },
+  "hair": {
+   "x": 641,
+   "y": 1,
+   "w": 540,
+   "h": 506
+  },
+  "mouth": {
+   "x": 819,
+   "y": 473,
+   "w": 109,
+   "h": 51
+  },
+  "eye_open_L": {
+   "x": 795,
+   "y": 398,
+   "w": 56,
+   "h": 61
+  },
+  "eye_closed_L": {
+   "x": 792,
+   "y": 395,
+   "w": 62,
+   "h": 67
+  },
+  "eye_open_R": {
+   "x": 852,
+   "y": 348,
+   "w": 140,
+   "h": 96
+  },
+  "eye_closed_R": {
+   "x": 849,
+   "y": 345,
+   "w": 146,
+   "h": 102
+  },
+  "body": {
+   "x": 634,
+   "y": 0,
+   "w": 599,
+   "h": 1193
+  },
+  "dao": {
+   "x": 634,
+   "y": 418,
+   "w": 597,
+   "h": 185
+  }
+ }
+}
