@@ -1,0 +1,67 @@
+{
+ "master": "master.png",
+ "details": [
+  "messy red hair with the small ponytail and its gold hair tie",
+  "amber eyes",
+  "black kimono with the red flame crest on the sleeve",
+  "white inner collar",
+  "white sash with its knot and hanging ends",
+  "brown leather wrist guards with gold studs",
+  "black hakama",
+  "white tabi socks and straw sandals",
+  "NO charm or tassel on the sash"
+ ],
+ "weapon": "The sabre is always the same as in Image 1: round gold pommel, dark leather-wrapped hilt, ONE square gold guard with its spiral pattern, long broad steel blade with a thick black outline, a bright cutting-edge bevel and a darker spine line, curved edge facing down, same length as in Image 1; held in the same hand as in Image 1. The sabre ALWAYS points FORWARD (toward the right of the picture, the way he faces), never backward.",
+ "facing": "RIGHT",
+ "stand": "relaxed stand, the sabre held low at the hip pointing diagonally down and forward, tip near the front sandal",
+ "parts": {
+  "idle": [
+   4,
+   "1 {N}; 2 the same pose breathing in, body slightly lower; 3 the same as frame 1; 4 the same pose breathing out, body slightly higher. Tiny movement only, the sabre follows the hand."
+  ],
+  "run_a": [
+   3,
+   "a fast run cycle, part 1: 1 right foot contact, front leg reaching far forward, body leaning forward, free arm pumping; 2 down, body lowest, knees bent; 3 passing, back leg swinging forward, body rising. The sabre held low in front of him, pointing forward and down, edge down."
+  ],
+  "run_b": [
+   3,
+   "a fast run cycle, part 2: 1 up, in the air, legs wide apart; 2 left foot contact, the other leg reaching forward; 3 passing on the other leg. Body leaning forward, free arm pumping, the sabre held low in front of him pointing forward and down, edge down."
+  ],
+  "attack_a": [
+   3,
+   "diagonal downward slash, part 1: 1 {N}; 2 raising the sabre forward and up; 3 fully wound up, the sabre held high above his head, blade pointing up and slightly back, body twisted."
+  ],
+  "attack_b": [
+   3,
+   "diagonal downward slash, part 2: 1 the cut: stepping forward, the blade sweeping diagonally down across the front of the body; 2 follow-through, the blade low in front near the front knee, pointing forward and down; 3 {N}."
+  ],
+  "skill_a": [
+   4,
+   "power skill, leaping overhead slam, part 1: 1 {N}; 2 deep crouch to load, sabre forward and low; 3 jumping up and forward with the sabre raised high above the head; 4 top of the jump, sabre high."
+  ],
+  "skill_b": [
+   4,
+   "power skill, part 2: 1 coming down, swinging the sabre over his head toward the front; 2 the sabre smashes into the ground in front of him, body low; 3 holding the impact pose; 4 {N}."
+  ],
+  "hit": [
+   4,
+   "taking a hit: 1 {N}; 2 knocked back, upper body bent backward, eyes shut in pain, the sabre still in hand pointing forward; 3 staggering; 4 {N}."
+  ],
+  "die_a": [
+   3,
+   "death, part 1: 1 {N}; 2 hit and staggering back, eyes shut; 3 knees giving way, sinking down, the sabre still in hand pointing forward."
+  ],
+  "die_b": [
+   3,
+   "death, part 2: 1 falling backward; 2 lying flat on his back on the ground, head to the LEFT, feet to the right, the sabre lying on the ground beside him pointing forward (to the right); 3 the same, lying still, eyes closed."
+  ],
+  "trans_start": [
+   4,
+   "start running: 1 {N}; 2 leaning forward; 3 first push-off step; 4 full running stride, the sabre held low in front pointing forward and down."
+  ],
+  "trans_stop": [
+   4,
+   "stop running: 1 full running stride, the sabre held low in front pointing forward and down; 2 braking with the front foot planted; 3 straightening up; 4 {N}."
+  ]
+ }
+}

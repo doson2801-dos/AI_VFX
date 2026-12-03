@@ -63,6 +63,10 @@ Skill dựng prefab chính (từ 2026-11-26, sau khi `vfx-maker` bị xoá): eff
 - Cách làm UI theo kiểu SlotFive: dựng bằng code, toạ độ ở file layout riêng, sprite gán qua menu build scene.
 - `.claude/agents/` không nằm trong phạm vi `tools/sync_knowledge.py`, nên 3 agent này chỉ ở máy cho tới khi thêm vào `SCOPE_RE`.
 
+## Skill: char-sprite (`/char-sprite`, 2026-12-02)
+
+Sprite sheet nhân vật 2D bằng ChatGPT: concept → demo chốt dáng → sheet từng anim (luôn kèm demo, ≤ 4 frame / ảnh) → `scripts/cut_sheets.py` cắt khung 512, gốc chân, nối anim → so demo, sửa bằng edit → nhập Unity Slot Five, chụp trong game. Ảnh tham khảo nhân vật có bản quyền chỉ lấy dáng, không gửi ChatGPT. Mẫu đã làm: `Docs/UI/hero-concept/kimono_b/sprite_v3/`.
+
 ## Scene chung VFX_Showcase (2026-11-03)
 
 Mọi VFX để chung một scene: `Assets/VFX/_Showcase/Scenes/VFX_Showcase.unity`. Khi chạy có giao diện (uGUI dựng bằng code, `Assets/VFX/_Showcase/Runtime/VfxShowcase.cs`) để đổi qua lại: danh sách theo nhóm bên trái, Prev / Replay / Next, Loop, Speed, 3 góc camera (Top-down 60°, 3/4 40°, Side 8°). Phím: ← → đổi VFX, Space phát lại, 1/2/3 camera, L loop, con lăn chuột zoom. **UI tự fit mọi tỉ lệ game view** (2026-11-13): Canvas `ScaleWithScreenSize` 1280×720 + `ScreenMatchMode.Expand` (vùng 1280×720 luôn nằm gọn, màn rộng hơn thì giãn thêm); nút co chữ thay vì ngắt dòng.
