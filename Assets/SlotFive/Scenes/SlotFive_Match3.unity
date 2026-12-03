@@ -2857,7 +2857,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &128747432
 RectTransform:
   m_ObjectHideFlags: 0
@@ -22366,7 +22366,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 0d30e1f19d5bac398a1eae6fd8c3809a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1369463550d9d8d25aa8267b5a8c17fb, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -29104,7 +29104,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1385473473
 RectTransform:
   m_ObjectHideFlags: 0
@@ -42969,7 +42969,7 @@ MonoBehaviour:
   reelFrameSprite: {fileID: 0}
   cellSprite: {fileID: 0}
   boardSprite: {fileID: 21300000, guid: 619efa7de404ee760957b87018092da9, type: 3}
-  stageBgSprite: {fileID: 21300000, guid: 0d30e1f19d5bac398a1eae6fd8c3809a, type: 3}
+  stageBgSprite: {fileID: 21300000, guid: 1369463550d9d8d25aa8267b5a8c17fb, type: 3}
   panelSprite: {fileID: 21300000, guid: 21c4969acea6b4048b4476076fbb8180, type: 3}
   bannerSprite: {fileID: 0}
   legendSprite: {fileID: 21300000, guid: fe2dc7d91e7dd364eac2b934c4220c7b, type: 3}
