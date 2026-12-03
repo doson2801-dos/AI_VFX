@@ -15,10 +15,44 @@ namespace SlotFive
     public sealed partial class SlotFiveGame
     {
         public const string ForestName = "Forest";
+        /// <summary>Stage/HomeRoot: every Home-only UI (Forest, MetaTabs, MetaEquip / Upgrade / Shop, MetaReward). Saved off in
+        /// the scene (art lead 2026-12-03: the gameplay scene shows only gameplay UI); on at play while Home is up, off in a fight.
+        /// Full-stage rect with the same top-left origin, so children keep Stage coordinates.</summary>
+        public const string HomeRootName = "HomeRoot";
+        private RectTransform _homeRoot;
+
+        private RectTransform HomeRootT
+        {
+            get
+            {
+                if (_homeRoot != null || Stage == null) return _homeRoot;
+                _homeRoot = Stage.Find(HomeRootName) as RectTransform;
+                if (_homeRoot == null)
+                {
+                    _homeRoot = SlotFiveUi.Place(SlotFiveUi.Node(HomeRootName, Stage), new Rect(0, 0, SlotFiveLayout.Width, SlotFiveLayout.Height));
+                    _homeRoot.gameObject.SetActive(false);
+                }
+                return _homeRoot;
+            }
+        }
+
+        /// <summary>Moves Home UI still lying directly under Stage (older scenes) into HomeRoot. Returns objects moved.</summary>
+        private int MoveHomeIntoRoot()
+        {
+            int n = 0;
+            foreach (var name in new[] { ForestName, MetaUiNames.Equip, MetaUiNames.Upgrade, MetaUiNames.Shop, MetaUiNames.Reward, MetaUiNames.Tabs })
+            {
+                var t = Stage.Find(name);
+                if (t == null || t == HomeRootT) continue;
+                t.SetParent(HomeRootT, false);
+                n++;
+            }
+            return n;
+        }
 
         public static class ForestText
         {
-            public const string Map = "Rừng Sương", Slot = "ĐI DẠO", Spin = "QUAY", Home = "VỀ NHÀ", Hero = "NHÂN VẬT";
+            public const string Map = "Rừng Sương", Slot = "ĐI DẠO", Spin = "QUAY", Home = MetaText.Claim;
             public const string Next = "TIẾP", Fight = "ĐÁNH", Close = "ĐÓNG", HeroName = "Kiếm Sĩ";
             public static readonly string[] Tier = { "Thường", "Tinh Anh", "Thủ Lĩnh", "Yêu Vương" };
             public static readonly string[] Meet = { "GẶP QUÁI!", "TINH ANH!", "THỦ LĨNH!", "YÊU VƯƠNG!" };
@@ -35,16 +69,38 @@ namespace SlotFive
         [Tooltip("Monsters by tier; empty = the map's stage monsters (normal / elite) and its boss (chief / king).")]
         public MonsterDef[] forestNormals = new MonsterDef[0], forestElites = new MonsterDef[0], forestChiefs = new MonsterDef[0];
         public MonsterDef forestKing;
+        [Tooltip("Level table of the map (Slot Five → Forest Level Generator, Docs/Design/slotfive-monster-levels.md): tier odds, " +
+                 "monster and level per step, normal monster stat scale. Empty = the old rules and the monster lists above.")]
+        public ForestLevelTable forestTable;
         [Tooltip("Reel spin: time to the first stop and between stops (ms, real time).")]
         [Range(200f, 3000f)] public float forestSpinMs = 800f, forestStopGapMs = 260f;
-        [Tooltip("Forest scroll speed while walking, texture widths per second.")]
-        [Range(0f, 2f)] public float forestScroll = 0.35f;
+        // 2026-12-03 run v4: the planted foot slides back ~613 sheet px/s (contact x 305 -> toe-off x 168 in 210 ms),
+        // x 118/306 hero scale = ~236 UI px/s; one texture width = 300 x (1140/1024) / 0.9 = 371 UI px -> 0.64.
+        [Tooltip("Forest scroll speed while walking, texture widths per second (0.64: ground matches the run v4 feet).")]
+        [Range(0f, 2f)] public float forestScroll = 0.64f;
         [Tooltip("Editor / test only: N refills today's spins, Delete resets the whole forest.")]
         public bool forestDevKeys = true;
+        [Header("Meta: gear, stat training, shop (Docs/UI/slotfive-meta-tabs/ux-spec.md 11)")]
+        [Tooltip("Gear / chest / salvage / combat points / training / shop numbers.")]
+        public MetaRules metaRules = new MetaRules();
 
         private ForestWalk _walk;
         private ForestHero _fhero;
-        private readonly int[] _chestsOwned = new int[3];
+        private MetaState _meta;
+        /// <summary>The meta loop (wallet, gear, training, shop); null until the forest is loaded in Play.</summary>
+        public MetaState Meta => _meta;
+        private static readonly ISaveStore Prefs = new PrefsStore();
+
+        /// <summary>PlayerPrefs behind the MetaSave storage seam.</summary>
+        private sealed class PrefsStore : ISaveStore
+        {
+            public bool HasKey(string key) => PlayerPrefs.HasKey(key);
+            public string GetString(string key, string fallback = "") => PlayerPrefs.GetString(key, fallback);
+            public void SetString(string key, string value) => PlayerPrefs.SetString(key, value);
+            public int GetInt(string key, int fallback = 0) => PlayerPrefs.GetInt(key, fallback);
+            public void SetInt(string key, int value) => PlayerPrefs.SetInt(key, value);
+            public void DeleteKey(string key) => PlayerPrefs.DeleteKey(key);
+        }
         private RectTransform _forest, _fPopup, _fBand;
         private RawImage _fLoop;
         private Image _fHeroImg, _fMonster, _fPopupIcon, _fExpFill, _fHeroMark;
@@ -81,7 +137,9 @@ namespace SlotFive
         /// Hierarchy and hand edits are kept (bound by name in BindForestRefs).</summary>
         private int EnsureForestUi()
         {
-            if (!forestWalk || Stage == null || Stage.Find(ForestName) != null) return 0;
+            if (!forestWalk || Stage == null) return 0;
+            MoveHomeIntoRoot();
+            if (HomeRootT.Find(ForestName) != null) return 0;
             BuildForest();
             _forest.gameObject.SetActive(false);
             return 1;
@@ -94,14 +152,16 @@ namespace SlotFive
             BindForestRefs();
             LoadForest();
             _forest.SetAsLastSibling();
+            HomeRootT.SetAsLastSibling();
             _settings.SetAsLastSibling();
             _forest.gameObject.SetActive(false);
+            BindMeta();                         // meta tabs (SlotFiveGame.Meta.cs): Forest .. MetaTabs become the last siblings
         }
 
         private void BuildForest()
         {
             float W = SlotFiveLayout.Width, H = SlotFiveLayout.Height;
-            var root = SlotFiveUi.Box(ForestName, Stage, new Rect(0, 0, W, H), SlotFiveColors.Bg);
+            var root = SlotFiveUi.Box(ForestName, HomeRootT, new Rect(0, 0, W, H), SlotFiveColors.Bg);
             root.raycastTarget = true;
             _forest = root.rectTransform;
 
@@ -211,8 +271,7 @@ namespace SlotFive
             _fSpinBtn = spin.GetComponentInParent<Button>();
             var bag = SlotFiveUi.Box("Bag", _forest, SlotFiveLayout.ForestBag, new Color(0.16f, 0.08f, 0.28f, 0.92f), SlotFiveUi.Rounded);
             _fBag = Caption("Text", bag.transform, new Rect(0, 0, SlotFiveLayout.ForestBag.width, SlotFiveLayout.ForestBag.height), "", 15, new Color(1f, 0.94f, 0.82f));
-            MakeButton("sf-forest-home", _forest, SlotFiveLayout.ForestHomeBtn, homeBtnSprite, ForestText.Home, 24);
-            MakeButton("sf-forest-hero", _forest, SlotFiveLayout.ForestHeroBtn, replayBtnSprite, ForestText.Hero, 24);
+            MakeButton("sf-forest-home", _forest, SlotFiveLayout.ForestHomeBtn, homeBtnSprite, ForestText.Home, 22);
 
             // popup (event result, monster met, home, hero sheet)
             var dim = SlotFiveUi.Box("Popup", _forest, new Rect(0, 0, W, H), new Color(0.03f, 0.01f, 0.08f, 0.62f));
@@ -240,7 +299,7 @@ namespace SlotFive
         /// <summary>Finds the forest UI by name (Hierarchy may be hand edited) and wires the buttons.</summary>
         private void BindForestRefs()
         {
-            _forest = Need<RectTransform>(Stage, ForestName);
+            _forest = Need<RectTransform>(HomeRootT, ForestName);
             _fBand = Need<RectTransform>(_forest, "Band");
             _fLoop = Need<RawImage>(_fBand, "Loop");
             _fMonster = Need<Image>(_fBand, "Monster");
@@ -269,7 +328,10 @@ namespace SlotFive
             _fPopupBtnLabel = Need<Text>(_fPopup, "Window/sf-forest-popup/Label");
             _fSpinBtn.onClick.AddListener(ForestSpin);
             Need<Button>(_forest, "sf-forest-home").onClick.AddListener(ForestGoHome);
-            Need<Button>(_forest, "sf-forest-hero").onClick.AddListener(ForestShowHero);
+            var homeLabel = _forest.Find("sf-forest-home/Label");
+            if (homeLabel != null && homeLabel.GetComponent<Text>() != null) homeLabel.GetComponent<Text>().text = ForestText.Home;
+            var heroBtn = _forest.Find("sf-forest-hero");      // removed (ux-spec 3.2: content moves to the Equip tab)
+            if (heroBtn != null) heroBtn.gameObject.SetActive(false);
             _fPopupBtn.onClick.AddListener(() => { var a = _fPopupAction; HidePopup(); a?.Invoke(); });
             if (_fLoop.texture != null) _fLoop.texture.wrapMode = TextureWrapMode.Repeat;
             HidePopup();
@@ -280,33 +342,55 @@ namespace SlotFive
 
         private const string Pref = "SF.Forest.";
 
+        /// <summary>Walk seed: made once (then saved), every spin replays from (seed, spins rolled), so a reload or a test
+        /// gets the same walk (Docs/Design/slotfive-monster-levels.md 1.6.2).</summary>
+        private int _forestSeed;
+
+        private ForestWalk NewWalk(int seed)
+        {
+            _forestSeed = seed;
+            return new ForestWalk(seed: seed) { BaseSeed = seed, Spawns = forestTable };
+        }
+
         private void LoadForest()
         {
-            _walk = new ForestWalk(seed: Environment.TickCount);
+            int seed = PlayerPrefs.HasKey(Pref + "seed") ? PlayerPrefs.GetInt(Pref + "seed") : (Environment.TickCount & 0x7fffffff);
+            _walk = NewWalk(seed);
             _fhero = new ForestHero { Level = Mathf.Max(1, heroLevel) };
             if (PlayerPrefs.HasKey(Pref + "step"))
             {
+                _walk.Spun = PlayerPrefs.GetInt(Pref + "spun");
+                _walk.Pending = ForestWalk.DecodePending(PlayerPrefs.GetString(Pref + "pending", ""));
+                foreach (var id in PlayerPrefs.GetString(Pref + "beaten", "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)) _walk.Beaten.Add(id);
                 _walk.Step = PlayerPrefs.GetInt(Pref + "step");
                 _walk.SpinsLeft = PlayerPrefs.GetInt(Pref + "spins", _walk.Rules.SpinsPerDay);
                 _walk.ChiefBeaten = PlayerPrefs.GetInt(Pref + "chief") != 0;
                 _walk.Cleared = PlayerPrefs.GetInt(Pref + "cleared") != 0;
                 _walk.Bag.Exp = PlayerPrefs.GetInt(Pref + "bagExp");
+                _walk.Bag.Gold = PlayerPrefs.GetInt(Pref + "bagGold");
                 for (int i = 0; i < 3; i++)
                 {
                     _walk.Bag.Stats[i] = PlayerPrefs.GetInt(Pref + "bagStat" + i);
-                    _walk.Bag.Chests[i] = PlayerPrefs.GetInt(Pref + "bagChest" + i);
                     _fhero.BonusStats[i] = PlayerPrefs.GetInt(Pref + "stat" + i);
-                    _chestsOwned[i] = PlayerPrefs.GetInt(Pref + "chest" + i);
                 }
+                MetaSave.LoadBagChests(_walk.Bag, Prefs);
                 _fhero.Level = PlayerPrefs.GetInt(Pref + "lv", _fhero.Level);
                 _fhero.Exp = PlayerPrefs.GetInt(Pref + "exp");
             }
+            NewMeta();
+            int oldChests = 0;
+            for (int i = 0; i < 3; i++) oldChests += PlayerPrefs.GetInt(Pref + "chest" + i);
+            var metaLoad = MetaSave.Load(_meta, Prefs, _walk.Bag);   // old SF.Forest.chest0..2 -> bag at the hero's level
+            if (metaLoad == MetaLoad.NewerVersion || metaLoad == MetaLoad.Corrupt)
+                Debug.LogWarning($"[SlotFive] Meta save {metaLoad}: kept as is, meta starts empty and is not written this session.");
+            if (oldChests > 0) Debug.Log($"[SlotFive] Meta: moved {oldChests} old unopened chest(s) into the bag (Lv {_fhero.Level}), opened at the next NHẬN TÚI.");
             string today = DateTime.Now.ToString("yyyy-MM-dd");
             if (PlayerPrefs.GetString(Pref + "day", "") != today)
             {
                 _walk.NewDay();
                 PlayerPrefs.SetString(Pref + "day", today);
             }
+            _meta.CheckDay(today);
             heroLevel = _fhero.Level;
             SaveForest();
         }
@@ -314,30 +398,58 @@ namespace SlotFive
         private void SaveForest()
         {
             if (_walk == null) return;
+            PlayerPrefs.SetInt(Pref + "seed", _forestSeed);
+            PlayerPrefs.SetInt(Pref + "spun", _walk.Spun);
+            PlayerPrefs.SetString(Pref + "pending", ForestWalk.EncodePending(_walk.Pending));
+            PlayerPrefs.SetString(Pref + "beaten", string.Join(",", _walk.Beaten));
             PlayerPrefs.SetInt(Pref + "step", _walk.Step);
             PlayerPrefs.SetInt(Pref + "spins", _walk.SpinsLeft);
             PlayerPrefs.SetInt(Pref + "chief", _walk.ChiefBeaten ? 1 : 0);
             PlayerPrefs.SetInt(Pref + "cleared", _walk.Cleared ? 1 : 0);
             PlayerPrefs.SetInt(Pref + "bagExp", _walk.Bag.Exp);
+            PlayerPrefs.SetInt(Pref + "bagGold", _walk.Bag.Gold);
             for (int i = 0; i < 3; i++)
             {
                 PlayerPrefs.SetInt(Pref + "bagStat" + i, _walk.Bag.Stats[i]);
-                PlayerPrefs.SetInt(Pref + "bagChest" + i, _walk.Bag.Chests[i]);
                 PlayerPrefs.SetInt(Pref + "stat" + i, _fhero.BonusStats[i]);
-                PlayerPrefs.SetInt(Pref + "chest" + i, _chestsOwned[i]);
             }
+            MetaSave.SaveBagChests(_walk.Bag, Prefs);
+            MetaSave.Save(_meta, Prefs);
             PlayerPrefs.SetInt(Pref + "lv", _fhero.Level);
             PlayerPrefs.SetInt(Pref + "exp", _fhero.Exp);
             PlayerPrefs.Save();
         }
 
-        /// <summary>Starts the forest over (dev key / tests): step 0, full spins, empty bag; the hero keeps its level.</summary>
+        private void NewMeta()
+        {
+            _meta = new MetaState(metaRules, _fhero, Environment.TickCount, n => { if (_walk != null) _walk.SpinsLeft += n; });
+        }
+
+        /// <summary>Editor dev only (Ctrl+Shift+Delete): wipes the meta save (gold, diamonds, gear, allocated / trained points,
+        /// shop counters). Kept apart from ResetForest so a forest reset never loses diamonds.</summary>
+        public void ResetMeta()
+        {
+            MetaSave.Delete(Prefs);
+            if (_fhero != null) { Array.Clear(_fhero.Allocated, 0, 3); Array.Clear(_fhero.Trained, 0, 3); }
+            NewMeta();
+            _meta.CheckDay(DateTime.Now.ToString("yyyy-MM-dd"));
+            CloseDetailSilent();
+            SaveForest();
+            RefreshForest();
+            RefreshMeta();
+            Toast("Đã xoá dữ liệu Meta (dev)");
+        }
+
+        /// <summary>Starts the forest over (dev key Delete / tests): step 0, full spins, empty bag; the hero keeps its level and the
+        /// meta (gold, diamonds, gear, training) is kept.</summary>
         public void ResetForest()
         {
-            foreach (var k in new[] { "step", "spins", "chief", "cleared", "bagExp", "bagStat0", "bagStat1", "bagStat2", "bagChest0", "bagChest1", "bagChest2" })
+            foreach (var k in new[] { "step", "spins", "chief", "cleared", "bagExp", "bagGold", "bagStat0", "bagStat1", "bagStat2", "spun", "pending", "beaten" })
                 PlayerPrefs.DeleteKey(Pref + k);
-            _walk = new ForestWalk(seed: Environment.TickCount);
+            PlayerPrefs.DeleteKey(MetaSave.BagChestsKey);   // bag only: the meta (gold, diamonds, gear, training) is kept (2026-12-03)
+            _walk = NewWalk(ForestWalk.SpinSeed(_forestSeed, -1));   // next walk: new seed derived from the old one
             _forestEncounter = null;
+            _forestMonster = null;
             SaveForest();
             RefreshForest();
         }
@@ -349,7 +461,7 @@ namespace SlotFive
             if (_walk == null || ForestSpinning || PopupOpen) return;
             if (_walk.Pending != null) { ShowMonsterPopup(); return; }
             if (_walk.Cleared) { ShowPopup("RỪNG SƯƠNG", FArt("T_SF_Chest_GoldOpen"), "Đã qua Rừng Sương!", "Yêu Vương đã bị đánh bại.", ForestText.Close, null); return; }
-            if (_walk.SpinsLeft <= 0) { ShowPopup("HẾT LƯỢT", FArt("T_SF_Forest_Exp"), "Hết lượt hôm nay", "Quay lại vào ngày mai.\nVề nhà để nhận túi đi dạo.", ForestText.Close, null); return; }
+            if (_walk.SpinsLeft <= 0) { ShowPopup("HẾT LƯỢT", FArt("T_SF_Forest_Exp"), "Hết lượt hôm nay", "Quay lại vào ngày mai.\nBấm NHẬN TÚI để nhận túi đi dạo.", ForestText.Close, null); return; }
             _fRoll = _walk.Roll();
             _forestMonster = null;
             SaveForest();
@@ -360,42 +472,46 @@ namespace SlotFive
             RefreshForest();
         }
 
+        /// <summary>NHẬN TÚI: bag gold to the wallet, EXP / stats to the hero, every chest opened at once (ux-spec 5, 11.2).
+        /// The MetaReward popup comes with the UI pass; for now the old forest popup shows a summary and the log lists the items.</summary>
         public void ForestGoHome()
         {
-            if (_walk == null || ForestSpinning || PopupOpen) return;
+            if (_walk == null || _meta == null || ForestSpinning || PopupOpen) return;
             var bag = _walk.Bag;
-            if (bag.Empty) { ShowPopup(ForestText.Home, FArt("T_SF_Forest_Exp"), "Túi đang trống", "Đi dạo thêm để nhặt EXP, chỉ số và rương.", ForestText.Close, null); return; }
-            string got = $"+{bag.Exp} EXP";
-            for (int i = 0; i < 3; i++) if (bag.Stats[i] > 0) got += $"  ·  {ForestText.Stat[i]} +{bag.Stats[i]}";
-            string chests = "";
+            if (bag.Empty) { ShowPopup(ForestText.Home, FArt("T_SF_Forest_Exp"), "Túi đang trống", "Đi dạo thêm để nhặt EXP, vàng, chỉ số và rương.", ForestText.Close, null); return; }
             int best = -1;
-            for (int i = 0; i < 3; i++)
-                if (bag.Chests[i] > 0) { chests += (chests.Length > 0 ? ", " : "") + $"{ForestText.Chest[i]} x{bag.Chests[i]}"; best = i; _chestsOwned[i] += bag.Chests[i]; }
-            int levels = _fhero.TakeHome(bag);
-            bag.Clear();
+            foreach (var c in bag.ChestList) best = Mathf.Max(best, (int)c.Tier);
+            var res = _meta.ClaimBag(bag);
+            LastClaim = res;
             heroLevel = _fhero.Level;
             SaveForest();
             RefreshForest();
-            string line2 = got + (chests.Length > 0 ? $"\n{chests} (trang bị: chưa làm)" : "") + (levels > 0 ? $"\nLên cấp! Lv {_fhero.Level}" : "");
-            ShowPopup(ForestText.Home, best >= 0 ? FArt(ChestOpen[best]) : FArt("T_SF_Forest_Exp"), "Đã nhận túi đi dạo", line2, ForestText.Close, null);
+            var log = new System.Text.StringBuilder($"[SlotFive] NHẬN TÚI: exp {res.Exp}, bag gold {res.Gold}, chests {res.Chests.Count}, total gold {res.TotalGold}");
+            foreach (var c in res.Chests)
+                log.Append($"\n  {c.Chest} -> #{c.Item.Id} {c.Item.Slot} {c.Item.Rarity} Lv{c.Item.Level}, chest gold {c.Gold}" + (c.AutoSold ? $", sold +{c.AutoSoldGold}" : ""));
+            Debug.Log(log.ToString());
+            string head = $"EXP +{res.Exp}  ·  Vàng +{res.Gold}";
+            int stats = res.Stats[0] + res.Stats[1] + res.Stats[2];
+            if (stats > 0) head += $"  ·  Chỉ số +{stats}";
+            if (res.LevelsGained > 0) head += $"\nLên cấp! Lv {_fhero.Level}";
+            if (MetaBound)
+                ShowReward(MetaText.RewardClaim, head, res.Chests, res.Chests.Count > 0 ? "Xem món mới ở tab Trang bị (chấm \"!\")." : null);
+            else
+                ShowPopup(ForestText.Home, best >= 0 ? FArt(ChestOpen[best]) : FArt("T_SF_Forest_Exp"), "Đã nhận túi đi dạo", head, ForestText.Close, null);
         }
 
-        public void ForestShowHero()
-        {
-            if (_walk == null || ForestSpinning || PopupOpen) return;
-            string s = $"EXP {_fhero.Exp} / {_fhero.ExpToNext}\n";
-            for (int i = 0; i < 3; i++) s += $"{ForestText.Stat[i]} {_fhero.StatTotal((ForestStat)i)}   ";
-            s += $"\nĐiểm tự do: {_fhero.FreePoints} (chưa phân được)\nRương: gỗ {_chestsOwned[0]}, bạc {_chestsOwned[1]}, vàng {_chestsOwned[2]}";
-            ShowPopup(ForestText.Hero, FArt("T_SF_Forest_Strength"), $"{ForestText.HeroName} Lv {_fhero.Level}", s, ForestText.Close, null);
-        }
+        /// <summary>Last NHẬN TÚI result (for the MetaReward popup / tests).</summary>
+        public ClaimResult LastClaim { get; private set; }
 
         private void ForestFight()
         {
             if (_walk?.Pending == null) return;
             var f = _walk.Pending.Value;
-            _forestMonster = PickMonster(f.Tier, f.Step / (float)_walk.Rules.Steps);
-            _forestEncounter = new Encounter(progression != null ? progression.rules : null, new HeroProfile(_fhero.Level),
-                _forestMonster, f.Level, f.Tier >= ForestTier.Chief, MonsterTitle(_forestMonster, f.Tier));
+            if (_forestMonster == null) _forestMonster = ResolveMonster(f);      // the monster shown on the popup (spec 1.6.1)
+            bool scaled = forestTable != null && !string.IsNullOrEmpty(f.MonsterId);
+            _forestEncounter = new Encounter(progression != null ? progression.rules : null, _meta != null ? _meta.Profile() : new HeroProfile(_fhero.Level),
+                _forestMonster, f.Level, f.Tier >= ForestTier.Chief, MonsterTitle(_forestMonster, f.Tier),
+                scaled ? forestTable.HpScaleOf(f.Tier) : 1f, scaled ? forestTable.AttackScaleOf(f.Tier) : 1f);
             SetHome(false);
             Match.LoadEncounter(_forestEncounter);
         }
@@ -405,26 +521,41 @@ namespace SlotFive
         {
             if (_walk?.Pending == null) return;
             var f = _walk.Pending.Value;
-            int bagItems = _walk.Bag.ChestCount + _walk.Bag.StatCount, bagExp = _walk.Bag.Exp;
+            int bagItems = _walk.Bag.ChestCount + _walk.Bag.StatCount, bagExp = _walk.Bag.Exp, bagGold = _walk.Bag.Gold;
             _walk.FightEnded(won);
             _forestEncounter = null;
             SaveForest();
             RefreshForest();
             _fMonster.enabled = false;
             if (won)
-                ShowPopup("THẮNG!", _forestMonster != null ? _forestMonster.portrait : null, $"+{_walk.ExpForWin(f.Tier)} EXP",
+                ShowPopup("THẮNG!", _forestMonster != null ? _forestMonster.portrait : null, $"+{_walk.ExpForWin(f.Tier)} EXP  ·  +{_walk.GoldForWin(f.Tier)} Vàng",
                     f.Tier >= ForestTier.Chief ? "Nhận thêm Rương vàng vào túi." : "Đã cho vào túi đi dạo.", ForestText.Next, null);
             else
             {
-                int lostItems = bagItems - (_walk.Bag.ChestCount + _walk.Bag.StatCount), lostExp = bagExp - _walk.Bag.Exp;
+                int lostItems = bagItems - (_walk.Bag.ChestCount + _walk.Bag.StatCount), lostExp = bagExp - _walk.Bag.Exp, lostGold = bagGold - _walk.Bag.Gold;
                 ShowPopup("THUA...", _forestMonster != null ? _forestMonster.portrait : null, $"Lùi về bước {_walk.Step}",
-                    $"Mất {lostExp} EXP và {lostItems} món trong túi.", ForestText.Next, null);
+                    $"Mất {lostExp} EXP, {lostGold} vàng và {lostItems} món trong túi.", ForestText.Next, null);
             }
         }
 
         // ------------------------------------------------------------ monsters
 
-        private MonsterDef PickMonster(ForestTier tier, float depth)
+        /// <summary>The monster of a pending fight: the level table's id, else the old lists (seeded by walk seed + step, so the
+        /// popup and the fight always agree, also after a reload).</summary>
+        private MonsterDef ResolveMonster(ForestRoll f)
+        {
+            var def = forestTable != null ? forestTable.DefOf(f.MonsterId) : null;
+            return def != null ? def : PickMonster(f.Tier, f.Step / (float)_walk.Rules.Steps, new System.Random(ForestWalk.SpinSeed(_forestSeed, 100000 + f.Step * 4 + (int)f.Tier)));
+        }
+
+        /// <summary>For tests / QA: the monster the pending fight will use (null when none).</summary>
+        public MonsterDef ForestPendingMonster => _walk?.Pending != null ? (_forestMonster != null ? _forestMonster : ResolveMonster(_walk.Pending.Value)) : null;
+        /// <summary>For tests / QA: the walk (step, pending, beaten ids, bag).</summary>
+        public ForestWalk ForestWalkState => _walk;
+        /// <summary>For tests / QA: the encounter of the forest fight being played (null outside one).</summary>
+        public Encounter ForestEncounter => _forestEncounter;
+
+        private MonsterDef PickMonster(ForestTier tier, float depth, System.Random rng)
         {
             var normals = new List<MonsterDef>(forestNormals ?? new MonsterDef[0]);
             normals.RemoveAll(m => m == null);
@@ -441,13 +572,13 @@ namespace SlotFive
             }
             var list = new List<MonsterDef>(pool ?? new MonsterDef[0]);
             list.RemoveAll(m => m == null);
-            if (list.Count > 0) return list[UnityEngine.Random.Range(0, list.Count)];
+            if (list.Count > 0) return list[rng.Next(list.Count)];
             if (tier == ForestTier.Chief && boss != null) return boss;
             if (normals.Count == 0) return boss;
             // normal (and elite fallback): the third of the list for this depth (edge / middle / deep forest)
             int zone = Mathf.Clamp((int)(depth * 3f), 0, 2);
             int from = normals.Count * zone / 3, to = Mathf.Max(from + 1, normals.Count * (zone + 1) / 3);
-            return normals[UnityEngine.Random.Range(from, Mathf.Min(to, normals.Count))];
+            return normals[rng.Next(from, Mathf.Min(to, normals.Count))];
         }
 
         private static string MonsterTitle(MonsterDef m, ForestTier tier) =>
@@ -466,12 +597,15 @@ namespace SlotFive
             _fHeroMark.rectTransform.anchoredPosition = new Vector2(bar.x + bar.width * _walk.Depth, -bar.center.y);
             _fSpins.text = ForestText.Spins(_walk.SpinsLeft, _walk.Rules.SpinsPerDay);
             var b = _walk.Bag;
-            _fBag.text = $"Túi đi dạo:  EXP {b.Exp}  ·  Chỉ số +{b.StatCount}  ·  Rương {b.ChestCount}";
+            _fBag.text = $"Túi đi dạo: EXP {b.Exp} · Vàng {b.Gold} · Chỉ số +{b.StatCount} · Rương {b.ChestCount}";
             _fChipLv.text = $"Lv{_fhero.Level}";
+            var wallet = _forest.Find("Wallet/Text");
+            if (wallet != null && _meta != null) wallet.GetComponent<Text>().text = MetaText.Wallet(_meta.Wallet);
             _fChipExp.text = $"EXP {_fhero.Exp}/{_fhero.ExpToNext}";
             var er = _fExpFill.rectTransform;
             er.sizeDelta = new Vector2(150f * Mathf.Clamp01(_fhero.Exp / (float)_fhero.ExpToNext), er.sizeDelta.y);
             _fSpinBtn.interactable = !ForestSpinning;
+            if (MetaBound) RefreshTabs();       // spinning locks the tab bar
         }
 
         private bool PopupOpen => _fPopup != null && _fPopup.gameObject.activeSelf;
@@ -487,18 +621,20 @@ namespace SlotFive
             _fPopupAction = then;
             _fPopup.gameObject.SetActive(true);
             _fPopup.SetAsLastSibling();
+            if (MetaBound) RefreshTabs();       // the tab bar locks while a forest popup is up
         }
 
         private void HidePopup()
         {
             _fPopupAction = null;
             if (_fPopup != null) _fPopup.gameObject.SetActive(false);
+            if (MetaBound) RefreshTabs();
         }
 
         private void ShowMonsterPopup()
         {
             var f = _walk.Pending.Value;
-            if (_forestMonster == null) _forestMonster = PickMonster(f.Tier, f.Step / (float)_walk.Rules.Steps);
+            if (_forestMonster == null) _forestMonster = ResolveMonster(f);
             ShowMonsterOnPath();
             ShowPopup(ForestText.Meet[(int)f.Tier], _forestMonster != null ? _forestMonster.portrait : null,
                 MonsterTitle(_forestMonster, f.Tier), $"Lv {f.Level} · {ForestText.Tier[(int)f.Tier]}",
@@ -518,7 +654,7 @@ namespace SlotFive
             switch (r.Event)
             {
                 case ForestEvent.Monster:
-                    _forestMonster = PickMonster(r.Tier, r.Step / (float)_walk.Rules.Steps);
+                    _forestMonster = _walk.Pending != null ? ResolveMonster(_walk.Pending.Value) : null;
                     ShowMonsterPopup();
                     break;
                 case ForestEvent.Exp:
@@ -528,7 +664,7 @@ namespace SlotFive
                     ShowPopup("TÌM THẤY CHỈ SỐ!", FArt(StatArt[(int)r.Stat]), $"{ForestText.Stat[(int)r.Stat]} +1", "Đã cho vào túi đi dạo.", ForestText.Next, null);
                     break;
                 case ForestEvent.Chest:
-                    ShowPopup(ForestText.ChestTitle[(int)r.Chest], FArt(ChestClosed[(int)r.Chest]), "Đã cho vào túi đi dạo", "Mở khi \"Về nhà\".", ForestText.Next, null);
+                    ShowPopup(ForestText.ChestTitle[(int)r.Chest], FArt(ChestClosed[(int)r.Chest]), "Đã cho vào túi đi dạo", "Tự mở khi NHẬN TÚI.", ForestText.Next, null);
                     break;
             }
         }
@@ -572,6 +708,7 @@ namespace SlotFive
         private void TickForest()
         {
             if (!ForestOn || !HomeOpen || _walk == null) return;
+            if (_tabs != null && _tabs.Selected != MetaTab.Home) return;     // TickForest only on the Home tab (ux-spec 12)
             float dt = Time.unscaledDeltaTime;
             if (_fHeroAnim != null) _fHeroAnim.Tick(dt * 1000f);
 
@@ -632,14 +769,17 @@ namespace SlotFive
         /// <summary>Forest keys while Home is up. Returns true when handled.</summary>
         private void ForestKeys()
         {
+            if (MetaKeys()) return;             // tabs, other screens, popups of the meta (SlotFiveGame.Meta.cs)
             if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space))
             {
                 if (PopupOpen) { var a = _fPopupAction; HidePopup(); a?.Invoke(); }
                 else ForestSpin();
             }
+            if (Input.GetKeyDown(KeyCode.B) && !PopupOpen) ForestGoHome();     // NHẬN TÚI (ux-spec 5)
             if (!forestDevKeys || !Application.isEditor) return;
             if (Input.GetKeyDown(KeyCode.N)) { _walk.NewDay(); SaveForest(); RefreshForest(); }
-            if (Input.GetKeyDown(KeyCode.Delete)) { HidePopup(); ResetForest(); }
+            bool ctrl = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
+            if (Input.GetKeyDown(KeyCode.Delete) && !ctrl) { HidePopup(); ResetForest(); }     // forest only; Ctrl+Shift+Delete = meta (MetaKeys)
         }
     }
 }

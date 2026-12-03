@@ -125,16 +125,73 @@ namespace SlotFive
         public static readonly Rect ForestSlotTag = new Rect(150, -18, 180, 38);
         public const float ForestReelX = 38, ForestReelPitch = 142, ForestReelY = 30, ForestReelW = 120, ForestReelH = 180;
         public const float ForestSymbol = 104, ForestSymbolPitch = 112;          // symbol size / row pitch (rows above / below peek in)
-        public static readonly Rect ForestSpinsText = new Rect(0, 750, 540, 28);
-        public static readonly Rect ForestSpinBtn = new Rect(155, 772, 230, 76);
-        public static readonly Rect ForestBag = new Rect(45, 852, 450, 30);
-        public static readonly Rect ForestHomeBtn = new Rect(45, 886, 215, 66);
-        public static readonly Rect ForestHeroBtn = new Rect(280, 886, 215, 66);
+        // Bottom moved up for the meta tab bar (Docs/UI/slotfive-meta-tabs/ux-spec.md 3.2); NHÂN VẬT button removed.
+        public static readonly Rect ForestSpinsText = new Rect(0, 748, 540, 26);
+        public static readonly Rect ForestSpinBtn = new Rect(110, 774, 200, 70);
+        public static readonly Rect ForestBag = new Rect(45, 846, 450, 30);
+        public static readonly Rect ForestHomeBtn = new Rect(320, 778, 150, 62);    // "NHẬN TÚI"
+        /// <summary>Wallet chip next to the hero chip (Gold + Diamond, two lines).</summary>
+        public static readonly Rect ForestWallet = new Rect(235, 12, 170, 48);
+        /// <summary>Old bottom rects, moved to the new ones by EnsureMetaUi only when still there (hand edits kept).</summary>
+        public static readonly Rect ForestSpinsTextOld = new Rect(0, 750, 540, 28), ForestSpinBtnOld = new Rect(155, 772, 230, 76),
+            ForestBagOld = new Rect(45, 852, 450, 30), ForestHomeBtnOld = new Rect(45, 886, 215, 66);
         public static readonly Rect ForestPopup = new Rect(80, 250, 380, 400);
         public static readonly Rect ForestPopupTag = new Rect(70, -22, 240, 44);
         public static readonly Rect ForestPopupIcon = new Rect(115, 40, 150, 150);
         public static readonly Rect ForestPopupLine1 = new Rect(10, 200, 360, 36);
         public static readonly Rect ForestPopupLine2 = new Rect(10, 238, 360, 70);
         public static readonly Rect ForestPopupBtn = new Rect(95, 312, 190, 72);
+
+        // Meta tabs + 3 screens (2026-12-03, Docs/UI/slotfive-meta-tabs/ux-spec.md 3, demo/wireframe.html).
+        public const float MetaTabHeight = 80, MetaTabPad = 16;                 // bottom 16 px of the bar is padding
+        public static readonly Rect MetaTabBar = new Rect(0, 880, 540, 80);
+        public static readonly Rect[] MetaTab =                                // Equip, Home (wider), Upgrade, Shop; inside the bar
+        {
+            new Rect(0, 0, 112, 80), new Rect(112, 0, 204, 80), new Rect(316, 0, 112, 80), new Rect(428, 0, 112, 80),
+        };
+        public static readonly Rect MetaScreen = new Rect(0, 0, 540, 880);
+        public static readonly Rect MetaWallet = new Rect(376, 8, 152, 52);     // two lines: gold, diamond
+        public static readonly Rect MetaToast = new Rect(70, -60, 400, 44);    // inside the tab bar, above it
+        // Equip
+        public static readonly Rect MetaEquipTitle = new Rect(170, 14, 200, 40);
+        public static readonly Rect MetaHeroArt = new Rect(130, 66, 280, 290);
+        public static readonly Rect[] MetaGearSlot =                            // Weapon, Hat, Armor, Boots, Ring, Jade
+        {
+            new Rect(24, 80, 72, 72), new Rect(24, 170, 72, 72), new Rect(24, 260, 72, 72),
+            new Rect(444, 80, 72, 72), new Rect(444, 170, 72, 72), new Rect(444, 260, 72, 72),
+        };
+        public static readonly Rect MetaStatCard = new Rect(24, 366, 492, 128);
+        // BÁN TRẮNG raised to 44 px (QA 2026-12-03): header 500..544, grid 548..876.
+        public static readonly Rect MetaBagHeader = new Rect(24, 500, 492, 44);
+        public static readonly Rect MetaSellWhite = new Rect(328, 0, 164, 44);   // inside BagHeader (352, 500 on screen)
+        public static readonly Rect MetaGrid = new Rect(24, 548, 492, 328);
+        public static readonly Rect MetaBagHeaderOld = new Rect(24, 504, 492, 28), MetaSellWhiteOld = new Rect(328, -2, 164, 36),
+            MetaGridOld = new Rect(24, 536, 492, 340);
+        public const float MetaCell = 88, MetaCellPitch = 98, MetaCellPad = 6;
+        public const int MetaGridCols = 5;
+        public static readonly Rect MetaDetail = new Rect(20, 150, 500, 640);
+        public static readonly Rect MetaDetailTitle = new Rect(20, 16, 460, 40), MetaColCurrent = new Rect(20, 70, 220, 300),
+            MetaColNew = new Rect(260, 70, 220, 300), MetaDeltaRow = new Rect(20, 380, 460, 150), MetaGearEquip = new Rect(20, 548, 180, 64),
+            MetaGearSell = new Rect(210, 548, 140, 64), MetaGearClose = new Rect(360, 548, 120, 64);
+        // Upgrade
+        public static readonly Rect MetaUpgradeTitle = new Rect(150, 14, 220, 40);
+        public static readonly Rect MetaFreeCard = new Rect(24, 64, 492, 56);
+        public static Rect MetaStatRow(int i) => new Rect(24, 134 + i * 150, 492, 140);
+        public static readonly Rect MetaRowIcon = new Rect(12, 12, 64, 64), MetaRowName = new Rect(88, 10, 236, 28),
+            MetaRowDetail = new Rect(88, 40, 236, 60), MetaRowEffect = new Rect(88, 96, 238, 40),   // spec 88,102,396,28 ran under the buttons
+            MetaRowAdd = new Rect(332, 12, 148, 56), MetaRowTrain = new Rect(332, 74, 148, 56);
+        public static readonly Rect MetaPreview = new Rect(24, 590, 492, 128);
+        public static readonly Rect MetaHint = new Rect(24, 730, 492, 60);
+        // Shop
+        public static readonly Rect MetaShopTitle = new Rect(170, 14, 200, 40);
+        public static readonly Rect MetaCardDaily = new Rect(24, 70, 492, 100), MetaShopDaily = new Rect(332, 92, 148, 56);
+        public static readonly Rect MetaCardSpins = new Rect(24, 184, 492, 110), MetaShopSpins = new Rect(332, 211, 148, 56);
+        public static Rect MetaCardChest(int tier) => new Rect(24 + tier * 168, 308, 156, 200);
+        public static Rect MetaShopChest(int tier) => new Rect(32 + tier * 168, 448, 140, 52);
+        public static readonly Rect MetaShopNote = new Rect(24, 520, 492, 60), MetaShopFull = new Rect(24, 584, 492, 40);
+        // Reward popup (NHẬN TÚI / shop)
+        public static readonly Rect MetaRewardWindow = new Rect(50, 120, 440, 640);
+        public static readonly Rect MetaRewardTitle = new Rect(70, 134, 400, 40), MetaRewardList = new Rect(70, 184, 400, 480),
+            MetaRewardClose = new Rect(180, 676, 180, 60);
     }
 }

@@ -206,27 +206,6 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: kb_run_stop_04
-      rect:
-        serializedVersion: 2
-        x: 2048
-        y: 0
-        width: 512
-        height: 512
-      alignment: 9
-      pivot: {x: 0.4609375, y: 0.0703125}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fd17cd9447f837bc32a7d4fa16953288
-      internalID: 1603157192
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -242,7 +221,6 @@ TextureImporter:
       kb_run_stop_01: -121780111446067777
       kb_run_stop_02: 7226146172825877829
       kb_run_stop_03: 2700665325464381872
-      kb_run_stop_04: 1603157192
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

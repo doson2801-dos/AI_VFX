@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ed12f9492f9efd48a46542334f2cf35, type: 3}
+  m_Name: M_y31_hac_moc_yeu_vuong
+  m_EditorClassIdentifier: 
+  title: "H\u1EAFc M\u1ED9c Y\xEAu V\u01B0\u01A1ng"
+  notes: "y31_hac_moc_yeu_vuong: Y\xEAu V\u01B0\u01A1ng (spec Docs/Design/slotfive-monster-levels.md
+    2; \u1EA3nh placeholder t\u1EDBi khi c\xF3 art forest_v2)."
+  hpMult: 0.6
+  attackMult: 1.1
+  critPct: 15
+  accuracyPct: 0
+  dodgePct: 10
+  armor: 20
+  isBoss: 1
+  portrait: {fileID: 21300000, guid: 84d1e43f88875914595932ef51bcd497, type: 3}

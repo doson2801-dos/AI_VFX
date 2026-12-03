@@ -129,6 +129,7 @@ namespace SlotFive
             }
             made += EnsureHomeV2(Stage.Find(HomeName) as RectTransform);
             made += EnsureForestUi();          // forest walk Home (SlotFiveGame.Forest.cs), kept in the Hierarchy
+            made += EnsureMetaUi();            // meta tabs + Equip / Upgrade / Shop / MetaReward (SlotFiveGame.Meta.cs)
             return made;
         }
 
@@ -355,9 +356,11 @@ namespace SlotFive
             if (ForestOn)
             {
                 if (_home != null) _home.gameObject.SetActive(false);
+                if (HomeRootT != null) HomeRootT.gameObject.SetActive(open);     // whole Home group off in a fight
                 _forest.gameObject.SetActive(open);
                 if (open) { RefreshForest(); Match.CloseLegend(); }
                 else _homeAt = -1f;
+                MetaOnSetHome(open);            // tab bar hidden in a fight; back at Home = tab Home, before the WIN / LOSS popup
                 SetVfxPaused(MatchPaused);
                 return;
             }
@@ -422,6 +425,7 @@ namespace SlotFive
                     SetHome(true);
                     ForestFightEnded(_homeAfterWin);
                 }
+                TickMeta();
                 TickForest();
                 return;
             }

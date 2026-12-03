@@ -185,8 +185,10 @@ namespace SlotFive.SpineHero
         public float skillDiveLean = 8f, skillDiveLunge = 6f;
         [Tooltip("skill frame 5 (lands in front of the foe): scaleY -= this, scaleX += 0.6 x this, springs back.")]
         public float skillLandSquash = 0.1f;
-        [Tooltip("run: bob height (units) per step, and the squash at the foot contact (scale).")]
-        public float runBob = 3f, runSquash = 0.02f;
+        // 2026-12-03 run v4 (Docs/UI/kimono-b-run-v4/): the sheet draws its own ~24 px bob (low on "down", high on
+        // "up"); this extra bob / squash peaked at "pass" / "contact", out of phase with it, so both are 0 now.
+        [Tooltip("run: bob height (units) per step, and the squash at the foot contact (scale). 0: run v4 draws its own bob.")]
+        public float runBob = 0f, runSquash = 0f;
         [Tooltip("run: lean toward the foe (deg; half, backwards, while backing off).")]
         public float runLean = 2f;
         [Tooltip("hit: kick back (units), lean back (deg), squash (scale), then spring back.")]

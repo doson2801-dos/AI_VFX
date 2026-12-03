@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ed12f9492f9efd48a46542334f2cf35, type: 3}
+  m_Name: M_b29_gau_co_thu
+  m_EditorClassIdentifier: 
+  title: "G\u1EA5u C\u1ED5 Th\u1EE5"
+  notes: "b29_gau_co_thu: Th\u1EE7 L\u0129nh (spec Docs/Design/slotfive-monster-levels.md
+    2; \u1EA3nh placeholder t\u1EDBi khi c\xF3 art forest_v2)."
+  hpMult: 0.8
+  attackMult: 1.05
+  critPct: 0
+  accuracyPct: 0
+  dodgePct: 0
+  armor: 30
+  isBoss: 1
+  portrait: {fileID: 21300000, guid: 0add95f6bf09f9e40bfcd23682bb3054, type: 3}

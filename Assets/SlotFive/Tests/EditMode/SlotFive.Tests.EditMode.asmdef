@@ -3,6 +3,7 @@
     "rootNamespace": "SlotFive.Tests",
     "references": [
         "SlotFive.Runtime",
+        "SlotFive.Editor",
         "SlotFive.Spine",
         "spine-unity",
         "spine-csharp",

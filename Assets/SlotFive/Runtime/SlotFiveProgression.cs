@@ -145,15 +145,16 @@ namespace SlotFive
             };
         }
 
-        /// <summary>Monster stats at a level (monster = null: a plain monster).</summary>
-        public FighterStats MonsterStats(SlotFiveTuning t, int level, MonsterDef monster = null)
+        /// <summary>Monster stats at a level (monster = null: a plain monster). hpScale / attackScale: extra factor of a
+        /// placement (forest level table: normal monsters, Docs/Design/slotfive-monster-levels.md), 1 = none.</summary>
+        public FighterStats MonsterStats(SlotFiveTuning t, int level, MonsterDef monster = null, float hpScale = 1f, float attackScale = 1f)
         {
             double hpG = Grow(hpGrowthPct, level);
             return new FighterStats
             {
-                maxHp = Math.Max(1, (int)Math.Round(t.sfFoeMaxHp * hpG * (monster != null ? monster.hpMult : 1))),
+                maxHp = Math.Max(1, (int)Math.Round(t.sfFoeMaxHp * hpG * (monster != null ? monster.hpMult : 1) * hpScale)),
                 maxMp = t.sfMaxMp,
-                attack = Math.Max(1, (int)Math.Round(baseAttack * Grow(attackGrowthPct, level) * monsterPower * (monster != null ? monster.attackMult : 1))),
+                attack = Math.Max(1, (int)Math.Round(baseAttack * Grow(attackGrowthPct, level) * monsterPower * (monster != null ? monster.attackMult : 1) * attackScale)),
                 critPct = baseCritPct + (monster != null ? monster.critPct : 0),
                 accuracyPct = baseAccuracyPct + (monster != null ? monster.accuracyPct : 0),
                 dodgePct = baseDodgePct + (monster != null ? monster.dodgePct : 0),
@@ -203,9 +204,14 @@ namespace SlotFive
         public readonly int MonsterLevel;
         public readonly bool IsBoss;
         public readonly string Title;
+        /// <summary>Extra monster hp / attack factor of this placement (1 = none).</summary>
+        public readonly float HpScale, AttackScale;
 
-        public Encounter(ProgressionRules rules, HeroProfile hero, MonsterDef monster, int monsterLevel, bool isBoss = false, string title = null)
+        public Encounter(ProgressionRules rules, HeroProfile hero, MonsterDef monster, int monsterLevel, bool isBoss = false, string title = null,
+            float hpScale = 1f, float attackScale = 1f)
         {
+            HpScale = hpScale > 0 ? hpScale : 1f;
+            AttackScale = attackScale > 0 ? attackScale : 1f;
             Rules = rules ?? new ProgressionRules();
             Hero = hero ?? new HeroProfile();
             Monster = monster;
@@ -217,7 +223,7 @@ namespace SlotFive
         public int Gap => MonsterLevel - Hero.Level;
         public DifficultyBand Band => Rules.BandOf(Gap);
         public FighterStats HeroStats(SlotFiveTuning t) => Rules.HeroStats(t, Hero.Level, Hero.Equipment);
-        public FighterStats MonsterStats(SlotFiveTuning t) => Rules.MonsterStats(t, MonsterLevel, Monster);
+        public FighterStats MonsterStats(SlotFiveTuning t) => Rules.MonsterStats(t, MonsterLevel, Monster, HpScale, AttackScale);
 
         /// <summary>The battle on this seed; setup (tests) may force a board / turn, its hp fields are replaced by the stats.</summary>
         public Match3Battle CreateBattle(SlotFiveTuning t, uint seed, BattleSetup setup = null)

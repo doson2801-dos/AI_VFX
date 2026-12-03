@@ -1,0 +1,2136 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56b0afbe1cce9474f8aa6ec9c3cfbb43, type: 3}
+  m_Name: LT_Map01
+  m_EditorClassIdentifier: 
+  title: "R\u1EEBng S\u01B0\u01A1ng (Map 1)"
+  monsterFolders:
+  - Assets/SlotFive/Progression/Monsters/Map01
+  settings:
+    steps: 30
+    heroLvFrom: 5
+    heroLvTo: 5
+    normalTargetFrom: 95
+    normalTargetTo: 89
+    eliteTarget: 55
+    chiefTarget: 54
+    kingTarget: 30
+    tolerance: 5
+    normalHpScale: 0.8
+    normalAttackScale: 0.8
+    normalLvMin: 1
+    normalLvMax: 12
+    eliteLvMin: 9
+    eliteLvMax: 14
+    chiefLvMin: 13
+    chiefLvMax: 20
+    kingLvMin: 22
+    kingLvMax: 28
+    zoneOverlap: 0.05
+    maxNormal: 4
+    eliteFrom: 0.15
+    eliteMax: 0.3
+    eliteExp: 1.5
+    chiefFrom: 0.35
+    chiefMax: 0.18
+    chiefExp: 1.5
+    matches: 100
+    seed: 1
+  roster:
+  - id: n01_nam_suong
+    def: {fileID: 11400000, guid: 2512b15f2602f7434b93387416e8f66c, type: 2}
+    tier: 0
+    zone: 1
+    excluded: 0
+    note: "qu\xE1i n\u1EC1n"
+    levelOffset: -0.17446943
+    ease: 90.9578
+    zoneCenter: 0.27083334
+  - id: n02_dom_dom_ma
+    def: {fileID: 11400000, guid: f760a8635d6c828faaa327b098cf44cb, type: 2}
+    tier: 0
+    zone: 1
+    excluded: 0
+    note: "n\xE9 cao"
+    levelOffset: -1.5634464
+    ease: 92.58466
+    zoneCenter: 0.14583333
+  - id: n03_tho_bong_suong
+    def: {fileID: 11400000, guid: 46c5350c889b5fc419cde8e01e55b8cb, type: 2}
+    tier: 0
+    zone: 1
+    excluded: 0
+    note: "m\xE1u th\u1EA5p, c\xF4ng cao"
+    levelOffset: -5.9694076
+    ease: 85.208336
+    zoneCenter: 0.3125
+  - id: n04_oc_sen_den
+    def: {fileID: 11400000, guid: 4499f1a3e81f0774d9c318d0de6aee14, type: 2}
+    tier: 0
+    zone: 1
+    excluded: 0
+    note: "gi\xE1p nh\u1EB9"
+    levelOffset: -4.1628237
+    ease: 92.23111
+    zoneCenter: 0.1875
+  - id: n05_chuot_hat_de
+    def: {fileID: 11400000, guid: b4a9e58f09caf674a885f4b82f2468b4, type: 2}
+    tier: 0
+    zone: 1
+    excluded: 0
+    note: "n\xE9 nh\u1EB9"
+    levelOffset: -1.59194
+    ease: 94.74117
+    zoneCenter: 0.0625
+  - id: n06_ech_la_sen
+    def: {fileID: 11400000, guid: 2bfc9452823e72748b07780fc60cc993, type: 2}
+    tier: 0
+    zone: 1
+    excluded: 0
+    note: "qu\xE1i n\u1EC1n 2"
+    levelOffset: 0.28910094
+    ease: 91.92989
+    zoneCenter: 0.22916667
+  - id: n07_buom_phan_tim
+    def: {fileID: 11400000, guid: cf24822445728184789d76277d18eaaa, type: 2}
+    tier: 0
+    zone: 1
+    excluded: 0
+    note: "n\xE9"
+    levelOffset: -2.4423583
+    ease: 94.40132
+    zoneCenter: 0.104166664
+  - id: n08_sau_ken_ngu
+    def: {fileID: 11400000, guid: ef9543077521fb94cab154abad90744c, type: 2}
+    tier: 0
+    zone: 1
+    excluded: 0
+    note: "m\xE1u cao, c\xF4ng th\u1EA5p"
+    levelOffset: 0.3143375
+    ease: 96.925255
+    zoneCenter: 0.020833334
+  - id: n09_rua_reu
+    def: {fileID: 11400000, guid: 939fe0cf98249866bac70769af35c81c, type: 2}
+    tier: 0
+    zone: 2
+    excluded: 0
+    note: "gi\xE1p"
+    levelOffset: -5.0954146
+    ease: 92.375
+    zoneCenter: 0.6041667
+  - id: n10_soi_gai
+    def: {fileID: 11400000, guid: 4b536d47c64c3c13189b375d1923412b, type: 2}
+    tier: 0
+    zone: 2
+    excluded: 0
+    note: "ch\xED m\u1EA1ng"
+    levelOffset: -8.333156
+    ease: 94.041084
+    zoneCenter: 0.4375
+  - id: n11_cu_mat_ngoc
+    def: {fileID: 11400000, guid: 9a7915176adacfc43a0065941d45abe1, type: 2}
+    tier: 0
+    zone: 2
+    excluded: 0
+    note: "ch\xEDnh x\xE1c"
+    levelOffset: -5.4412556
+    ease: 92.37428
+    zoneCenter: 0.6458334
+  - id: n12_nhim_gai_reu
+    def: {fileID: 11400000, guid: 098967df626846d4886c0a73427f57ba, type: 2}
+    tier: 0
+    zone: 2
+    excluded: 0
+    note: "gi\xE1p + ch\xED m\u1EA1ng nh\u1EB9"
+    levelOffset: -6.5071187
+    ease: 93.916664
+    zoneCenter: 0.4791667
+  - id: n13_doi_suong
+    def: {fileID: 11400000, guid: f2701245fe2f4ad42a1a647693874c15, type: 2}
+    tier: 0
+    zone: 2
+    excluded: 0
+    note: "n\xE9"
+    levelOffset: -1.5634464
+    ease: 92.76353
+    zoneCenter: 0.5625
+  - id: n14_ran_day_leo
+    def: {fileID: 11400000, guid: fd1b7e4a6e4e37f42b691f91797846ed, type: 2}
+    tier: 0
+    zone: 2
+    excluded: 0
+    note: "ch\xED m\u1EA1ng"
+    levelOffset: -7.7454133
+    ease: 93.61667
+    zoneCenter: 0.5208334
+  - id: n15_goc_cay_biet_di
+    def: {fileID: 11400000, guid: 414b1dff5fcc6534599d09d4ca6027de, type: 2}
+    tier: 0
+    zone: 2
+    excluded: 0
+    note: "m\xE1u + gi\xE1p, ch\u1EADm"
+    levelOffset: -1.8844978
+    ease: 98.333336
+    zoneCenter: 0.3541667
+  - id: n16_cao_lua_ma
+    def: {fileID: 11400000, guid: b653c915d1a809c48b6e967ca95a7c18, type: 2}
+    tier: 0
+    zone: 2
+    excluded: 0
+    note: "ch\xED m\u1EA1ng + n\xE9 nh\u1EB9"
+    levelOffset: -5.523115
+    ease: 94.440475
+    zoneCenter: 0.39583334
+  - id: n17_bo_ngua_la
+    def: {fileID: 11400000, guid: ffeb2266dc5133128b4cc429607b1fb6, type: 2}
+    tier: 0
+    zone: 3
+    excluded: 0
+    note: "ch\xEDnh x\xE1c"
+    levelOffset: -6.290047
+    ease: 93.583336
+    zoneCenter: 0.7708334
+  - id: n18_nhen_to_bac
+    def: {fileID: 11400000, guid: 9d9ea9e5c5503294b8ea6a7e741ca049, type: 2}
+    tier: 0
+    zone: 3
+    excluded: 0
+    note: "ch\xEDnh x\xE1c + gi\xE1p nh\u1EB9"
+    levelOffset: -6.287716
+    ease: 94.166664
+    zoneCenter: 0.6875
+  - id: n19_qua_bong
+    def: {fileID: 11400000, guid: ffb7ff72ecb32184b8962c20c5e51303, type: 2}
+    tier: 0
+    zone: 3
+    excluded: 0
+    note: "n\xE9 + ch\xED m\u1EA1ng"
+    levelOffset: -5.6274786
+    ease: 91.958336
+    zoneCenter: 0.8541667
+  - id: n20_bo_canh_cung_da
+    def: {fileID: 11400000, guid: adaf22cd310b53b45b5bac6c1f94fb53, type: 2}
+    tier: 0
+    zone: 3
+    excluded: 0
+    note: "gi\xE1p cao"
+    levelOffset: -4.61408
+    ease: 93.083336
+    zoneCenter: 0.8125
+  - id: n21_hoa_an_thit
+    def: {fileID: 11400000, guid: df907d9e9356eb64b846ac71c2c5205a, type: 2}
+    tier: 0
+    zone: 3
+    excluded: 0
+    note: "c\xF4ng cao"
+    levelOffset: -3.57784
+    ease: 84.791664
+    zoneCenter: 0.9791667
+  - id: n22_hon_den_long
+    def: {fileID: 11400000, guid: 418f05a803f54cc4187197c92d1817d4, type: 2}
+    tier: 0
+    zone: 3
+    excluded: 0
+    note: "n\xE9 cao"
+    levelOffset: -3.0685163
+    ease: 91.333336
+    zoneCenter: 0.8958334
+  - id: n23_lon_rung_reu
+    def: {fileID: 11400000, guid: ac9be2f53bc2186479a301b21231bac6, type: 2}
+    tier: 0
+    zone: 3
+    excluded: 0
+    note: "m\xE1u + c\xF4ng"
+    levelOffset: 1.8412924
+    ease: 90.92153
+    zoneCenter: 0.9375
+  - id: n24_ma_suong_ao_choang
+    def: {fileID: 11400000, guid: 07e8d212ebb7181498568e3bfb42c49a, type: 2}
+    tier: 0
+    zone: 3
+    excluded: 0
+    note: "ch\xEDnh x\xE1c + n\xE9"
+    levelOffset: -6.0088634
+    ease: 94.125
+    zoneCenter: 0.7291667
+  - id: e25_soi_dau_dan_suong
+    def: {fileID: 11400000, guid: 3dbe705aff9a416458b8ab6e30920f8d, type: 2}
+    tier: 1
+    zone: 4
+    excluded: 0
+    note: Tinh Anh
+    levelOffset: 6.102054
+    ease: 62.701923
+    zoneCenter: -1
+  - id: e26_ba_nam_co_thu
+    def: {fileID: 11400000, guid: fd23fb126f007114ab4883c59f35cabe, type: 2}
+    tier: 1
+    zone: 4
+    excluded: 0
+    note: Tinh Anh
+    levelOffset: 5.260437
+    ease: 65.192665
+    zoneCenter: -1
+  - id: e27_ung_gio_bac
+    def: {fileID: 11400000, guid: 46810efcbd881c24eb6b81e7ef66c4dd, type: 2}
+    tier: 1
+    zone: 4
+    excluded: 0
+    note: Tinh Anh
+    levelOffset: 4.295906
+    ease: 56.39699
+    zoneCenter: -1
+  - id: b28_than_loc_suong
+    def: {fileID: 11400000, guid: bc53f7c72697e651a8d59c41885a1325, type: 2}
+    tier: 2
+    zone: 4
+    excluded: 0
+    note: "Th\u1EE7 L\u0129nh"
+    levelOffset: -1.3313723
+    ease: 54.058853
+    zoneCenter: -1
+  - id: b29_gau_co_thu
+    def: {fileID: 11400000, guid: 32e01c1b14f3bcc4797c5c777c78f81c, type: 2}
+    tier: 2
+    zone: 4
+    excluded: 0
+    note: "Th\u1EE7 L\u0129nh; kho\xE1 tay Lv15 (\u0111o l\u1EA1i 250 tr\u1EADn seed
+      1001: Lv15 56%, Lv16 48.4%; 100 tr\u1EADn cho Lv14-15 61% do nhi\u1EC5u)"
+    levelOffset: 2.368701
+    ease: 47.625
+    zoneCenter: -1
+  - id: b30_nhen_chua_to_suong
+    def: {fileID: 11400000, guid: d92043f78b4907d4e801ed7839b0c2aa, type: 2}
+    tier: 2
+    zone: 4
+    excluded: 0
+    note: "Th\u1EE7 L\u0129nh"
+    levelOffset: -4.4292026
+    ease: 62.17737
+    zoneCenter: -1
+  - id: y31_hac_moc_yeu_vuong
+    def: {fileID: 11400000, guid: 6e4a616595f9fe5458b8d47acb2f3c25, type: 2}
+    tier: 3
+    zone: 4
+    excluded: 0
+    note: "Y\xEAu V\u01B0\u01A1ng"
+    levelOffset: -1.2373892
+    ease: 25
+    zoneCenter: -1
+  rows:
+  - step: 1
+    depth: 0.033333335
+    heroLevel: 5
+    targetNormal: 95
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0
+    chiefOdds: 0
+    oldEliteOdds: 0.013333335
+    oldChiefOdds: 0
+    locked: 0
+    spawns:
+    - id: n08_sau_ken_ngu
+      tier: 0
+      level: 10
+      weight: 1
+      predicted: 97
+      measured: 97
+      error: 2
+      outOfTolerance: 0
+      locked: 0
+    - id: n05_chuot_hat_de
+      tier: 0
+      level: 6
+      weight: 1
+      predicted: 95
+      measured: 95
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+    - id: n07_buom_phan_tim
+      tier: 0
+      level: 4
+      weight: 1
+      predicted: 96
+      measured: 96
+      error: 1
+      outOfTolerance: 0
+      locked: 0
+    - id: n02_dom_dom_ma
+      tier: 0
+      level: 3
+      weight: 1
+      predicted: 95
+      measured: 95
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+  - step: 2
+    depth: 0.06666667
+    heroLevel: 5
+    targetNormal: 94.78571
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0
+    chiefOdds: 0
+    oldEliteOdds: 0.02666667
+    oldChiefOdds: 0
+    locked: 0
+    spawns:
+    - id: n08_sau_ken_ngu
+      tier: 0
+      level: 10
+      weight: 1
+      predicted: 97
+      measured: 97
+      error: 2.2
+      outOfTolerance: 0
+      locked: 0
+    - id: n05_chuot_hat_de
+      tier: 0
+      level: 6
+      weight: 1
+      predicted: 95
+      measured: 95
+      error: 0.2
+      outOfTolerance: 0
+      locked: 0
+    - id: n07_buom_phan_tim
+      tier: 0
+      level: 6
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: -0.8
+      outOfTolerance: 0
+      locked: 0
+    - id: n02_dom_dom_ma
+      tier: 0
+      level: 3
+      weight: 1
+      predicted: 95
+      measured: 95
+      error: 0.2
+      outOfTolerance: 0
+      locked: 0
+  - step: 3
+    depth: 0.1
+    heroLevel: 5
+    targetNormal: 94.57143
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0
+    chiefOdds: 0
+    oldEliteOdds: 0.040000003
+    oldChiefOdds: 0
+    locked: 0
+    spawns:
+    - id: n08_sau_ken_ngu
+      tier: 0
+      level: 10
+      weight: 1
+      predicted: 97
+      measured: 97
+      error: 2.4
+      outOfTolerance: 0
+      locked: 0
+    - id: n05_chuot_hat_de
+      tier: 0
+      level: 6
+      weight: 1
+      predicted: 95
+      measured: 95
+      error: 0.4
+      outOfTolerance: 0
+      locked: 0
+    - id: n07_buom_phan_tim
+      tier: 0
+      level: 6
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: -0.6
+      outOfTolerance: 0
+      locked: 0
+    - id: n02_dom_dom_ma
+      tier: 0
+      level: 4
+      weight: 1
+      predicted: 94.5
+      measured: 94
+      error: -0.1
+      outOfTolerance: 0
+      locked: 0
+  - step: 4
+    depth: 0.13333334
+    heroLevel: 5
+    targetNormal: 94.35714
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0
+    chiefOdds: 0
+    oldEliteOdds: 0.05333334
+    oldChiefOdds: 0
+    locked: 0
+    spawns:
+    - id: n05_chuot_hat_de
+      tier: 0
+      level: 8
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: -0.4
+      outOfTolerance: 0
+      locked: 0
+    - id: n07_buom_phan_tim
+      tier: 0
+      level: 6
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: -0.4
+      outOfTolerance: 0
+      locked: 0
+    - id: n02_dom_dom_ma
+      tier: 0
+      level: 4
+      weight: 1
+      predicted: 94.5
+      measured: 94
+      error: 0.1
+      outOfTolerance: 0
+      locked: 0
+    - id: n04_oc_sen_den
+      tier: 0
+      level: 7
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: -0.4
+      outOfTolerance: 0
+      locked: 0
+  - step: 5
+    depth: 0.16666667
+    heroLevel: 5
+    targetNormal: 94.14286
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.0008236941
+    chiefOdds: 0
+    oldEliteOdds: 0.06666667
+    oldChiefOdds: 0
+    locked: 0
+    spawns:
+    - id: n07_buom_phan_tim
+      tier: 0
+      level: 6
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: -0.1
+      outOfTolerance: 0
+      locked: 0
+    - id: n02_dom_dom_ma
+      tier: 0
+      level: 6
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: -0.1
+      outOfTolerance: 0
+      locked: 0
+    - id: n04_oc_sen_den
+      tier: 0
+      level: 7
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: -0.1
+      outOfTolerance: 0
+      locked: 0
+    - id: n06_ech_la_sen
+      tier: 0
+      level: 3
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: -0.1
+      outOfTolerance: 0
+      locked: 0
+    - id: e26_ba_nam_co_thu
+      tier: 1
+      level: 14
+      weight: 1
+      predicted: 55
+      measured: 55
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+  - step: 6
+    depth: 0.2
+    heroLevel: 5
+    targetNormal: 93.92857
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.00428004
+    chiefOdds: 0
+    oldEliteOdds: 0.080000006
+    oldChiefOdds: 0
+    locked: 0
+    spawns:
+    - id: n02_dom_dom_ma
+      tier: 0
+      level: 6
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 0.1
+      outOfTolerance: 0
+      locked: 0
+    - id: n04_oc_sen_den
+      tier: 0
+      level: 7
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 0.1
+      outOfTolerance: 0
+      locked: 0
+    - id: n06_ech_la_sen
+      tier: 0
+      level: 3
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 0.1
+      outOfTolerance: 0
+      locked: 0
+    - id: n01_nam_suong
+      tier: 0
+      level: 4
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 0.1
+      outOfTolerance: 0
+      locked: 0
+    - id: e26_ba_nam_co_thu
+      tier: 1
+      level: 14
+      weight: 1
+      predicted: 55
+      measured: 55
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+  - step: 7
+    depth: 0.23333333
+    heroLevel: 5
+    targetNormal: 93.71429
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.00920918
+    chiefOdds: 0
+    oldEliteOdds: 0.093333334
+    oldChiefOdds: 0
+    locked: 0
+    spawns:
+    - id: n04_oc_sen_den
+      tier: 0
+      level: 7
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 0.3
+      outOfTolerance: 0
+      locked: 0
+    - id: n06_ech_la_sen
+      tier: 0
+      level: 3
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 0.3
+      outOfTolerance: 0
+      locked: 0
+    - id: n01_nam_suong
+      tier: 0
+      level: 4
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 0.3
+      outOfTolerance: 0
+      locked: 0
+    - id: n03_tho_bong_suong
+      tier: 0
+      level: 4
+      weight: 1
+      predicted: 93
+      measured: 93
+      error: -0.7
+      outOfTolerance: 0
+      locked: 0
+    - id: e26_ba_nam_co_thu
+      tier: 1
+      level: 14
+      weight: 1
+      predicted: 55
+      measured: 55
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+  - step: 8
+    depth: 0.26666668
+    heroLevel: 5
+    targetNormal: 93.5
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.015255031
+    chiefOdds: 0
+    oldEliteOdds: 0.10666668
+    oldChiefOdds: 0.0046666707
+    locked: 0
+    spawns:
+    - id: n04_oc_sen_den
+      tier: 0
+      level: 7
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 0.5
+      outOfTolerance: 0
+      locked: 0
+    - id: n06_ech_la_sen
+      tier: 0
+      level: 5
+      weight: 1
+      predicted: 93.3
+      measured: 93
+      error: -0.2
+      outOfTolerance: 0
+      locked: 0
+    - id: n01_nam_suong
+      tier: 0
+      level: 4
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 0.5
+      outOfTolerance: 0
+      locked: 0
+    - id: n03_tho_bong_suong
+      tier: 0
+      level: 4
+      weight: 1
+      predicted: 93
+      measured: 93
+      error: -0.5
+      outOfTolerance: 0
+      locked: 0
+    - id: e26_ba_nam_co_thu
+      tier: 1
+      level: 14
+      weight: 1
+      predicted: 55
+      measured: 55
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+  - step: 9
+    depth: 0.3
+    heroLevel: 5
+    targetNormal: 93.28571
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.022239745
+    chiefOdds: 0
+    oldEliteOdds: 0.120000005
+    oldChiefOdds: 0.014000003
+    locked: 0
+    spawns:
+    - id: n06_ech_la_sen
+      tier: 0
+      level: 5
+      weight: 1
+      predicted: 93.3
+      measured: 93
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+    - id: n01_nam_suong
+      tier: 0
+      level: 4
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 0.7
+      outOfTolerance: 0
+      locked: 0
+    - id: n03_tho_bong_suong
+      tier: 0
+      level: 4
+      weight: 1
+      predicted: 93
+      measured: 93
+      error: -0.3
+      outOfTolerance: 0
+      locked: 0
+    - id: n15_goc_cay_biet_di
+      tier: 0
+      level: 11
+      weight: 1
+      predicted: 91
+      measured: 91
+      error: -2.3
+      outOfTolerance: 0
+      locked: 0
+    - id: e26_ba_nam_co_thu
+      tier: 1
+      level: 14
+      weight: 1
+      predicted: 55
+      measured: 55
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+  - step: 10
+    depth: 0.33333334
+    heroLevel: 5
+    targetNormal: 93.07143
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.03005073
+    chiefOdds: 0
+    oldEliteOdds: 0.13333334
+    oldChiefOdds: 0.023333335
+    locked: 0
+    spawns:
+    - id: n01_nam_suong
+      tier: 0
+      level: 4
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 0.9
+      outOfTolerance: 0
+      locked: 0
+    - id: n03_tho_bong_suong
+      tier: 0
+      level: 4
+      weight: 1
+      predicted: 93
+      measured: 93
+      error: -0.1
+      outOfTolerance: 0
+      locked: 0
+    - id: n15_goc_cay_biet_di
+      tier: 0
+      level: 11
+      weight: 1
+      predicted: 91
+      measured: 91
+      error: -2.1
+      outOfTolerance: 0
+      locked: 0
+    - id: n16_cao_lua_ma
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 95
+      measured: 95
+      error: 1.9
+      outOfTolerance: 0
+      locked: 0
+    - id: e26_ba_nam_co_thu
+      tier: 1
+      level: 14
+      weight: 1
+      predicted: 55
+      measured: 55
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+  - step: 11
+    depth: 0.36666667
+    heroLevel: 5
+    targetNormal: 92.85714
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.038608335
+    chiefOdds: 0.000739054
+    oldEliteOdds: 0.14666668
+    oldChiefOdds: 0.03266667
+    locked: 0
+    spawns:
+    - id: n03_tho_bong_suong
+      tier: 0
+      level: 4
+      weight: 1
+      predicted: 93
+      measured: 93
+      error: 0.1
+      outOfTolerance: 0
+      locked: 0
+    - id: n15_goc_cay_biet_di
+      tier: 0
+      level: 11
+      weight: 1
+      predicted: 91
+      measured: 91
+      error: -1.9
+      outOfTolerance: 0
+      locked: 0
+    - id: n16_cao_lua_ma
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 95
+      measured: 95
+      error: 2.1
+      outOfTolerance: 0
+      locked: 0
+    - id: n10_soi_gai
+      tier: 0
+      level: 10
+      weight: 1
+      predicted: 93
+      measured: 93
+      error: 0.1
+      outOfTolerance: 0
+      locked: 0
+    - id: e26_ba_nam_co_thu
+      tier: 1
+      level: 14
+      weight: 1
+      predicted: 55
+      measured: 55
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+    - id: b30_nhen_chua_to_suong
+      tier: 2
+      level: 20
+      weight: 1
+      predicted: 52
+      measured: 52
+      error: -2
+      outOfTolerance: 0
+      locked: 0
+  - step: 12
+    depth: 0.4
+    heroLevel: 5
+    targetNormal: 92.64286
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.047852315
+    chiefOdds: 0.0038402334
+    oldEliteOdds: 0.16000001
+    oldChiefOdds: 0.042000003
+    locked: 0
+    spawns:
+    - id: n15_goc_cay_biet_di
+      tier: 0
+      level: 11
+      weight: 1
+      predicted: 91
+      measured: 91
+      error: -1.6
+      outOfTolerance: 0
+      locked: 0
+    - id: n16_cao_lua_ma
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 95
+      measured: 95
+      error: 2.4
+      outOfTolerance: 0
+      locked: 0
+    - id: n10_soi_gai
+      tier: 0
+      level: 10
+      weight: 1
+      predicted: 93
+      measured: 93
+      error: 0.4
+      outOfTolerance: 0
+      locked: 0
+    - id: n12_nhim_gai_reu
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 94.5
+      measured: 94
+      error: 1.9
+      outOfTolerance: 0
+      locked: 0
+    - id: e26_ba_nam_co_thu
+      tier: 1
+      level: 14
+      weight: 1
+      predicted: 55
+      measured: 55
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+    - id: b30_nhen_chua_to_suong
+      tier: 2
+      level: 20
+      weight: 1
+      predicted: 52
+      measured: 52
+      error: -2
+      outOfTolerance: 0
+      locked: 0
+  - step: 13
+    depth: 0.43333334
+    heroLevel: 5
+    targetNormal: 92.42857
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.05773503
+    chiefOdds: 0.008262865
+    oldEliteOdds: 0.17333333
+    oldChiefOdds: 0.051333334
+    locked: 0
+    spawns:
+    - id: n15_goc_cay_biet_di
+      tier: 0
+      level: 11
+      weight: 1
+      predicted: 91
+      measured: 91
+      error: -1.4
+      outOfTolerance: 0
+      locked: 0
+    - id: n16_cao_lua_ma
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 95
+      measured: 95
+      error: 2.6
+      outOfTolerance: 0
+      locked: 0
+    - id: n10_soi_gai
+      tier: 0
+      level: 10
+      weight: 1
+      predicted: 93
+      measured: 93
+      error: 0.6
+      outOfTolerance: 0
+      locked: 0
+    - id: n12_nhim_gai_reu
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 94.5
+      measured: 94
+      error: 2.1
+      outOfTolerance: 0
+      locked: 0
+    - id: e26_ba_nam_co_thu
+      tier: 1
+      level: 14
+      weight: 1
+      predicted: 55
+      measured: 55
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+    - id: b30_nhen_chua_to_suong
+      tier: 2
+      level: 20
+      weight: 1
+      predicted: 52
+      measured: 52
+      error: -2
+      outOfTolerance: 0
+      locked: 0
+  - step: 14
+    depth: 0.46666667
+    heroLevel: 5
+    targetNormal: 92.21429
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.0682176
+    chiefOdds: 0.013687454
+    oldEliteOdds: 0.18666667
+    oldChiefOdds: 0.06066667
+    locked: 0
+    spawns:
+    - id: n16_cao_lua_ma
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 95
+      measured: 95
+      error: 2.8
+      outOfTolerance: 0
+      locked: 0
+    - id: n10_soi_gai
+      tier: 0
+      level: 10
+      weight: 1
+      predicted: 93
+      measured: 93
+      error: 0.8
+      outOfTolerance: 0
+      locked: 0
+    - id: n12_nhim_gai_reu
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 94.5
+      measured: 94
+      error: 2.3
+      outOfTolerance: 0
+      locked: 0
+    - id: n14_ran_day_leo
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 93
+      measured: 93
+      error: 0.8
+      outOfTolerance: 0
+      locked: 0
+    - id: e26_ba_nam_co_thu
+      tier: 1
+      level: 14
+      weight: 1
+      predicted: 55
+      measured: 55
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+    - id: b30_nhen_chua_to_suong
+      tier: 2
+      level: 20
+      weight: 1
+      predicted: 52
+      measured: 52
+      error: -2
+      outOfTolerance: 0
+      locked: 0
+  - step: 15
+    depth: 0.5
+    heroLevel: 5
+    targetNormal: 92
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.07926746
+    chiefOdds: 0.019954434
+    oldEliteOdds: 0.2
+    oldChiefOdds: 0.07
+    locked: 0
+    spawns:
+    - id: n10_soi_gai
+      tier: 0
+      level: 10
+      weight: 1
+      predicted: 93
+      measured: 93
+      error: 1
+      outOfTolerance: 0
+      locked: 0
+    - id: n12_nhim_gai_reu
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 94.5
+      measured: 94
+      error: 2.5
+      outOfTolerance: 0
+      locked: 0
+    - id: n14_ran_day_leo
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 93
+      measured: 93
+      error: 1
+      outOfTolerance: 0
+      locked: 0
+    - id: n13_doi_suong
+      tier: 0
+      level: 8
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+    - id: e26_ba_nam_co_thu
+      tier: 1
+      level: 14
+      weight: 1
+      predicted: 55
+      measured: 55
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+    - id: b30_nhen_chua_to_suong
+      tier: 2
+      level: 20
+      weight: 1
+      predicted: 52
+      measured: 52
+      error: -2
+      outOfTolerance: 0
+      locked: 0
+  - step: 16
+    depth: 0.53333336
+    heroLevel: 5
+    targetNormal: 91.78571
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.09085687
+    chiefOdds: 0.026962783
+    oldEliteOdds: 0.21333335
+    oldChiefOdds: 0.07933334
+    locked: 0
+    spawns:
+    - id: n12_nhim_gai_reu
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 94.5
+      measured: 94
+      error: 2.7
+      outOfTolerance: 0
+      locked: 0
+    - id: n14_ran_day_leo
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 93
+      measured: 93
+      error: 1.2
+      outOfTolerance: 0
+      locked: 0
+    - id: n13_doi_suong
+      tier: 0
+      level: 8
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 0.2
+      outOfTolerance: 0
+      locked: 0
+    - id: n09_rua_reu
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 0.2
+      outOfTolerance: 0
+      locked: 0
+    - id: e26_ba_nam_co_thu
+      tier: 1
+      level: 14
+      weight: 1
+      predicted: 55
+      measured: 55
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+    - id: b30_nhen_chua_to_suong
+      tier: 2
+      level: 20
+      weight: 1
+      predicted: 52
+      measured: 52
+      error: -2
+      outOfTolerance: 0
+      locked: 0
+  - step: 17
+    depth: 0.56666666
+    heroLevel: 5
+    targetNormal: 91.57143
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.10296177
+    chiefOdds: 0.034641016
+    oldEliteOdds: 0.22666667
+    oldChiefOdds: 0.08866666
+    locked: 0
+    spawns:
+    - id: n14_ran_day_leo
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 93
+      measured: 93
+      error: 1.4
+      outOfTolerance: 0
+      locked: 0
+    - id: n13_doi_suong
+      tier: 0
+      level: 8
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 0.4
+      outOfTolerance: 0
+      locked: 0
+    - id: n09_rua_reu
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 0.4
+      outOfTolerance: 0
+      locked: 0
+    - id: n11_cu_mat_ngoc
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 0.4
+      outOfTolerance: 0
+      locked: 0
+    - id: e26_ba_nam_co_thu
+      tier: 1
+      level: 14
+      weight: 1
+      predicted: 55
+      measured: 55
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+    - id: b30_nhen_chua_to_suong
+      tier: 2
+      level: 20
+      weight: 1
+      predicted: 52
+      measured: 52
+      error: -2
+      outOfTolerance: 0
+      locked: 0
+  - step: 18
+    depth: 0.6
+    heroLevel: 5
+    targetNormal: 91.35714
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.115561105
+    chiefOdds: 0.042935107
+    oldEliteOdds: 0.24000001
+    oldChiefOdds: 0.098000005
+    locked: 0
+    spawns:
+    - id: n14_ran_day_leo
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 93
+      measured: 93
+      error: 1.6
+      outOfTolerance: 0
+      locked: 0
+    - id: n13_doi_suong
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 91
+      measured: 91
+      error: -0.4
+      outOfTolerance: 0
+      locked: 0
+    - id: n09_rua_reu
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 0.6
+      outOfTolerance: 0
+      locked: 0
+    - id: n11_cu_mat_ngoc
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 0.6
+      outOfTolerance: 0
+      locked: 0
+    - id: e26_ba_nam_co_thu
+      tier: 1
+      level: 14
+      weight: 1
+      predicted: 55
+      measured: 55
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+    - id: b30_nhen_chua_to_suong
+      tier: 2
+      level: 20
+      weight: 1
+      predicted: 52
+      measured: 52
+      error: -2
+      outOfTolerance: 0
+      locked: 0
+  - step: 19
+    depth: 0.6333333
+    heroLevel: 5
+    targetNormal: 91.14286
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.12863614
+    chiefOdds: 0.051802292
+    oldEliteOdds: 0.25333333
+    oldChiefOdds: 0.10733333
+    locked: 0
+    spawns:
+    - id: n13_doi_suong
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 91
+      measured: 91
+      error: -0.1
+      outOfTolerance: 0
+      locked: 0
+    - id: n09_rua_reu
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 0.9
+      outOfTolerance: 0
+      locked: 0
+    - id: n11_cu_mat_ngoc
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 0.9
+      outOfTolerance: 0
+      locked: 0
+    - id: n18_nhen_to_bac
+      tier: 0
+      level: 5
+      weight: 1
+      predicted: 96
+      measured: 96
+      error: 4.9
+      outOfTolerance: 0
+      locked: 0
+    - id: e26_ba_nam_co_thu
+      tier: 1
+      level: 14
+      weight: 1
+      predicted: 55
+      measured: 55
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+    - id: b30_nhen_chua_to_suong
+      tier: 2
+      level: 20
+      weight: 1
+      predicted: 52
+      measured: 52
+      error: -2
+      outOfTolerance: 0
+      locked: 0
+  - step: 20
+    depth: 0.6666667
+    heroLevel: 5
+    targetNormal: 90.92857
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.1421702
+    chiefOdds: 0.0612077
+    oldEliteOdds: 0.26666668
+    oldChiefOdds: 0.116666675
+    locked: 0
+    spawns:
+    - id: n09_rua_reu
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 1.1
+      outOfTolerance: 0
+      locked: 0
+    - id: n11_cu_mat_ngoc
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 1.1
+      outOfTolerance: 0
+      locked: 0
+    - id: n24_ma_suong_ao_choang
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 95
+      measured: 95
+      error: 4.1
+      outOfTolerance: 0
+      locked: 0
+    - id: e26_ba_nam_co_thu
+      tier: 1
+      level: 14
+      weight: 1
+      predicted: 55
+      measured: 55
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+    - id: b30_nhen_chua_to_suong
+      tier: 2
+      level: 20
+      weight: 1
+      predicted: 52
+      measured: 52
+      error: -2
+      outOfTolerance: 0
+      locked: 0
+  - step: 21
+    depth: 0.7
+    heroLevel: 5
+    targetNormal: 90.71429
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.15614817
+    chiefOdds: 0.07112209
+    oldEliteOdds: 0.28
+    oldChiefOdds: 0.126
+    locked: 0
+    spawns:
+    - id: n11_cu_mat_ngoc
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 1.3
+      outOfTolerance: 0
+      locked: 0
+    - id: n24_ma_suong_ao_choang
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 95
+      measured: 95
+      error: 4.3
+      outOfTolerance: 0
+      locked: 0
+    - id: n17_bo_ngua_la
+      tier: 0
+      level: 10
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 3.3
+      outOfTolerance: 0
+      locked: 0
+    - id: e25_soi_dau_dan_suong
+      tier: 1
+      level: 11
+      weight: 1
+      predicted: 54
+      measured: 54
+      error: -1
+      outOfTolerance: 0
+      locked: 0
+    - id: b28_than_loc_suong
+      tier: 2
+      level: 16
+      weight: 1
+      predicted: 54
+      measured: 54
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+  - step: 22
+    depth: 0.73333335
+    heroLevel: 5
+    targetNormal: 90.5
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.17055643
+    chiefOdds: 0.08152061
+    oldEliteOdds: 0.29333335
+    oldChiefOdds: 0.13533334
+    locked: 0
+    spawns:
+    - id: n24_ma_suong_ao_choang
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 95
+      measured: 95
+      error: 4.5
+      outOfTolerance: 0
+      locked: 0
+    - id: n17_bo_ngua_la
+      tier: 0
+      level: 10
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 3.5
+      outOfTolerance: 0
+      locked: 0
+    - id: n20_bo_canh_cung_da
+      tier: 0
+      level: 10
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 1.5
+      outOfTolerance: 0
+      locked: 0
+    - id: e25_soi_dau_dan_suong
+      tier: 1
+      level: 11
+      weight: 1
+      predicted: 54
+      measured: 54
+      error: -1
+      outOfTolerance: 0
+      locked: 0
+    - id: b28_than_loc_suong
+      tier: 2
+      level: 16
+      weight: 1
+      predicted: 54
+      measured: 54
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+  - step: 23
+    depth: 0.76666665
+    heroLevel: 5
+    targetNormal: 90.28571
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.18538243
+    chiefOdds: 0.09238163
+    oldEliteOdds: 0.30666667
+    oldChiefOdds: 0.14466666
+    locked: 0
+    spawns:
+    - id: n24_ma_suong_ao_choang
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 95
+      measured: 95
+      error: 4.7
+      outOfTolerance: 0
+      locked: 0
+    - id: n17_bo_ngua_la
+      tier: 0
+      level: 10
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 3.7
+      outOfTolerance: 0
+      locked: 0
+    - id: n20_bo_canh_cung_da
+      tier: 0
+      level: 10
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 1.7
+      outOfTolerance: 0
+      locked: 0
+    - id: e25_soi_dau_dan_suong
+      tier: 1
+      level: 11
+      weight: 1
+      predicted: 54
+      measured: 54
+      error: -1
+      outOfTolerance: 0
+      locked: 0
+    - id: b28_than_loc_suong
+      tier: 2
+      level: 16
+      weight: 1
+      predicted: 54
+      measured: 54
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+  - step: 24
+    depth: 0.8
+    heroLevel: 5
+    targetNormal: 90.07143
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.20061478
+    chiefOdds: 0.10368627
+    oldEliteOdds: 0.32000002
+    oldChiefOdds: 0.154
+    locked: 0
+    spawns:
+    - id: b29_gau_co_thu
+      tier: 2
+      level: 15
+      weight: 1
+      predicted: 56
+      measured: 56
+      error: 2
+      outOfTolerance: 0
+      locked: 1
+    - id: n24_ma_suong_ao_choang
+      tier: 0
+      level: 9
+      weight: 1
+      predicted: 95
+      measured: 95
+      error: 4.9
+      outOfTolerance: 0
+      locked: 0
+    - id: n17_bo_ngua_la
+      tier: 0
+      level: 10
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 3.9
+      outOfTolerance: 0
+      locked: 0
+    - id: n20_bo_canh_cung_da
+      tier: 0
+      level: 10
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 1.9
+      outOfTolerance: 0
+      locked: 0
+    - id: n19_qua_bong
+      tier: 0
+      level: 6
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 3.9
+      outOfTolerance: 0
+      locked: 0
+    - id: e25_soi_dau_dan_suong
+      tier: 1
+      level: 11
+      weight: 1
+      predicted: 54
+      measured: 54
+      error: -1
+      outOfTolerance: 0
+      locked: 0
+  - step: 25
+    depth: 0.8333333
+    heroLevel: 5
+    targetNormal: 89.85714
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.21624285
+    chiefOdds: 0.11541774
+    oldEliteOdds: 0.33333334
+    oldChiefOdds: 0.16333333
+    locked: 0
+    spawns:
+    - id: b29_gau_co_thu
+      tier: 2
+      level: 15
+      weight: 1
+      predicted: 56
+      measured: 56
+      error: 2
+      outOfTolerance: 0
+      locked: 1
+    - id: n17_bo_ngua_la
+      tier: 0
+      level: 10
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 4.1
+      outOfTolerance: 0
+      locked: 0
+    - id: n20_bo_canh_cung_da
+      tier: 0
+      level: 10
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 2.1
+      outOfTolerance: 0
+      locked: 0
+    - id: n19_qua_bong
+      tier: 0
+      level: 6
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 4.1
+      outOfTolerance: 0
+      locked: 0
+    - id: n22_hon_den_long
+      tier: 0
+      level: 8
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 2.1
+      outOfTolerance: 0
+      locked: 0
+    - id: e25_soi_dau_dan_suong
+      tier: 1
+      level: 11
+      weight: 1
+      predicted: 54
+      measured: 54
+      error: -1
+      outOfTolerance: 0
+      locked: 0
+  - step: 26
+    depth: 0.8666667
+    heroLevel: 5
+    targetNormal: 89.64286
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.23225693
+    chiefOdds: 0.12756108
+    oldEliteOdds: 0.34666666
+    oldChiefOdds: 0.17266667
+    locked: 0
+    spawns:
+    - id: b29_gau_co_thu
+      tier: 2
+      level: 15
+      weight: 1
+      predicted: 56
+      measured: 56
+      error: 2
+      outOfTolerance: 0
+      locked: 1
+    - id: n20_bo_canh_cung_da
+      tier: 0
+      level: 10
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 2.4
+      outOfTolerance: 0
+      locked: 0
+    - id: n19_qua_bong
+      tier: 0
+      level: 6
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 4.4
+      outOfTolerance: 0
+      locked: 0
+    - id: n22_hon_den_long
+      tier: 0
+      level: 8
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 2.4
+      outOfTolerance: 0
+      locked: 0
+    - id: n23_lon_rung_reu
+      tier: 0
+      level: 10
+      weight: 1
+      predicted: 90
+      measured: 90
+      error: 0.4
+      outOfTolerance: 0
+      locked: 0
+    - id: e27_ung_gio_bac
+      tier: 1
+      level: 12
+      weight: 1
+      predicted: 54
+      measured: 54
+      error: -1
+      outOfTolerance: 0
+      locked: 0
+  - step: 27
+    depth: 0.9
+    heroLevel: 5
+    targetNormal: 89.42857
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.24864787
+    chiefOdds: 0.1401027
+    oldEliteOdds: 0.35999998
+    oldChiefOdds: 0.182
+    locked: 0
+    spawns:
+    - id: b29_gau_co_thu
+      tier: 2
+      level: 15
+      weight: 1
+      predicted: 56
+      measured: 56
+      error: 2
+      outOfTolerance: 0
+      locked: 1
+    - id: n19_qua_bong
+      tier: 0
+      level: 6
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 4.6
+      outOfTolerance: 0
+      locked: 0
+    - id: n22_hon_den_long
+      tier: 0
+      level: 8
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 2.6
+      outOfTolerance: 0
+      locked: 0
+    - id: n23_lon_rung_reu
+      tier: 0
+      level: 10
+      weight: 1
+      predicted: 90
+      measured: 90
+      error: 0.6
+      outOfTolerance: 0
+      locked: 0
+    - id: n21_hoa_an_thit
+      tier: 0
+      level: 6
+      weight: 1
+      predicted: 89
+      measured: 89
+      error: -0.4
+      outOfTolerance: 0
+      locked: 0
+    - id: e27_ung_gio_bac
+      tier: 1
+      level: 12
+      weight: 1
+      predicted: 54
+      measured: 54
+      error: -1
+      outOfTolerance: 0
+      locked: 0
+  - step: 28
+    depth: 0.93333334
+    heroLevel: 5
+    targetNormal: 89.21429
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.26540726
+    chiefOdds: 0.1530304
+    oldEliteOdds: 0.37333333
+    oldChiefOdds: 0.19133334
+    locked: 0
+    spawns:
+    - id: b29_gau_co_thu
+      tier: 2
+      level: 15
+      weight: 1
+      predicted: 56
+      measured: 56
+      error: 2
+      outOfTolerance: 0
+      locked: 1
+    - id: n19_qua_bong
+      tier: 0
+      level: 6
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 4.8
+      outOfTolerance: 0
+      locked: 0
+    - id: n22_hon_den_long
+      tier: 0
+      level: 8
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 2.8
+      outOfTolerance: 0
+      locked: 0
+    - id: n23_lon_rung_reu
+      tier: 0
+      level: 10
+      weight: 1
+      predicted: 90
+      measured: 90
+      error: 0.8
+      outOfTolerance: 0
+      locked: 0
+    - id: n21_hoa_an_thit
+      tier: 0
+      level: 6
+      weight: 1
+      predicted: 89
+      measured: 89
+      error: -0.2
+      outOfTolerance: 0
+      locked: 0
+    - id: e27_ung_gio_bac
+      tier: 1
+      level: 12
+      weight: 1
+      predicted: 54
+      measured: 54
+      error: -1
+      outOfTolerance: 0
+      locked: 0
+  - step: 29
+    depth: 0.96666664
+    heroLevel: 5
+    targetNormal: 89
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0.2825271
+    chiefOdds: 0.1663329
+    oldEliteOdds: 0.38666666
+    oldChiefOdds: 0.20066667
+    locked: 0
+    spawns:
+    - id: b29_gau_co_thu
+      tier: 2
+      level: 15
+      weight: 1
+      predicted: 56
+      measured: 56
+      error: 2
+      outOfTolerance: 0
+      locked: 1
+    - id: n19_qua_bong
+      tier: 0
+      level: 6
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 5
+      outOfTolerance: 0
+      locked: 0
+    - id: n22_hon_den_long
+      tier: 0
+      level: 8
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 3
+      outOfTolerance: 0
+      locked: 0
+    - id: n23_lon_rung_reu
+      tier: 0
+      level: 10
+      weight: 1
+      predicted: 90
+      measured: 90
+      error: 1
+      outOfTolerance: 0
+      locked: 0
+    - id: n21_hoa_an_thit
+      tier: 0
+      level: 6
+      weight: 1
+      predicted: 89
+      measured: 89
+      error: 0
+      outOfTolerance: 0
+      locked: 0
+    - id: e27_ung_gio_bac
+      tier: 1
+      level: 12
+      weight: 1
+      predicted: 54
+      measured: 54
+      error: -1
+      outOfTolerance: 0
+      locked: 0
+  - step: 30
+    depth: 1
+    heroLevel: 5
+    targetNormal: 89
+    targetElite: 55
+    targetChief: 54
+    targetKing: 30
+    eliteOdds: 0
+    chiefOdds: 0
+    oldEliteOdds: 0
+    oldChiefOdds: 0
+    locked: 0
+    spawns:
+    - id: y31_hac_moc_yeu_vuong
+      tier: 3
+      level: 23
+      weight: 1
+      predicted: 32
+      measured: 32
+      error: 2
+      outOfTolerance: 0
+      locked: 0
+  inputHash: 4e5b0571
+  generatedAt: 2026-12-03 23:55
+  msPerMatch: 15.94345
+  warnings: []

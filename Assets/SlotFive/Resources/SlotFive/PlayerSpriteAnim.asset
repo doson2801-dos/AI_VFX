@@ -64,7 +64,7 @@ MonoBehaviour:
     - {fileID: -7585912386250225299, guid: fb9b0f091170e73449268bf61ab24b1f, type: 3}
     - {fileID: 423095426439142506, guid: fb9b0f091170e73449268bf61ab24b1f, type: 3}
     - {fileID: 1773764067, guid: fb9b0f091170e73449268bf61ab24b1f, type: 3}
-    durationsMs: 2a00000029000000530000005300000053000000
+    durationsMs: 2a0000006400000053000000460000002a000000
     loop: 0
     enterPose: N
     exitPose: R1
@@ -80,9 +80,8 @@ MonoBehaviour:
     - {fileID: -8923942558774805264, guid: dbf25d24e0ffee74992629144a469ba9, type: 3}
     - {fileID: 4374303931238091838, guid: dbf25d24e0ffee74992629144a469ba9, type: 3}
     - {fileID: 1809779926, guid: dbf25d24e0ffee74992629144a469ba9, type: 3}
-    - {fileID: -62113819, guid: dbf25d24e0ffee74992629144a469ba9, type: 3}
-    - {fileID: -1515035694, guid: dbf25d24e0ffee74992629144a469ba9, type: 3}
-    durationsMs: 2a0000002a000000290000002a000000290000002a00000029000000530000005300000029000000
+    - {fileID: -8339577408218699697, guid: dbf25d24e0ffee74992629144a469ba9, type: 3}
+    durationsMs: 230000004600000046000000460000004600000046000000460000004600000023000000
     loop: 1
     enterPose: R1
     exitPose: R1
@@ -94,8 +93,7 @@ MonoBehaviour:
     - {fileID: -121780111446067777, guid: a3a7a90afd7bec04f9cb108e436c590a, type: 3}
     - {fileID: 7226146172825877829, guid: a3a7a90afd7bec04f9cb108e436c590a, type: 3}
     - {fileID: 2700665325464381872, guid: a3a7a90afd7bec04f9cb108e436c590a, type: 3}
-    - {fileID: 1603157192, guid: a3a7a90afd7bec04f9cb108e436c590a, type: 3}
-    durationsMs: 2a00000029000000530000007d00000053000000
+    durationsMs: 2a000000640000007d00000053000000
     loop: 0
     enterPose: R1
     exitPose: N

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ed12f9492f9efd48a46542334f2cf35, type: 3}
+  m_Name: M_n04_oc_sen_den
+  m_EditorClassIdentifier: 
+  title: "\u1ED0c S\xEAn \u0110\xE8n"
+  notes: "n04_oc_sen_den: gi\xE1p nh\u1EB9 (spec Docs/Design/slotfive-monster-levels.md
+    2; \u1EA3nh placeholder t\u1EDBi khi c\xF3 art forest_v2)."
+  hpMult: 0.85
+  attackMult: 1.35
+  critPct: 0
+  accuracyPct: 0
+  dodgePct: 0
+  armor: 15
+  isBoss: 0
+  portrait: {fileID: 21300000, guid: 44a87256835870549bdb497eb76b21da, type: 3}

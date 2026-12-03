@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ed12f9492f9efd48a46542334f2cf35, type: 3}
+  m_Name: M_n19_qua_bong
+  m_EditorClassIdentifier: 
+  title: "Qu\u1EA1 B\xF3ng"
+  notes: "n19_qua_bong: n\xE9 + ch\xED m\u1EA1ng (spec Docs/Design/slotfive-monster-levels.md
+    2; \u1EA3nh placeholder t\u1EDBi khi c\xF3 art forest_v2)."
+  hpMult: 0.75
+  attackMult: 1.3
+  critPct: 15
+  accuracyPct: 0
+  dodgePct: 15
+  armor: 0
+  isBoss: 0
+  portrait: {fileID: 21300000, guid: 6adc7b22ee814d0449f408ff0b7f7ad3, type: 3}

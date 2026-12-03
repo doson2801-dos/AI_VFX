@@ -41,9 +41,10 @@ namespace SlotFive.Tests
         }
 
         [TestCase("idle", 3300)]
-        [TestCase("run_start", 332)]
-        [TestCase("run", 498)]
-        [TestCase("run_stop", 374)]
+        // run v4 (2026-12-03, Docs/UI/kimono-b-run-v4/, art lead approved): 8-pose cycle 560 ms, start 337, stop 350.
+        [TestCase("run_start", 337)]
+        [TestCase("run", 560)]
+        [TestCase("run_stop", 350)]
         [TestCase("die", 1292)]
         public void ClipLength_Kept(string clip, int totalMs) => Assert.AreEqual(totalMs, Total(Clip(clip)));
 

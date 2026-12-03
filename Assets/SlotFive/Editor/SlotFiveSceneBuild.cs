@@ -117,6 +117,31 @@ namespace SlotFive.Editor
         /// Slot Five → Add Board UI (match-3): only adds the missing parts of the 7 x 7 board to the saved scene and hides
         /// the old 4 x 4 reel UI; nothing else in the scene or on SlotFiveGame is touched.
         /// </summary>
+        /// <summary>Meta tabs (Docs/UI/slotfive-meta-tabs/ux-spec.md 12): builds the missing Stage/MetaTabs, MetaEquip,
+        /// MetaUpgrade, MetaShop, MetaReward and moves the Home bottom, keeping hand edits; then checks every MetaUiNames path.</summary>
+        [MenuItem("Slot Five/Build Meta UI (tabs)")]
+        public static void BuildMetaUi()
+        {
+            if (EditorApplication.isPlaying) { Debug.LogWarning("[SlotFive] Thoát Play trước."); return; }
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            var game = Object.FindObjectOfType<SlotFiveGame>();
+            if (game == null || game.transform.Find(SlotFiveGame.CanvasName) == null)
+            {
+                Debug.LogError("[SlotFive] Scene chưa có UI, chạy Slot Five → Build Scene trước.");
+                return;
+            }
+            SlotFiveUi.UseAssets(game.roundedSprite, game.circleSprite);
+            int made = game.EnsureSettingsUi();
+            var stage = game.transform.Find(SlotFiveGame.CanvasName + "/Stage");
+            var missing = new System.Collections.Generic.List<string>();
+            foreach (var path in MetaUiNames.All) if (stage.Find(SlotFiveGame.HomeRootName + "/" + path) == null) missing.Add(path);
+            EditorUtility.SetDirty(game);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene, ScenePath);
+            Debug.Log($"[SlotFive] Meta UI: {made} khối mới / dời; thiếu {missing.Count} đường dẫn" + (missing.Count > 0 ? ": " + string.Join(", ", missing) : ""));
+        }
+
         [MenuItem("Slot Five/Add Board UI (match-3)")]
         public static void AddBoardUi()
         {

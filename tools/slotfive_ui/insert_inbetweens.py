@@ -61,6 +61,11 @@ TAIL = {'die': (2, 125, [('dief_1', 167), ('dief_2', 83), ('dief_3', 125), ('die
 # cần mượt hơn"): 9 frames -> f0 112 + 8 x 111 = 1000 ms; the loop replays frames 1..8 (f0 == f8) = 888 ms.
 EVEN = {'idle'}
 COLS = 8   # 8 x 512 = 4096 px per row
+# 2026-12-03: run / run_start / run_stop are the art-lead approved v4 set (Docs/UI/kimono-b-run-v4/, 8-pose cycle,
+# upright body, drawn bob). backup/ still holds the OLD 10-frame crouched run; rebuilding from it would overwrite v4
+# in Assets. The v4 sheets are final (no in-betweens to add), so this tool leaves them alone. PLAN entries kept as record.
+SKIP_RUN = {a: 'v4 run set from Docs/UI/kimono-b-run-v4/ is final; backup/ holds the old run'
+            for a in ('run', 'run_start', 'run_stop')}
 # markers by ORIGINAL frame index (start time of that frame in the new clip)
 MARKERS = {
     'attack': {'hit': 3, 'follow': 4, 'recover': 5},
@@ -143,5 +148,8 @@ if __name__ == '__main__':
     for a in PLAN:
         if a == 'idle':   # 2026-12-02: idle is built by make_idle_breath.py (breath warp + blink of f0); entry kept as record
             print('idle skipped (tools/slotfive_ui/make_idle_breath.py owns kb_idle.*)')
+            continue
+        if a in SKIP_RUN:
+            print(a, 'skipped (', SKIP_RUN[a], ')')
             continue
         build(a)
