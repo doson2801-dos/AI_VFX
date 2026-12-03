@@ -128,6 +128,7 @@ namespace SlotFive
                 made++;
             }
             made += EnsureHomeV2(Stage.Find(HomeName) as RectTransform);
+            made += EnsureForestUi();          // forest walk Home (SlotFiveGame.Forest.cs), kept in the Hierarchy
             return made;
         }
 
@@ -287,6 +288,7 @@ namespace SlotFive
             // Overlays draw over the board, fighters and HUD.
             _settings.SetAsLastSibling();
             _home.SetAsLastSibling();
+            BindForest();                       // forest walk Home (SlotFiveGame.Forest.cs) replaces _home when on
             SetSettings(false);
             SetHome(startAtHome);
         }
@@ -319,6 +321,7 @@ namespace SlotFive
         /// <summary>Loads the selected fight: map stage → LoadEncounter, else level → LoadLevel, else a new match.</summary>
         private void StartStage()
         {
+            if (ForestOn && _forestEncounter != null) { Match.LoadEncounter(_forestEncounter); return; }   // replay the forest fight
             if (map != null) Match.LoadEncounter(SelectedEncounter());
             else if (level != null) Match.LoadLevel(level);
             else Match.NewMatch();
@@ -349,6 +352,15 @@ namespace SlotFive
         private void SetHome(bool open)
         {
             HomeOpen = open;
+            if (ForestOn)
+            {
+                if (_home != null) _home.gameObject.SetActive(false);
+                _forest.gameObject.SetActive(open);
+                if (open) { RefreshForest(); Match.CloseLegend(); }
+                else _homeAt = -1f;
+                SetVfxPaused(MatchPaused);
+                return;
+            }
             if (_home == null) return;
             _home.gameObject.SetActive(open);
             if (open)
@@ -401,6 +413,18 @@ namespace SlotFive
         /// <summary>Back to Home after the result, and the walk-deeper animation after a win (real time, not paused).</summary>
         private void TickHome()
         {
+            if (ForestOn)
+            {
+                if (_homeAt >= 0f && Time.unscaledTime >= _homeAt && !HomeOpen)
+                {
+                    _homeAt = -1f;
+                    SetSettings(false);
+                    SetHome(true);
+                    ForestFightEnded(_homeAfterWin);
+                }
+                TickForest();
+                return;
+            }
             if (_homeAt >= 0f && Time.unscaledTime >= _homeAt && !HomeOpen)
             {
                 _homeAt = -1f;
@@ -461,7 +485,8 @@ namespace SlotFive
             TickHome();
             if (HomeOpen)
             {
-                if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space)) PlayFromHome();
+                if (ForestOn) ForestKeys();
+                else if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space)) PlayFromHome();
                 return true;   // nothing else reacts under Home
             }
             if (Input.GetKeyDown(KeyCode.Escape))

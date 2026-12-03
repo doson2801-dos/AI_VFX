@@ -109,5 +109,32 @@ namespace SlotFive
         /// <summary>Cast gap from the bottom of the reel panel to the top of the fighters.</summary>
         public static float CastGapTop => ReelFrame.yMax;
         public static float CastGapBottom => PlayerFighter.y;
+
+        // Forest walk (2026-12-03, approved demo Docs/UI/forest-slot/mockup/layout_v2.png, halved from 1080 x 1920).
+        public static readonly Rect ForestHeroChip = new Rect(12, 12, 215, 48);
+        public static readonly Rect ForestCard = new Rect(38, 85, 464, 115);
+        public static readonly Rect ForestCardTag = new Rect(127, -20, 210, 40);
+        public static readonly Rect ForestDepthText = new Rect(10, 26, 444, 34);
+        public static readonly Rect ForestBar = new Rect(40, 70, 384, 16);      // inside the card
+        public static readonly Rect ForestBand = new Rect(0, 205, 540, 300);    // scrolling forest
+        public const float ForestBandUvTop = 0.9f;                              // texture v shown at the band top (1 = top)
+        public const float ForestPathY = 230;                                   // feet line inside the band
+        public const float ForestHeroHeight = 118;                              // standing height of the hero in the band
+        public static readonly Rect ForestMonster = new Rect(330, 75, 170, 165); // in the band, feet on the path
+        public static readonly Rect ForestSlot = new Rect(30, 522, 480, 225);
+        public static readonly Rect ForestSlotTag = new Rect(150, -18, 180, 38);
+        public const float ForestReelX = 38, ForestReelPitch = 142, ForestReelY = 30, ForestReelW = 120, ForestReelH = 180;
+        public const float ForestSymbol = 104, ForestSymbolPitch = 112;          // symbol size / row pitch (rows above / below peek in)
+        public static readonly Rect ForestSpinsText = new Rect(0, 750, 540, 28);
+        public static readonly Rect ForestSpinBtn = new Rect(155, 772, 230, 76);
+        public static readonly Rect ForestBag = new Rect(45, 852, 450, 30);
+        public static readonly Rect ForestHomeBtn = new Rect(45, 886, 215, 66);
+        public static readonly Rect ForestHeroBtn = new Rect(280, 886, 215, 66);
+        public static readonly Rect ForestPopup = new Rect(80, 250, 380, 400);
+        public static readonly Rect ForestPopupTag = new Rect(70, -22, 240, 44);
+        public static readonly Rect ForestPopupIcon = new Rect(115, 40, 150, 150);
+        public static readonly Rect ForestPopupLine1 = new Rect(10, 200, 360, 36);
+        public static readonly Rect ForestPopupLine2 = new Rect(10, 238, 360, 70);
+        public static readonly Rect ForestPopupBtn = new Rect(95, 312, 190, 72);
     }
 }
