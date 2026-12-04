@@ -111,7 +111,8 @@ namespace SlotFive
         public static float CastGapBottom => PlayerFighter.y;
 
         // Forest walk (2026-12-03, approved demo Docs/UI/forest-slot/mockup/layout_v2.png, halved from 1080 x 1920).
-        public static readonly Rect ForestHeroChip = new Rect(12, 12, 215, 48);
+        /// <summary>Hero HUD block (bounds of Home HUD v2: plate + Lv badge; old chip was 12,12,215,48).</summary>
+        public static readonly Rect ForestHeroChip = new Rect(2, 6, 264, 74);
         public static readonly Rect ForestCard = new Rect(38, 85, 464, 115);
         public static readonly Rect ForestCardTag = new Rect(127, -20, 210, 40);
         public static readonly Rect ForestDepthText = new Rect(10, 26, 444, 34);
@@ -119,6 +120,11 @@ namespace SlotFive
         // depth bar v2 (2026-12-04): title on top, pill bar under it (inside the card)
         public static readonly Rect ForestDepthTitle = new Rect(10, 22, 444, 28);
         public static readonly Rect ForestProgBar = new Rect(36, 58, 392, 26);
+        // compact card (art lead 2026-12-04): no "ĐỘ SÂU" title, only the map tag + the pill bar. Height 80 keeps the
+        // 9-slice frame corners (border 77 sheet px at 200 ppu = 38.5 px each side) and the bottom stud clear of the bar;
+        // y centres the card between the hero chip (bottom 60) and the forest band (top 205).
+        public static readonly Rect ForestCardCompact = new Rect(38, 102, 464, 80);
+        public static readonly Rect ForestProgBarCompact = new Rect(36, 28, 392, 26);
         public static readonly Rect ForestBand = new Rect(0, 205, 540, 300);    // scrolling forest
         public const float ForestBandUvTop = 0.9f;                              // texture v shown at the band top (1 = top)
         public const float ForestPathY = 230;                                   // feet line inside the band
@@ -141,8 +147,23 @@ namespace SlotFive
         public static readonly Rect ForestBag = new Rect(45, 846, 450, 30);
         public static readonly Rect ForestHomeBtn = new Rect(384, 786, 116, 46);    // "NHẬN TÚI"
         public static readonly Rect ForestHomeBtnV2 = new Rect(320, 778, 150, 62);
-        /// <summary>Wallet chip next to the hero chip (Gold + Diamond, two lines).</summary>
-        public static readonly Rect ForestWallet = new Rect(235, 12, 170, 48);
+        /// <summary>Wallet block (bounds of Home HUD v2: two chips + icons at the right edge; old chip was 235,12,170,48).</summary>
+        public static readonly Rect ForestWallet = new Rect(374, 4, 160, 75);
+        // Home HUD v2 (2026-12-04, art lead approved Docs/UI/home-hud-art/mockup/B_hud_bg_mist.png; notes.md there).
+        // Draw order: Portrait, Plate, ExpTrack, ExpFill, Name / Exp text, Badge + Lv; then chip, number, icon per currency.
+        public static readonly Rect HomeHudPortrait = new Rect(12, 16, 50, 50);       // under the plate (avatar hole)
+        public static readonly Rect HomeHudPlate = new Rect(4, 6, 262, 72);           // T_SF_PlateProfile, sliced
+        public static readonly Rect HomeHudBadge = new Rect(2, 50, 30, 30);           // over the plate
+        public static readonly Rect HomeHudExpTrack = new Rect(78, 47, 160, 13);
+        public static readonly Rect HomeHudExpFill = new Rect(81, 50, 154, 7);        // width = 154 x EXP ratio
+        public const float HomeHudExpFillMin = 10f;                                    // 9-slice ends (2 x 10 px / 2)
+        public static readonly Rect HomeHudName = new Rect(82, 26, 130, 20);          // left at 82, centre y 36
+        public static readonly Rect HomeHudExpText = new Rect(156, 27, 80, 20);       // right at 236, centre y 37
+        public static readonly Rect HomeWalletGold = new Rect(388, 7, 146, 32), HomeWalletDiamond = new Rect(388, 44, 146, 32);
+        public static readonly Rect HomeIconGold = new Rect(374, 4, 38, 38), HomeIconDiamond = new Rect(374, 41, 38, 38);
+        public static readonly Rect HomeWalletText = new Rect(30, 0, 98, 32);         // inside a chip: right at 516 on screen
+        public const float HomeHudPlatePpu = 2f, HomeHudBarPpu = 2f, HomeWalletPpu = 2.25f;  // Image.pixelsPerUnitMultiplier
+        public static readonly Rect HomeBg = new Rect(0, 0, 540, 960);                // T_SF_BgHome_Mist, bottom of Forest
         /// <summary>Old bottom rects, moved to the new ones by EnsureMetaUi only when still there (hand edits kept).</summary>
         public static readonly Rect ForestSpinsTextOld = new Rect(0, 750, 540, 28), ForestSpinBtnOld = new Rect(155, 772, 230, 76),
             ForestBagOld = new Rect(45, 852, 450, 30), ForestHomeBtnOld = new Rect(45, 886, 215, 66);
@@ -152,11 +173,23 @@ namespace SlotFive
         public static readonly Rect ForestPopupLine1 = new Rect(10, 200, 360, 36);
         public static readonly Rect ForestPopupLine2 = new Rect(10, 238, 360, 70);
         public static readonly Rect ForestPopupBtn = new Rect(95, 312, 190, 72);
+        public static readonly Rect ForestStory = new Rect(28, 440, 484, 154);
+        public static readonly Rect ForestStoryIcon = new Rect(29, 28, 82, 82);
+        public static readonly Rect ForestStoryText = new Rect(126, 14, 327, 53);
+        public static readonly Rect ForestStoryDetail = new Rect(126, 68, 327, 23);
+        public static readonly Rect ForestStoryPrimary = new Rect(299, 96, 150, 45);
+        public static readonly Rect ForestStoryLater = new Rect(150, 96, 136, 45);
 
         // Meta tabs + 3 screens (2026-12-03, Docs/UI/slotfive-meta-tabs/ux-spec.md 3, demo/wireframe.html).
         public const float MetaTabHeight = 80, MetaTabPad = 16;                 // bottom 16 px of the bar is padding
         public static readonly Rect MetaTabBar = new Rect(0, 880, 540, 80);
-        public static readonly Rect[] MetaTab =                                // Equip, Home (wider), Upgrade, Shop; inside the bar
+        // Equip, Home, Upgrade, Shop; inside the bar. Art lead 2026-12-04 (meta-tabs-art): split evenly, 540 / 4 = 135
+        // (was 112 / 204 / 112 / 112 with a wider Home tab).
+        public static readonly Rect[] MetaTab =
+        {
+            new Rect(0, 0, 135, 80), new Rect(135, 0, 135, 80), new Rect(270, 0, 135, 80), new Rect(405, 0, 135, 80),
+        };
+        public static readonly Rect[] MetaTabOld =
         {
             new Rect(0, 0, 112, 80), new Rect(112, 0, 204, 80), new Rect(316, 0, 112, 80), new Rect(428, 0, 112, 80),
         };

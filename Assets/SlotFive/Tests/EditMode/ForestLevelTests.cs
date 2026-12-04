@@ -421,5 +421,54 @@ namespace SlotFive.Tests
             Assert.IsNull(noId.MonsterId);
             Assert.AreEqual("", ForestWalk.EncodePending(null));
         }
+
+        // QA 2026-12-04: the old challenge measured for one table must not leak into another table's report.
+        [Test]
+        public void OldChallenge_IsKeptPerTable()
+        {
+            const string a = "ZzTestOldA", b = "ZzTestOldB";
+            try
+            {
+                Assert.AreEqual("Map01", SlotFive.Editor.ForestLevelMenu.ReportName("Assets/SlotFive/Progression/Forest/LT_Map01.asset"));
+                Assert.AreEqual("X", SlotFive.Editor.ForestLevelMenu.ReportName("Assets/Foo/LT_X.asset"));
+                SlotFive.Editor.ForestLevelMenu.SetOldTable(a, "| old A |");
+                Assert.AreEqual("| old A |", SlotFive.Editor.ForestLevelMenu.OldTableFor(a));
+                Assert.IsNull(SlotFive.Editor.ForestLevelMenu.OldTableFor(b), "table B has no old challenge of its own");
+                SlotFive.Editor.ForestLevelMenu.SetOldTable(a, null);
+                Assert.IsNull(SlotFive.Editor.ForestLevelMenu.OldTableFor(a));
+            }
+            finally
+            {
+                SlotFive.Editor.ForestLevelMenu.SetOldTable(a, null);
+                SlotFive.Editor.ForestLevelMenu.SetOldTable(b, null);
+            }
+        }
+
+        // Compact progress card (art lead 2026-12-04): map tag + bar only, fits between the hero chip and the forest band.
+        [Test]
+        public void ForestCardCompact_FitsTagAndBar()
+        {
+            var card = SlotFiveLayout.ForestCardCompact;
+            var bar = SlotFiveLayout.ForestProgBarCompact;
+            Assert.Less(card.height, SlotFiveLayout.ForestCard.height, "card is shorter than before");
+            Assert.GreaterOrEqual(card.height, 77f, "9-slice frame: 2 x 38.5 px border");
+            Assert.LessOrEqual(card.yMax, SlotFiveLayout.ForestBand.y, "above the forest band");
+            Assert.GreaterOrEqual(card.y + SlotFiveLayout.ForestCardTag.y, SlotFiveLayout.ForestHeroChip.yMax, "tag below the hero chip");
+            Assert.GreaterOrEqual(bar.y, SlotFiveLayout.ForestCardTag.yMax, "bar under the map tag");
+            Assert.LessOrEqual(bar.yMax, card.height - 22.5f, "bar clear of the bottom stud");
+            Assert.LessOrEqual(bar.xMax, card.width);
+        }
+
+        // Forest event VFX (Docs/UI/forest-event-vfx/notes.md): only EXP and stats get motes, in prefab order Exp, Str, Agi, Vit.
+        [Test]
+        public void ForestMoteIndex_OnlyExpAndStats()
+        {
+            Assert.AreEqual(0, SlotFiveGame.ForestMoteIndex(new ForestRoll { Event = ForestEvent.Exp }));
+            Assert.AreEqual(1, SlotFiveGame.ForestMoteIndex(new ForestRoll { Event = ForestEvent.Stat, Stat = (ForestStat)0 }));
+            Assert.AreEqual(2, SlotFiveGame.ForestMoteIndex(new ForestRoll { Event = ForestEvent.Stat, Stat = (ForestStat)1 }));
+            Assert.AreEqual(3, SlotFiveGame.ForestMoteIndex(new ForestRoll { Event = ForestEvent.Stat, Stat = (ForestStat)2 }));
+            Assert.AreEqual(-1, SlotFiveGame.ForestMoteIndex(new ForestRoll { Event = ForestEvent.Monster }));
+            Assert.AreEqual(-1, SlotFiveGame.ForestMoteIndex(new ForestRoll { Event = ForestEvent.Chest }));
+        }
     }
 }

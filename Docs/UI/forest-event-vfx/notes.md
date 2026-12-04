@@ -1,6 +1,6 @@
 # VFX sự kiện Rừng Sương: đốm sáng bay lên (BẢN XEM TRƯỚC)
 
-Trạng thái: **chờ art lead duyệt, chưa lắp vào game** (2026-12-04). Làm theo nhánh nhẹ (B) của skill `vfx-shader`: particle + texture, shader stock. Art lead vắng nên bỏ bước duyệt kế hoạch; giả định ghi ở cuối file.
+Trạng thái: **đã lắp vào game** (2026-12-04, art lead cho làm tiếp; xem mục "Đã lắp" cuối file). Làm theo nhánh nhẹ (B) của skill `vfx-shader`: particle + texture, shader stock. Art lead vắng nên bỏ bước duyệt kế hoạch; giả định ghi ở cuối file.
 
 ## Hiệu ứng
 Khi slot "Đi dạo Rừng Sương" quay ra **EXP** hoặc **Chỉ số** (Cường lực / Thân pháp / Thể lực), một cụm đốm sáng mềm hiện trên đường rừng phía trước hero (x ≈ 405 / 540 px của dải rừng, ngang mặt đường), bay chậm lên khoảng 80–110 px rồi mờ dần. Toàn bộ kéo dài khoảng 1,3–1,5 s, không có chớp nổ. Quái và rương không có VFX, vẫn dùng art cũ.
@@ -65,6 +65,12 @@ Canvas của Slot Five là **Screen Space Camera** (`SlotFiveGame.BuildHierarchy
 - Có icon mờ ở giữa cụm (alpha 0,6). Icon là ô vuông có khung nên khá cứng; bỏ được bằng cách đặt alpha 0.
 - Bỏ bước research web, Anatomy riêng, `check_texture_plan.py` và review `vfx-director` vì đây là bản xem trước UI, nằm ngoài `Assets/VFX/` và không có `Docs/VFX/<Effect>/Plan.md`. Bảng texture nằm ở file này.
 
+## Đã lắp (2026-12-04)
+- Code: `SlotFiveGame.Forest.cs` — `PlayEventMotes()` khi reel dừng ở EXP / Chỉ số (`ForestMoteIndex`: Exp 0, Str 1, Agi 2, Vit 3; Quái / Rương -1, không VFX). Popup kết quả mở sau `forestEventFxDelay` (0,7 s); trong lúc chờ QUAY, NHẬN TÚI, phím Enter và thanh tab vẫn khoá (`ForestSpinning` gồm cả lúc chờ). Khi popup mở, đốm còn sống ngừng phát và chạy nốt nhanh x`forestMoteOutSpeed` (4) để không nằm đè popup lâu.
+- **Layer riêng:** `Stage/VfxLayer` bị tắt khi đang ở Home (`SetVfxPaused`), nên đốm sáng nằm ở `Stage/HomeRoot/ForestVfx` (cùng transform với VfxLayer: gốc giữa stage, scale 24), tự ẩn theo HomeRoot khi vào trận. Đã lưu trong scene.
+- Inspector `SlotFive` (component SlotFiveGame) trong `SlotFive_Match3`: `forestMotePrefabs` = 4 prefab, `forestEventFxDelay` 0,7, `forestMoteAt` (405, 435) = band y 205 + feet 230, `forestMoteLife` 1,7, `forestMoteOutSpeed` 4.
+- Ảnh trong game: `ingame/forest_mote_ingame_contact.png` (hàng Exp, Str, Agi, Vit; cột t = 0,35 s và 0,7 s, crop dải rừng), `ingame/*_band.png`, `ingame/vit_popup_open_t070.png` (khung xấu nhất: đóng băng đúng lúc popup mở, trước khi đốm tắt nhanh).
+
 ## Chưa kiểm chứng
-- Chưa chạy trong Play / trong `SlotFive_Match3` thật; preview render bằng camera ortho riêng với `Simulate`, không qua canvas.
 - Chưa xem trên máy thật / màn khác 540×960.
+- Đốm tắt nhanh lúc popup mở chưa quay video để art lead xem cảm giác; nếu vẫn thấy đốm đè popup thì tăng delay (đến ~1,2 s) hoặc cho popup `Canvas` overrideSorting > 64 (cách b ở trên; sẽ phủ dim lên cả thanh tab).

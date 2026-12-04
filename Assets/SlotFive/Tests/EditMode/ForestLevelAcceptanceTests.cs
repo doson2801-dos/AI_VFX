@@ -441,24 +441,48 @@ namespace SlotFive.Tests
 
         // ============================================================ M7 tool: Generate(path) headless, twice = same
 
+        /// <summary>
+        /// M7 = (a) Generate runs headless (static call, no generator window opened) and (b) two runs with the same seed /
+        /// input give the same table and the same report file. It runs on a temp copy, never on LT_Map01.
+        /// QA 2026-12-04: the old last line asserted "LT_Map01 == Generate(now)". That is not M7 and it is machine-dependent:
+        /// SimOracle reads measured points from Library/SlotFive/forest_sim_cache.json (per machine, not in Git), so the
+        /// measured_pct column (and the levels / error picked from it) of a freshly pulled LT_Map01 differ on another machine.
+        /// The comparison with the shipped table is now logged only (diagnostic), not asserted.
+        /// </summary>
         [Test]
         public void M7_Generate_RunsWithoutTheWindow_TwiceGivesTheSameTable()
         {
+            const string TmpCsv = "Docs/SlotFive/levels/forest_QaTmp.csv";
             try
             {
+                int windowsBefore = Resources.FindObjectsOfTypeAll<global::SlotFive.Editor.ForestLevelGeneratorWindow>().Length;
                 if (!AssetDatabase.IsValidFolder(TmpDir)) AssetDatabase.CreateFolder("Assets/SlotFive/Tests", "_QaTmp");
                 Assert.IsTrue(AssetDatabase.CopyAsset(TablePath, TmpTable));
                 string r1 = Menu.Generate(TmpTable);
                 var t1 = AssetDatabase.LoadAssetAtPath<ForestLevelTable>(TmpTable);
-                string csv1 = ForestLevelGenerator.ToCsv(t1.rows), file1 = File.ReadAllText("Docs/SlotFive/levels/forest_QaTmp.csv");
+                string csv1 = ForestLevelGenerator.ToCsv(t1.rows), file1 = File.ReadAllText(TmpCsv);
                 string r2 = Menu.Generate(TmpTable);
                 var t2 = AssetDatabase.LoadAssetAtPath<ForestLevelTable>(TmpTable);
-                Assert.AreEqual(csv1, ForestLevelGenerator.ToCsv(t2.rows), "2nd Generate = same table");
-                Assert.AreEqual(file1, File.ReadAllText("Docs/SlotFive/levels/forest_QaTmp.csv"), "2nd Generate = same CSV file");
-                Assert.AreEqual(t2.settings.steps, t2.rows.Count);
                 TestContext.WriteLine(r1 + "\n" + r2);
-                // the shipped table is what Generate gives today (cache-backed, no bot)
-                Assert.AreEqual(ForestLevelGenerator.ToCsv(Table().rows), csv1, "LT_Map01 = Generate(now)");
+
+                // (a) headless
+                Assert.AreEqual(windowsBefore, Resources.FindObjectsOfTypeAll<global::SlotFive.Editor.ForestLevelGeneratorWindow>().Length, "Generate opened no window");
+                // (b) same seed -> same table, same CSV file, same input hash
+                Assert.AreEqual(csv1, ForestLevelGenerator.ToCsv(t2.rows), "2nd Generate = same table");
+                Assert.AreEqual(file1, File.ReadAllText(TmpCsv), "2nd Generate = same CSV file");
+                Assert.AreEqual(t1.inputHash, t2.inputHash);
+                // the result is a full table
+                Assert.AreEqual(t2.settings.steps, t2.rows.Count);
+                CollectionAssert.AreEqual(Enumerable.Range(1, t2.settings.steps).ToList(), t2.rows.Select(r => r.step).ToList());
+                Assert.IsTrue(t2.rows.All(r => r.spawns.Count > 0), "every step has a pool");
+
+                // diagnostic only (machine-dependent, see summary): how far today's Generate is from the shipped LT_Map01
+                var ship = Table();
+                string Pool(IEnumerable<ForestLevelRow> rows) => string.Join(";", rows.SelectMany(r => r.spawns.Select(e => $"{r.step}:{e.tier}:{e.id}")));
+                string Lv(IEnumerable<ForestLevelRow> rows) => string.Join(";", rows.SelectMany(r => r.spawns.Select(e => $"{r.step}:{e.id}:{e.level}")));
+                int Measured(IEnumerable<ForestLevelRow> rows) => rows.Sum(r => r.spawns.Count(e => e.measured >= 0));
+                TestContext.WriteLine($"vs LT_Map01: csv same {ForestLevelGenerator.ToCsv(ship.rows) == csv1}, pool same {Pool(ship.rows) == Pool(t2.rows)}, " +
+                                      $"levels same {Lv(ship.rows) == Lv(t2.rows)}, measured rows shipped {Measured(ship.rows)} / here {Measured(t2.rows)}");
             }
             finally
             {

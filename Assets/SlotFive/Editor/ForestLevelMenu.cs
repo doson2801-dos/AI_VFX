@@ -334,31 +334,53 @@ namespace SlotFive.Editor
             sb.AppendLine();
             sb.AppendLine($"Trung bình cũ: Thường {normalWin.Average():0.#}%, Tinh Anh {eliteWin.Average():0.#}%, Thủ Lĩnh {chief:0.#}%, Yêu Vương {king:0.#}% (hero Lv {h}, {oracle.Matches} trận / dòng).");
             Store.Save();
-            _oldTable = sb.ToString();
-            return _oldTable;
+            string md = sb.ToString();
+            SetOldTable(ReportName(path), md);
+            return md;
         }
 
-        private static string _oldTable;
+        /// <summary>"Thử thách cũ" per table report name (QA 2026-12-04: one shared static put Map01's old challenge into
+        /// every other table's report and wrote forest_&lt;other&gt;_old.md).</summary>
+        private static readonly Dictionary<string, string> _oldTables = new Dictionary<string, string>(StringComparer.Ordinal);
+
+        /// <summary>Report name of a table asset: LT_Map01.asset -> Map01.</summary>
+        public static string ReportName(string assetPath) => Path.GetFileNameWithoutExtension(assetPath).Replace("LT_", "");
+
+        /// <summary>Remembers the old challenge of one table (MeasureOld; tests). Empty / null forgets it.</summary>
+        public static void SetOldTable(string name, string md)
+        {
+            if (string.IsNullOrEmpty(md)) _oldTables.Remove(name);
+            else _oldTables[name] = md;
+        }
+
+        /// <summary>The old challenge of this table only: measured this session, else forest_&lt;name&gt;_old.md, else null.</summary>
+        public static string OldTableFor(string name)
+        {
+            if (_oldTables.TryGetValue(name, out var md)) return md;
+            string file = Path.Combine(ReportDir, $"forest_{name}_old.md");
+            return File.Exists(file) ? File.ReadAllText(file) : null;
+        }
 
         // ------------------------------------------------------------ report
 
         public static string WriteReport(ForestLevelTable t)
         {
-            string name = Path.GetFileNameWithoutExtension(AssetDatabase.GetAssetPath(t)).Replace("LT_", "");
+            string name = ReportName(AssetDatabase.GetAssetPath(t));
             var extra = new StringBuilder();
             extra.AppendLine($"Tạo lúc {t.generatedAt}, inputHash `{t.inputHash}`, bot {t.msPerMatch:0.0} ms / trận (lần đo gần nhất).");
             extra.AppendLine();
             extra.AppendLine("Luật gặp (art lead 2026-12-03): quái Thường gặp lại được nhiều lần. Mỗi Tinh Anh / Thủ Lĩnh chỉ gặp **1 lần mỗi lượt đi rừng** " +
                              "(cả map, xoá khi reset rừng); chỉ tính \"đã gặp\" khi **thắng**, thua thì còn gặp lại. Bậc hết con thì rơi xuống bậc dưới " +
                              "(Thủ Lĩnh → Tinh Anh → Thường). Mỗi con đặc biệt nằm ở đúng 1 dải bước. Yêu Vương luôn ở bước cuối.");
-            if (_oldTable == null && File.Exists(Path.Combine(ReportDir, $"forest_{name}_old.md"))) _oldTable = File.ReadAllText(Path.Combine(ReportDir, $"forest_{name}_old.md"));
-            if (!string.IsNullOrEmpty(_oldTable))
+            string oldTable = OldTableFor(name);       // this table's only (was one static shared by every table)
+            if (!string.IsNullOrEmpty(oldTable))
             {
                 extra.AppendLine();
                 extra.AppendLine("### Thử thách cũ (trước bảng, đo bằng cùng bot)");
                 extra.AppendLine();
-                extra.Append(_oldTable);
-                File.WriteAllText(Path.Combine(ReportDir, $"forest_{name}_old.md"), _oldTable);
+                extra.Append(oldTable);
+                Directory.CreateDirectory(ReportDir);
+                File.WriteAllText(Path.Combine(ReportDir, $"forest_{name}_old.md"), oldTable);
             }
             string md = ForestLevelGenerator.ToMarkdown(t.title, t.settings, t.roster, t.rows, new ForestRules(), t.warnings, extra.ToString());
             Directory.CreateDirectory(ReportDir);

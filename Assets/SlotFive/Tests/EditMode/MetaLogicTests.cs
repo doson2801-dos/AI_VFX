@@ -334,7 +334,7 @@ namespace SlotFive.Tests
             float x = 0;
             foreach (var r in SlotFiveLayout.MetaTab) { Assert.AreEqual(x, r.x, 1e-3); x = r.xMax; Assert.GreaterOrEqual(r.height, 44); }
             Assert.AreEqual(540f, x, 1e-3);
-            Assert.Greater(SlotFiveLayout.MetaTab[1].width, SlotFiveLayout.MetaTab[0].width);
+            Assert.AreEqual(SlotFiveLayout.MetaTab[0].width, SlotFiveLayout.MetaTab[1].width, 1e-3);   // even tabs (art lead 2026-12-04)
             foreach (var r in new[] { SlotFiveLayout.ForestSpinsText, SlotFiveLayout.ForestSpinBtn, SlotFiveLayout.ForestBag, SlotFiveLayout.ForestHomeBtn, SlotFiveLayout.ForestWallet })
                 Assert.LessOrEqual(r.yMax, 880f, r.ToString());
             foreach (var r in new[] { SlotFiveLayout.MetaGearEquip, SlotFiveLayout.MetaGearSell, SlotFiveLayout.MetaGearClose, SlotFiveLayout.MetaRowAdd,

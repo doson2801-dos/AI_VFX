@@ -28,7 +28,8 @@ namespace SlotFive.Tests
                 x = t.xMax;
             }
             Assert.AreEqual(540f, x, 0.01f, "total width 540");
-            Assert.Greater(tabs[(int)MetaTab.Home].width, tabs[(int)MetaTab.Equip].width);
+            // Art lead 2026-12-04 (Docs/UI/meta-tabs-art): the 4 tabs are split evenly (was: Home wider than Equip).
+            foreach (var t in tabs) Assert.AreEqual(135f, t.width, 0.01f, "even tabs 540 / 4");
         }
 
         [Test]

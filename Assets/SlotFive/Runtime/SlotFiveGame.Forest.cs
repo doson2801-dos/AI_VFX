@@ -55,10 +55,53 @@ namespace SlotFive
             public const string Map = "Rừng Sương", Slot = "ĐI DẠO", Spin = "QUAY", Home = MetaText.Claim;
             public const string Next = "TIẾP", Fight = "ĐÁNH", Close = "ĐÓNG", HeroName = "Kiếm Sĩ";
             public static readonly string[] Tier = { "Thường", "Tinh Anh", "Thủ Lĩnh", "Yêu Vương" };
-            public static readonly string[] Meet = { "GẶP QUÁI!", "TINH ANH!", "THỦ LĨNH!", "YÊU VƯƠNG!" };
             public static readonly string[] Stat = { "Cường lực", "Thân pháp", "Thể lực" };
             public static readonly string[] Chest = { "Rương gỗ", "Rương bạc", "Rương vàng" };
-            public static readonly string[] ChestTitle = { "RƯƠNG GỖ!", "RƯƠNG BẠC!", "RƯƠNG VÀNG!" };
+            public static readonly string[] MonsterStories =
+            {
+                "{0} bước ra khỏi màn sương, chặn đường bạn.",
+                "{0} lù lù hiện ra ngay giữa lối mòn.",
+                "{0} lao ra từ bụi cây, chắn ngang lối đi.",
+                "{0} đã đứng đợi sau khúc ngoặt. Bạn rút kiếm."
+            };
+            public static readonly string[] ExpStories =
+            {
+                "Những đốm sáng trong sương tụ lại quanh bạn.",
+                "Một dải sáng lướt qua tán cây rồi đậu trên vai bạn.",
+                "Ánh sáng rơi từ kẽ lá, tan vào lòng bàn tay bạn.",
+                "Bạn bước qua một khoảng rừng đầy đom đóm. Vài đốm sáng bay theo."
+            };
+            public static readonly string[][] StatStories =
+            {
+                new[]
+                {
+                    "Bạn chạm vào một dấu ấn bên gốc cây. Cánh tay bỗng khỏe hơn.",
+                    "Hơi ấm từ một phiến đá lan vào tay. Bạn thấy chuôi kiếm nhẹ hơn.",
+                    "Bạn đẩy một cành cây chắn lối và thấy tay mình khỏe hẳn.",
+                    "Một luồng hơi ấm lướt qua vai. Bạn nắm kiếm chắc tay hơn."
+                },
+                new[]
+                {
+                    "Một luồng gió lướt qua màn sương. Bước chân bạn nhẹ hẳn.",
+                    "Bạn lách qua những nhánh gai. Từng bước bỗng linh hoạt hơn.",
+                    "Gió rừng lùa sau gót chân. Bạn bước nhẹ hơn trước.",
+                    "Bạn nhảy qua một rễ cây và đáp xuống nhẹ tênh."
+                },
+                new[]
+                {
+                    "Bạn dừng lại bên một mạch suối. Sức lực dần trở về.",
+                    "Một ngụm nước mát bên đường giúp bạn lấy lại sức.",
+                    "Bạn nghỉ dưới tán cây. Nhịp thở chậm lại, người khỏe hẳn.",
+                    "Đi qua một khoảng rừng mát rượi, bạn thấy mình bớt mệt."
+                }
+            };
+            public static readonly string[] ChestStories =
+            {
+                "Bạn tìm thấy một chiếc {0} dưới lớp lá. Mở nó chứ?",
+                "Một chiếc {0} nằm nép bên gốc cây. Bạn muốn mở thử không?",
+                "Sau bụi dương xỉ có một chiếc {0}. Mở ra xem nhé?",
+                "Bạn gạt lớp rêu và thấy một chiếc {0}. Mở nó ngay chứ?"
+            };
             public const string DepthTitle = "ĐỘ SÂU";
             public static string Depth(int pct, int step, int steps) => $"Độ sâu {pct}%";   // art lead 2026-12-04: only the %
             public static string Spins(int left, int max) => $"Lượt hôm nay: {left} / {max}";
@@ -79,6 +122,18 @@ namespace SlotFive
         // x 118/306 hero scale = ~236 UI px/s; one texture width = 300 x (1140/1024) / 0.9 = 371 UI px -> 0.64.
         [Tooltip("Forest scroll speed while walking, texture widths per second (0.64: ground matches the run v4 feet).")]
         [Range(0f, 2f)] public float forestScroll = 0.64f;
+        [Header("Forest event VFX (Docs/UI/forest-event-vfx/notes.md)")]
+        [Tooltip("Light motes on the path when the slot rolls EXP or a stat, order Exp, Str (Cường lực), Agi (Thân pháp), Vit (Thể lực): " +
+                 "Assets/SlotFive/VFX/Forest/Prefabs/VFX_SF_ForestMote_*. Monster / chest have no VFX. Empty slot = no VFX, popup at once.")]
+        public GameObject[] forestMotePrefabs = new GameObject[4];
+        [Tooltip("Seconds between the motes starting and the result popup (its dim would cover the motes). Tab bar / QUAY stay locked meanwhile.")]
+        [Range(0f, 2f)] public float forestEventFxDelay = 0.7f;
+        [Tooltip("Where the motes start, stage px (top-left origin): x on the path ahead of the hero (hero x 150), y = band top 205 + feet line 230.")]
+        public Vector2 forestMoteAt = new Vector2(405f, 435f);
+        [Tooltip("Seconds before a mote instance is destroyed (the longest variant lasts ~1.5 s).")]
+        [Range(0.5f, 4f)] public float forestMoteLife = 1.7f;
+        [Tooltip("When the result popup opens, the motes still alive play their fade-out this many times faster (they draw over the canvas, so over the popup too).")]
+        [Range(1f, 10f)] public float forestMoteOutSpeed = 4f;
         [Tooltip("Editor / test only: N refills today's spins, Delete resets the whole forest.")]
         public bool forestDevKeys = true;
         [Header("Meta: gear, stat training, shop (Docs/UI/slotfive-meta-tabs/ux-spec.md 11)")]
@@ -114,16 +169,43 @@ namespace SlotFive
         private float _fSpinStart = -1f, _fScrollU, _fMonsterIn = -1f;
         private ForestRoll _fRoll;
         private Action _fPopupAction;
+        private RectTransform _fPopupWindow, _fStory;
+        private Image _fStoryIcon;
+        private Text _fStoryText, _fStoryDetail, _fStoryButtonLabel;
+        private Button _fStoryLater;
+        private static readonly Color ForestPopupDim = new Color(0.03f, 0.01f, 0.08f, 0.62f);
+        private static readonly Color ForestStoryDim = new Color(0.03f, 0.01f, 0.08f, 0.25f);
         private Encounter _forestEncounter;
         private MonsterDef _forestMonster;
         private readonly Dictionary<string, Sprite> _fArt = new Dictionary<string, Sprite>();
+        private readonly System.Random _forestStoryRandom = new System.Random();
+        private readonly Dictionary<string[], int> _lastForestStory = new Dictionary<string[], int>();
         private static readonly string[] SymbolArt = { "T_SF_Forest_Monster", "T_SF_Forest_Exp", "T_SF_Forest_Stat", "T_SF_Chest_WoodClosed" };
         private static readonly string[] StatArt = { "T_SF_Forest_Strength", "T_SF_Forest_Agility", "T_SF_Forest_Vitality" };
         private static readonly string[] ChestClosed = { "T_SF_Chest_WoodClosed", "T_SF_Chest_SilverClosed", "T_SF_Chest_GoldClosed" };
         private static readonly string[] ChestOpen = { "T_SF_Chest_WoodOpen", "T_SF_Chest_SilverOpen", "T_SF_Chest_GoldOpen" };
 
         private bool ForestOn => forestWalk && _forest != null;
-        private bool ForestSpinning => _fSpinStart >= 0f;
+        /// <summary>Reels turning, or stopped on EXP / a stat and the motes playing before the result popup (forestEventFxDelay):
+        /// QUAY, NHẬN TÚI and the tab bar stay locked for both.</summary>
+        private bool ForestSpinning => _fSpinStart >= 0f || _fResultAt >= 0f;
+        private bool ReelsTurning => _fSpinStart >= 0f;
+        /// <summary>Real time the result popup opens (motes first); -1 = none waiting.</summary>
+        private float _fResultAt = -1f;
+        /// <summary>For tests / QA: name of the last forest event VFX spawned (null = none yet), and whether a result popup is waiting.</summary>
+        public string LastForestMote { get; private set; }
+        public bool ForestResultWaiting => _fResultAt >= 0f;
+
+        /// <summary>Index in forestMotePrefabs for a roll: Exp 0, stat 1 + stat (Str, Agi, Vit); -1 for monster / chest (no VFX).</summary>
+        public static int ForestMoteIndex(ForestRoll r)
+        {
+            switch (r.Event)
+            {
+                case ForestEvent.Exp: return 0;
+                case ForestEvent.Stat: return 1 + Mathf.Clamp((int)r.Stat, 0, 2);
+                default: return -1;
+            }
+        }
 
         private Sprite FArt(string name)
         {
@@ -140,16 +222,41 @@ namespace SlotFive
         {
             if (!forestWalk || Stage == null) return 0;
             MoveHomeIntoRoot();
-            if (HomeRootT.Find(ForestName) != null) return 0;
+            int made = 0;
+            if (HomeRootT.Find(ForestVfxName) == null) { EnsureForestVfxLayer(); made = 1; }
+            if (HomeRootT.Find(ForestName) != null) return made;
             BuildForest();
             _forest.gameObject.SetActive(false);
             return 1;
+        }
+
+        /// <summary>HomeRoot/ForestVfx: particle layer for the forest event motes. Stage/VfxLayer is switched off while Home is
+        /// up (SetVfxPaused), so Home has its own, with the same transform as VfxLayer (stage centre origin, 24 px per metre)
+        /// and hidden with HomeRoot in a fight.</summary>
+        public const string ForestVfxName = "ForestVfx";
+        private Transform _forestVfx;
+
+        private Transform EnsureForestVfxLayer()
+        {
+            if (Stage == null) return null;
+            var t = HomeRootT.Find(ForestVfxName);
+            if (t == null)
+            {
+                t = new GameObject(ForestVfxName).transform;
+                t.SetParent(Stage, false);
+                t.localPosition = Vector3.zero;
+                t.localRotation = Quaternion.identity;
+                t.SetParent(HomeRootT, true);    // keeps the VfxLayer placement in world space
+            }
+            t.localScale = Vector3.one * pxPerMetre / Mathf.Max(0.0001f, HomeRootT.localScale.x);
+            return t;
         }
 
         private void BindForest()
         {
             if (!forestWalk || !Application.isPlaying || Stage == null) return;
             EnsureForestUi();
+            _forestVfx = EnsureForestVfxLayer();
             BindForestRefs();
             LoadForest();
             if (_walk != null && _walk.Pending != null)
@@ -282,8 +389,7 @@ namespace SlotFive
             _fBag = Caption("Text", bag.transform, new Rect(0, 0, SlotFiveLayout.ForestBag.width, SlotFiveLayout.ForestBag.height), "", 15, new Color(1f, 0.94f, 0.82f));
             MakeButton("sf-forest-home", _forest, SlotFiveLayout.ForestHomeBtn, homeBtnSprite, ForestText.Home, 22);
 
-            // popup (event result, monster met, home, hero sheet)
-            var dim = SlotFiveUi.Box("Popup", _forest, new Rect(0, 0, W, H), new Color(0.03f, 0.01f, 0.08f, 0.62f));
+            var dim = SlotFiveUi.Box("Popup", _forest, new Rect(0, 0, W, H), ForestPopupDim);
             dim.raycastTarget = true;
             _fPopup = dim.rectTransform;
             var win = Frame("Window", _fPopup, SlotFiveLayout.ForestPopup);
@@ -399,11 +505,31 @@ namespace SlotFive
             return 1;
         }
 
+        /// <summary>Compact progress card (art lead 2026-12-04 "thu hẹp khung, bỏ chữ ĐỘ SÂU"): Card shrinks to the map tag +
+        /// the pill bar (SlotFiveLayout.ForestCardCompact), the "Depth" title is switched off, the bottom stud follows the
+        /// bottom edge. Runs once per forest (marker: Depth off); needs the depth bar v2.</summary>
+        private int ApplyProgressCompact(Transform forest)
+        {
+            var card = forest != null ? forest.Find("Card") as RectTransform : null;
+            var track = card != null ? card.Find("ProgTrack") as RectTransform : null;
+            var depth = card != null ? card.Find("Depth") : null;
+            if (track == null || depth == null || !depth.gameObject.activeSelf) return 0;
+            float dh = card.rect.height - SlotFiveLayout.ForestCardCompact.height;
+            SlotFiveUi.Place(card, SlotFiveLayout.ForestCardCompact);
+            foreach (Transform c in card)
+                if (c.name.StartsWith("StudB")) { var s = (RectTransform)c; s.anchoredPosition += new Vector2(0f, dh); }
+            depth.gameObject.SetActive(false);
+            SlotFiveUi.Place(track, SlotFiveLayout.ForestProgBarCompact);
+            return 1;
+        }
+
         /// <summary>Finds the forest UI by name (Hierarchy may be hand edited) and wires the buttons.</summary>
         private void BindForestRefs()
         {
             ApplyForestV3(FindForest());
             ApplyProgressV2(FindForest());
+            ApplyProgressCompact(FindForest());
+            ApplyHomeHud(FindForest());         // Home HUD v2 + background B (SlotFiveGame.HomeHud.cs)
             _forest = Need<RectTransform>(HomeRootT, ForestName);
             _fBand = Need<RectTransform>(_forest, "Band");
             _fLoop = Need<RawImage>(_fBand, "Loop");
@@ -414,6 +540,7 @@ namespace SlotFive
             _fChipLv = Need<Text>(_forest, "HeroChip/Avatar/Lv/Label");
             _fExpFill = Need<Image>(_forest, "HeroChip/ExpFill");
             _fChipExp = Need<Text>(_forest, "HeroChip/Exp/Label");
+            BindHomeHud();                      // HUD v2 refs replace the old chip ones when HomeHud is on
             _fDepth = Need<Text>(_forest, "Card/Depth/Label");
             _fHeroMark = Need<Image>(_forest, "Card/HeroMark");
             for (int r = 0; r < 3; r++)
@@ -425,6 +552,7 @@ namespace SlotFive
             _fSpinBtn = Need<Button>(_forest, "sf-forest-spin");
             _fBag = Need<Text>(_forest, "Bag/Text/Label");
             _fPopup = Need<RectTransform>(_forest, "Popup");
+            _fPopupWindow = Need<RectTransform>(_fPopup, "Window");
             _fPopupTitle = Need<Text>(_fPopup, "Window/Title/Text/Label");
             _fPopupIcon = Need<Image>(_fPopup, "Window/Icon");
             _fPopupLine1 = Need<Text>(_fPopup, "Window/Line1/Label");
@@ -437,7 +565,8 @@ namespace SlotFive
             if (homeLabel != null && homeLabel.GetComponent<Text>() != null) homeLabel.GetComponent<Text>().text = ForestText.Home;
             var heroBtn = _forest.Find("sf-forest-hero");      // removed (ux-spec 3.2: content moves to the Equip tab)
             if (heroBtn != null) heroBtn.gameObject.SetActive(false);
-            _fPopupBtn.onClick.AddListener(() => { var a = _fPopupAction; HidePopup(); a?.Invoke(); });
+            _fPopupBtn.onClick.AddListener(ConfirmForestPopup);
+            BuildForestStory();
             if (_fLoop.texture != null) _fLoop.texture.wrapMode = TextureWrapMode.Repeat;
             HidePopup();
             ShowReels(false);
@@ -560,6 +689,7 @@ namespace SlotFive
             _walk = NewWalk(ForestWalk.SpinSeed(_forestSeed, -1));   // next walk: new seed derived from the old one
             _forestEncounter = null;
             _forestMonster = null;
+            _fResultAt = -1f;
             SaveForest();
             RefreshForest();
         }
@@ -604,7 +734,7 @@ namespace SlotFive
             foreach (var c in res.Chests)
                 log.Append($"\n  {c.Chest} -> #{c.Item.Id} {c.Item.Slot} {c.Item.Rarity} Lv{c.Item.Level}, chest gold {c.Gold}" + (c.AutoSold ? $", sold +{c.AutoSoldGold}" : ""));
             Debug.Log(log.ToString());
-            string head = $"EXP +{res.Exp}  ·  Vàng +{res.Gold}";
+            string head = $"EXP +{res.Exp}  ·  Vàng +{res.Gold} {MetaText.Sym(Currency.Gold)}";   // coin icon like the mockup
             int stats = res.Stats[0] + res.Stats[1] + res.Stats[2];
             if (stats > 0) head += $"  ·  Chỉ số +{stats}";
             if (res.LevelsGained > 0) head += $"\nLên cấp! Lv {_fhero.Level}";
@@ -750,14 +880,62 @@ namespace SlotFive
             _fChipLv.text = $"Lv{_fhero.Level}";
             var wallet = _forest.Find("Wallet/Text");
             if (wallet != null && _meta != null) wallet.GetComponent<Text>().text = MetaText.Wallet(_meta.Wallet);
-            _fChipExp.text = $"EXP {_fhero.Exp}/{_fhero.ExpToNext}";
-            var er = _fExpFill.rectTransform;
-            er.sizeDelta = new Vector2(150f * Mathf.Clamp01(_fhero.Exp / (float)_fhero.ExpToNext), er.sizeDelta.y);
+            if (HomeHudOn)
+            {
+                RefreshHomeExp(_fhero.Exp, _fhero.ExpToNext);
+                RefreshHomeWallet();
+            }
+            else
+            {
+                _fChipExp.text = $"EXP {_fhero.Exp}/{_fhero.ExpToNext}";
+                var er = _fExpFill.rectTransform;
+                er.sizeDelta = new Vector2(150f * Mathf.Clamp01(_fhero.Exp / (float)_fhero.ExpToNext), er.sizeDelta.y);
+            }
             _fSpinBtn.interactable = !ForestSpinning;
             if (MetaBound) RefreshTabs();       // spinning locks the tab bar
         }
 
         private bool PopupOpen => _fPopup != null && _fPopup.gameObject.activeSelf;
+
+        private void BuildForestStory()
+        {
+            _fStory = Frame("Story", _fPopup, SlotFiveLayout.ForestStory);
+            _fStoryIcon = SlotFiveUi.Box("Icon", _fStory, SlotFiveLayout.ForestStoryIcon, Color.white);
+            _fStoryIcon.preserveAspect = true;
+
+            _fStoryText = Caption("StoryText", _fStory, SlotFiveLayout.ForestStoryText, "", 20, CaptionColor);
+            _fStoryText.alignment = TextAnchor.MiddleLeft;
+            _fStoryText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            _fStoryText.verticalOverflow = VerticalWrapMode.Truncate;
+            _fStoryText.resizeTextForBestFit = true;
+            _fStoryText.resizeTextMinSize = 16;
+            _fStoryText.resizeTextMaxSize = 20;
+            _fStoryDetail = Caption("Detail", _fStory, SlotFiveLayout.ForestStoryDetail, "", 16, new Color(0.88f, 0.82f, 1f));
+            _fStoryDetail.alignment = TextAnchor.MiddleLeft;
+
+            _fStoryButtonLabel = MakeButton("sf-forest-story-confirm", _fStory, SlotFiveLayout.ForestStoryPrimary, playBtnSprite, ForestText.Next, 19);
+            if (playBtnSprite != null && playCaptionDark)
+            {
+                _fStoryButtonLabel.color = new Color(0.27f, 0.11f, 0.04f);
+                _fStoryButtonLabel.GetComponent<Outline>().effectColor = new Color(1f, 0.91f, 0.59f, 0.9f);
+            }
+            // Buttons found from the label up (inactive parents included); a missing one is logged, never stops Bind
+            // (2026-12-04: an NRE here aborted BindForestRefs and Home never showed).
+            var confirm = StoryButton(_fStoryButtonLabel, "sf-forest-story-confirm");
+            if (confirm != null) confirm.onClick.AddListener(ConfirmForestPopup);
+            var later = MakeButton("sf-forest-story-later", _fStory, SlotFiveLayout.ForestStoryLater, homeBtnSprite, "ĐỂ SAU", 18);
+            _fStoryLater = StoryButton(later, "sf-forest-story-later");
+            if (_fStoryLater != null) _fStoryLater.onClick.AddListener(HidePopup);
+            _fStory.gameObject.SetActive(false);
+        }
+
+        private Button StoryButton(Text label, string name)
+        {
+            var b = label != null ? label.GetComponentInParent<Button>(true) : null;
+            if (b == null && _fStory != null) { var t = _fStory.Find(name); if (t != null) b = t.GetComponent<Button>(); }
+            if (b == null) Debug.LogWarning($"[SlotFive] Forest story: button '{name}' not found (label {(label != null ? label.name : "null")}).");
+            return b;
+        }
 
         private void ShowPopup(string title, Sprite icon, string line1, string line2, string button, Action then)
         {
@@ -767,10 +945,37 @@ namespace SlotFive
             _fPopupLine1.text = line1;
             _fPopupLine2.text = line2;
             _fPopupBtnLabel.text = button;
+            ShowForestPopup(false, then);
+        }
+
+        private void ShowForestStory(Sprite icon, string story, string detail, string button, Action then = null, bool allowLater = false)
+        {
+            _fStoryIcon.sprite = icon;
+            _fStoryIcon.enabled = icon != null;
+            _fStoryText.text = story;
+            _fStoryDetail.text = detail;
+            _fStoryButtonLabel.text = button;
+            if (_fStoryLater != null) _fStoryLater.gameObject.SetActive(allowLater);
+            ShowForestPopup(true, then);
+        }
+
+        private void ShowForestPopup(bool story, Action then)
+        {
+            _fPopupWindow.gameObject.SetActive(!story);
+            _fStory.gameObject.SetActive(story);
+            _fPopup.GetComponent<Image>().color = story ? ForestStoryDim : ForestPopupDim;
             _fPopupAction = then;
             _fPopup.gameObject.SetActive(true);
             _fPopup.SetAsLastSibling();
             if (MetaBound) RefreshTabs();       // the tab bar locks while a forest popup is up
+        }
+
+        private void ConfirmForestPopup()
+        {
+            if (!PopupOpen) return;
+            var action = _fPopupAction;
+            HidePopup();
+            action?.Invoke();
         }
 
         private void HidePopup()
@@ -780,13 +985,23 @@ namespace SlotFive
             if (MetaBound) RefreshTabs();
         }
 
+        private string PickForestStory(string[] stories)
+        {
+            if (!_lastForestStory.TryGetValue(stories, out int last)) last = -1;
+            int index = _forestStoryRandom.Next(stories.Length - (last >= 0 ? 1 : 0));
+            if (last >= 0 && index >= last) index++;
+            _lastForestStory[stories] = index;
+            return stories[index];
+        }
+
         private void ShowMonsterPopup()
         {
             var f = _walk.Pending.Value;
             if (_forestMonster == null) _forestMonster = ResolveMonster(f);
             ShowMonsterOnPath();
-            ShowPopup(ForestText.Meet[(int)f.Tier], _forestMonster != null ? _forestMonster.portrait : null,
-                MonsterTitle(_forestMonster, f.Tier), $"Lv {f.Level} · {ForestText.Tier[(int)f.Tier]}",
+            var name = _forestMonster != null ? MonsterTitle(_forestMonster, f.Tier) : "Một con quái";
+            ShowForestStory(_forestMonster != null ? _forestMonster.portrait : null,
+                string.Format(PickForestStory(ForestText.MonsterStories), name), $"Lv {f.Level} · {ForestText.Tier[(int)f.Tier]}",
                 ForestText.Fight, ForestFight);
         }
 
@@ -810,17 +1025,38 @@ namespace SlotFive
                 {
                     int gained = GrantExpNow();
                     if (forestExpInstant) { SaveForest(); RefreshForest(); }
-                    ShowPopup("TÌM THẤY EXP!", FArt("T_SF_Forest_Exp"), $"+{r.Exp} EXP",
-                        LevelUpText(gained, _fhero.Level) ?? (forestExpInstant ? "Đã cộng vào nhân vật." : "Đã cho vào túi đi dạo."), ForestText.Next, null);
+                    var progress = LevelUpText(gained, _fhero.Level) ?? (forestExpInstant ? "Đã cộng" : "Trong túi đi dạo");
+                    ShowForestStory(FArt("T_SF_Forest_Exp"), PickForestStory(ForestText.ExpStories),
+                        $"+{r.Exp} EXP · {progress}", ForestText.Next);
                     break;
                 }
                 case ForestEvent.Stat:
-                    ShowPopup("TÌM THẤY CHỈ SỐ!", FArt(StatArt[(int)r.Stat]), $"{ForestText.Stat[(int)r.Stat]} +1", "Đã cho vào túi đi dạo.", ForestText.Next, null);
+                    ShowForestStory(FArt(StatArt[(int)r.Stat]), PickForestStory(ForestText.StatStories[(int)r.Stat]),
+                        $"+1 {ForestText.Stat[(int)r.Stat]} · Trong túi đi dạo", ForestText.Next);
                     break;
                 case ForestEvent.Chest:
-                    ShowPopup(ForestText.ChestTitle[(int)r.Chest], FArt(ChestClosed[(int)r.Chest]), "Đã cho vào túi đi dạo", "Tự mở khi NHẬN TÚI.", ForestText.Next, null);
+                {
+                    var chest = ForestText.Chest[(int)r.Chest].ToLowerInvariant();
+                    ShowForestStory(FArt(ChestClosed[(int)r.Chest]),
+                        string.Format(PickForestStory(ForestText.ChestStories), chest),
+                        "Mở sau bằng NHẬN TÚI", "MỞ RƯƠNG", OpenFoundChest, allowLater: true);
                     break;
+                }
             }
+        }
+
+        private void OpenFoundChest()
+        {
+            var chests = _walk.Bag.ChestList;
+            // Roll appends this chest and the popup blocks the next roll until the choice is made.
+            int index = chests.Count - 1;
+            if (index < 0) return;
+            var entry = chests[index];
+            var reward = _meta.OpenChest(entry);
+            chests.RemoveAt(index);
+            SaveForest();
+            RefreshForest();
+            ShowReward("ĐÃ MỞ RƯƠNG", ForestText.Chest[(int)entry.Tier], new List<ChestResult> { reward }, null);
         }
 
         /// <summary>Stopped on a monster: the centre symbol becomes the empty tile with the met monster's portrait
@@ -910,7 +1146,14 @@ namespace SlotFive
             float dt = Time.unscaledDeltaTime;
             if (_fHeroAnim != null) _fHeroAnim.Tick(dt * 1000f);
 
-            if (ForestSpinning)
+            if (_fResultAt >= 0f && Time.unscaledTime >= _fResultAt)
+            {
+                _fResultAt = -1f;               // motes had their moment: now the popup (it may lock again)
+                FadeOutMotes();                 // particles draw over the canvas: do not leave them on top of the popup
+                RefreshForest();
+                ShowRollResult();
+            }
+            if (ReelsTurning)
             {
                 float t = (Time.unscaledTime - _fSpinStart) * 1000f;
                 _fScrollU += forestScroll * dt;
@@ -946,8 +1189,9 @@ namespace SlotFive
                     _fSpinStart = -1f;
                     for (int r = 0; r < 3; r++) _fReelOffset[r] = 0f;
                     if (_fHeroAnim != null) _fHeroAnim.Cut(_fHeroAnim.set.defaultClip);
+                    if (PlayEventMotes() && forestEventFxDelay > 0f) _fResultAt = Time.unscaledTime + forestEventFxDelay;
                     RefreshForest();
-                    ShowRollResult();
+                    if (_fResultAt < 0f) ShowRollResult();
                 }
             }
             if (_fLoop != null && _fLoop.texture != null)
@@ -965,13 +1209,45 @@ namespace SlotFive
             }
         }
 
+        /// <summary>EXP / stat roll: spawns its light motes on the path ahead of the hero (VfxLayer, drawn over the forest band
+        /// by sortingOrder 60..64). Real-time speed (not the match's fast mode). Returns false when nothing was spawned.</summary>
+        private bool PlayEventMotes()
+        {
+            int i = ForestMoteIndex(_fRoll);
+            if (i < 0 || forestMotePrefabs == null || i >= forestMotePrefabs.Length || forestMotePrefabs[i] == null || _forestVfx == null) return false;
+            var go = Instantiate(forestMotePrefabs[i], _forestVfx, false);
+            go.transform.localPosition = ToVfx(forestMoteAt);
+            go.transform.localRotation = Quaternion.identity;
+            foreach (var ps in go.GetComponentsInChildren<ParticleSystem>(true))
+            {
+                var main = ps.main;
+                main.simulationSpeed = 1f;
+                main.useUnscaledTime = true;
+            }
+            Destroy(go, forestMoteLife);
+            LastForestMote = forestMotePrefabs[i].name;
+            return true;
+        }
+
+        /// <summary>Result popup opening: the motes still alive stop emitting and play their tail forestMoteOutSpeed x faster.</summary>
+        private void FadeOutMotes()
+        {
+            if (_forestVfx == null) return;
+            foreach (var ps in _forestVfx.GetComponentsInChildren<ParticleSystem>(true))
+            {
+                var main = ps.main;
+                main.simulationSpeed = forestMoteOutSpeed;
+                ps.Stop(false, ParticleSystemStopBehavior.StopEmitting);
+            }
+        }
+
         /// <summary>Forest keys while Home is up. Returns true when handled.</summary>
         private void ForestKeys()
         {
             if (MetaKeys()) return;             // tabs, other screens, popups of the meta (SlotFiveGame.Meta.cs)
             if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space))
             {
-                if (PopupOpen) { var a = _fPopupAction; HidePopup(); a?.Invoke(); }
+                if (PopupOpen) ConfirmForestPopup();
                 else ForestSpin();
             }
             if (Input.GetKeyDown(KeyCode.B) && !PopupOpen) ForestGoHome();     // NHẬN TÚI (ux-spec 5)

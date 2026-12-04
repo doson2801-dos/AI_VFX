@@ -42,10 +42,12 @@ Home hiện chỉ có một việc: quay slot đi dạo. Người chơi đang c�
 | Phần tử | Rect (x, y, w, h) | Kiểu | Ghi chú |
 |---|---|---|---|
 | `MetaTabs` (nền) | 0, 880, 540, 80 | khối xám đậm | luôn sau cùng trong Stage khi hiện |
-| `sf-tab-equip` | 0, 880, 112, 80 | nút, icon áo giáp + nhãn "TRANG BỊ" | tab 1 |
-| `sf-tab-home` | 112, 880, 204, 80 | nút **rộng hơn**, icon **2 kiếm bắt chéo** 56 px + nhãn "HOME" | tab 2, mặc định |
-| `sf-tab-upgrade` | 316, 880, 112, 80 | nút, icon mũi tên lên + nhãn "NÂNG CẤP" | tab 3 |
-| `sf-tab-shop` | 428, 880, 112, 80 | nút, icon túi + nhãn "SHOP" | tab 4 |
+| `sf-tab-equip` | 0, 880, 135, 80 | nút, icon áo giáp + nhãn "TRANG BỊ" | tab 1 |
+| `sf-tab-home` | 135, 880, 135, 80 | nút, icon **2 kiếm bắt chéo** (46 px, lớn hơn icon khác 38 px) + nhãn "HOME" | tab 2, mặc định |
+| `sf-tab-upgrade` | 270, 880, 135, 80 | nút, icon mũi tên lên + nhãn "NÂNG CẤP" | tab 3 |
+| `sf-tab-shop` | 405, 880, 135, 80 | nút, icon túi + nhãn "SHOP" | tab 4 |
+
+**Đổi 2026-12-04 (art lead, khi duyệt skin `Docs/UI/meta-tabs-art/`):** 4 tab **chia đều** 540 / 4 = 135 px; bỏ ô Home rộng hơn (bản cũ 112 / 204 / 112 / 112). Home vẫn nổi bật nhờ icon lớn hơn.
 | `Badge` (mỗi tab) | góc phải trên tab: (w-26, 6, 14, 14) | chấm | hiện khi có thông báo |
 | `LockShade` | 0, 880, 540, 80 | khối đen 55% | bật khi bị khoá, chặn raycast |
 | `Indicator` | dải 6 px phía trên tab đang chọn | khối sáng | thêm hình ngoài màu (mục 9) |

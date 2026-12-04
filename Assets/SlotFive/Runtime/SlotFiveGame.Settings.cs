@@ -133,7 +133,10 @@ namespace SlotFive
             made += EnsureMetaUi();            // meta tabs + Equip / Upgrade / Shop / MetaReward (SlotFiveGame.Meta.cs)
             made += ApplyForestV3(FindForest());   // slot frame v2, % only progress (after the forest moved under HomeRoot)
             made += ApplyProgressV2(FindForest());
+            made += ApplyProgressCompact(FindForest());  // compact card: map tag + bar, no "ĐỘ SÂU" (2026-12-04)
             made += EnsureReelPortraits(FindForest());   // reel centre portrait (SlotFiveGame.Forest.cs)
+            made += ApplyHomeHud(FindForest());          // Home HUD v2 + background B (SlotFiveGame.HomeHud.cs, 2026-12-04)
+            made += EnsureCurrencyIcons();               // Gold / Diamond icons in Home texts (InlineIconText)
             made += EnsureFoeArt();                      // foe monster portrait in fights (SlotFiveGame.cs)
             ApplyEditPreview();                          // sample fight shown in the scene (SlotFiveGame.Hud.cs)
             return made;
