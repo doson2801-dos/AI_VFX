@@ -2,3 +2,4 @@
 - [Lightning hammer VFX batches](lightning-hammer-vfx-batches.md) — hammer lightning skill set: batch plan, builder, batch 1 done
 - [AI_VFX texture library](ai-vfx-texture-library.md) — external texture library path, categories, copy-in workflow
 - [EOD sync rule](eod-sync-rule.md) — 17:30 daily: memory -> AI_VFX git, delete Claude screenshots, all projects
+- [Chest VFX request](chest-vfx-request.md) — pending: chest idle glow loop + open flash, mesh = EVT_Noel_GiftBox
