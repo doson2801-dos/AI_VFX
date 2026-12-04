@@ -22,4 +22,4 @@ MonoBehaviour:
   dodgePct: 0
   armor: 0
   isBoss: 1
-  portrait: {fileID: 21300000, guid: 3f1fed25b9d69c0409bac5721fa07901, type: 3}
+  portrait: {fileID: 21300000, guid: 34b640df511b43a1ab9fa9936c6813d2, type: 3}

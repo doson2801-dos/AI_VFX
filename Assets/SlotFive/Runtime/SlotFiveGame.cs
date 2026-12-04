@@ -554,6 +554,43 @@ namespace SlotFive
         /// <summary>Card inset inside a cell (layout v6.2: the icon nearly fills the square slot).</summary>
         private static float Inset => SlotFiveLayout.IconInset;
 
+        [Tooltip("Foe fighter shows the encounter monster's portrait (MonsterDef.portrait, 2026-12-04); off or no portrait = fighterSprites[1].")]
+        public bool foeUsesMonsterPortrait = true;
+
+        /// <summary>Foe art for the current fight: the monster's portrait when it has one (feet on the bottom edge of the
+        /// fighter box, aspect kept), else the default foe art.</summary>
+        private void ApplyFoeArt(Image foe)
+        {
+            var mon = Match != null && Match.Encounter != null ? Match.Encounter.Monster : null;
+            bool portrait = foeUsesMonsterPortrait && mon != null && mon.portrait != null;
+            var want = portrait ? mon.portrait : FighterSprite(Side.Foe);
+            if (want == null || (foe.sprite == want && _foeSpineOff == portrait)) return;
+            foe.sprite = want;
+            foe.preserveAspect = true;
+            SetFoeSpine(foe, !portrait);
+            _foeSpineOff = portrait;
+        }
+
+        private bool _foeSpineOff;
+        private Behaviour _foeSpine;
+
+        /// <summary>The foe is normally the Spine hero (SlotFiveHeroSpine side Foe, in another assembly, found by type
+        /// name): it hides the fighter Image and draws the skeleton. A monster portrait turns it off and shows the Image.</summary>
+        private void SetFoeSpine(Image foe, bool on)
+        {
+            if (_foeSpine == null)
+                foreach (var b in FindObjectsOfType<MonoBehaviour>(true))
+                {
+                    if (b.GetType().Name != "SlotFiveHeroSpine") continue;
+                    var f = b.GetType().GetField("side");
+                    if (f != null && (Side)f.GetValue(b) == Side.Foe) { _foeSpine = b; break; }
+                }
+            if (_foeSpine != null) _foeSpine.enabled = on;
+            var skel = foe.transform.Find("HeroSpine");
+            if (skel != null) skel.gameObject.SetActive(on);
+            if (!on) foe.color = Color.white;
+        }
+
         private Sprite FighterSprite(Side side) =>
             fighterSprites != null && fighterSprites.Length > (int)side ? fighterSprites[(int)side] : null;
 
@@ -1621,6 +1658,7 @@ namespace SlotFive
                 float hitFlash = Mathf.Clamp01(_shake[i] * _flashHit[i]);
                 _fighters[i].rectTransform.anchoredPosition = _fighterBase[i] + new Vector2(dx, 0f) + DodgeOffset(side);   // authored spot + shake + dodge step
                 RenderMp(side);
+                if (side == Side.Foe) ApplyFoeArt(_fighters[i]);
                 if (FighterSprite(side) != null)
                 {
                     // Hero art: red flash on hit, greyed out when defeated.
