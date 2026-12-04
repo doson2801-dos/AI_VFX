@@ -440,14 +440,14 @@ namespace SlotFive
         }
 
         /// <summary>One row per opened chest in the reward popup (rows past RewardRows are summed in the tail).</summary>
-        private void FillRewardRows(string head, List<ChestResult> chests, string tail)
+        private void FillRewardRows(string head, List<ChestResult> chests, string tail, bool forestReward)
         {
             var dim = MU(MetaUiNames.Reward);
             var headT = Child(dim, "Head")?.GetComponent<Text>();
             if (headT == null) return;            // scene without the skin: the List text is used
             headT.text = head ?? "";
             var content = dim.Find("Items/Content") as RectTransform;
-            Child(content, "Count").GetComponent<Text>().text = chests.Count > 0 ? $"Rương đã mở: {chests.Count}" : "";
+            Child(content, "Count").GetComponent<Text>().text = chests.Count > 0 ? RewardChestCount(chests.Count, forestReward) : "";
             for (int i = 0; i < RewardRows; i++)
             {
                 var row = content.Find("Row" + i);
@@ -456,18 +456,30 @@ namespace SlotFive
                 if (!on) continue;
                 var c = chests[i];
                 ShowSlot(row.Find("Slot"), c.Item);
-                row.Find("Name").GetComponent<Text>().text = MetaText.Colored(c.Item, $"{MetaText.Name(c.Item)} {MetaText.Dots(c.Item.Rarity)}");
-                row.Find("New").gameObject.SetActive(!c.AutoSold);
+                row.Find("Name").GetComponent<Text>().text = MetaText.Colored(c.Item, $"{RewardItemName(c.Item, forestReward)} {MetaText.Dots(c.Item.Rarity)}");
+                var tag = row.Find("New");
+                tag.gameObject.SetActive(!c.AutoSold);
+                var tagImage = tag.GetComponent<Image>();
+                bool useTagText = forestReward && _language != VietnameseLanguage;
+                tagImage.enabled = !useTagText;
+                var tagLabel = tag.Find("LocalizedText")?.GetComponent<Text>();
+                if (useTagText && tagLabel == null)
+                    tagLabel = SlotFiveUi.Label("LocalizedText", tag, "", 13, SlotFiveColors.Hex(0xFFE19C));
+                if (tagLabel != null)
+                {
+                    tagLabel.text = L("reward.new");
+                    tagLabel.gameObject.SetActive(useTagText);
+                }
                 var note = row.Find("Note") as RectTransform;
                 var nt = note.GetComponent<Text>();
                 SlotFiveUi.Place(note, c.AutoSold ? new Rect(100, 46, 280, 26) : new Rect(152, 46, 230, 26));
-                nt.text = c.AutoSold ? $"<color={MkMissingHex}>Kho đầy: tự bán +{c.AutoSoldGold} {MetaText.Sym(Currency.Gold)}</color>"
-                    : c.Gold > 0 ? $"<color={MkLabelHex}>{MetaText.Chest[(int)c.Chest.Tier]} +{c.Gold} {MetaText.Sym(Currency.Gold)}</color>" : "";
+                nt.text = c.AutoSold ? $"<color={MkMissingHex}>{RewardAutoSold(c, forestReward)}</color>"
+                    : c.Gold > 0 ? $"<color={MkLabelHex}>{RewardChestGold(c, forestReward)}</color>" : "";
             }
             content.sizeDelta = new Vector2(content.sizeDelta.x, 44 + Mathf.Min(chests.Count, RewardRows) * 92 + 8);
             content.anchoredPosition = new Vector2(content.anchoredPosition.x, 0f);
             string t = tail ?? "";
-            if (chests.Count > RewardRows) t = $"... và {chests.Count - RewardRows} món nữa\n" + t;
+            if (chests.Count > RewardRows) t = RewardMore(chests.Count - RewardRows, forestReward) + "\n" + t;
             Child(dim, "Tail").GetComponent<Text>().text = t;
         }
     }

@@ -1,0 +1,502 @@
+{
+  "entries": [
+    {
+      "key": "settings.title",
+      "text": "SETTINGS"
+    },
+    {
+      "key": "settings.language",
+      "text": "Language"
+    },
+    {
+      "key": "settings.replay",
+      "text": "REPLAY"
+    },
+    {
+      "key": "settings.home",
+      "text": "BACK TO HOME"
+    },
+    {
+      "key": "common.close",
+      "text": "CLOSE"
+    },
+    {
+      "key": "common.next",
+      "text": "Continue"
+    },
+    {
+      "key": "common.later",
+      "text": "Later"
+    },
+    {
+      "key": "common.fight",
+      "text": "Fight"
+    },
+    {
+      "key": "forest.map",
+      "text": "Mistwood"
+    },
+    {
+      "key": "forest.map.upper",
+      "text": "MISTWOOD"
+    },
+    {
+      "key": "forest.slot",
+      "text": "EXPLORE"
+    },
+    {
+      "key": "forest.hero",
+      "text": "Swordsman"
+    },
+    {
+      "key": "forest.spin",
+      "text": "SPIN"
+    },
+    {
+      "key": "forest.claim",
+      "text": "CLAIM BAG"
+    },
+    {
+      "key": "forest.depth",
+      "text": "DEPTH"
+    },
+    {
+      "key": "forest.depth.value",
+      "text": "Depth {0}%"
+    },
+    {
+      "key": "forest.spins",
+      "text": "Spins today: {0} / {1}"
+    },
+    {
+      "key": "forest.bag",
+      "text": "Bag: EXP {0} · Gold {1} · Stats +{2} · Chests {3}"
+    },
+    {
+      "key": "forest.monster.unknown",
+      "text": "A monster"
+    },
+    {
+      "key": "forest.exp.added",
+      "text": "Added"
+    },
+    {
+      "key": "forest.bag.stored",
+      "text": "In your bag"
+    },
+    {
+      "key": "forest.chest.later",
+      "text": "Open later with CLAIM BAG"
+    },
+    {
+      "key": "forest.chest.open",
+      "text": "Open chest"
+    },
+    {
+      "key": "forest.chest.opened",
+      "text": "CHEST OPENED"
+    },
+    {
+      "key": "forest.cleared",
+      "text": "You cleared Mistwood!"
+    },
+    {
+      "key": "forest.king.defeated",
+      "text": "The Demon King has fallen."
+    },
+    {
+      "key": "forest.spins.none.title",
+      "text": "NO SPINS LEFT"
+    },
+    {
+      "key": "forest.spins.none",
+      "text": "No spins left today"
+    },
+    {
+      "key": "forest.spins.tomorrow",
+      "text": "Come back tomorrow. Use CLAIM BAG to collect rewards."
+    },
+    {
+      "key": "forest.bag.empty",
+      "text": "Your bag is empty"
+    },
+    {
+      "key": "forest.bag.hint",
+      "text": "Explore to find EXP, gold, stats and chests."
+    },
+    {
+      "key": "forest.bag.claimed",
+      "text": "BAG CLAIMED"
+    },
+    {
+      "key": "forest.bag.rewards",
+      "text": "EXP +{0} · Gold +{1}"
+    },
+    {
+      "key": "forest.bag.stats",
+      "text": "Stats +{0}"
+    },
+    {
+      "key": "forest.bag.new",
+      "text": "Look for new gear in the Gear tab (the “!” badge)."
+    },
+    {
+      "key": "forest.levelup",
+      "text": "Level up! Lv {0}"
+    },
+    {
+      "key": "forest.win",
+      "text": "VICTORY!"
+    },
+    {
+      "key": "forest.win.rewards",
+      "text": "+{0} EXP · +{1} gold"
+    },
+    {
+      "key": "forest.win.chest",
+      "text": "A gold chest goes into your bag."
+    },
+    {
+      "key": "forest.win.exp",
+      "text": "EXP added and gold stored in your bag."
+    },
+    {
+      "key": "forest.win.bag",
+      "text": "Rewards stored in your bag."
+    },
+    {
+      "key": "forest.loss",
+      "text": "DEFEAT"
+    },
+    {
+      "key": "forest.loss.checkpoint",
+      "text": "Back to the {0}% checkpoint"
+    },
+    {
+      "key": "forest.loss.step",
+      "text": "Back to step {0}"
+    },
+    {
+      "key": "forest.loss.items",
+      "text": "Bag losses: {0} gold and {1} items."
+    },
+    {
+      "key": "forest.loss.exp",
+      "text": "Bag losses: {0} EXP, {1} gold and {2} items."
+    },
+    {
+      "key": "reward.chests",
+      "text": "Chests opened: {0}"
+    },
+    {
+      "key": "reward.sold",
+      "text": "Inventory full: sold for +{0}"
+    },
+    {
+      "key": "reward.new",
+      "text": "NEW"
+    },
+    {
+      "key": "reward.more",
+      "text": "… and {0} more"
+    },
+    {
+      "key": "reward.item",
+      "text": "{1} {0} Lv{2}"
+    },
+    {
+      "key": "forest.tier.0",
+      "text": "Common"
+    },
+    {
+      "key": "forest.tier.1",
+      "text": "Elite"
+    },
+    {
+      "key": "forest.tier.2",
+      "text": "Chieftain"
+    },
+    {
+      "key": "forest.tier.3",
+      "text": "Demon King"
+    },
+    {
+      "key": "forest.stat.0",
+      "text": "Strength"
+    },
+    {
+      "key": "forest.stat.1",
+      "text": "Agility"
+    },
+    {
+      "key": "forest.stat.2",
+      "text": "Vitality"
+    },
+    {
+      "key": "forest.chest.0",
+      "text": "Wooden chest"
+    },
+    {
+      "key": "forest.chest.1",
+      "text": "Silver chest"
+    },
+    {
+      "key": "forest.chest.2",
+      "text": "Gold chest"
+    },
+    {
+      "key": "tab.0",
+      "text": "GEAR"
+    },
+    {
+      "key": "tab.1",
+      "text": "HOME"
+    },
+    {
+      "key": "tab.2",
+      "text": "UPGRADE"
+    },
+    {
+      "key": "tab.3",
+      "text": "SHOP"
+    },
+    {
+      "key": "reward.slot.0",
+      "text": "Sword"
+    },
+    {
+      "key": "reward.slot.1",
+      "text": "Helmet"
+    },
+    {
+      "key": "reward.slot.2",
+      "text": "Armor"
+    },
+    {
+      "key": "reward.slot.3",
+      "text": "Boots"
+    },
+    {
+      "key": "reward.slot.4",
+      "text": "Ring"
+    },
+    {
+      "key": "reward.slot.5",
+      "text": "Jade pendant"
+    },
+    {
+      "key": "reward.rarity.0",
+      "text": "Common"
+    },
+    {
+      "key": "reward.rarity.1",
+      "text": "Uncommon"
+    },
+    {
+      "key": "reward.rarity.2",
+      "text": "Rare"
+    },
+    {
+      "key": "reward.rarity.3",
+      "text": "Epic"
+    },
+    {
+      "key": "reward.rarity.4",
+      "text": "Legendary"
+    },
+    {
+      "key": "story.monster",
+      "lines": [
+        "{0} steps out of the mist and blocks your path.",
+        "{0} looms in the middle of the trail.",
+        "{0} bursts from the bushes and cuts you off.",
+        "{0} waits around the bend. You draw your sword."
+      ]
+    },
+    {
+      "key": "story.exp",
+      "lines": [
+        "Motes of light gather around you in the mist.",
+        "A ribbon of light drifts through the canopy and lands on your shoulder.",
+        "Light falls through the leaves and melts into your palm.",
+        "You cross a glade of fireflies. A few lights follow you."
+      ]
+    },
+    {
+      "key": "story.stat.0",
+      "lines": [
+        "You touch a mark by the roots. Your arm feels stronger.",
+        "Warmth seeps from a stone into your hand. Your sword feels lighter.",
+        "You push a branch aside and feel fresh strength in your arms.",
+        "Warmth washes over your shoulders. Your grip grows firmer."
+      ]
+    },
+    {
+      "key": "story.stat.1",
+      "lines": [
+        "A breeze slips through the mist. Your steps feel lighter.",
+        "You slip through the brambles. Each step feels nimbler.",
+        "The forest wind lifts at your heels. You tread more lightly.",
+        "You hop over a root and land without a sound."
+      ]
+    },
+    {
+      "key": "story.stat.2",
+      "lines": [
+        "You stop by a spring and feel your energy return.",
+        "A sip of cool water helps you catch your breath.",
+        "You rest under the canopy. Your breathing steadies.",
+        "A cool stretch of forest leaves you feeling refreshed."
+      ]
+    },
+    {
+      "key": "story.chest",
+      "lines": [
+        "You find a {0} beneath the leaves. Open it?",
+        "A {0} sits by the roots. Want to open it?",
+        "A {0} hides behind the ferns. Take a look inside?",
+        "You brush away the moss and find a {0}. Open it now?"
+      ]
+    },
+    {
+      "key": "monster.M_Slime",
+      "text": "Slime"
+    },
+    {
+      "key": "monster.M_Imp",
+      "text": "Imp"
+    },
+    {
+      "key": "monster.M_Golem",
+      "text": "Stone Golem"
+    },
+    {
+      "key": "monster.M_Boss_Ogre",
+      "text": "Ogre Chief"
+    },
+    {
+      "key": "monster.M_Boss_MistStag",
+      "text": "Mist Stag"
+    },
+    {
+      "key": "monster.M_b30_nhen_chua_to_suong",
+      "text": "Mistweaver Queen"
+    },
+    {
+      "key": "monster.M_b29_gau_co_thu",
+      "text": "Ancient Grove Bear"
+    },
+    {
+      "key": "monster.M_e25_soi_dau_dan_suong",
+      "text": "Mist Alpha"
+    },
+    {
+      "key": "monster.M_e27_ung_gio_bac",
+      "text": "Northwind Hawk"
+    },
+    {
+      "key": "monster.M_e26_ba_nam_co_thu",
+      "text": "Old Mother Mushroom"
+    },
+    {
+      "key": "monster.M_LeafMantis",
+      "text": "Leaf Mantis"
+    },
+    {
+      "key": "monster.M_MistCap",
+      "text": "Mistcap"
+    },
+    {
+      "key": "monster.M_MossShell",
+      "text": "Mossback Turtle"
+    },
+    {
+      "key": "monster.M_n03_tho_bong_suong",
+      "text": "Mist Bunny"
+    },
+    {
+      "key": "monster.M_n04_oc_sen_den",
+      "text": "Lamp Snail"
+    },
+    {
+      "key": "monster.M_n11_cu_mat_ngoc",
+      "text": "Jade-Eyed Owl"
+    },
+    {
+      "key": "monster.M_n13_doi_suong",
+      "text": "Mist Bat"
+    },
+    {
+      "key": "monster.M_n05_chuot_hat_de",
+      "text": "Acorn Mouse"
+    },
+    {
+      "key": "monster.M_n07_buom_phan_tim",
+      "text": "Violet Dust Butterfly"
+    },
+    {
+      "key": "monster.M_y31_hac_moc_yeu_vuong",
+      "text": "Blackwood Demon King"
+    },
+    {
+      "key": "monster.M_n18_nhen_to_bac",
+      "text": "Silverweb Spider"
+    },
+    {
+      "key": "monster.M_n14_ran_day_leo",
+      "text": "Vine Snake"
+    },
+    {
+      "key": "monster.M_n15_goc_cay_biet_di",
+      "text": "Walking Stump"
+    },
+    {
+      "key": "monster.M_n12_nhim_gai_reu",
+      "text": "Mossspike Hedgehog"
+    },
+    {
+      "key": "monster.M_n08_sau_ken_ngu",
+      "text": "Sleepy Cocoon"
+    },
+    {
+      "key": "monster.M_n22_hon_den_long",
+      "text": "Lantern Spirit"
+    },
+    {
+      "key": "monster.M_n06_ech_la_sen",
+      "text": "Lotus Leaf Frog"
+    },
+    {
+      "key": "monster.M_WispFly",
+      "text": "Ghost Firefly"
+    },
+    {
+      "key": "monster.M_n16_cao_lua_ma",
+      "text": "Ghostfire Fox"
+    },
+    {
+      "key": "monster.M_n20_bo_canh_cung_da",
+      "text": "Stone Beetle"
+    },
+    {
+      "key": "monster.M_n19_qua_bong",
+      "text": "Shadow Crow"
+    },
+    {
+      "key": "monster.M_ThornWolf",
+      "text": "Thorn Wolf"
+    },
+    {
+      "key": "monster.M_n24_ma_suong_ao_choang",
+      "text": "Cloaked Mist Ghost"
+    },
+    {
+      "key": "monster.M_n21_hoa_an_thit",
+      "text": "Snapbloom"
+    },
+    {
+      "key": "monster.M_n23_lon_rung_reu",
+      "text": "Moss Boar"
+    }
+  ]
+}

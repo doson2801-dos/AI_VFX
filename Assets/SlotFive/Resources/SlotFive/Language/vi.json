@@ -1,0 +1,502 @@
+{
+  "entries": [
+    {
+      "key": "settings.title",
+      "text": "CÀI ĐẶT"
+    },
+    {
+      "key": "settings.language",
+      "text": "Ngôn ngữ"
+    },
+    {
+      "key": "settings.replay",
+      "text": "CHƠI LẠI"
+    },
+    {
+      "key": "settings.home",
+      "text": "VỀ HOME"
+    },
+    {
+      "key": "common.close",
+      "text": "ĐÓNG"
+    },
+    {
+      "key": "common.next",
+      "text": "Tiếp"
+    },
+    {
+      "key": "common.later",
+      "text": "Để sau"
+    },
+    {
+      "key": "common.fight",
+      "text": "Đánh"
+    },
+    {
+      "key": "forest.map",
+      "text": "Rừng Sương"
+    },
+    {
+      "key": "forest.map.upper",
+      "text": "RỪNG SƯƠNG"
+    },
+    {
+      "key": "forest.slot",
+      "text": "ĐI DẠO"
+    },
+    {
+      "key": "forest.hero",
+      "text": "Kiếm Sĩ"
+    },
+    {
+      "key": "forest.spin",
+      "text": "QUAY"
+    },
+    {
+      "key": "forest.claim",
+      "text": "NHẬN TÚI"
+    },
+    {
+      "key": "forest.depth",
+      "text": "ĐỘ SÂU"
+    },
+    {
+      "key": "forest.depth.value",
+      "text": "Độ sâu {0}%"
+    },
+    {
+      "key": "forest.spins",
+      "text": "Lượt hôm nay: {0} / {1}"
+    },
+    {
+      "key": "forest.bag",
+      "text": "Túi đi dạo: EXP {0} · Vàng {1} · Chỉ số +{2} · Rương {3}"
+    },
+    {
+      "key": "forest.monster.unknown",
+      "text": "Một con quái"
+    },
+    {
+      "key": "forest.exp.added",
+      "text": "Đã cộng"
+    },
+    {
+      "key": "forest.bag.stored",
+      "text": "Trong túi đi dạo"
+    },
+    {
+      "key": "forest.chest.later",
+      "text": "Mở sau bằng NHẬN TÚI"
+    },
+    {
+      "key": "forest.chest.open",
+      "text": "Mở rương"
+    },
+    {
+      "key": "forest.chest.opened",
+      "text": "ĐÃ MỞ RƯƠNG"
+    },
+    {
+      "key": "forest.cleared",
+      "text": "Đã qua Rừng Sương!"
+    },
+    {
+      "key": "forest.king.defeated",
+      "text": "Yêu Vương đã bị đánh bại."
+    },
+    {
+      "key": "forest.spins.none.title",
+      "text": "HẾT LƯỢT"
+    },
+    {
+      "key": "forest.spins.none",
+      "text": "Hết lượt hôm nay"
+    },
+    {
+      "key": "forest.spins.tomorrow",
+      "text": "Quay lại ngày mai. Bấm NHẬN TÚI để lấy phần thưởng."
+    },
+    {
+      "key": "forest.bag.empty",
+      "text": "Túi đang trống"
+    },
+    {
+      "key": "forest.bag.hint",
+      "text": "Đi dạo thêm để nhặt EXP, vàng, chỉ số và rương."
+    },
+    {
+      "key": "forest.bag.claimed",
+      "text": "ĐÃ NHẬN TÚI"
+    },
+    {
+      "key": "forest.bag.rewards",
+      "text": "EXP +{0} · Vàng +{1}"
+    },
+    {
+      "key": "forest.bag.stats",
+      "text": "Chỉ số +{0}"
+    },
+    {
+      "key": "forest.bag.new",
+      "text": "Xem món mới ở tab Trang bị (chấm “!”)."
+    },
+    {
+      "key": "forest.levelup",
+      "text": "Lên cấp! Lv {0}"
+    },
+    {
+      "key": "forest.win",
+      "text": "THẮNG!"
+    },
+    {
+      "key": "forest.win.rewards",
+      "text": "+{0} EXP · +{1} Vàng"
+    },
+    {
+      "key": "forest.win.chest",
+      "text": "Nhận thêm Rương vàng vào túi."
+    },
+    {
+      "key": "forest.win.exp",
+      "text": "EXP đã cộng, vàng vào túi đi dạo."
+    },
+    {
+      "key": "forest.win.bag",
+      "text": "Đã cho vào túi đi dạo."
+    },
+    {
+      "key": "forest.loss",
+      "text": "THUA..."
+    },
+    {
+      "key": "forest.loss.checkpoint",
+      "text": "Về mốc hồi sinh {0}%"
+    },
+    {
+      "key": "forest.loss.step",
+      "text": "Lùi về bước {0}"
+    },
+    {
+      "key": "forest.loss.items",
+      "text": "Mất {0} vàng và {1} món trong túi."
+    },
+    {
+      "key": "forest.loss.exp",
+      "text": "Mất {0} EXP, {1} vàng và {2} món trong túi."
+    },
+    {
+      "key": "reward.chests",
+      "text": "Rương đã mở: {0}"
+    },
+    {
+      "key": "reward.sold",
+      "text": "Kho đầy: tự bán +{0}"
+    },
+    {
+      "key": "reward.new",
+      "text": "MỚI"
+    },
+    {
+      "key": "reward.more",
+      "text": "… và {0} món nữa"
+    },
+    {
+      "key": "reward.item",
+      "text": "{0} {1} Lv{2}"
+    },
+    {
+      "key": "forest.tier.0",
+      "text": "Thường"
+    },
+    {
+      "key": "forest.tier.1",
+      "text": "Tinh Anh"
+    },
+    {
+      "key": "forest.tier.2",
+      "text": "Thủ Lĩnh"
+    },
+    {
+      "key": "forest.tier.3",
+      "text": "Yêu Vương"
+    },
+    {
+      "key": "forest.stat.0",
+      "text": "Cường lực"
+    },
+    {
+      "key": "forest.stat.1",
+      "text": "Thân pháp"
+    },
+    {
+      "key": "forest.stat.2",
+      "text": "Thể lực"
+    },
+    {
+      "key": "forest.chest.0",
+      "text": "Rương gỗ"
+    },
+    {
+      "key": "forest.chest.1",
+      "text": "Rương bạc"
+    },
+    {
+      "key": "forest.chest.2",
+      "text": "Rương vàng"
+    },
+    {
+      "key": "tab.0",
+      "text": "TRANG BỊ"
+    },
+    {
+      "key": "tab.1",
+      "text": "HOME"
+    },
+    {
+      "key": "tab.2",
+      "text": "NÂNG CẤP"
+    },
+    {
+      "key": "tab.3",
+      "text": "SHOP"
+    },
+    {
+      "key": "reward.slot.0",
+      "text": "Kiếm"
+    },
+    {
+      "key": "reward.slot.1",
+      "text": "Mũ"
+    },
+    {
+      "key": "reward.slot.2",
+      "text": "Áo"
+    },
+    {
+      "key": "reward.slot.3",
+      "text": "Giày"
+    },
+    {
+      "key": "reward.slot.4",
+      "text": "Nhẫn"
+    },
+    {
+      "key": "reward.slot.5",
+      "text": "Ngọc bội"
+    },
+    {
+      "key": "reward.rarity.0",
+      "text": "Trắng"
+    },
+    {
+      "key": "reward.rarity.1",
+      "text": "Lục"
+    },
+    {
+      "key": "reward.rarity.2",
+      "text": "Lam"
+    },
+    {
+      "key": "reward.rarity.3",
+      "text": "Tím"
+    },
+    {
+      "key": "reward.rarity.4",
+      "text": "Cam"
+    },
+    {
+      "key": "story.monster",
+      "lines": [
+        "{0} bước ra khỏi màn sương, chặn đường bạn.",
+        "{0} lù lù hiện ra ngay giữa lối mòn.",
+        "{0} lao ra từ bụi cây, chắn ngang lối đi.",
+        "{0} đã đứng đợi sau khúc ngoặt. Bạn rút kiếm."
+      ]
+    },
+    {
+      "key": "story.exp",
+      "lines": [
+        "Những đốm sáng trong sương tụ lại quanh bạn.",
+        "Một dải sáng lướt qua tán cây rồi đậu trên vai bạn.",
+        "Ánh sáng rơi từ kẽ lá, tan vào lòng bàn tay bạn.",
+        "Bạn bước qua một khoảng rừng đầy đom đóm. Vài đốm sáng bay theo."
+      ]
+    },
+    {
+      "key": "story.stat.0",
+      "lines": [
+        "Bạn chạm vào một dấu ấn bên gốc cây. Cánh tay bỗng khỏe hơn.",
+        "Hơi ấm từ một phiến đá lan vào tay. Bạn thấy chuôi kiếm nhẹ hơn.",
+        "Bạn đẩy một cành cây chắn lối và thấy tay mình khỏe hẳn.",
+        "Một luồng hơi ấm lướt qua vai. Bạn nắm kiếm chắc tay hơn."
+      ]
+    },
+    {
+      "key": "story.stat.1",
+      "lines": [
+        "Một luồng gió lướt qua màn sương. Bước chân bạn nhẹ hẳn.",
+        "Bạn lách qua những nhánh gai. Từng bước bỗng linh hoạt hơn.",
+        "Gió rừng lùa sau gót chân. Bạn bước nhẹ hơn trước.",
+        "Bạn nhảy qua một rễ cây và đáp xuống nhẹ tênh."
+      ]
+    },
+    {
+      "key": "story.stat.2",
+      "lines": [
+        "Bạn dừng lại bên một mạch suối. Sức lực dần trở về.",
+        "Một ngụm nước mát bên đường giúp bạn lấy lại sức.",
+        "Bạn nghỉ dưới tán cây. Nhịp thở chậm lại, người khỏe hẳn.",
+        "Đi qua một khoảng rừng mát rượi, bạn thấy mình bớt mệt."
+      ]
+    },
+    {
+      "key": "story.chest",
+      "lines": [
+        "Bạn tìm thấy một chiếc {0} dưới lớp lá. Mở nó chứ?",
+        "Một chiếc {0} nằm nép bên gốc cây. Bạn muốn mở thử không?",
+        "Sau bụi dương xỉ có một chiếc {0}. Mở ra xem nhé?",
+        "Bạn gạt lớp rêu và thấy một chiếc {0}. Mở nó ngay chứ?"
+      ]
+    },
+    {
+      "key": "monster.M_Slime",
+      "text": "Slime"
+    },
+    {
+      "key": "monster.M_Imp",
+      "text": "Tiểu quỷ"
+    },
+    {
+      "key": "monster.M_Golem",
+      "text": "Golem đá"
+    },
+    {
+      "key": "monster.M_Boss_Ogre",
+      "text": "Chúa Ogre"
+    },
+    {
+      "key": "monster.M_Boss_MistStag",
+      "text": "Thần Lộc Sương"
+    },
+    {
+      "key": "monster.M_b30_nhen_chua_to_suong",
+      "text": "Nhện Chúa Tơ Sương"
+    },
+    {
+      "key": "monster.M_b29_gau_co_thu",
+      "text": "Gấu Cổ Thụ"
+    },
+    {
+      "key": "monster.M_e25_soi_dau_dan_suong",
+      "text": "Sói Đầu Đàn Sương"
+    },
+    {
+      "key": "monster.M_e27_ung_gio_bac",
+      "text": "Ưng Gió Bạc"
+    },
+    {
+      "key": "monster.M_e26_ba_nam_co_thu",
+      "text": "Bà Nấm Cổ Thụ"
+    },
+    {
+      "key": "monster.M_LeafMantis",
+      "text": "Bọ Ngựa Lá"
+    },
+    {
+      "key": "monster.M_MistCap",
+      "text": "Nấm Sương"
+    },
+    {
+      "key": "monster.M_MossShell",
+      "text": "Rùa Rêu"
+    },
+    {
+      "key": "monster.M_n03_tho_bong_suong",
+      "text": "Thỏ Bông Sương"
+    },
+    {
+      "key": "monster.M_n04_oc_sen_den",
+      "text": "Ốc Sên Đèn"
+    },
+    {
+      "key": "monster.M_n11_cu_mat_ngoc",
+      "text": "Cú Mắt Ngọc"
+    },
+    {
+      "key": "monster.M_n13_doi_suong",
+      "text": "Dơi Sương"
+    },
+    {
+      "key": "monster.M_n05_chuot_hat_de",
+      "text": "Chuột Hạt Dẻ"
+    },
+    {
+      "key": "monster.M_n07_buom_phan_tim",
+      "text": "Bướm Phấn Tím"
+    },
+    {
+      "key": "monster.M_y31_hac_moc_yeu_vuong",
+      "text": "Hắc Mộc Yêu Vương"
+    },
+    {
+      "key": "monster.M_n18_nhen_to_bac",
+      "text": "Nhện Tơ Bạc"
+    },
+    {
+      "key": "monster.M_n14_ran_day_leo",
+      "text": "Rắn Dây Leo"
+    },
+    {
+      "key": "monster.M_n15_goc_cay_biet_di",
+      "text": "Gốc Cây Biết Đi"
+    },
+    {
+      "key": "monster.M_n12_nhim_gai_reu",
+      "text": "Nhím Gai Rêu"
+    },
+    {
+      "key": "monster.M_n08_sau_ken_ngu",
+      "text": "Sâu Kén Ngủ"
+    },
+    {
+      "key": "monster.M_n22_hon_den_long",
+      "text": "Hồn Đèn Lồng"
+    },
+    {
+      "key": "monster.M_n06_ech_la_sen",
+      "text": "Ếch Lá Sen"
+    },
+    {
+      "key": "monster.M_WispFly",
+      "text": "Đom Đóm Ma"
+    },
+    {
+      "key": "monster.M_n16_cao_lua_ma",
+      "text": "Cáo Lửa Ma"
+    },
+    {
+      "key": "monster.M_n20_bo_canh_cung_da",
+      "text": "Bọ Cánh Cứng Đá"
+    },
+    {
+      "key": "monster.M_n19_qua_bong",
+      "text": "Quạ Bóng"
+    },
+    {
+      "key": "monster.M_ThornWolf",
+      "text": "Sói Gai"
+    },
+    {
+      "key": "monster.M_n24_ma_suong_ao_choang",
+      "text": "Ma Sương Áo Choàng"
+    },
+    {
+      "key": "monster.M_n21_hoa_an_thit",
+      "text": "Hoa Ăn Thịt"
+    },
+    {
+      "key": "monster.M_n23_lon_rung_reu",
+      "text": "Lợn Rừng Rêu"
+    }
+  ]
+}

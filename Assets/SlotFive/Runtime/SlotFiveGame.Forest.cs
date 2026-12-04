@@ -53,58 +53,8 @@ namespace SlotFive
         public static class ForestText
         {
             public const string Map = "Rừng Sương", Slot = "ĐI DẠO", Spin = "QUAY", Home = MetaText.Claim;
-            public const string Next = "TIẾP", Fight = "ĐÁNH", Close = "ĐÓNG", HeroName = "Kiếm Sĩ";
+            public const string Next = "TIẾP", HeroName = "Kiếm Sĩ";
             public static readonly string[] Tier = { "Thường", "Tinh Anh", "Thủ Lĩnh", "Yêu Vương" };
-            public static readonly string[] Stat = { "Cường lực", "Thân pháp", "Thể lực" };
-            public static readonly string[] Chest = { "Rương gỗ", "Rương bạc", "Rương vàng" };
-            public static readonly string[] MonsterStories =
-            {
-                "{0} bước ra khỏi màn sương, chặn đường bạn.",
-                "{0} lù lù hiện ra ngay giữa lối mòn.",
-                "{0} lao ra từ bụi cây, chắn ngang lối đi.",
-                "{0} đã đứng đợi sau khúc ngoặt. Bạn rút kiếm."
-            };
-            public static readonly string[] ExpStories =
-            {
-                "Những đốm sáng trong sương tụ lại quanh bạn.",
-                "Một dải sáng lướt qua tán cây rồi đậu trên vai bạn.",
-                "Ánh sáng rơi từ kẽ lá, tan vào lòng bàn tay bạn.",
-                "Bạn bước qua một khoảng rừng đầy đom đóm. Vài đốm sáng bay theo."
-            };
-            public static readonly string[][] StatStories =
-            {
-                new[]
-                {
-                    "Bạn chạm vào một dấu ấn bên gốc cây. Cánh tay bỗng khỏe hơn.",
-                    "Hơi ấm từ một phiến đá lan vào tay. Bạn thấy chuôi kiếm nhẹ hơn.",
-                    "Bạn đẩy một cành cây chắn lối và thấy tay mình khỏe hẳn.",
-                    "Một luồng hơi ấm lướt qua vai. Bạn nắm kiếm chắc tay hơn."
-                },
-                new[]
-                {
-                    "Một luồng gió lướt qua màn sương. Bước chân bạn nhẹ hẳn.",
-                    "Bạn lách qua những nhánh gai. Từng bước bỗng linh hoạt hơn.",
-                    "Gió rừng lùa sau gót chân. Bạn bước nhẹ hơn trước.",
-                    "Bạn nhảy qua một rễ cây và đáp xuống nhẹ tênh."
-                },
-                new[]
-                {
-                    "Bạn dừng lại bên một mạch suối. Sức lực dần trở về.",
-                    "Một ngụm nước mát bên đường giúp bạn lấy lại sức.",
-                    "Bạn nghỉ dưới tán cây. Nhịp thở chậm lại, người khỏe hẳn.",
-                    "Đi qua một khoảng rừng mát rượi, bạn thấy mình bớt mệt."
-                }
-            };
-            public static readonly string[] ChestStories =
-            {
-                "Bạn tìm thấy một chiếc {0} dưới lớp lá. Mở nó chứ?",
-                "Một chiếc {0} nằm nép bên gốc cây. Bạn muốn mở thử không?",
-                "Sau bụi dương xỉ có một chiếc {0}. Mở ra xem nhé?",
-                "Bạn gạt lớp rêu và thấy một chiếc {0}. Mở nó ngay chứ?"
-            };
-            public const string DepthTitle = "ĐỘ SÂU";
-            public static string Depth(int pct, int step, int steps) => $"Độ sâu {pct}%";   // art lead 2026-12-04: only the %
-            public static string Spins(int left, int max) => $"Lượt hôm nay: {left} / {max}";
         }
 
         [Header("Forest walk Home (2026-12-03, brief_forest_slot.md)")]
@@ -174,12 +124,11 @@ namespace SlotFive
         private Text _fStoryText, _fStoryDetail, _fStoryButtonLabel;
         private Button _fStoryLater;
         private static readonly Color ForestPopupDim = new Color(0.03f, 0.01f, 0.08f, 0.62f);
-        private static readonly Color ForestStoryDim = new Color(0.03f, 0.01f, 0.08f, 0.25f);
         private Encounter _forestEncounter;
         private MonsterDef _forestMonster;
         private readonly Dictionary<string, Sprite> _fArt = new Dictionary<string, Sprite>();
         private readonly System.Random _forestStoryRandom = new System.Random();
-        private readonly Dictionary<string[], int> _lastForestStory = new Dictionary<string[], int>();
+        private readonly Dictionary<string, int> _lastForestStory = new Dictionary<string, int>();
         private static readonly string[] SymbolArt = { "T_SF_Forest_Monster", "T_SF_Forest_Exp", "T_SF_Forest_Stat", "T_SF_Chest_WoodClosed" };
         private static readonly string[] StatArt = { "T_SF_Forest_Strength", "T_SF_Forest_Agility", "T_SF_Forest_Vitality" };
         private static readonly string[] ChestClosed = { "T_SF_Chest_WoodClosed", "T_SF_Chest_SilverClosed", "T_SF_Chest_GoldClosed" };
@@ -700,8 +649,8 @@ namespace SlotFive
         {
             if (_walk == null || ForestSpinning || PopupOpen) return;
             if (_walk.Pending != null) { ShowMonsterPopup(); return; }
-            if (_walk.Cleared) { ShowPopup("RỪNG SƯƠNG", FArt("T_SF_Chest_GoldOpen"), "Đã qua Rừng Sương!", "Yêu Vương đã bị đánh bại.", ForestText.Close, null); return; }
-            if (!_walk.Rules.UnlimitedSpins && _walk.SpinsLeft <= 0) { ShowPopup("HẾT LƯỢT", FArt("T_SF_Forest_Exp"), "Hết lượt hôm nay", "Quay lại vào ngày mai.\nBấm NHẬN TÚI để nhận túi đi dạo.", ForestText.Close, null); return; }
+            if (_walk.Cleared) { ShowPopup(L("forest.map.upper"), FArt("T_SF_Chest_GoldOpen"), L("forest.cleared"), L("forest.king.defeated"), L("common.close"), null); return; }
+            if (!_walk.Rules.UnlimitedSpins && _walk.SpinsLeft <= 0) { ShowPopup(L("forest.spins.none.title"), FArt("T_SF_Forest_Exp"), L("forest.spins.none"), L("forest.spins.tomorrow"), L("common.close"), null); return; }
             _fRoll = _walk.Roll();
             _forestMonster = null;
             ScaleToHero();
@@ -722,7 +671,7 @@ namespace SlotFive
         {
             if (_walk == null || _meta == null || ForestSpinning || PopupOpen) return;
             var bag = _walk.Bag;
-            if (bag.Empty) { ShowPopup(ForestText.Home, FArt("T_SF_Forest_Exp"), "Túi đang trống", "Đi dạo thêm để nhặt EXP, vàng, chỉ số và rương.", ForestText.Close, null); return; }
+            if (bag.Empty) { ShowPopup(L("forest.claim"), FArt("T_SF_Forest_Exp"), L("forest.bag.empty"), L("forest.bag.hint"), L("common.close"), null); return; }
             int best = -1;
             foreach (var c in bag.ChestList) best = Mathf.Max(best, (int)c.Tier);
             var res = _meta.ClaimBag(bag);
@@ -734,14 +683,14 @@ namespace SlotFive
             foreach (var c in res.Chests)
                 log.Append($"\n  {c.Chest} -> #{c.Item.Id} {c.Item.Slot} {c.Item.Rarity} Lv{c.Item.Level}, chest gold {c.Gold}" + (c.AutoSold ? $", sold +{c.AutoSoldGold}" : ""));
             Debug.Log(log.ToString());
-            string head = $"EXP +{res.Exp}  ·  Vàng +{res.Gold} {MetaText.Sym(Currency.Gold)}";   // coin icon like the mockup
+            string head = LF("forest.bag.rewards", res.Exp, res.Gold) + $" {MetaText.Sym(Currency.Gold)}";
             int stats = res.Stats[0] + res.Stats[1] + res.Stats[2];
-            if (stats > 0) head += $"  ·  Chỉ số +{stats}";
-            if (res.LevelsGained > 0) head += $"\nLên cấp! Lv {_fhero.Level}";
+            if (stats > 0) head += " · " + LF("forest.bag.stats", stats);
+            if (res.LevelsGained > 0) head += "\n" + LF("forest.levelup", _fhero.Level);
             if (MetaBound)
-                ShowReward(MetaText.RewardClaim, head, res.Chests, res.Chests.Count > 0 ? "Xem món mới ở tab Trang bị (chấm \"!\")." : null);
+                ShowReward(L("forest.bag.claimed"), head, res.Chests, res.Chests.Count > 0 ? L("forest.bag.new") : null, forestReward: true);
             else
-                ShowPopup(ForestText.Home, best >= 0 ? FArt(ChestOpen[best]) : FArt("T_SF_Forest_Exp"), "Đã nhận túi đi dạo", head, ForestText.Close, null);
+                ShowPopup(L("forest.claim"), best >= 0 ? FArt(ChestOpen[best]) : FArt("T_SF_Forest_Exp"), L("forest.bag.claimed"), head, L("common.close"), null);
         }
 
         /// <summary>Last NHẬN TÚI result (for the MetaReward popup / tests).</summary>
@@ -757,7 +706,7 @@ namespace SlotFive
             return gained;
         }
 
-        private static string LevelUpText(int gained, int level) => gained > 0 ? $"Lên cấp! Lv {level}" : null;
+        private string LevelUpText(int gained, int level) => gained > 0 ? LF("forest.levelup", level) : null;
 
         private void ForestFight()
         {
@@ -790,14 +739,17 @@ namespace SlotFive
             RefreshForest();
             _fMonster.enabled = false;
             if (won)
-                ShowPopup("THẮNG!", _forestMonster != null ? _forestMonster.portrait : null, $"+{_walk.ExpForWin(f.Tier)} EXP  ·  +{_walk.GoldForWin(f.Tier)} Vàng",
-                    LevelUpText(gained, _fhero.Level) ?? (f.Tier >= ForestTier.Chief ? "Nhận thêm Rương vàng vào túi." : forestExpInstant ? "EXP đã cộng, vàng vào túi đi dạo." : "Đã cho vào túi đi dạo."),
-                    ForestText.Next, null);
+                ShowPopup(L("forest.win"), _forestMonster != null ? _forestMonster.portrait : null,
+                    LF("forest.win.rewards", _walk.ExpForWin(f.Tier), _walk.GoldForWin(f.Tier)),
+                    LevelUpText(gained, _fhero.Level) ?? L(f.Tier >= ForestTier.Chief ? "forest.win.chest" : forestExpInstant ? "forest.win.exp" : "forest.win.bag"),
+                    L("common.next"), null);
             else
             {
                 int lostItems = bagItems - (_walk.Bag.ChestCount + _walk.Bag.StatCount), lostExp = bagExp - _walk.Bag.Exp, lostGold = bagGold - _walk.Bag.Gold;
-                ShowPopup("THUA...", _forestMonster != null ? _forestMonster.portrait : null, _walk.Rules.CheckpointPcts != null ? $"Về mốc hồi sinh {Mathf.RoundToInt(_walk.Depth * 100f)}%" : $"Lùi về bước {_walk.Step}",
-                    lostExp > 0 ? $"Mất {lostExp} EXP, {lostGold} vàng và {lostItems} món trong túi." : $"Mất {lostGold} vàng và {lostItems} món trong túi.", ForestText.Next, null);
+                ShowPopup(L("forest.loss"), _forestMonster != null ? _forestMonster.portrait : null,
+                    _walk.Rules.CheckpointPcts != null ? LF("forest.loss.checkpoint", Mathf.RoundToInt(_walk.Depth * 100f)) : LF("forest.loss.step", _walk.Step),
+                    lostExp > 0 ? LF("forest.loss.exp", lostExp, lostGold, lostItems) : LF("forest.loss.items", lostGold, lostItems),
+                    L("common.next"), null);
             }
         }
 
@@ -844,8 +796,8 @@ namespace SlotFive
             return normals[rng.Next(from, Mathf.Min(to, normals.Count))];
         }
 
-        private static string MonsterTitle(MonsterDef m, ForestTier tier) =>
-            m == null ? ForestText.Tier[(int)tier] : m.title.Length > 0 ? m.title : m.name;
+        private string MonsterTitle(MonsterDef m, ForestTier tier) =>
+            m == null ? L($"forest.tier.{(int)tier}") : L("monster." + m.name, string.IsNullOrEmpty(m.title) ? m.name : m.title);
 
         // ------------------------------------------------------------ view
 
@@ -857,7 +809,7 @@ namespace SlotFive
             if (prog != null && prog.gameObject.activeSelf)
             {
                 // depth bar v2 (2026-12-04): glossy teal pill, % inside, glow at the tip
-                _fDepth.text = ForestText.DepthTitle;
+                _fDepth.text = L("forest.depth");
                 var pf = prog.Find("Fill").GetComponent<Image>();
                 SetPill(pf, _walk.Depth, false);
                 prog.Find("Text/Label").GetComponent<Text>().text = $"{pct}%";
@@ -868,15 +820,15 @@ namespace SlotFive
             }
             else
             {
-                _fDepth.text = ForestText.Depth(pct, _walk.Step, _walk.Rules.Steps);
+                _fDepth.text = LF("forest.depth.value", pct);
                 var fill = _forest.Find("Card/BarFill").GetComponent<Image>();
                 fill.fillAmount = _walk.Depth;
                 var bar = SlotFiveLayout.ForestBar;
                 _fHeroMark.rectTransform.anchoredPosition = new Vector2(bar.x + bar.width * _walk.Depth, -bar.center.y);
             }
-            _fSpins.text = _walk.Rules.UnlimitedSpins ? "" : ForestText.Spins(_walk.SpinsLeft, _walk.Rules.SpinsPerDay);
+            _fSpins.text = _walk.Rules.UnlimitedSpins ? "" : LF("forest.spins", _walk.SpinsLeft, _walk.Rules.SpinsPerDay);
             var b = _walk.Bag;
-            _fBag.text = $"Túi đi dạo: EXP {b.Exp} · Vàng {b.Gold} · Chỉ số +{b.StatCount} · Rương {b.ChestCount}";
+            _fBag.text = LF("forest.bag", b.Exp, b.Gold, b.StatCount, b.ChestCount);
             _fChipLv.text = $"Lv{_fhero.Level}";
             var wallet = _forest.Find("Wallet/Text");
             if (wallet != null && _meta != null) wallet.GetComponent<Text>().text = MetaText.Wallet(_meta.Wallet);
@@ -892,6 +844,7 @@ namespace SlotFive
                 er.sizeDelta = new Vector2(150f * Mathf.Clamp01(_fhero.Exp / (float)_fhero.ExpToNext), er.sizeDelta.y);
             }
             _fSpinBtn.interactable = !ForestSpinning;
+            if (_homeSettingsButton != null) _homeSettingsButton.interactable = !ForestSpinning;
             if (MetaBound) RefreshTabs();       // spinning locks the tab bar
         }
 
@@ -899,42 +852,43 @@ namespace SlotFive
 
         private void BuildForestStory()
         {
-            _fStory = Frame("Story", _fPopup, SlotFiveLayout.ForestStory);
+            var rect = SlotFiveLayout.ForestStory;
+            var rim = SlotFiveUi.Box("Story", _fPopup, rect, SlotFiveColors.Hex(0xE9C88D), SlotFiveUi.Rounded);
+            rim.pixelsPerUnitMultiplier = 1.5f;
+            rim.raycastTarget = true;
+            _fStory = rim.rectTransform;
+            var border = SlotFiveUi.Box("Border", _fStory, new Rect(3, 3, rect.width - 6, rect.height - 6),
+                SlotFiveColors.Hex(0xBF915E), SlotFiveUi.Rounded);
+            border.pixelsPerUnitMultiplier = 1.7f;
+            var paper = SlotFiveUi.Box("Paper", _fStory, new Rect(4, 4, rect.width - 8, rect.height - 8),
+                SlotFiveColors.Hex(0xF4E4C4), SlotFiveUi.Rounded);
+            paper.pixelsPerUnitMultiplier = 1.8f;
+            SlotFiveUi.Box("Rule", _fStory, SlotFiveLayout.ForestStoryRule, SlotFiveColors.Hex(0xBF915E));
+
             _fStoryIcon = SlotFiveUi.Box("Icon", _fStory, SlotFiveLayout.ForestStoryIcon, Color.white);
             _fStoryIcon.preserveAspect = true;
 
-            _fStoryText = Caption("StoryText", _fStory, SlotFiveLayout.ForestStoryText, "", 20, CaptionColor);
-            _fStoryText.alignment = TextAnchor.MiddleLeft;
+            var ink = SlotFiveColors.Hex(0x432842);
+            var body = SlotFiveUi.Node("StoryText", _fStory);
+            SlotFiveUi.Place(body, SlotFiveLayout.ForestStoryText);
+            _fStoryText = SlotFiveUi.Label("Label", body, "", 18, ink, TextAnchor.MiddleLeft, FontStyle.Bold);
             _fStoryText.horizontalOverflow = HorizontalWrapMode.Wrap;
             _fStoryText.verticalOverflow = VerticalWrapMode.Truncate;
             _fStoryText.resizeTextForBestFit = true;
             _fStoryText.resizeTextMinSize = 16;
-            _fStoryText.resizeTextMaxSize = 20;
-            _fStoryDetail = Caption("Detail", _fStory, SlotFiveLayout.ForestStoryDetail, "", 16, new Color(0.88f, 0.82f, 1f));
-            _fStoryDetail.alignment = TextAnchor.MiddleLeft;
+            _fStoryText.resizeTextMaxSize = 18;
+            var detail = SlotFiveUi.Node("Detail", _fStory);
+            SlotFiveUi.Place(detail, SlotFiveLayout.ForestStoryDetail);
+            _fStoryDetail = SlotFiveUi.Label("Label", detail, "", 13, ink, TextAnchor.MiddleLeft, FontStyle.Normal);
 
-            _fStoryButtonLabel = MakeButton("sf-forest-story-confirm", _fStory, SlotFiveLayout.ForestStoryPrimary, playBtnSprite, ForestText.Next, 19);
-            if (playBtnSprite != null && playCaptionDark)
-            {
-                _fStoryButtonLabel.color = new Color(0.27f, 0.11f, 0.04f);
-                _fStoryButtonLabel.GetComponent<Outline>().effectColor = new Color(1f, 0.91f, 0.59f, 0.9f);
-            }
-            // Buttons found from the label up (inactive parents included); a missing one is logged, never stops Bind
-            // (2026-12-04: an NRE here aborted BindForestRefs and Home never showed).
-            var confirm = StoryButton(_fStoryButtonLabel, "sf-forest-story-confirm");
-            if (confirm != null) confirm.onClick.AddListener(ConfirmForestPopup);
-            var later = MakeButton("sf-forest-story-later", _fStory, SlotFiveLayout.ForestStoryLater, homeBtnSprite, "ĐỂ SAU", 18);
-            _fStoryLater = StoryButton(later, "sf-forest-story-later");
-            if (_fStoryLater != null) _fStoryLater.onClick.AddListener(HidePopup);
+            var confirm = SlotFiveUi.Button("sf-forest-story-confirm", _fStory, SlotFiveLayout.ForestStoryPrimary,
+                "", 16, SlotFiveColors.Hex(0x574167), SlotFiveColors.Hex(0xFFEFD6), out _fStoryButtonLabel, out _);
+            confirm.onClick.AddListener(ConfirmForestPopup);
+            _fStoryLater = SlotFiveUi.Button("sf-forest-story-later", _fStory, SlotFiveLayout.ForestStoryLater,
+                "", 15, Color.clear, ink, out var laterLabel, out _);
+            _fStoryLater.targetGraphic = laterLabel;
+            _fStoryLater.onClick.AddListener(HidePopup);
             _fStory.gameObject.SetActive(false);
-        }
-
-        private Button StoryButton(Text label, string name)
-        {
-            var b = label != null ? label.GetComponentInParent<Button>(true) : null;
-            if (b == null && _fStory != null) { var t = _fStory.Find(name); if (t != null) b = t.GetComponent<Button>(); }
-            if (b == null) Debug.LogWarning($"[SlotFive] Forest story: button '{name}' not found (label {(label != null ? label.name : "null")}).");
-            return b;
         }
 
         private void ShowPopup(string title, Sprite icon, string line1, string line2, string button, Action then)
@@ -955,7 +909,8 @@ namespace SlotFive
             _fStoryText.text = story;
             _fStoryDetail.text = detail;
             _fStoryButtonLabel.text = button;
-            if (_fStoryLater != null) _fStoryLater.gameObject.SetActive(allowLater);
+            _fStoryLater.GetComponentInChildren<Text>(true).text = L("common.later");
+            _fStoryLater.gameObject.SetActive(allowLater);
             ShowForestPopup(true, then);
         }
 
@@ -963,7 +918,7 @@ namespace SlotFive
         {
             _fPopupWindow.gameObject.SetActive(!story);
             _fStory.gameObject.SetActive(story);
-            _fPopup.GetComponent<Image>().color = story ? ForestStoryDim : ForestPopupDim;
+            _fPopup.GetComponent<Image>().color = story ? Color.clear : ForestPopupDim;
             _fPopupAction = then;
             _fPopup.gameObject.SetActive(true);
             _fPopup.SetAsLastSibling();
@@ -985,12 +940,15 @@ namespace SlotFive
             if (MetaBound) RefreshTabs();
         }
 
-        private string PickForestStory(string[] stories)
+        private string PickForestStory(string key)
         {
-            if (!_lastForestStory.TryGetValue(stories, out int last)) last = -1;
+            var stories = StoryLines(key);
+            if (stories == null || stories.Length == 0) return "";
+            if (stories.Length == 1) return stories[0];
+            if (!_lastForestStory.TryGetValue(key, out int last) || last >= stories.Length) last = -1;
             int index = _forestStoryRandom.Next(stories.Length - (last >= 0 ? 1 : 0));
             if (last >= 0 && index >= last) index++;
-            _lastForestStory[stories] = index;
+            _lastForestStory[key] = index;
             return stories[index];
         }
 
@@ -999,10 +957,10 @@ namespace SlotFive
             var f = _walk.Pending.Value;
             if (_forestMonster == null) _forestMonster = ResolveMonster(f);
             ShowMonsterOnPath();
-            var name = _forestMonster != null ? MonsterTitle(_forestMonster, f.Tier) : "Một con quái";
+            var name = _forestMonster != null ? MonsterTitle(_forestMonster, f.Tier) : L("forest.monster.unknown");
             ShowForestStory(_forestMonster != null ? _forestMonster.portrait : null,
-                string.Format(PickForestStory(ForestText.MonsterStories), name), $"Lv {f.Level} · {ForestText.Tier[(int)f.Tier]}",
-                ForestText.Fight, ForestFight);
+                string.Format(PickForestStory("story.monster"), name), $"Lv {f.Level} · {L($"forest.tier.{(int)f.Tier}")}",
+                L("common.fight"), ForestFight);
         }
 
         private void ShowMonsterOnPath()
@@ -1025,21 +983,21 @@ namespace SlotFive
                 {
                     int gained = GrantExpNow();
                     if (forestExpInstant) { SaveForest(); RefreshForest(); }
-                    var progress = LevelUpText(gained, _fhero.Level) ?? (forestExpInstant ? "Đã cộng" : "Trong túi đi dạo");
-                    ShowForestStory(FArt("T_SF_Forest_Exp"), PickForestStory(ForestText.ExpStories),
-                        $"+{r.Exp} EXP · {progress}", ForestText.Next);
+                    var progress = LevelUpText(gained, _fhero.Level) ?? L(forestExpInstant ? "forest.exp.added" : "forest.bag.stored");
+                    ShowForestStory(FArt("T_SF_Forest_Exp"), PickForestStory("story.exp"),
+                        $"+{r.Exp} EXP · {progress}", L("common.next"));
                     break;
                 }
                 case ForestEvent.Stat:
-                    ShowForestStory(FArt(StatArt[(int)r.Stat]), PickForestStory(ForestText.StatStories[(int)r.Stat]),
-                        $"+1 {ForestText.Stat[(int)r.Stat]} · Trong túi đi dạo", ForestText.Next);
+                    ShowForestStory(FArt(StatArt[(int)r.Stat]), PickForestStory($"story.stat.{(int)r.Stat}"),
+                        $"+1 {L($"forest.stat.{(int)r.Stat}")} · {L("forest.bag.stored")}", L("common.next"));
                     break;
                 case ForestEvent.Chest:
                 {
-                    var chest = ForestText.Chest[(int)r.Chest].ToLowerInvariant();
+                    var chest = L($"forest.chest.{(int)r.Chest}").ToLowerInvariant();
                     ShowForestStory(FArt(ChestClosed[(int)r.Chest]),
-                        string.Format(PickForestStory(ForestText.ChestStories), chest),
-                        "Mở sau bằng NHẬN TÚI", "MỞ RƯƠNG", OpenFoundChest, allowLater: true);
+                        string.Format(PickForestStory("story.chest"), chest),
+                        L("forest.chest.later"), L("forest.chest.open"), OpenFoundChest, allowLater: true);
                     break;
                 }
             }
@@ -1056,7 +1014,7 @@ namespace SlotFive
             chests.RemoveAt(index);
             SaveForest();
             RefreshForest();
-            ShowReward("ĐÃ MỞ RƯƠNG", ForestText.Chest[(int)entry.Tier], new List<ChestResult> { reward }, null);
+            ShowReward(L("forest.chest.opened"), L($"forest.chest.{(int)entry.Tier}"), new List<ChestResult> { reward }, null, forestReward: true);
         }
 
         /// <summary>Stopped on a monster: the centre symbol becomes the empty tile with the met monster's portrait

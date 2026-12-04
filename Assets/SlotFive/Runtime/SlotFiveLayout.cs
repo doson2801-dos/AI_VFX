@@ -55,6 +55,11 @@ namespace SlotFive
         public static readonly Rect HomeBtn = new Rect(55, 154, 270, 90);
         public static readonly Rect SettingsCloseBtn = new Rect(112, 256, 156, 86);
         public static readonly Rect SettingsInfo = new Rect(20, 348, 340, 34);
+        public static readonly Rect ForestSettingsBtn = new Rect(298, 16, 44, 44);
+        public static readonly Rect SettingsLanguage = new Rect(45, 96, 290, 118);
+        public static readonly Rect SettingsLanguageTitle = new Rect(0, 0, 290, 38);
+        public static readonly Rect SettingsLanguageVi = new Rect(0, 47, 138, 50);
+        public static readonly Rect SettingsLanguageEn = new Rect(152, 47, 138, 50);
         public static readonly Rect HomeCard = new Rect(80, 34, 380, 140);
         public static readonly Rect HomeMapTag = new Rect(60, -22, 260, 44);
         public static readonly Rect HomeStageText = new Rect(20, 30, 340, 50);
@@ -173,12 +178,13 @@ namespace SlotFive
         public static readonly Rect ForestPopupLine1 = new Rect(10, 200, 360, 36);
         public static readonly Rect ForestPopupLine2 = new Rect(10, 238, 360, 70);
         public static readonly Rect ForestPopupBtn = new Rect(95, 312, 190, 72);
-        public static readonly Rect ForestStory = new Rect(28, 440, 484, 154);
-        public static readonly Rect ForestStoryIcon = new Rect(29, 28, 82, 82);
-        public static readonly Rect ForestStoryText = new Rect(126, 14, 327, 53);
-        public static readonly Rect ForestStoryDetail = new Rect(126, 68, 327, 23);
-        public static readonly Rect ForestStoryPrimary = new Rect(299, 96, 150, 45);
-        public static readonly Rect ForestStoryLater = new Rect(150, 96, 136, 45);
+        public static readonly Rect ForestStory = new Rect(41, 437, 458, 101);
+        public static readonly Rect ForestStoryIcon = new Rect(11, 22, 42, 50);
+        public static readonly Rect ForestStoryRule = new Rect(61, 13, 1, 75);
+        public static readonly Rect ForestStoryText = new Rect(73, 9, 372, 43);
+        public static readonly Rect ForestStoryDetail = new Rect(73, 52, 162, 22);
+        public static readonly Rect ForestStoryPrimary = new Rect(330, 51, 112, 44);
+        public static readonly Rect ForestStoryLater = new Rect(237, 51, 87, 44);
 
         // Meta tabs + 3 screens (2026-12-03, Docs/UI/slotfive-meta-tabs/ux-spec.md 3, demo/wireframe.html).
         public const float MetaTabHeight = 80, MetaTabPad = 16;                 // bottom 16 px of the bar is padding

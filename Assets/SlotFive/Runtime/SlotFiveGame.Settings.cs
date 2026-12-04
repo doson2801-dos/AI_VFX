@@ -13,7 +13,7 @@ namespace SlotFive
     {
         public const string SettingsBtnName = "sf-settings", SettingsName = "Settings", HomeName = "Home", HomePathBgName = "PathBg";
 
-        /// <summary>Every caption of the popup and Home (no localization system yet).</summary>
+        /// <summary>Initial captions for the saved hierarchy and the legacy Home.</summary>
         public static class SettingsText
         {
             public const string Title = "CÀI ĐẶT", Replay = "CHƠI LẠI", Home = "VỀ HOME", Close = "ĐÓNG";
@@ -264,6 +264,7 @@ namespace SlotFive
 
         private void BindSettings()
         {
+            LoadLanguagePreference();
             EnsureSettingsUi();
             Need<Button>(Stage, SettingsBtnName).onClick.AddListener(OpenSettings);
             _settings = Need<RectTransform>(Stage, SettingsName);
@@ -299,13 +300,18 @@ namespace SlotFive
             _settings.SetAsLastSibling();
             _home.SetAsLastSibling();
             BindForest();                       // forest walk Home (SlotFiveGame.Forest.cs) replaces _home when on
+            BindLanguageOptions();
             SetSettings(false);
             SetHome(startAtHome);
         }
 
         // ------------------------------------------------------------ actions
 
-        public void OpenSettings() { if (!HomeOpen) SetSettings(true); }
+        public void OpenSettings()
+        {
+            if (!HomeOpen || (ForestOn && !ForestSpinning && !PopupOpen && !RewardOpen))
+                SetSettings(true);
+        }
         public void CloseSettings() => SetSettings(false);
 
         /// <summary>Chơi lại: the same map stage (or level) from the start, through the normal load path.</summary>
@@ -352,10 +358,18 @@ namespace SlotFive
         {
             SettingsOpen = open;
             if (_settings == null) return;
+            bool homeSettings = HomeOpen && ForestOn;
+            _settings.Find("Window/sf-replay").gameObject.SetActive(!homeSettings);
+            _settings.Find("Window/sf-home").gameObject.SetActive(!homeSettings);
+            if (_languageOptions != null) _languageOptions.gameObject.SetActive(homeSettings);
             _settings.gameObject.SetActive(open);
             if (open && _settingsInfo != null)
-                _settingsInfo.text = map != null ? $"{map.title} · {StageName}" : StageName;
-            if (open) Match.CloseLegend();
+                _settingsInfo.text = homeSettings ? L("forest.map") : map != null ? $"{map.title} · {StageName}" : StageName;
+            if (open)
+            {
+                _settings.SetAsLastSibling();
+                Match.CloseLegend();
+            }
             SetVfxPaused(MatchPaused);
         }
 
@@ -495,6 +509,11 @@ namespace SlotFive
         /// <summary>Esc: legend first, then the popup; Enter / Space on Home plays. Returns true when the key was used.</summary>
         private bool HandleSettingsKeys()
         {
+            if (HomeOpen && SettingsOpen)
+            {
+                if (Input.GetKeyDown(KeyCode.Escape)) CloseSettings();
+                return true;
+            }
             TickHome();
             if (HomeOpen)
             {

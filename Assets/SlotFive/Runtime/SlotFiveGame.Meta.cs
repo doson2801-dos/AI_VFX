@@ -688,6 +688,7 @@ namespace SlotFive
                     lb.fontStyle = on ? FontStyle.Bold : FontStyle.Normal;
                     lb.color = on ? Color.white : WfTabText;
                 }
+                MT(p + "/Label").text = L($"tab.{i}", MetaText.Tab[i]);
                 MU(p + "/Badge").gameObject.SetActive(_tabs.Badges[i]);
                 MB(p).interactable = !_tabs.Locked;     // LockShade shows the locked state
             }
@@ -1003,30 +1004,48 @@ namespace SlotFive
         }
 
         /// <summary>MetaReward popup: header lines, then one line per opened chest (item, rarity, MỚI / auto-sold, chest gold).</summary>
-        private void ShowReward(string title, string head, List<ChestResult> chests, string tail)
+        private void ShowReward(string title, string head, List<ChestResult> chests, string tail, bool forestReward = false)
         {
             if (!MetaBound) return;
             var sb = new StringBuilder();
             if (!string.IsNullOrEmpty(head)) sb.Append(head).Append('\n');
-            if (chests.Count > 0) sb.Append($"\n<b>Rương đã mở: {chests.Count}</b>\n");
+            if (chests.Count > 0) sb.Append("\n<b>").Append(RewardChestCount(chests.Count, forestReward)).Append("</b>\n");
             const int maxLines = 14;
             for (int i = 0; i < chests.Count && i < maxLines; i++)
             {
                 var c = chests[i];
-                sb.Append(MetaText.Colored(c.Item, $"<b>{MetaText.Name(c.Item)}</b> {MetaText.Dots(c.Item.Rarity)}"));
-                sb.Append(c.AutoSold ? $" <color={MkMissingHex}>Kho đầy: tự bán +{c.AutoSoldGold} {MetaText.Sym(Currency.Gold)}</color>" : " <b>MỚI</b>");
-                if (c.Gold > 0) sb.Append($"  <size=16>({MetaText.Chest[(int)c.Chest.Tier]} +{c.Gold} {MetaText.Sym(Currency.Gold)})</size>");
+                sb.Append(MetaText.Colored(c.Item, $"<b>{RewardItemName(c.Item, forestReward)}</b> {MetaText.Dots(c.Item.Rarity)}"));
+                sb.Append(c.AutoSold ? $" <color={MkMissingHex}>{RewardAutoSold(c, forestReward)}</color>" : $" <b>{(forestReward ? L("reward.new") : "MỚI")}</b>");
+                if (c.Gold > 0) sb.Append($"  <size=16>({RewardChestGold(c, forestReward)})</size>");
                 sb.Append('\n');
             }
-            if (chests.Count > maxLines) sb.Append($"... và {chests.Count - maxLines} món nữa\n");
+            if (chests.Count > maxLines) sb.Append(RewardMore(chests.Count - maxLines, forestReward)).Append('\n');
             if (!string.IsNullOrEmpty(tail)) sb.Append('\n').Append(tail);
             RewardText = sb.ToString();
             MT(MetaUiNames.Reward + "/Title").text = title;
             MT(MetaUiNames.Reward + "/List").text = RewardText;
-            FillRewardRows(head, chests, tail);     // skin: head line, one row per chest, scrolling (SlotFiveGame.MetaSkin.cs)
+            MT(MetaUiNames.Reward + "/sf-reward-close/Label").text = forestReward ? L("common.close") : MetaText.Close;
+            FillRewardRows(head, chests, tail, forestReward);
             MU(MetaUiNames.Reward).gameObject.SetActive(true);
             RefreshTabs();
         }
+
+        private string RewardChestCount(int count, bool localized) =>
+            localized ? LF("reward.chests", count) : $"Rương đã mở: {count}";
+
+        private string RewardItemName(GearItem item, bool localized) => localized
+            ? LF("reward.item", L($"reward.slot.{(int)item.Slot}"), L($"reward.rarity.{(int)item.Rarity}"), item.Level)
+            : MetaText.Name(item);
+
+        private string RewardAutoSold(ChestResult chest, bool localized) =>
+            (localized ? LF("reward.sold", chest.AutoSoldGold) : $"Kho đầy: tự bán +{chest.AutoSoldGold}") + $" {MetaText.Sym(Currency.Gold)}";
+
+        private string RewardChestGold(ChestResult chest, bool localized) =>
+            (localized ? L($"forest.chest.{(int)chest.Chest.Tier}") : MetaText.Chest[(int)chest.Chest.Tier]) +
+            $" +{chest.Gold} {MetaText.Sym(Currency.Gold)}";
+
+        private string RewardMore(int count, bool localized) =>
+            localized ? LF("reward.more", count) : $"... và {count} món nữa";
 
         private void CloseReward()
         {
