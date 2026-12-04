@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "hair-back",
+   "mode": "edit",
+   "edit_target": "hk_white.png",
+   "prompt": "Edit this image: keep ONLY the BACK hair of the boy: the hair mass that is behind the head (the back of the hair volume seen around and behind the skull, the strands at the back of the neck) and the small ponytail with its gold hair tie, exactly where they are, same red colours, shading and outlines. Draw this back hair complete where the head, face, ears and the front bangs covered it, so it is one full back-hair shape that would sit behind the head. Do NOT draw the front bangs or the side locks that fall in front of the face. Remove the face, head, front hair, clothes, arms, sword and body. Erase everything else to plain pure white. Plain pure white background, no text, same canvas size, same position and scale as the original image.",
+   "quality": "high",
+   "out": "L_hair_back.png"
+  }
+ ]
+}

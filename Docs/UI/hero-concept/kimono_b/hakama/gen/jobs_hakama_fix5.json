@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "top-nosleeve-near",
+   "mode": "edit",
+   "edit_target": "hk_white.png",
+   "prompt": "Edit this image: keep ONLY the black kimono top with the white inner collar and the white sash (band, knot, bow and the two hanging sash ends), cut at the waist (no kimono cloth below the sash), and keep the FAR wide sleeve on the right side of the image exactly as it is. REMOVE the near wide sleeve on the left side of the image (the one with the red flame crest) completely, and draw the black kimono body complete where that sleeve covered it: the chest, the side of the body and a rounded shoulder with a simple armhole, same black cloth, outline and shading. Remove the head, hair, both bare arms and hands, the sword, the hakama, legs and feet. Erase everything else to plain pure white. Plain pure white background, no text, same canvas size, same position and scale as the original image.",
+   "quality": "high",
+   "out": "L_top_nosleeve_near.png"
+  }
+ ]
+}

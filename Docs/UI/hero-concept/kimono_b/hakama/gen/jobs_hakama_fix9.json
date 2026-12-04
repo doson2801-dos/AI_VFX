@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "hair-front2",
+   "mode": "edit",
+   "edit_target": "hk_white.png",
+   "prompt": "Edit this image: keep ONLY the FRONT hair of the boy, exactly where it is, same red colours, shading, outlines and strand shapes: the top of the hair, the bangs over the forehead and eyes, the side locks in front of the face, AND the side hair on the left of the image that covers the side of the head around and behind the ear (the temple hair from above the ear down to where the ponytail tie is), so that no bare scalp or skin of the head would show anywhere except the face and the ear. The ear itself stays uncovered: no lock of hair crosses over the ear, the hair goes around it exactly as in the original. Each strand ends with its own natural tip; one clean connected piece. Do NOT draw the back hair volume behind the head or the ponytail. Remove the face, ear, eyes, head, back hair, ponytail, clothes, arms, sword and body. Erase everything else to plain pure white. Plain pure white background, no text, same canvas size, same position and scale as the original image.",
+   "quality": "high",
+   "out": "L_hair_front2.png"
+  }
+ ]
+}

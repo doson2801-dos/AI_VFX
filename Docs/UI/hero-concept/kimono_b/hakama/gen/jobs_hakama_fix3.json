@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "lower-body",
+   "mode": "edit",
+   "edit_target": "hk_white.png",
+   "prompt": "Edit this image: keep ONLY the boy's lower body under the hakama, drawn as ONE clean continuous drawing as if the hakama were invisible: two slim chibi legs from the hips down, in black fitted inner trousers, each leg going into ONE long white tabi sock that starts once just below the knee and covers the shin and the foot (a single sock per leg, one clean top edge, no second sock, no double cuff), each foot standing in its straw sandal with the rope straps over the sock. The feet, socks and sandals must be exactly where the visible socks and sandals are now, same size, shape and colours; draw everything complete where the hakama and the sword covered it. Remove the hakama, kimono, sash, arms, sword and head. Erase everything else to plain pure white. Plain pure white background, no text, same canvas size, same position and scale as the original image.",
+   "quality": "high",
+   "out": "L_lower_body.png"
+  }
+ ]
+}

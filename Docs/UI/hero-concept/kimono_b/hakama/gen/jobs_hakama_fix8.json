@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "hair-front",
+   "mode": "edit",
+   "edit_target": "hk_white.png",
+   "prompt": "Edit this image: keep ONLY the FRONT hair of the boy: the top of the hair and the bangs that cover the forehead and fall over the eyes, and the side locks that hang in front of the face and cheeks, exactly where they are, same red colours, shading, outlines and strand shapes. Each strand ends with its own natural tip; the front hair is one clean connected piece, as it would sit on top of the head in front of the face. Do NOT draw the back hair volume behind the head or the ponytail. Remove the face, eyes, head, back hair, ponytail, clothes, arms, sword and body. Erase everything else to plain pure white. Plain pure white background, no text, same canvas size, same position and scale as the original image.",
+   "quality": "high",
+   "out": "L_hair_front.png"
+  }
+ ]
+}

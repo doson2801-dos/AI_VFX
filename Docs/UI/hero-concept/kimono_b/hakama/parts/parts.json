@@ -1,0 +1,123 @@
+{
+ "canvas": [
+  1024,
+  1536
+ ],
+ "facing": "left (as the concept; mirror in Spine / Unity)",
+ "order_front_to_back": [
+  "hair_front",
+  "eye_open_R",
+  "eye_open_L",
+  "mouth",
+  "sleeve_near",
+  "top",
+  "arm_sword",
+  "dao",
+  "sleeve_far",
+  "arm_free",
+  "face",
+  "hair_back",
+  "hakama",
+  "legs"
+ ],
+ "parts": {
+  "hair_front": {
+   "x": 158,
+   "y": 56,
+   "w": 610,
+   "h": 494
+  },
+  "eye_open_R": {
+   "x": 414,
+   "y": 345,
+   "w": 123,
+   "h": 76
+  },
+  "eye_open_L": {
+   "x": 581,
+   "y": 392,
+   "w": 60,
+   "h": 51
+  },
+  "mouth": {
+   "x": 477,
+   "y": 463,
+   "w": 85,
+   "h": 35
+  },
+  "sleeve_near": {
+   "x": 207,
+   "y": 584,
+   "w": 189,
+   "h": 287
+  },
+  "top": {
+   "x": 293,
+   "y": 510,
+   "w": 330,
+   "h": 537
+  },
+  "arm_sword": {
+   "x": 207,
+   "y": 595,
+   "w": 177,
+   "h": 445
+  },
+  "dao": {
+   "x": 132,
+   "y": 888,
+   "w": 800,
+   "h": 600
+  },
+  "sleeve_far": {
+   "x": 512,
+   "y": 590,
+   "w": 161,
+   "h": 285
+  },
+  "arm_free": {
+   "x": 494,
+   "y": 596,
+   "w": 195,
+   "h": 466
+  },
+  "face": {
+   "x": 247,
+   "y": 107,
+   "w": 403,
+   "h": 482
+  },
+  "hair_back": {
+   "x": 157,
+   "y": 55,
+   "w": 586,
+   "h": 533
+  },
+  "hakama": {
+   "x": 174,
+   "y": 826,
+   "w": 593,
+   "h": 560
+  },
+  "legs": {
+   "x": 245,
+   "y": 886,
+   "w": 449,
+   "h": 610
+  },
+  "eye_closed_R": {
+   "x": 409,
+   "y": 361,
+   "w": 108,
+   "h": 53,
+   "alt_of": "eye_open_R"
+  },
+  "eye_closed_L": {
+   "x": 562,
+   "y": 388,
+   "w": 83,
+   "h": 34,
+   "alt_of": "eye_open_L"
+  }
+ }
+}

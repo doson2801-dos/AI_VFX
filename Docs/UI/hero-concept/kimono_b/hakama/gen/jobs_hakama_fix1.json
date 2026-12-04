@@ -1,0 +1,21 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "top-nosleeve",
+   "mode": "edit",
+   "edit_target": "hk_white.png",
+   "prompt": "Edit this image: keep ONLY the torso of the black kimono top WITHOUT its two sleeves: the chest and back panel with the crossed front, the white inner collar, and the white sash with its knot, bow and the two hanging sash ends, exactly where they are, same size and colours. Remove both wide sleeves and both arms completely (no sleeve fabric at all): the kimono body ends at the shoulders with a simple rounded armhole on each side, and draw the chest and sides complete where the sleeves and arms covered them. Also remove the head, hair, sword, hakama, legs and feet. Erase everything else to plain pure white. Plain pure white background, no text, same canvas size, same position and scale as the original image.",
+   "quality": "high",
+   "out": "L_top_nosleeve.png"
+  },
+  {
+   "id": "feet-only",
+   "mode": "edit",
+   "edit_target": "hk_white.png",
+   "prompt": "Edit this image: keep ONLY the two feet from the ankle down: each foot in its white tabi sock standing in its straw sandal with the rope straps over the sock, exactly where they are now, same shape, size and colours. Draw both feet complete where the hakama hem or the sword blade covered them. Remove the hakama, legs above the ankle, sword, and everything else. Erase everything else to plain pure white. Plain pure white background, no text, same canvas size, same position and scale as the original image.",
+   "quality": "high",
+   "out": "L_feet_only.png"
+  }
+ ]
+}

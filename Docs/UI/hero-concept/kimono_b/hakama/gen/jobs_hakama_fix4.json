@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "arms-bare",
+   "mode": "edit",
+   "edit_target": "hk_white.png",
+   "prompt": "Edit this image: keep ONLY the boy's two arms exactly where they are, WITHOUT any kimono sleeve: each arm is a bare skin arm drawn complete from the round shoulder joint down (upper arm, elbow, forearm), with the brown leather wrist guard and the hand, same skin colour, outline and shading as the forearms now. The right hand (on the left of the image) stays a closed gripping fist exactly as now but WITHOUT the sword hilt; the other hand stays relaxed exactly as now. The upper arms are where the sleeves were, slim chibi arms. Remove the kimono, sleeves, sash, sword, head, hakama and legs. Erase everything else to plain pure white. Plain pure white background, no text, same canvas size, same position and scale as the original image.",
+   "quality": "high",
+   "out": "L_arms_bare.png"
+  }
+ ]
+}

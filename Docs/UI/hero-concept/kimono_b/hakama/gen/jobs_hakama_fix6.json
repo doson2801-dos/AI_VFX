@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "sleeve-near",
+   "mode": "edit",
+   "edit_target": "hk_white.png",
+   "prompt": "Edit this image: keep ONLY the near wide black kimono sleeve on the left side of the image (the one with the red flame crest), exactly where it is, same shape, size, colours, crest and grey hem band. Draw the sleeve complete and EMPTY: no arm, no forearm, no hand, no wrist guard inside it; where the forearm came out of the sleeve opening, draw the dark inside lining of the sleeve (a dark shadowed interior seen through the open cuff). Draw the top of the sleeve complete as a rounded shoulder cap where the body covered it. Remove the kimono body, sash, head, hair, arms, sword, hakama and legs. Erase everything else to plain pure white. Plain pure white background, no text, same canvas size, same position and scale as the original image.",
+   "quality": "high",
+   "out": "L_sleeve_near.png"
+  }
+ ]
+}

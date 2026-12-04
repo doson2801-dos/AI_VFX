@@ -1,0 +1,85 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "face-bald",
+   "mode": "edit",
+   "edit_target": "hk_white.png",
+   "prompt": "Edit this image: keep ONLY the boy's bald head, ears and neck exactly where they are (same head shape, face outline, skin colour and shading, same position and size). Remove ALL the hair, the two eyes and the mouth: where the eyes and mouth were draw smooth skin, keep the eyebrows, nose and the small white cheek mark; where the hair covered the skull and forehead, continue the bald skull with the same outline. Erase everything else to plain pure white. Plain pure white background, no text, same canvas size, same position and scale as the original image.",
+   "quality": "high",
+   "out": "L_face_bald.png"
+  },
+  {
+   "id": "hair-only",
+   "mode": "edit",
+   "edit_target": "hk_white.png",
+   "prompt": "Edit this image: keep ONLY the red hair (the whole hair mass, bangs, side strands and the small ponytail with its gold tie) exactly where it is, same shape, size, colours and outlines. Complete the hair where nothing else should be. Erase everything else to plain pure white. Plain pure white background, no text, same canvas size, same position and scale as the original image.",
+   "quality": "high",
+   "out": "L_hair_only.png"
+  },
+  {
+   "id": "eyes-mouth",
+   "mode": "edit",
+   "edit_target": "hk_white.png",
+   "prompt": "Edit this image: keep ONLY the two eyes (without the eyebrows) and the mouth exactly where they are, same position, shape, size and colours. Draw both eyes complete, including any part hidden by strands of hair. Erase everything else to plain pure white. Plain pure white background, no text, same canvas size, same position and scale as the original image.",
+   "quality": "high",
+   "out": "L_eyes_mouth.png"
+  },
+  {
+   "id": "eyes-closed",
+   "mode": "edit",
+   "edit_target": "hk_white.png",
+   "prompt": "Edit this image: the boy closes both eyes (each eye becomes one curved closed-eyelid line with a small lash at the outer corner, same place and width as the open eye). Keep ONLY these two closed eyes. Erase everything else to plain pure white. Plain pure white background, no text, same canvas size, same position and scale as the original image.",
+   "quality": "high",
+   "out": "L_eyes_closed.png"
+  },
+  {
+   "id": "dao-only",
+   "mode": "edit",
+   "edit_target": "hk_white.png",
+   "prompt": "Edit this image: keep ONLY the single-edged broad sabre (the leather-wrapped hilt with its pommel, the square bronze guard and the whole steel blade) exactly where it is, same position, angle, size and colours. Draw the hilt complete where the hand covered it. Erase everything else to plain pure white. Plain pure white background, no text, same canvas size, same position and scale as the original image.",
+   "quality": "high",
+   "out": "L_dao_only.png"
+  },
+  {
+   "id": "arms-only",
+   "mode": "edit",
+   "edit_target": "hk_white.png",
+   "prompt": "Edit this image: keep ONLY the boy's two arms exactly where they are: each wide black kimono sleeve from the shoulder (with the red flame crest on the sleeve), the bare forearm, the brown leather wrist guard and the hand. The right hand (on the left of the image) stays a closed gripping fist exactly as now but WITHOUT the sword hilt. Draw each sleeve complete up to a rounded shoulder top. Erase everything else to plain pure white. Plain pure white background, no text, same canvas size, same position and scale as the original image.",
+   "quality": "high",
+   "out": "L_arms_only.png"
+  },
+  {
+   "id": "top-only",
+   "mode": "edit",
+   "edit_target": "hk_white.png",
+   "prompt": "Edit this image: keep ONLY the black kimono top with the white inner collar and the white sash with its knot, bow and the two hanging sash ends, exactly where they are. Remove the head, hair, both arms with their sleeves, the sword, the hakama trousers, legs and feet. Draw the kimono top complete where the arms and sleeves covered it (the shoulders and sides of the chest), ending at the waist under the sash. Erase everything else to plain pure white. Plain pure white background, no text, same canvas size, same position and scale as the original image.",
+   "quality": "high",
+   "out": "L_top_only.png"
+  },
+  {
+   "id": "hakama-only",
+   "mode": "edit",
+   "edit_target": "hk_white.png",
+   "prompt": "Edit this image: keep ONLY the wide black pleated hakama (from the waist under the white sash down to the open hem), exactly where it is, same shape, pleats, colours and outlines. Draw it complete where the sword blade, the hands and the hanging sash ends covered it. Remove the sash, the kimono top, the legs, socks and sandals: inside the open hem opening show a dark shadow only. Erase everything else to plain pure white. Plain pure white background, no text, same canvas size, same position and scale as the original image.",
+   "quality": "high",
+   "out": "L_hakama_only.png"
+  },
+  {
+   "id": "legs-only",
+   "mode": "edit",
+   "edit_target": "hk_white.png",
+   "prompt": "Edit this image: keep ONLY the boy's two legs, drawn complete from the hip down to the feet as if the hakama were invisible: slim chibi legs in black fitted inner trousers down to just below the knee, then the white tabi socks covering the lower shins and the feet, standing exactly where the visible socks are now, same position, size and colours of the visible socks. No sandals: the feet are only in the white tabi socks. Remove the hakama, kimono, sword, arms, head. Erase everything else to plain pure white. Plain pure white background, no text, same canvas size, same position and scale as the original image.",
+   "quality": "high",
+   "out": "L_legs_only.png"
+  },
+  {
+   "id": "sandals-only",
+   "mode": "edit",
+   "edit_target": "hk_white.png",
+   "prompt": "Edit this image: keep ONLY the two straw sandals (zori with their rope straps) exactly where they are, same shape, size and colours. Remove the feet and socks: draw each sandal complete where the foot and sock covered it (the flat straw sole and the straps). Erase everything else to plain pure white. Plain pure white background, no text, same canvas size, same position and scale as the original image.",
+   "quality": "high",
+   "out": "L_sandals_only.png"
+  }
+ ]
+}

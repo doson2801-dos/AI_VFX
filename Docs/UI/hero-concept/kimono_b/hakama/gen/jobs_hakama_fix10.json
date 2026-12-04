@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "jobs": [
+  {
+   "id": "sleeves-cuff",
+   "mode": "edit",
+   "edit_target": "sleeves_in.png",
+   "prompt": "Edit this image: it shows two black kimono sleeves on white. Keep both sleeves exactly as they are (same position, size, shape, outline, the red flame crest, the grey hem band, the cloth folds and colours). Change ONLY the open end (cuff) at the bottom of each sleeve: redraw it as a clean open sleeve end, an elliptical opening framed by the grey hem band, with the dark inside lining of the sleeve visible inside the opening (darker toward the inside), like the armhole of a sleeveless shirt. No arm, no skin, no red bits inside; the bottom edge of each sleeve is a smooth closed curve. Fix the jagged edge on the right sleeve so its outline is smooth. Plain pure white background, no text, same canvas size.",
+   "quality": "high",
+   "out": "L_sleeves_cuff.png"
+  }
+ ]
+}
