@@ -16,6 +16,10 @@ namespace SlotFive
         [Header("Status HUD v3 (2026-12-04)")]
         [Tooltip("On: ring + HP / MP / EXP pills; off: the old HP track + MP bar + BẠN / ĐỊCH tags.")]
         public bool statusHudV3 = true;
+        [Tooltip("Bar length follows the real stat (art lead 2026-12-04): a small max HP / MP / EXP-to-next gives a short bar, a big one a long bar. px at 0 .. px at the reference value and above.")]
+        public float hudBarMinLen = 130f, hudBarMaxLen = 230f;   // ~30 px of each bar sits under the ring
+        [Tooltip("One scale for HP, MP and EXP-to-next (art lead 2026-12-04: MP 100 must not be longer than HP 487): this value gives the full-length bar; length grows with the square root so small early stats still differ.")]
+        public float hudStatRef = 2000f;
 
         private static readonly string[] StatusName = { "PlayerStatus", "FoeStatus" };
         private readonly Text[] _stLevel = new Text[2], _stHpText = new Text[2], _stMpText = new Text[2];
@@ -131,6 +135,18 @@ namespace SlotFive
             }
         }
 
+        /// <summary>Track length from the stat's max: hudBarMinLen at 0 .. hudBarMaxLen at reference and above. The ring end
+        /// stays put (player: left edge under the ring; foe: right edge under the ring), the far end moves.</summary>
+        private void SetTrackLen(Image fill, float max, float reference, bool foe)
+        {
+            var track = (RectTransform)fill.transform.parent;
+            float len = Mathf.Round(Mathf.Lerp(hudBarMinLen, hudBarMaxLen, Mathf.Sqrt(Mathf.Clamp01(max / Mathf.Max(1f, reference)))));
+            if (Mathf.Abs(track.sizeDelta.x - len) < 0.5f) return;
+            float ringEdge = foe ? track.anchoredPosition.x + track.sizeDelta.x : track.anchoredPosition.x;   // stays fixed
+            track.sizeDelta = new Vector2(len, track.sizeDelta.y);
+            track.anchoredPosition = new Vector2(foe ? ringEdge - len : ringEdge, track.anchoredPosition.y);
+        }
+
         /// <summary>Sets a pill fill to ratio of its track (player from the left, foe from the right); hidden at 0.</summary>
         private static void SetPill(Image fill, float ratio, bool fromRight)
         {
@@ -163,9 +179,11 @@ namespace SlotFive
                 int max = f.MaxHp, hp = Match.DisplayHp(side), sh = Match.DisplayShield(side);
                 float target = Mathf.Clamp01((float)hp / Mathf.Max(1, max));
                 _stHpShown[i] = Mathf.MoveTowards(_stHpShown[i], target, _dtMs / 400f);
+                SetTrackLen(_stHp[i], max, hudStatRef, foe);
                 SetPill(_stHp[i], _stHpShown[i], foe);
                 _stHpText[i].text = sh > 0 ? $"{hp}/{max}  +{sh}" : $"{hp}/{max}";
                 int mpMax = f.MaxMp, mp = Match.DisplayMp(side);
+                SetTrackLen(_stMp[i], mpMax, hudStatRef, foe);
                 SetPill(_stMp[i], mpMax > 0 ? (float)mp / mpMax : 0f, foe);
                 _stMpText[i].text = $"{mp}/{mpMax}";
                 int lv = enc != null ? (foe ? enc.MonsterLevel : enc.Hero.Level) : (foe ? 1 : heroLevel);
@@ -175,6 +193,7 @@ namespace SlotFive
             if (_stExp != null)
             {
                 float er = _fhero != null ? (float)_fhero.Exp / Mathf.Max(1, _fhero.ExpToNext) : 0f;
+                if (_fhero != null) SetTrackLen(_stExp, _fhero.ExpToNext, hudStatRef, false);
                 SetPill(_stExp, er, false);
                 _stExpText.text = _fhero != null ? $"{_fhero.Exp}/{_fhero.ExpToNext}" : "";
             }

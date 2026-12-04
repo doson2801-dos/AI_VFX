@@ -71486,6 +71486,9 @@ MonoBehaviour:
     ShopChestPerDay: 050000000200000001000000
     ShopDailyGift: 1
   statusHudV3: 1
+  hudBarMinLen: 130
+  hudBarMaxLen: 230
+  hudStatRef: 2000
   startAtHome: 1
   settingsBtnSprite: {fileID: 21300000, guid: 407e4b10fdef72fa596b3bf51213790b, type: 3}
   popupFrameSprite: {fileID: 21300000, guid: 36ce11af9cc6b5577918864b50f63b47, type: 3}
