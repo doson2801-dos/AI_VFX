@@ -576,7 +576,8 @@ namespace SlotFive
                 foe.enabled = true;
                 if (FighterSprite(Side.Foe) != null && foe.sprite != FighterSprite(Side.Foe)) foe.sprite = FighterSprite(Side.Foe);
             }
-            if (_foeSpineOff != portrait) { SetFoeSpine(foe, !portrait); _foeSpineOff = portrait; }
+            // first frame always syncs (the edit preview may have left the Spine child off)
+            if (!_foeSpineSynced || _foeSpineOff != portrait) { SetFoeSpine(foe, !portrait); _foeSpineOff = portrait; _foeSpineSynced = true; }
         }
 
         [Tooltip("Monster portrait in fights: feet this many px below the bottom of the foe box (+ = lower, art lead 2026-12-04 \"hạ thấp vị trí quái\").")]
@@ -608,6 +609,17 @@ namespace SlotFive
             rt.anchoredPosition = new Vector2(0f, -foeArtDrop);
         }
 
+        /// <summary>Edit time (EnsureSettingsUi): the foe's MonsterArt child sits in the Hierarchy (inactive until a
+        /// monster with a portrait is fought).</summary>
+        public int EnsureFoeArt()
+        {
+            if (Stage == null) return 0;
+            var foe = Stage.Find("FoeFighter");
+            if (foe == null || foe.Find("MonsterArt") != null) return 0;
+            FoeArtImage(foe.GetComponent<Image>());
+            return 1;
+        }
+
         /// <summary>Hit flash / defeat tint of the foe box, copied onto the portrait child.</summary>
         private void MirrorFoeArtTint(Image foe)
         {
@@ -616,7 +628,7 @@ namespace SlotFive
             if (t != null) { var c = foe.color; t.GetComponent<Image>().color = new Color(c.r, c.g, c.b, Mathf.Max(0.85f, c.a)); }
         }
 
-        private bool _foeSpineOff;
+        private bool _foeSpineOff, _foeSpineSynced;
         private Behaviour _foeSpine;
 
         /// <summary>The foe is normally the Spine hero (SlotFiveHeroSpine side Foe, in another assembly, found by type

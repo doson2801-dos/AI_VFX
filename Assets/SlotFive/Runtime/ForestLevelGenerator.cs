@@ -40,7 +40,7 @@ namespace SlotFive
     public sealed class ForestGenSettings
     {
         [Header("Steps (one step = one lv of the forest)")]
-        [Range(10, 60)] public int steps = 30;
+        [Range(10, 200)] public int steps = 30;   // LT_Map01: 100 (art lead 2026-12-04 "không còn là 30, để thành 100")
         [Tooltip("Reference hero level at the first / last step (no gear, points split evenly).")]
         [Range(1, 50)] public int heroLvFrom = 5, heroLvTo = 5;
 
@@ -57,6 +57,29 @@ namespace SlotFive
         [Range(0.3f, 1.5f)] public float normalHpScale = 0.8f;
         [Tooltip("x attack of every normal monster met in the forest (elite / chief / king: 1).")]
         [Range(0.3f, 1.5f)] public float normalAttackScale = 0.8f;
+
+        [Header("Monster AI by tier (art lead 2026-12-04: \"độ thông minh của quái tăng theo độ khó\")")]
+        [Tooltip("On: the monster AI comes from its tier (chance of the best move) instead of the level-gap band; the bot measures with it too.")]
+        public bool aiByTier = false;   // LT_Map01 turns it on
+        [Range(0f, 1f)] public float aiNormal = 0.4f, aiElite = 0.65f, aiChief = 0.85f, aiKing = 1f;
+        public float AiSkillOf(ForestTier t) => !aiByTier ? -1f : t == ForestTier.King ? aiKing : t == ForestTier.Chief ? aiChief : t == ForestTier.Elite ? aiElite : aiNormal;
+        /// <summary>Uses Power / Nova gems: elites and above.</summary>
+        public bool AiSeesOf(ForestTier t) => t >= ForestTier.Elite;
+
+        [Header("Normal level by depth (art lead 2026-12-04: \"tăng dần theo độ sâu\")")]
+        [Tooltip("On: a normal monster's level is picked in a window around lerp(normalLvFrom, normalLvTo, depth) ± normalLvSpread " +
+                 "(closest to the target inside it), so levels climb with depth instead of all landing on the best-fitting level.")]
+        public bool normalLvByDepth = false;   // LT_Map01 turns it on
+        [Range(1, 60)] public int normalLvFrom = 3, normalLvTo = 10;
+        [Range(0, 5)] public int normalLvSpread = 1;
+
+        /// <summary>Normal-level window at a depth (0..1), inside [lo, hi].</summary>
+        public void NormalWindow(float depth, int lo, int hi, out int w0, out int w1)
+        {
+            int c = (int)Math.Round(normalLvFrom + (normalLvTo - normalLvFrom) * Math.Max(0f, Math.Min(1f, depth)));
+            w0 = Math.Max(lo, Math.Min(hi, c - normalLvSpread));
+            w1 = Math.Max(lo, Math.Min(hi, c + normalLvSpread));
+        }
 
         [Header("Monster level range per tier")]
         [Range(1, 60)] public int normalLvMin = 1, normalLvMax = 12;
@@ -158,7 +181,8 @@ namespace SlotFive
         }
 
         public static DifficultyQuery Query(ForestGenSettings s, ForestRosterEntry r, ForestTier asTier, int heroLevel, int level) =>
-            new DifficultyQuery(r.id, r.def, level, heroLevel, s.HpScaleOf(asTier), s.AttackScaleOf(asTier), asTier >= ForestTier.Chief);
+            new DifficultyQuery(r.id, r.def, level, heroLevel, s.HpScaleOf(asTier), s.AttackScaleOf(asTier), asTier >= ForestTier.Chief)
+                { FoeSkill = s.AiSkillOf(asTier), FoeSees = s.AiSeesOf(asTier) };
 
         private static float Zone0(ForestZone z) => z == ForestZone.Middle ? 1f / 3f : z == ForestZone.Deep ? 2f / 3f : 0f;
 
@@ -266,8 +290,14 @@ namespace SlotFive
                     {
                         string ck = r.id + "|" + (int)t + "|" + row.heroLevel;
                         if (!curves.TryGetValue(ck, out var c)) curves[ck] = c = oracle.Curve(Query(s, r, t, row.heroLevel, lo), lo, hi);
-                        int best = 0;
-                        for (int i = 1; i < c.Length; i++)
+                        int from = 0, to = c.Length - 1;
+                        if (t == ForestTier.Normal && s.normalLvByDepth)
+                        {
+                            s.NormalWindow(d, lo, hi, out int w0, out int w1);
+                            from = Math.Max(0, w0 - lo); to = Math.Min(c.Length - 1, w1 - lo);
+                        }
+                        int best = from;
+                        for (int i = from + 1; i <= to; i++)
                         {
                             double a = Math.Abs(c[i] - target), b = Math.Abs(c[best] - target);
                             if (a < b - 1e-9) best = i;
@@ -286,6 +316,8 @@ namespace SlotFive
                     // drop rows out of tolerance while at least 2 rows of the tier are within it (spec 3.1)
                     var ok = made.Where(e => !e.outOfTolerance).ToList();
                     var keepRows = ok.Count >= 2 ? ok : made;
+                    // level by depth: normals are not dropped for their win % (every roster monster keeps its place)
+                    if (t == ForestTier.Normal && s.normalLvByDepth) keepRows = made;
                     keepRows = keepRows.OrderBy(e => Math.Abs(e.error)).ThenBy(e => tie[e.id]).Take(Math.Max(1, max)).ToList();
                     if (t != ForestTier.Normal) keepRows = keepRows.OrderBy(e => e.id, StringComparer.Ordinal).ToList();
                     else keepRows = keepRows.OrderBy(e => active.First(r => r.id == e.id).zoneCenter).ToList();

@@ -64,12 +64,12 @@ namespace SlotFive.Editor
             M("n22_hon_den_long", "Hồn Đèn Lồng", N, De, 0.70f, 1.35f, 0, 0, 30, 0, null, "né cao"),
             M("n23_lon_rung_reu", "Lợn Rừng Rêu", N, De, 1.20f, 1.40f, 0, 0, 0, 0, null, "máu + công"),
             M("n24_ma_suong_ao_choang", "Ma Sương Áo Choàng", N, De, 0.75f, 1.30f, 0, 10, 15, 0, null, "chính xác + né"),
-            M("e25_soi_dau_dan_suong", "Sói Đầu Đàn Sương", E, An, 0.85f, 1.30f, 30, 0, 0, 0, null, "Tinh Anh"),
+            M("e25_soi_dau_dan_suong", "Sói Đầu Đàn Sương", E, An, 0.94f, 1.69f, 30, 0, 0, 0, null, "Tinh Anh"),   // 2026-12-04: was 0.85 / 1.30 (could not reach 55 %: Lv25 69 %, Lv26 49 %)
             M("e26_ba_nam_co_thu", "Bà Nấm Cổ Thụ", E, An, 0.80f, 1.15f, 0, 0, 10, 20, null, "Tinh Anh"),
             M("e27_ung_gio_bac", "Ưng Gió Bạc", E, An, 0.80f, 1.30f, 15, 15, 0, 0, null, "Tinh Anh"),
-            M("b28_than_loc_suong", "Thần Lộc Sương", C, An, 0.57f, 1.15f, 5, 10, 10, 20, "M_Boss_MistStag", "Thủ Lĩnh"),
-            M("b29_gau_co_thu", "Gấu Cổ Thụ", C, An, 0.80f, 1.05f, 0, 0, 0, 30, null, "Thủ Lĩnh"),
-            M("b30_nhen_chua_to_suong", "Nhện Chúa Tơ Sương", C, An, 0.60f, 1.20f, 20, 20, 0, 0, null, "Thủ Lĩnh"),
+            M("b28_than_loc_suong", "Thần Lộc Sương", C, An, 0.68f, 1.55f, 5, 10, 10, 20, "M_Boss_MistStag", "Thủ Lĩnh"),   // 2026-12-04 chiefs x1.2 hp x1.35 atk (was 0.57 / 1.15)
+            M("b29_gau_co_thu", "Gấu Cổ Thụ", C, An, 0.96f, 1.42f, 0, 0, 0, 30, null, "Thủ Lĩnh"),   // 2026-12-04 chiefs x1.2 hp x1.35 atk (was 0.80 / 1.05)
+            M("b30_nhen_chua_to_suong", "Nhện Chúa Tơ Sương", C, An, 0.72f, 1.62f, 20, 20, 0, 0, null, "Thủ Lĩnh"),   // 2026-12-04 chiefs x1.2 hp x1.35 atk (was 0.60 / 1.20)
             M("y31_hac_moc_yeu_vuong", "Hắc Mộc Yêu Vương", K, An, 0.60f, 1.10f, 15, 0, 10, 20, null, "Yêu Vương"),
         };
 

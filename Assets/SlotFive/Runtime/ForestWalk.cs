@@ -17,6 +17,23 @@ namespace SlotFive
     {
         public int Steps = 30;
         public int SpinsPerDay = 15;
+        /// <summary>No spin limit (art lead 2026-12-04 "bỏ giới hạn 15 lần quay, quay thoải mái"); the game turns it on.</summary>
+        public bool UnlimitedSpins;
+        /// <summary>Respawn checkpoints in % of the walk (art lead 2026-12-04: "chết thì reset tiến trình về mốc hồi sinh, tạm 0 và
+        /// 50%"). Set: a lost fight (king too) goes back to the last checkpoint at or below the step; null = the old step-back.</summary>
+        public int[] CheckpointPcts;
+        /// <summary>Step of the last checkpoint at or below `step` (0 when none).</summary>
+        public int CheckpointAtOrBelow(int step)
+        {
+            int best = 0;
+            if (CheckpointPcts == null) return 0;
+            foreach (int pct in CheckpointPcts)
+            {
+                int cs = (int)Math.Floor(Steps * pct / 100.0);
+                if (cs <= step && cs > best) best = cs;
+            }
+            return best;
+        }
         public int WMonster = 40, WExp = 30, WStat = 20, WChest = 10;
         /// <summary>Elite share of monster events = EliteSlope x depth.</summary>
         public float EliteSlope = 0.40f;
@@ -132,7 +149,7 @@ namespace SlotFive
         }
 
         public float Depth => Rules.Steps <= 0 ? 0f : Step / (float)Rules.Steps;
-        public bool CanSpin => SpinsLeft > 0 && Pending == null && !Cleared;
+        public bool CanSpin => (Rules.UnlimitedSpins || SpinsLeft > 0) && Pending == null && !Cleared;
 
         public void NewDay() => SpinsLeft = Rules.SpinsPerDay;
         public void Reseed(int seed) => _rng = new Random(seed);
@@ -169,7 +186,7 @@ namespace SlotFive
         public ForestRoll Roll()
         {
             if (!CanSpin) throw new InvalidOperationException("no spin left / a fight is pending / forest cleared");
-            SpinsLeft--;
+            if (!Rules.UnlimitedSpins) SpinsLeft--;
             if (BaseSeed.HasValue) _rng = new Random(SpinSeed(BaseSeed.Value, Spun));
             Spun++;
             Step = Math.Min(Rules.Steps, Step + 1);
@@ -280,6 +297,7 @@ namespace SlotFive
                 return;
             }
             LoseShare();
+            if (Rules.CheckpointPcts != null) { Step = Rules.CheckpointAtOrBelow(Step); return; }
             Step = f.Tier == ForestTier.King
                 ? (int)Math.Round(Rules.Steps * Rules.KingLossDepth)
                 : Math.Max(0, Step - Rules.LossSteps);
@@ -328,7 +346,10 @@ namespace SlotFive
         public readonly int[] BonusStats = new int[3];   // found in the forest (+1 each)
         public readonly int[] Allocated = new int[3];    // free points spent (ux-spec 11.4)
         public readonly int[] Trained = new int[3];      // points bought with gold (StatTraining)
-        public int ExpToNext => ForestRules.ExpToNext(Level);
+        /// <summary>EXP per level step: next level needs ExpPerLevel x level (100 by default; the game uses 50 since 2026-12-04,
+        /// art lead "lv người chơi tăng quá chậm").</summary>
+        public int ExpPerLevel = 100;
+        public int ExpToNext => ExpPerLevel * Math.Max(1, Level);
 
         /// <summary>Base points every stat has at a level: 5 + (Level-1). Also the combat reference (ux-spec 11.3).</summary>
         public static int Reference(int level) => 5 + (Math.Max(1, level) - 1);
@@ -350,10 +371,18 @@ namespace SlotFive
         /// Returns the levels gained.</summary>
         public int TakeHome(ForestBag bag)
         {
-            int before = Level;
-            Exp += bag.Exp;
-            while (Exp >= ExpToNext) { Exp -= ExpToNext; Level++; }
+            int gained = GainExp(bag.Exp);
             for (int i = 0; i < 3; i++) BonusStats[i] += bag.Stats[i];
+            return gained;
+        }
+
+        /// <summary>Adds EXP straight to the hero (art lead 2026-12-04: EXP from a find or a win counts at once, not at
+        /// NHẬN TÚI). Returns the levels gained.</summary>
+        public int GainExp(int exp)
+        {
+            int before = Level;
+            Exp += Math.Max(0, exp);
+            while (Exp >= ExpToNext) { Exp -= ExpToNext; Level++; }
             return Level - before;
         }
 

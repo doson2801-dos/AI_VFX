@@ -224,6 +224,10 @@ namespace SlotFive
 
         public int Gap => MonsterLevel - Hero.Level;
         public DifficultyBand Band => Rules.BandOf(Gap);
+        /// <summary>Monster AI by tier (2026-12-04, art lead "độ thông minh của quái tăng theo độ khó"): when &gt;= 0 it replaces the
+        /// band's foeSkill (chance of the best move); FoeSeesSpecials is then used too.</summary>
+        public float FoeSkill = -1f;
+        public bool FoeSeesSpecials;
         public FighterStats HeroStats(SlotFiveTuning t) => Rules.HeroStats(t, Hero.Level, Hero.Equipment);
         public FighterStats MonsterStats(SlotFiveTuning t) => Rules.MonsterStats(t, MonsterLevel, Monster, HpScale, AttackScale);
 
@@ -249,7 +253,9 @@ namespace SlotFive
         public Match3MoveAi FoeAi(uint seed)
         {
             var band = Band;
-            return band.foeSkill >= 1 && band.foeSeesSpecials ? null : new Match3MoveAi(seed, SlotFiveLevels.StreamFoeAi, band.foeSkill, band.foeSeesSpecials);
+            float skill = FoeSkill >= 0f ? FoeSkill : band.foeSkill;
+            bool sees = FoeSkill >= 0f ? FoeSeesSpecials : band.foeSeesSpecials;
+            return skill >= 1 && sees ? null : new Match3MoveAi(seed, SlotFiveLevels.StreamFoeAi, skill, sees);
         }
     }
 

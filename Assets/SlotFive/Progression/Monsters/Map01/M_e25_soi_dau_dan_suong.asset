@@ -15,8 +15,8 @@ MonoBehaviour:
   title: "S\xF3i \u0110\u1EA7u \u0110\xE0n S\u01B0\u01A1ng"
   notes: "e25_soi_dau_dan_suong: Tinh Anh (spec Docs/Design/slotfive-monster-levels.md
     2; \u1EA3nh placeholder t\u1EDBi khi c\xF3 art forest_v2)."
-  hpMult: 0.85
-  attackMult: 1.3
+  hpMult: 0.94
+  attackMult: 1.69
   critPct: 30
   accuracyPct: 0
   dodgePct: 0

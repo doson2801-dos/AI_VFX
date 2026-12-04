@@ -12,10 +12,14 @@ namespace SlotFive
         public int Level, HeroLevel;
         public float HpScale, AttackScale;
         public bool IsBoss;
+        /// <summary>Monster AI of the fight (Encounter.FoeSkill); &lt; 0 = from the level gap band.</summary>
+        public float FoeSkill;
+        public bool FoeSees;
 
         public DifficultyQuery(string id, MonsterDef def, int level, int heroLevel, float hpScale = 1f, float attackScale = 1f, bool isBoss = false)
         {
             Id = id; Def = def; Level = level; HeroLevel = heroLevel; HpScale = hpScale; AttackScale = attackScale; IsBoss = isBoss;
+            FoeSkill = -1f; FoeSees = false;
         }
 
         public DifficultyQuery At(int level) { var q = this; q.Level = level; return q; }
@@ -114,8 +118,9 @@ namespace SlotFive
         public static string DefHash(MonsterDef d) => d == null ? "plain" : ForestLevelGenerator.Hash(string.Format(CultureInfo.InvariantCulture,
             "{0:0.###}|{1:0.###}|{2:0.##}|{3:0.##}|{4:0.##}|{5}|{6}", d.hpMult, d.attackMult, d.critPct, d.accuracyPct, d.dodgePct, d.armor, d.isBoss));
 
-        public string Key(DifficultyQuery q) => string.Format(CultureInfo.InvariantCulture, "{0}|{1}|L{2}|H{3}|s{4:0.###}x{5:0.###}|b{6}|{7}|n{8}|seed{9}",
-            q.Id, DefHash(q.Def), q.Level, q.HeroLevel, q.HpScale, q.AttackScale, q.IsBoss ? 1 : 0, RulesHash, Matches, SeedBase);
+        public string Key(DifficultyQuery q) => string.Format(CultureInfo.InvariantCulture, "{0}|{1}|L{2}|H{3}|s{4:0.###}x{5:0.###}|b{6}|{7}|n{8}|seed{9}{10}",
+            q.Id, DefHash(q.Def), q.Level, q.HeroLevel, q.HpScale, q.AttackScale, q.IsBoss ? 1 : 0, RulesHash, Matches, SeedBase,
+            q.FoeSkill >= 0f ? string.Format(CultureInfo.InvariantCulture, "|ai{0:0.###}{1}", q.FoeSkill, q.FoeSees ? "s" : "") : "");
 
         public bool IsMeasured(DifficultyQuery q) => Store.TryGet(Key(q), out _);
 
@@ -125,7 +130,8 @@ namespace SlotFive
             string key = Key(q);
             if (Store.TryGet(key, out var p)) return p;
             var sw = System.Diagnostics.Stopwatch.StartNew();
-            var e = new Encounter(Rules, MonsterDifficulty.RefHero(Meta, q.HeroLevel), q.Def, q.Level, q.IsBoss, q.Id, q.HpScale, q.AttackScale);
+            var e = new Encounter(Rules, MonsterDifficulty.RefHero(Meta, q.HeroLevel), q.Def, q.Level, q.IsBoss, q.Id, q.HpScale, q.AttackScale)
+                { FoeSkill = q.FoeSkill, FoeSeesSpecials = q.FoeSees };
             var r = EncounterRunner.Run(e, Tuning, new LevelRunOptions { Matches = Matches, SeedBase = SeedBase });
             RunMs += sw.Elapsed.TotalMilliseconds;
             Runs++;

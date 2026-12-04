@@ -133,6 +133,9 @@ namespace SlotFive
             made += EnsureMetaUi();            // meta tabs + Equip / Upgrade / Shop / MetaReward (SlotFiveGame.Meta.cs)
             made += ApplyForestV3(FindForest());   // slot frame v2, % only progress (after the forest moved under HomeRoot)
             made += ApplyProgressV2(FindForest());
+            made += EnsureReelPortraits(FindForest());   // reel centre portrait (SlotFiveGame.Forest.cs)
+            made += EnsureFoeArt();                      // foe monster portrait in fights (SlotFiveGame.cs)
+            ApplyEditPreview();                          // sample fight shown in the scene (SlotFiveGame.Hud.cs)
             return made;
         }
 
@@ -325,7 +328,7 @@ namespace SlotFive
         /// <summary>Loads the selected fight: map stage → LoadEncounter, else level → LoadLevel, else a new match.</summary>
         private void StartStage()
         {
-            if (ForestOn && _forestEncounter != null) { Match.LoadEncounter(_forestEncounter); return; }   // replay the forest fight
+            if (ForestOn && _forestEncounter != null) { Match.LoadEncounter(_forestEncounter, FreshBoardSeed()); return; }   // replay the forest fight
             if (map != null) Match.LoadEncounter(SelectedEncounter());
             else if (level != null) Match.LoadLevel(level);
             else Match.NewMatch();

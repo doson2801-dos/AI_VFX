@@ -15,8 +15,8 @@ MonoBehaviour:
   title: "Th\u1EA7n L\u1ED9c S\u01B0\u01A1ng"
   notes: "Tr\xF9m map 1: g\u1ED9p b\xE0i h\u1ECDc (gi\xE1p, n\xE9, ch\xEDnh x\xE1c).
     Docs/SlotFive/monsters/map01.md"
-  hpMult: 0.57
-  attackMult: 1.15
+  hpMult: 0.68
+  attackMult: 1.55
   critPct: 5
   accuracyPct: 10
   dodgePct: 10

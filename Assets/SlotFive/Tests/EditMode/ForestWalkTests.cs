@@ -123,5 +123,49 @@ namespace SlotFive.Tests
             Assert.AreEqual(50, h.Exp);
             Assert.AreEqual(5 + 6 + 2, h.StatTotal(ForestStat.Strength));
         }
+
+        [Test]
+        public void GainExp_LevelsUpAtOnce()
+        {
+            var h = new ForestHero { Level = 1, ExpPerLevel = 50 };
+            Assert.AreEqual(0, h.GainExp(40));
+            Assert.AreEqual(2, h.GainExp(130));   // 170: 50 to lv 2, 100 to lv 3, 20 left
+            Assert.AreEqual(3, h.Level);
+            Assert.AreEqual(20, h.Exp);
+            Assert.AreEqual(0, h.GainExp(-5));
+        }
+
+        [Test]
+        public void UnlimitedSpins_NeverRunOut()
+        {
+            var r = new ForestRules { UnlimitedSpins = true };
+            var w = new ForestWalk(r, seed: 4);
+            for (int i = 0; i < 40 && !w.Cleared; i++)
+            {
+                if (w.Pending != null) w.FightEnded(true);
+                if (w.Cleared) break;
+                Assert.IsTrue(w.CanSpin, $"spin {i}");
+                w.Roll();
+            }
+            Assert.AreEqual(r.SpinsPerDay, w.SpinsLeft, "the counter is not used");
+        }
+
+        [Test]
+        public void Checkpoints_0And50_LossGoesBackToTheLastOne()
+        {
+            var r = new ForestRules { CheckpointPcts = new[] { 0, 50 } };   // 30 steps: checkpoints at step 0 and 15
+            void Lose(int step, ForestTier tier, int expect)
+            {
+                var w = new ForestWalk(r, seed: 1) { Step = step };
+                w.Pending = new ForestRoll { Event = ForestEvent.Monster, Tier = tier, Step = step };
+                w.FightEnded(false);
+                Assert.AreEqual(expect, w.Step, $"lost at step {step}");
+            }
+            Lose(9, ForestTier.Normal, 0);      // 30 %: back to the start
+            Lose(14, ForestTier.Elite, 0);
+            Lose(15, ForestTier.Normal, 15);    // on the 50 % checkpoint: stays
+            Lose(22, ForestTier.Chief, 15);
+            Lose(30, ForestTier.King, 15);
+        }
     }
 }

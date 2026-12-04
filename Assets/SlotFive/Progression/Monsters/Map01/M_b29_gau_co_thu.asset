@@ -15,8 +15,8 @@ MonoBehaviour:
   title: "G\u1EA5u C\u1ED5 Th\u1EE5"
   notes: "b29_gau_co_thu: Th\u1EE7 L\u0129nh (spec Docs/Design/slotfive-monster-levels.md
     2; \u1EA3nh placeholder t\u1EDBi khi c\xF3 art forest_v2)."
-  hpMult: 0.8
-  attackMult: 1.05
+  hpMult: 0.96
+  attackMult: 1.42
   critPct: 0
   accuracyPct: 0
   dodgePct: 0

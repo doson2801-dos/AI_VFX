@@ -15,8 +15,8 @@ MonoBehaviour:
   title: "Nh\u1EC7n Ch\xFAa T\u01A1 S\u01B0\u01A1ng"
   notes: "b30_nhen_chua_to_suong: Th\u1EE7 L\u0129nh (spec Docs/Design/slotfive-monster-levels.md
     2; \u1EA3nh placeholder t\u1EDBi khi c\xF3 art forest_v2)."
-  hpMult: 0.6
-  attackMult: 1.2
+  hpMult: 0.72
+  attackMult: 1.62
   critPct: 20
   accuracyPct: 20
   dodgePct: 0

@@ -72,7 +72,7 @@ namespace SlotFive.Tests
         [TestCase("M_MossShell", 0.75f, 1.30f, 0f, 0f, 0f, 30, false)]
         [TestCase("M_ThornWolf", 0.80f, 1.25f, 25f, 0f, 0f, 0, false)]
         [TestCase("M_LeafMantis", 0.85f, 1.35f, 0f, 20f, 0f, 0, false)]
-        [TestCase("M_Boss_MistStag", 0.57f, 1.15f, 5f, 10f, 10f, 20, true)]
+        [TestCase("M_Boss_MistStag", 0.68f, 1.55f, 5f, 10f, 10f, 20, true)]
         public void M1_OldSixMonsters_KeepTheirStats(string asset, float hp, float atk, float crit, float acc, float dodge, int armor, bool boss)
         {
             var d = AssetDatabase.LoadAssetAtPath<MonsterDef>($"Assets/SlotFive/Progression/Monsters/Map01/{asset}.asset");
@@ -97,7 +97,7 @@ namespace SlotFive.Tests
                     Assert.AreEqual("T_SF_MonPH_" + r.id, r.def.portrait.name, r.id);
                 }
             }
-            Assert.GreaterOrEqual(ph, 20, "monsters without art use placeholders");
+            // 2026-12-04: all 31 have real art (tools/slotfive_ui/monster_portraits.py); placeholders only where art is missing
             TestContext.WriteLine($"placeholders in use: {ph}/31");
         }
 
@@ -105,16 +105,16 @@ namespace SlotFive.Tests
         public void D1_LvIsStep_TableHasSteps1To30_EveryRosterMonsterAppears_KingOnlyAtStep30()
         {
             var t = Table();
-            CollectionAssert.AreEqual(Enumerable.Range(1, 30).ToList(), t.rows.Select(r => r.step).ToList());
-            Assert.AreEqual(30, t.settings.steps);
-            Assert.AreEqual(30, new ForestRules().Steps, "walk length = table length");
+            int n = t.settings.steps;   // art lead 2026-12-04: 30 -> 100 (the game sets the walk length from the table)
+            Assert.AreEqual(100, n);
+            CollectionAssert.AreEqual(Enumerable.Range(1, n).ToList(), t.rows.Select(r => r.step).ToList());
             foreach (var e in t.roster)
                 Assert.IsTrue(t.rows.Any(r => r.spawns.Any(s => s.id == e.id)), e.id + " never appears");
             var last = t.rows.Last().spawns;
             Assert.AreEqual(1, last.Count); Assert.AreEqual(ForestTier.King, last[0].tier); StringAssert.StartsWith("y31_", last[0].id);
             foreach (var r in t.rows.Take(29))
             {
-                Assert.IsFalse(r.spawns.Any(s => s.tier == ForestTier.King), $"king only at 30 (step {r.step})");
+                Assert.IsFalse(r.spawns.Any(s => s.tier == ForestTier.King), $"king only at the last step (step {r.step})");
                 Assert.IsTrue(r.spawns.Any(s => s.tier == ForestTier.Normal), $"step {r.step} has normals");
                 foreach (var s in r.spawns)
                 {
@@ -139,14 +139,15 @@ namespace SlotFive.Tests
                 Assert.AreEqual(0f, r.eliteOdds + r.chiefOdds, 1e-6, $"step {st} odds");
                 Assert.IsTrue(r.spawns.All(s => s.tier == ForestTier.Normal), $"step {st} pool normals only");
             }
-            for (int st = 2; st <= 29; st++)
+            int n = t.settings.steps;
+            for (int st = 2; st <= n - 1; st++)
             {
                 Assert.GreaterOrEqual(t.Row(st).eliteOdds, t.Row(st - 1).eliteOdds - 1e-6, $"elite odds step {st}");
                 Assert.GreaterOrEqual(t.Row(st).chiefOdds, t.Row(st - 1).chiefOdds - 1e-6, $"chief odds step {st}");
             }
-            Assert.Greater(t.Row(29).eliteOdds, t.Row(10).eliteOdds);
-            Assert.Greater(t.Row(29).chiefOdds, t.Row(15).chiefOdds);
-            Assert.Greater(1f - t.Row(5).eliteOdds - t.Row(5).chiefOdds, 1f - t.Row(25).eliteOdds - t.Row(25).chiefOdds, "normal share drops deeper");
+            Assert.Greater(t.Row(n - 1).eliteOdds, t.Row(n / 3).eliteOdds);
+            Assert.Greater(t.Row(n - 1).chiefOdds, t.Row(n / 2).chiefOdds);
+            Assert.Greater(1f - t.Row(5).eliteOdds - t.Row(5).chiefOdds, 1f - t.Row(n * 5 / 6).eliteOdds - t.Row(n * 5 / 6).chiefOdds, "normal share drops deeper");
         }
 
         [Test]
@@ -156,7 +157,7 @@ namespace SlotFive.Tests
             int fights = 0;
             for (int seed = 1; seed <= 400; seed++)
             {
-                var w = new ForestWalk(seed: seed) { Spawns = t, BaseSeed = seed, SpinsLeft = 4 };
+                var w = new ForestWalk(new ForestRules { Steps = t.settings.steps }, seed) { Spawns = t, BaseSeed = seed, SpinsLeft = 4 };
                 for (int i = 0; i < 4; i++)
                 {
                     var r = w.Roll();
@@ -199,23 +200,34 @@ namespace SlotFive.Tests
         {
             var t = Table();
             var s = t.settings;
-            Assert.AreEqual(95f, s.normalTargetFrom, 0.01); Assert.That(s.normalTargetTo, Is.InRange(88f, 90f));
+            // 2026-12-04 (art lead "cay cú, muốn cày"): normals 90 % early -> ~72 % late (was 95 -> 88-90)
+            Assert.AreEqual(90f, s.normalTargetFrom, 0.01); Assert.That(s.normalTargetTo, Is.InRange(70f, 75f));
             Assert.AreEqual(5f, s.tolerance, 0.01);
             double Avg(int a, int b) => t.rows.Where(r => r.step >= a && r.step <= b)
                 .SelectMany(r => r.spawns.Where(e => e.tier == ForestTier.Normal)).Average(e => (double)WinOf(e));
-            double early = Avg(1, 3), late = Avg(27, 29);
+            double early = Avg(1, 3), late = Avg(s.steps - 3, s.steps - 1);
             TestContext.WriteLine($"normal win steps 1-3: {early:0.0}%, steps 27-29: {late:0.0}%");
-            Assert.AreEqual(95, early, 5, "early ~95 %");
-            Assert.AreEqual(89, late, 5 + 1, "late ~88-90 % (±5)");
+            Assert.AreEqual(s.normalTargetFrom, early, 5, "early ~ target");
+            Assert.AreEqual(s.normalTargetTo, late, 5 + 1, "late ~ target (±5)");
             Assert.Greater(early, late, "normals get harder deeper");
             foreach (var r in t.rows)
                 foreach (var e in r.spawns)
                 {
+                    // art lead 2026-12-04 "tăng dần theo độ sâu": normal levels follow the depth window, so their win % may
+                    // leave the tolerance; the specials still have to hit theirs.
+                    if (s.normalLvByDepth && e.tier == ForestTier.Normal) continue;
                     Assert.IsFalse(e.outOfTolerance, $"step {r.step} {e.id} out of tolerance");
                     Assert.AreEqual(r.TargetOf(e.tier), WinOf(e), s.tolerance + 0.05, $"step {r.step} {e.tier} {e.id} Lv{e.level}");
                 }
+            if (s.normalLvByDepth)
+            {
+                double Lv(int a, int b) => t.rows.Where(r => r.step >= a && r.step <= b)
+                    .SelectMany(r => r.spawns.Where(e => e.tier == ForestTier.Normal)).Average(e => (double)e.level);
+                Assert.Greater(Lv(27, 29), Lv(1, 3) + 4, "normal levels climb with depth");
+            }
             // special tiers keep the challenge measured before the table (55 / 54 / 29 %, forest_Map01_old.md)
-            Assert.AreEqual(55f, s.eliteTarget, 5); Assert.AreEqual(54f, s.chiefTarget, 5); Assert.AreEqual(29f, s.kingTarget, 5);
+            // art lead 2026-12-04 "tinh anh, thủ lĩnh cần mạnh hơn" -> "khó hơn nữa": 40 / 25 % (was 55 / 54, the old challenge)
+            Assert.AreEqual(35f, s.eliteTarget, 5); Assert.AreEqual(20f, s.chiefTarget, 5); Assert.AreEqual(8f, s.kingTarget, 5);   // 2026-12-04: 35 / 20 / 8 %
             int measured = t.rows.Sum(r => r.spawns.Count(e => e.measured >= 0)), all = t.rows.Sum(r => r.spawns.Count);
             TestContext.WriteLine($"measured rows {measured}/{all}");
             Assert.AreEqual(all, measured, "every row of LT_Map01 stands on bot numbers");
@@ -241,8 +253,9 @@ namespace SlotFive.Tests
                 Assert.LessOrEqual(r.spawns.Count(s => s.tier == ForestTier.Chief), 1, $"step {r.step}");
             }
             TestContext.WriteLine(string.Join("\n", bands.Select(b => $"{b.id}: {b.a}-{b.b}")));
-            var pityFrom = (int)Math.Ceiling(new ForestRules().ChiefPityFrom * 30 - 1e-4);
-            for (int st = pityFrom; st <= 29; st++) Assert.IsTrue(t.Row(st).spawns.Any(s => s.tier == ForestTier.Chief), $"pity step {st} has a chief");
+            int n = t.settings.steps;
+            var pityFrom = (int)Math.Ceiling(new ForestRules().ChiefPityFrom * n - 1e-4);
+            for (int st = pityFrom; st <= n - 1; st++) Assert.IsTrue(t.Row(st).spawns.Any(s => s.tier == ForestTier.Chief), $"pity step {st} has a chief");
         }
 
         /// <summary>Full walks on LT_Map01, wins at random (70 %): every fight comes from its step's pool at the row's level, a
@@ -251,7 +264,7 @@ namespace SlotFive.Tests
         public void D4_M6_FullWalksOnMap01_OncePerWalkAfterAWin_LossCanMeetAgain_PityAndKing()
         {
             var t = Table();
-            var rules = new ForestRules();
+            var rules = new ForestRules { Steps = t.settings.steps };
             int lostThenMet = 0, normalRepeats = 0, specials = 0, fights = 0, kingClears = 0;
             for (int seed = 1; seed <= 300; seed++)
             {
@@ -269,8 +282,8 @@ namespace SlotFive.Tests
                     var e = t.Row(r.Step).spawns.FirstOrDefault(x => x.id == r.MonsterId && x.tier == r.Tier);
                     Assert.IsNotNull(e, $"seed {seed}: {r.MonsterId} {r.Tier} not in step {r.Step}");
                     Assert.AreEqual(e.level, r.Level, $"seed {seed} step {r.Step} {r.MonsterId}");
-                    if (r.Step == 30) Assert.AreEqual(ForestTier.King, r.Tier);
-                    else if (!chiefBeatenBefore && r.Step / 30f >= rules.ChiefPityFrom) Assert.AreEqual(ForestTier.Chief, r.Tier, $"seed {seed} pity step {r.Step}");
+                    if (r.Step == rules.Steps) Assert.AreEqual(ForestTier.King, r.Tier);
+                    else if (!chiefBeatenBefore && r.Step / (float)rules.Steps >= rules.ChiefPityFrom) Assert.AreEqual(ForestTier.Chief, r.Tier, $"seed {seed} pity step {r.Step}");
                     bool special = ForestSpawnTable.OncePerWalk(r.Tier);
                     if (special)
                     {
@@ -365,8 +378,8 @@ namespace SlotFive.Tests
             var s2 = s.Clone(); s2.seed = 12345;
             var roster = CloneRoster(t.roster);
             var res = GenFormula(s2, roster);
-            Assert.AreEqual(30, res.Rows.Count);
-            Assert.IsTrue(res.Rows[29].spawns.All(e => e.tier == ForestTier.King) && res.Rows[29].spawns.Count == 1);
+            Assert.AreEqual(s2.steps, res.Rows.Count);
+            Assert.IsTrue(res.Rows[s2.steps - 1].spawns.All(e => e.tier == ForestTier.King) && res.Rows[s2.steps - 1].spawns.Count == 1);
             foreach (var r in roster) Assert.IsTrue(res.Rows.Any(x => x.spawns.Any(e => e.id == r.id)) || res.Warnings.Any(w => w.StartsWith(r.id)), r.id);
             foreach (var e in roster.Where(r => ForestSpawnTable.OncePerWalk(r.tier)))
             {
@@ -419,11 +432,11 @@ namespace SlotFive.Tests
             var lines = csv.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
             foreach (var col in new[] { "step", "depth_pct", "tier", "id", "level", "weight", "target_pct", "predicted_pct", "measured_pct", "error", "out_of_tolerance", "locked" })
                 Assert.IsTrue(lines[0].Split(',').Contains(col), "column " + col);
-            CollectionAssert.AreEquivalent(Enumerable.Range(1, 30), lines.Skip(1).Select(l => int.Parse(l.Split(',')[0])).Distinct());
+            CollectionAssert.AreEquivalent(Enumerable.Range(1, t.settings.steps), lines.Skip(1).Select(l => int.Parse(l.Split(',')[0])).Distinct());
             string md = File.ReadAllText(mdPath);
             StringAssert.Contains("## Tóm tắt theo bậc", md);
             StringAssert.Contains("## Bảng theo bước", md);
-            for (int st = 1; st <= 30; st++) StringAssert.Contains($"\n| {st} | ", md, "md step " + st);
+            for (int st = 1; st <= t.settings.steps; st++) StringAssert.Contains($"\n| {st} | ", md, "md step " + st);
         }
 
         // ============================================================ M7 tool: Generate(path) headless, twice = same
@@ -442,7 +455,7 @@ namespace SlotFive.Tests
                 var t2 = AssetDatabase.LoadAssetAtPath<ForestLevelTable>(TmpTable);
                 Assert.AreEqual(csv1, ForestLevelGenerator.ToCsv(t2.rows), "2nd Generate = same table");
                 Assert.AreEqual(file1, File.ReadAllText("Docs/SlotFive/levels/forest_QaTmp.csv"), "2nd Generate = same CSV file");
-                Assert.AreEqual(30, t2.rows.Count);
+                Assert.AreEqual(t2.settings.steps, t2.rows.Count);
                 TestContext.WriteLine(r1 + "\n" + r2);
                 // the shipped table is what Generate gives today (cache-backed, no bot)
                 Assert.AreEqual(ForestLevelGenerator.ToCsv(Table().rows), csv1, "LT_Map01 = Generate(now)");

@@ -198,5 +198,58 @@ namespace SlotFive
                 _stExpText.text = _fhero != null ? $"{_fhero.Exp}/{_fhero.ExpToNext}" : "";
             }
         }
+
+        /// <summary>Edit-time preview (art lead 2026-12-04 "vẫn thế mà ?": the scene must show the new gameplay without Play):
+        /// the first map stage's monster as the foe (portrait, Spine hero off), real levels in the rings and the bars sized
+        /// from the real stats. Play overwrites all of it from the running match.</summary>
+        public int ApplyEditPreview()
+        {
+            if (Application.isPlaying || Stage == null || !statusHudV3) return 0;
+            var rules = progression != null ? progression.rules : new ProgressionRules();
+            var t = tuningAsset != null ? tuningAsset.tuning : new SlotFiveTuning();
+            int heroLv = Mathf.Max(1, PlayerPrefs.GetInt("SF.Forest.lv", heroLevel));
+            MonsterDef mon = null; int monLv = heroLv;
+            if (map != null && map.stages.Length > 0) { mon = map.stages[0].monster; monLv = map.stages[0].level; }
+            var hero = rules.HeroStats(t, heroLv);
+            var foeSt = rules.MonsterStats(t, monLv, mon);
+            int n = 0;
+            for (int i = 0; i < 2; i++)
+            {
+                var root = Stage.Find(StatusName[i]);
+                if (root == null) continue;
+                bool foe = i == 1;
+                var st = foe ? foeSt : hero;
+                var lv = root.Find("Ring/Level/Label") ?? root.Find("Ring/Level");
+                var lvText = lv != null ? lv.GetComponent<Text>() : null;
+                if (lvText != null) lvText.text = (foe ? monLv : heroLv).ToString();
+                void Bar(string name, float max, float ratio, string text)
+                {
+                    var fill = root.Find(name + "/Fill");
+                    if (fill == null) return;
+                    var img = fill.GetComponent<Image>();
+                    SetTrackLen(img, max, hudStatRef, foe);
+                    SetPill(img, ratio, foe);
+                    var tx = root.Find(name + "/Text");
+                    if (tx != null && tx.GetComponent<Text>() != null) tx.GetComponent<Text>().text = text;
+                }
+                Bar("HpTrack", st.maxHp, 1f, $"{st.maxHp}/{st.maxHp}");
+                Bar("MpTrack", st.maxMp, 0f, $"0/{st.maxMp}");                   // a fight starts with 0 MP
+                int exp = PlayerPrefs.GetInt("SF.Forest.exp", 0), need = Mathf.Max(1, forestExpPerLevel) * Mathf.Max(1, heroLv);
+                if (!foe) Bar("ExpTrack", need, (float)exp / need, $"{exp}/{need}");
+                n++;
+            }
+            var foeImg = Stage.Find("FoeFighter") != null ? Stage.Find("FoeFighter").GetComponent<Image>() : null;
+            if (foeImg != null && foeUsesMonsterPortrait && mon != null && mon.portrait != null)
+            {
+                var art = FoeArtImage(foeImg);
+                PlaceFoeArt(foeImg, art, mon.portrait);
+                art.gameObject.SetActive(true);
+                foeImg.enabled = false;
+                var skel = foeImg.transform.Find("HeroSpine");
+                if (skel != null) skel.gameObject.SetActive(false);   // Play turns it back on for monsters without a portrait
+                n++;
+            }
+            return n;
+        }
     }
 }

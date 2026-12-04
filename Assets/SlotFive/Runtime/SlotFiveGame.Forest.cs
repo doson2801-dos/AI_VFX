@@ -305,6 +305,42 @@ namespace SlotFive
             ShowReels(false);
         }
 
+        /// <summary>A new board layout for every forest fight (art lead 2026-12-04: "cùng lv thì phải xáo layout, không để cùng
+        /// 1 cách sắp xếp"): the default seed (sfSeed + match index) restarts at every Play, so the first fight of a session
+        /// always had the same board. Mixes the clock with the step and level.</summary>
+        [Tooltip("Monster level follows the hero (art lead 2026-12-04: \"lv quái tăng dần theo cấp người chơi\"): the table is made for a reference hero level per step; every level the hero has above it is added to the met monster's level.")]
+        public bool forestLevelFollowsHero = true;
+        [Tooltip("No spin limit (art lead 2026-12-04: \"bỏ giới hạn 15 lần quay\").")]
+        public bool forestUnlimitedSpins = true;
+        [Tooltip("Respawn checkpoints, % of the walk: a lost fight goes back to the last one at or below the current step (art lead 2026-12-04: 0 and 50).")]
+        public int[] forestCheckpointPcts = { 0, 50 };
+        [Tooltip("EXP per level step: the next level needs this x level (art lead 2026-12-04: faster levels, was 100).")]
+        [Min(1)] public int forestExpPerLevel = 50;
+        [Tooltip("On: EXP from a find or a won fight goes to the hero at once (art lead 2026-12-04), not into the bag until NHẬN TÚI.")]
+        public bool forestExpInstant = true;
+
+        /// <summary>Adds (hero level - table reference hero level at that step) to the pending monster's level, never lower.</summary>
+        private void ScaleToHero()
+        {
+            if (!forestLevelFollowsHero || _walk == null || _walk.Pending == null || forestTable == null || forestTable.settings == null || _fhero == null) return;
+            var p = _walk.Pending.Value;
+            int add = Mathf.Max(0, _fhero.Level - forestTable.settings.HeroLevelAt(p.Step));
+            if (add == 0) return;
+            p.Level += add;
+            _walk.Pending = p;
+            _fRoll = p;
+        }
+
+        private uint FreshBoardSeed()
+        {
+            var f = _walk != null && _walk.Pending != null ? _walk.Pending.Value : default(ForestRoll);
+            unchecked
+            {
+                uint h = (uint)System.DateTime.Now.Ticks ^ ((uint)System.Environment.TickCount * 2654435761u);
+                return h ^ (uint)(f.Step * 7919 + f.Level * 104729 + 1);
+            }
+        }
+
         private Transform FindForest()
         {
             if (Stage == null) return null;
@@ -418,14 +454,18 @@ namespace SlotFive
         private ForestWalk NewWalk(int seed)
         {
             _forestSeed = seed;
-            return new ForestWalk(seed: seed) { BaseSeed = seed, Spawns = forestTable };
+            var w = new ForestWalk(seed: seed) { BaseSeed = seed, Spawns = forestTable };
+            w.Rules.UnlimitedSpins = forestUnlimitedSpins;
+            if (forestTable != null && forestTable.settings != null) w.Rules.Steps = forestTable.settings.steps;   // walk length = table length
+            w.Rules.CheckpointPcts = forestCheckpointPcts != null && forestCheckpointPcts.Length > 0 ? forestCheckpointPcts : null;
+            return w;
         }
 
         private void LoadForest()
         {
             int seed = PlayerPrefs.HasKey(Pref + "seed") ? PlayerPrefs.GetInt(Pref + "seed") : (Environment.TickCount & 0x7fffffff);
             _walk = NewWalk(seed);
-            _fhero = new ForestHero { Level = Mathf.Max(1, heroLevel) };
+            _fhero = new ForestHero { Level = Mathf.Max(1, heroLevel), ExpPerLevel = Mathf.Max(1, forestExpPerLevel) };
             if (PlayerPrefs.HasKey(Pref + "step"))
             {
                 _walk.Spun = PlayerPrefs.GetInt(Pref + "spun");
@@ -460,6 +500,7 @@ namespace SlotFive
                 PlayerPrefs.SetString(Pref + "day", today);
             }
             _meta.CheckDay(today);
+            GrantExpNow();   // old saves: EXP still waiting in the bag
             heroLevel = _fhero.Level;
             SaveForest();
         }
@@ -530,9 +571,10 @@ namespace SlotFive
             if (_walk == null || ForestSpinning || PopupOpen) return;
             if (_walk.Pending != null) { ShowMonsterPopup(); return; }
             if (_walk.Cleared) { ShowPopup("RỪNG SƯƠNG", FArt("T_SF_Chest_GoldOpen"), "Đã qua Rừng Sương!", "Yêu Vương đã bị đánh bại.", ForestText.Close, null); return; }
-            if (_walk.SpinsLeft <= 0) { ShowPopup("HẾT LƯỢT", FArt("T_SF_Forest_Exp"), "Hết lượt hôm nay", "Quay lại vào ngày mai.\nBấm NHẬN TÚI để nhận túi đi dạo.", ForestText.Close, null); return; }
+            if (!_walk.Rules.UnlimitedSpins && _walk.SpinsLeft <= 0) { ShowPopup("HẾT LƯỢT", FArt("T_SF_Forest_Exp"), "Hết lượt hôm nay", "Quay lại vào ngày mai.\nBấm NHẬN TÚI để nhận túi đi dạo.", ForestText.Close, null); return; }
             _fRoll = _walk.Roll();
             _forestMonster = null;
+            ScaleToHero();
             // pick the monster now so the stopped reels show the one that will be met (art lead 2026-12-04)
             if (_walk.Pending != null) _forestMonster = ResolveMonster(_walk.Pending.Value);
             SaveForest();
@@ -575,6 +617,18 @@ namespace SlotFive
         /// <summary>Last NHẬN TÚI result (for the MetaReward popup / tests).</summary>
         public ClaimResult LastClaim { get; private set; }
 
+        /// <summary>forestExpInstant: moves the bag EXP into the hero now (level up at once). Returns the levels gained.</summary>
+        private int GrantExpNow()
+        {
+            if (!forestExpInstant || _walk == null || _fhero == null || _walk.Bag.Exp <= 0) return 0;
+            int gained = _fhero.GainExp(_walk.Bag.Exp);
+            _walk.Bag.Exp = 0;
+            heroLevel = _fhero.Level;
+            return gained;
+        }
+
+        private static string LevelUpText(int gained, int level) => gained > 0 ? $"Lên cấp! Lv {level}" : null;
+
         private void ForestFight()
         {
             if (_walk?.Pending == null) return;
@@ -584,8 +638,13 @@ namespace SlotFive
             _forestEncounter = new Encounter(progression != null ? progression.rules : null, _meta != null ? _meta.Profile() : new HeroProfile(_fhero.Level),
                 _forestMonster, f.Level, f.Tier >= ForestTier.Chief, MonsterTitle(_forestMonster, f.Tier),
                 scaled ? forestTable.HpScaleOf(f.Tier) : 1f, scaled ? forestTable.AttackScaleOf(f.Tier) : 1f);
+            if (forestTable != null && forestTable.settings != null && forestTable.settings.aiByTier)
+            {
+                _forestEncounter.FoeSkill = forestTable.settings.AiSkillOf(f.Tier);
+                _forestEncounter.FoeSeesSpecials = forestTable.settings.AiSeesOf(f.Tier);
+            }
             SetHome(false);
-            Match.LoadEncounter(_forestEncounter);
+            Match.LoadEncounter(_forestEncounter, FreshBoardSeed());
         }
 
         /// <summary>Called when Home comes back after a forest fight.</summary>
@@ -595,18 +654,20 @@ namespace SlotFive
             var f = _walk.Pending.Value;
             int bagItems = _walk.Bag.ChestCount + _walk.Bag.StatCount, bagExp = _walk.Bag.Exp, bagGold = _walk.Bag.Gold;
             _walk.FightEnded(won);
+            int gained = won ? GrantExpNow() : 0;
             _forestEncounter = null;
             SaveForest();
             RefreshForest();
             _fMonster.enabled = false;
             if (won)
                 ShowPopup("THẮNG!", _forestMonster != null ? _forestMonster.portrait : null, $"+{_walk.ExpForWin(f.Tier)} EXP  ·  +{_walk.GoldForWin(f.Tier)} Vàng",
-                    f.Tier >= ForestTier.Chief ? "Nhận thêm Rương vàng vào túi." : "Đã cho vào túi đi dạo.", ForestText.Next, null);
+                    LevelUpText(gained, _fhero.Level) ?? (f.Tier >= ForestTier.Chief ? "Nhận thêm Rương vàng vào túi." : forestExpInstant ? "EXP đã cộng, vàng vào túi đi dạo." : "Đã cho vào túi đi dạo."),
+                    ForestText.Next, null);
             else
             {
                 int lostItems = bagItems - (_walk.Bag.ChestCount + _walk.Bag.StatCount), lostExp = bagExp - _walk.Bag.Exp, lostGold = bagGold - _walk.Bag.Gold;
-                ShowPopup("THUA...", _forestMonster != null ? _forestMonster.portrait : null, $"Lùi về bước {_walk.Step}",
-                    $"Mất {lostExp} EXP, {lostGold} vàng và {lostItems} món trong túi.", ForestText.Next, null);
+                ShowPopup("THUA...", _forestMonster != null ? _forestMonster.portrait : null, _walk.Rules.CheckpointPcts != null ? $"Về mốc hồi sinh {Mathf.RoundToInt(_walk.Depth * 100f)}%" : $"Lùi về bước {_walk.Step}",
+                    lostExp > 0 ? $"Mất {lostExp} EXP, {lostGold} vàng và {lostItems} món trong túi." : $"Mất {lostGold} vàng và {lostItems} món trong túi.", ForestText.Next, null);
             }
         }
 
@@ -683,7 +744,7 @@ namespace SlotFive
                 var bar = SlotFiveLayout.ForestBar;
                 _fHeroMark.rectTransform.anchoredPosition = new Vector2(bar.x + bar.width * _walk.Depth, -bar.center.y);
             }
-            _fSpins.text = ForestText.Spins(_walk.SpinsLeft, _walk.Rules.SpinsPerDay);
+            _fSpins.text = _walk.Rules.UnlimitedSpins ? "" : ForestText.Spins(_walk.SpinsLeft, _walk.Rules.SpinsPerDay);
             var b = _walk.Bag;
             _fBag.text = $"Túi đi dạo: EXP {b.Exp} · Vàng {b.Gold} · Chỉ số +{b.StatCount} · Rương {b.ChestCount}";
             _fChipLv.text = $"Lv{_fhero.Level}";
@@ -746,8 +807,13 @@ namespace SlotFive
                     ShowMonsterPopup();
                     break;
                 case ForestEvent.Exp:
-                    ShowPopup("TÌM THẤY EXP!", FArt("T_SF_Forest_Exp"), $"+{r.Exp} EXP", "Đã cho vào túi đi dạo.", ForestText.Next, null);
+                {
+                    int gained = GrantExpNow();
+                    if (forestExpInstant) { SaveForest(); RefreshForest(); }
+                    ShowPopup("TÌM THẤY EXP!", FArt("T_SF_Forest_Exp"), $"+{r.Exp} EXP",
+                        LevelUpText(gained, _fhero.Level) ?? (forestExpInstant ? "Đã cộng vào nhân vật." : "Đã cho vào túi đi dạo."), ForestText.Next, null);
                     break;
+                }
                 case ForestEvent.Stat:
                     ShowPopup("TÌM THẤY CHỈ SỐ!", FArt(StatArt[(int)r.Stat]), $"{ForestText.Stat[(int)r.Stat]} +1", "Đã cho vào túi đi dạo.", ForestText.Next, null);
                     break;
@@ -759,6 +825,32 @@ namespace SlotFive
 
         /// <summary>Stopped on a monster: the centre symbol becomes the empty tile with the met monster's portrait
         /// (child "Portrait", made on first use); spinning / other events hide it.</summary>
+        /// <summary>Edit time (EnsureSettingsUi): the "Portrait" child of each reel's centre symbol sits in the Hierarchy.</summary>
+        private int EnsureReelPortraits(Transform forest)
+        {
+            int n = 0;
+            for (int r = 0; r < 3 && forest != null; r++)
+            {
+                var sym = forest.Find($"Slot/Reel{r}/Sym1");
+                if (sym == null || sym.Find("Portrait") != null) continue;
+                MakeReelPortrait(sym).gameObject.SetActive(false);
+                n++;
+            }
+            return n;
+        }
+
+        private static Image MakeReelPortrait(Transform sym)
+        {
+            var p = SlotFiveUi.Node("Portrait", sym).gameObject.AddComponent<Image>();
+            p.raycastTarget = false;
+            p.preserveAspect = true;
+            SlotFiveUi.Fill(p.rectTransform);
+            // art lead 2026-12-04 "thu nhỏ quái trong icon": wide margin inside the tile
+            p.rectTransform.offsetMin = new Vector2(17f, 15f);
+            p.rectTransform.offsetMax = new Vector2(-17f, -19f);
+            return p;
+        }
+
         private void ShowReelPortrait(int reel, bool on)
         {
             var sym = _fReels[reel][1];
@@ -767,17 +859,7 @@ namespace SlotFive
             var mon = on && _forestMonster != null ? _forestMonster.portrait : null;
             if (mon == null) { if (t != null) t.gameObject.SetActive(false); return; }
             Image p;
-            if (t == null)
-            {
-                p = SlotFiveUi.Node("Portrait", sym.transform).gameObject.AddComponent<Image>();
-                p.raycastTarget = false;
-                p.preserveAspect = true;
-                SlotFiveUi.Fill(p.rectTransform);
-                // art lead 2026-12-04 "thu nhỏ quái trong icon": wide margin inside the tile
-                p.rectTransform.offsetMin = new Vector2(17f, 15f);
-                p.rectTransform.offsetMax = new Vector2(-17f, -19f);
-            }
-            else p = t.GetComponent<Image>();
+            p = t != null ? t.GetComponent<Image>() : MakeReelPortrait(sym.transform);
             p.sprite = mon;
             p.gameObject.SetActive(true);
             sym.sprite = FArt("T_SF_Forest_MonsterTile");
