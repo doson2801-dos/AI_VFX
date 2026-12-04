@@ -129,7 +129,10 @@ namespace SlotFive
             }
             made += EnsureHomeV2(Stage.Find(HomeName) as RectTransform);
             made += EnsureForestUi();          // forest walk Home (SlotFiveGame.Forest.cs), kept in the Hierarchy
+            made += EnsureStatusHud();         // fight status HUD v3 (SlotFiveGame.Hud.cs)
             made += EnsureMetaUi();            // meta tabs + Equip / Upgrade / Shop / MetaReward (SlotFiveGame.Meta.cs)
+            made += ApplyForestV3(FindForest());   // slot frame v2, % only progress (after the forest moved under HomeRoot)
+            made += ApplyProgressV2(FindForest());
             return made;
         }
 

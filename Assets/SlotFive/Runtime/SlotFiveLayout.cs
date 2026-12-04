@@ -116,6 +116,9 @@ namespace SlotFive
         public static readonly Rect ForestCardTag = new Rect(127, -20, 210, 40);
         public static readonly Rect ForestDepthText = new Rect(10, 26, 444, 34);
         public static readonly Rect ForestBar = new Rect(40, 70, 384, 16);      // inside the card
+        // depth bar v2 (2026-12-04): title on top, pill bar under it (inside the card)
+        public static readonly Rect ForestDepthTitle = new Rect(10, 22, 444, 28);
+        public static readonly Rect ForestProgBar = new Rect(36, 58, 392, 26);
         public static readonly Rect ForestBand = new Rect(0, 205, 540, 300);    // scrolling forest
         public const float ForestBandUvTop = 0.9f;                              // texture v shown at the band top (1 = top)
         public const float ForestPathY = 230;                                   // feet line inside the band
@@ -124,12 +127,20 @@ namespace SlotFive
         public static readonly Rect ForestSlot = new Rect(30, 522, 480, 225);
         public static readonly Rect ForestSlotTag = new Rect(150, -18, 180, 38);
         public const float ForestReelX = 38, ForestReelPitch = 142, ForestReelY = 30, ForestReelW = 120, ForestReelH = 180;
-        public const float ForestSymbol = 104, ForestSymbolPitch = 112;          // symbol size / row pitch (rows above / below peek in)
+        public const float ForestSymbol = 92, ForestSymbolPitch = 104;   // 2026-12-04: fits the frame v2 windows (112 x 140)
+        // Slot frame v2 (2026-12-04, Resources/SlotFive/Forest/T_SF_SlotFrame.png, 960 x 458): windows and title plate
+        // measured on that art, at half size (480 x 229).
+        public static readonly Rect ForestSlotV3 = new Rect(30, 520, 480, 229);
+        public static readonly Rect ForestSlotPlate = new Rect(152, 16, 173, 31);
+        public static Rect ForestWindow(int i) => new Rect(new[] { 115f, 240f, 364f }[i] - 57f, 56f, 114f, 138f);
         // Bottom moved up for the meta tab bar (Docs/UI/slotfive-meta-tabs/ux-spec.md 3.2); NHÂN VẬT button removed.
         public static readonly Rect ForestSpinsText = new Rect(0, 748, 540, 26);
-        public static readonly Rect ForestSpinBtn = new Rect(110, 774, 200, 70);
+        // 2026-12-04 (art lead: "nút quay căn giữa, nút nhận túi nhỏ lại để cạnh nút quay"): QUAY centred, NHẬN TÚI smaller on its right.
+        public static readonly Rect ForestSpinBtn = new Rect(170, 774, 200, 70);
+        public static readonly Rect ForestSpinBtnV2 = new Rect(110, 774, 200, 70);
         public static readonly Rect ForestBag = new Rect(45, 846, 450, 30);
-        public static readonly Rect ForestHomeBtn = new Rect(320, 778, 150, 62);    // "NHẬN TÚI"
+        public static readonly Rect ForestHomeBtn = new Rect(384, 786, 116, 46);    // "NHẬN TÚI"
+        public static readonly Rect ForestHomeBtnV2 = new Rect(320, 778, 150, 62);
         /// <summary>Wallet chip next to the hero chip (Gold + Diamond, two lines).</summary>
         public static readonly Rect ForestWallet = new Rect(235, 12, 170, 48);
         /// <summary>Old bottom rects, moved to the new ones by EnsureMetaUi only when still there (hand edits kept).</summary>

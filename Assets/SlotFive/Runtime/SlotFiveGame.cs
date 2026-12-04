@@ -563,12 +563,57 @@ namespace SlotFive
         {
             var mon = Match != null && Match.Encounter != null ? Match.Encounter.Monster : null;
             bool portrait = foeUsesMonsterPortrait && mon != null && mon.portrait != null;
-            var want = portrait ? mon.portrait : FighterSprite(Side.Foe);
-            if (want == null || (foe.sprite == want && _foeSpineOff == portrait)) return;
-            foe.sprite = want;
-            foe.preserveAspect = true;
-            SetFoeSpine(foe, !portrait);
-            _foeSpineOff = portrait;
+            var art = FoeArtImage(foe);
+            if (portrait)
+            {
+                if (art.sprite != mon.portrait || !_foeSpineOff) PlaceFoeArt(foe, art, mon.portrait);
+                art.gameObject.SetActive(true);
+                foe.enabled = false;                       // the fighter box stays (shake / dodge move it), the child draws
+            }
+            else
+            {
+                art.gameObject.SetActive(false);
+                foe.enabled = true;
+                if (FighterSprite(Side.Foe) != null && foe.sprite != FighterSprite(Side.Foe)) foe.sprite = FighterSprite(Side.Foe);
+            }
+            if (_foeSpineOff != portrait) { SetFoeSpine(foe, !portrait); _foeSpineOff = portrait; }
+        }
+
+        [Tooltip("Monster portrait in fights: feet this many px below the bottom of the foe box (+ = lower, art lead 2026-12-04 \"hạ thấp vị trí quái\").")]
+        public float foeArtDrop = 14f;
+
+        /// <summary>Child "MonsterArt" under the foe box: the portrait fitted to the box with its feet on the box bottom
+        /// (preserveAspect alone centres it, so wide monsters floated above the ground).</summary>
+        private static Image FoeArtImage(Image foe)
+        {
+            var t = foe.transform.Find("MonsterArt");
+            if (t != null) return t.GetComponent<Image>();
+            var img = SlotFiveUi.Node("MonsterArt", foe.transform).gameObject.AddComponent<Image>();
+            img.raycastTarget = false;
+            img.transform.SetAsLastSibling();
+            img.gameObject.SetActive(false);
+            return img;
+        }
+
+        private void PlaceFoeArt(Image foe, Image art, Sprite s)
+        {
+            art.sprite = s;
+            var box = foe.rectTransform.rect.size;
+            float aspect = s.rect.width / Mathf.Max(1f, s.rect.height);
+            float w = Mathf.Min(box.x, box.y * aspect), h = w / aspect;
+            var rt = art.rectTransform;
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0f);
+            rt.pivot = new Vector2(0.5f, 0f);
+            rt.sizeDelta = new Vector2(w, h);
+            rt.anchoredPosition = new Vector2(0f, -foeArtDrop);
+        }
+
+        /// <summary>Hit flash / defeat tint of the foe box, copied onto the portrait child.</summary>
+        private void MirrorFoeArtTint(Image foe)
+        {
+            if (!_foeSpineOff) return;
+            var t = foe.transform.Find("MonsterArt");
+            if (t != null) { var c = foe.color; t.GetComponent<Image>().color = new Color(c.r, c.g, c.b, Mathf.Max(0.85f, c.a)); }
         }
 
         private bool _foeSpineOff;
@@ -817,6 +862,7 @@ namespace SlotFive
                 _hpText[i] = Need<Text>(_hud[i], "Text");
             }
             BindMpBars();
+            BindStatusHud();
 
             _banner = Need<Text>(Stage, "TurnBanner/Text");
 
@@ -1623,6 +1669,7 @@ namespace SlotFive
 
         private void RenderHud()
         {
+            RenderStatusHud();
             var s = Match.State;
             foreach (var side in new[] { Side.Player, Side.Foe })
             {
@@ -1671,6 +1718,7 @@ namespace SlotFive
                     _fighters[i].color = Color.Lerp(baseColor, Color.white, hitFlash * 0.6f);
                     if (Match.Phase == Phase.Ended && hp == 0) _fighters[i].color = Color.Lerp(baseColor, Color.black, 0.6f);
                 }
+                if (side == Side.Foe) MirrorFoeArtTint(_fighters[i]);
             }
         }
 

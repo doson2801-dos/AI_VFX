@@ -272,6 +272,10 @@ namespace SlotFive
             Move("sf-forest-spin", SlotFiveLayout.ForestSpinBtnOld, SlotFiveLayout.ForestSpinBtn);
             Move("Bag", SlotFiveLayout.ForestBagOld, SlotFiveLayout.ForestBag);
             Move("sf-forest-home", SlotFiveLayout.ForestHomeBtnOld, SlotFiveLayout.ForestHomeBtn);
+            Move("sf-forest-spin", SlotFiveLayout.ForestSpinBtnV2, SlotFiveLayout.ForestSpinBtn);
+            Move("sf-forest-home", SlotFiveLayout.ForestHomeBtnV2, SlotFiveLayout.ForestHomeBtn);
+            var homeLabel = forest.Find("sf-forest-home/Label");
+            if (homeLabel != null && homeLabel.GetComponent<Text>() != null && homeLabel.GetComponent<Text>().fontSize > 17) { homeLabel.GetComponent<Text>().fontSize = 17; n++; }
             var label = forest.Find("sf-forest-home/Label");
             if (label != null && label.GetComponent<Text>() != null && label.GetComponent<Text>().text != ForestText.Home)
             {

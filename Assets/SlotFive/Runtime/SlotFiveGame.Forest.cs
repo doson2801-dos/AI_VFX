@@ -59,7 +59,8 @@ namespace SlotFive
             public static readonly string[] Stat = { "Cường lực", "Thân pháp", "Thể lực" };
             public static readonly string[] Chest = { "Rương gỗ", "Rương bạc", "Rương vàng" };
             public static readonly string[] ChestTitle = { "RƯƠNG GỖ!", "RƯƠNG BẠC!", "RƯƠNG VÀNG!" };
-            public static string Depth(int pct, int step, int steps) => $"Độ sâu {pct}%  ·  Bước {step} / {steps}";
+            public const string DepthTitle = "ĐỘ SÂU";
+            public static string Depth(int pct, int step, int steps) => $"Độ sâu {pct}%";   // art lead 2026-12-04: only the %
             public static string Spins(int left, int max) => $"Lượt hôm nay: {left} / {max}";
         }
 
@@ -151,6 +152,14 @@ namespace SlotFive
             EnsureForestUi();
             BindForestRefs();
             LoadForest();
+            if (_walk != null && _walk.Pending != null)
+            {
+                // a fight left pending (saved walk): show its monster on the stopped reels, like right after the spin
+                _fRoll = _walk.Pending.Value;
+                _forestMonster = ResolveMonster(_fRoll);
+                for (int r = 0; r < 3; r++) _fReelShown[r] = ForestEvent.Monster;
+                ShowReels(false);
+            }
             _forest.SetAsLastSibling();
             HomeRootT.SetAsLastSibling();
             _settings.SetAsLastSibling();
@@ -296,9 +305,69 @@ namespace SlotFive
             ShowReels(false);
         }
 
+        private Transform FindForest()
+        {
+            if (Stage == null) return null;
+            foreach (var t in Stage.GetComponentsInChildren<Transform>(true)) if (t.name == ForestName) return t;
+            return null;
+        }
+
+        /// <summary>2026-12-04 (art lead): new slot frame art (Resources/SlotFive/Forest/T_SF_SlotFrame, title plate +
+        /// 3 windows + win-line arrows in the art), reels moved into its windows, the old header / win line hidden;
+        /// progress bar shows only the % (tier marks hidden). Edit time (EnsureSettingsUi) and play; runs once per forest.</summary>
+        private int ApplyForestV3(Transform forest)
+        {
+            if (forest == null) return 0;
+            var slot = forest.Find("Slot") as RectTransform;
+            var art = Resources.Load<Sprite>("SlotFive/Forest/T_SF_SlotFrame");
+            if (slot == null || art == null || slot.Find("PlateText") != null) return 0;
+            var img = slot.GetComponent<Image>();
+            img.sprite = art; img.type = Image.Type.Simple; img.preserveAspect = false; img.color = Color.white;
+            SlotFiveUi.Place(slot, SlotFiveLayout.ForestSlotV3);
+            foreach (Transform c in slot)
+                if (c.name == "Tag" || c.name.StartsWith("Stud") || c.name.StartsWith("WinLine")) c.gameObject.SetActive(false);
+            var plate = Caption("PlateText", slot, SlotFiveLayout.ForestSlotPlate, ForestText.Slot, 17, new Color(0.32f, 0.14f, 0.04f));
+            var o = plate.GetComponent<Outline>(); if (o != null) o.effectColor = new Color(1f, 0.92f, 0.6f, 0.8f);
+            for (int r = 0; r < 3; r++)
+            {
+                var reel = slot.Find("Reel" + r) as RectTransform;
+                if (reel == null) continue;
+                SlotFiveUi.Place(reel, SlotFiveLayout.ForestWindow(r));
+                var bg = reel.GetComponent<Image>(); if (bg != null) bg.color = new Color(0f, 0f, 0f, 0f);
+            }
+            var card = forest.Find("Card");
+            if (card != null)
+                foreach (Transform c in card)
+                    if (c.name.StartsWith("Mark")) c.gameObject.SetActive(false);
+            return 1;
+        }
+
+        /// <summary>Depth bar v2 (2026-12-04, art lead "thanh tiến trình làm lại cho đẹp hơn"): the flat bar + red dot give
+        /// way to the status-HUD pill look (track, glossy teal fill, % inside, glow at the tip). Runs once per forest.</summary>
+        private int ApplyProgressV2(Transform forest)
+        {
+            var card = forest != null ? forest.Find("Card") : null;
+            if (card == null || card.Find("ProgTrack") != null || HudArt("Depth") == null) return 0;
+            foreach (var n in new[] { "BarBg", "BarFill", "HeroMark" }) { var t = card.Find(n); if (t != null) t.gameObject.SetActive(false); }
+            var depth = card.Find("Depth") as RectTransform;
+            if (depth != null) SlotFiveUi.Place(depth, SlotFiveLayout.ForestDepthTitle);
+            var track = SlotFiveUi.Box("ProgTrack", card, SlotFiveLayout.ForestProgBar, Color.white, HudArt("Track"));
+            track.type = Image.Type.Sliced;
+            var h = SlotFiveLayout.ForestProgBar.height;
+            var fill = SlotFiveUi.Box("Fill", track.transform, new Rect(3, 3, SlotFiveLayout.ForestProgBar.width - 6, h - 6), Color.white, HudArt("Depth"));
+            fill.type = Image.Type.Sliced;
+            var tip = SlotFiveUi.Box("Tip", track.transform, default, new Color(0.75f, 1f, 0.95f, 0.95f), HudArt("Glow"));
+            var trt = tip.rectTransform;
+            trt.anchorMin = trt.anchorMax = new Vector2(0f, 1f); trt.pivot = new Vector2(0.5f, 0.5f); trt.sizeDelta = new Vector2(h * 1.9f, h * 1.9f);
+            var txt = Caption("Text", track.transform, new Rect(0, 0, SlotFiveLayout.ForestProgBar.width, h), "", 15, Color.white);
+            return 1;
+        }
+
         /// <summary>Finds the forest UI by name (Hierarchy may be hand edited) and wires the buttons.</summary>
         private void BindForestRefs()
         {
+            ApplyForestV3(FindForest());
+            ApplyProgressV2(FindForest());
             _forest = Need<RectTransform>(HomeRootT, ForestName);
             _fBand = Need<RectTransform>(_forest, "Band");
             _fLoop = Need<RawImage>(_fBand, "Loop");
@@ -464,11 +533,14 @@ namespace SlotFive
             if (_walk.SpinsLeft <= 0) { ShowPopup("HẾT LƯỢT", FArt("T_SF_Forest_Exp"), "Hết lượt hôm nay", "Quay lại vào ngày mai.\nBấm NHẬN TÚI để nhận túi đi dạo.", ForestText.Close, null); return; }
             _fRoll = _walk.Roll();
             _forestMonster = null;
+            // pick the monster now so the stopped reels show the one that will be met (art lead 2026-12-04)
+            if (_walk.Pending != null) _forestMonster = ResolveMonster(_walk.Pending.Value);
             SaveForest();
             _fSpinStart = Time.unscaledTime;
             _fMonster.enabled = false;
             if (_fHeroAnim != null) _fHeroAnim.Cut("run");
             ShowReels(true);
+            for (int r = 0; r < 3; r++) ShowReelPortrait(r, false);
             RefreshForest();
         }
 
@@ -590,11 +662,27 @@ namespace SlotFive
         {
             if (_walk == null) return;
             int pct = Mathf.RoundToInt(_walk.Depth * 100f);
-            _fDepth.text = ForestText.Depth(pct, _walk.Step, _walk.Rules.Steps);
-            var fill = _forest.Find("Card/BarFill").GetComponent<Image>();
-            fill.fillAmount = _walk.Depth;
-            var bar = SlotFiveLayout.ForestBar;
-            _fHeroMark.rectTransform.anchoredPosition = new Vector2(bar.x + bar.width * _walk.Depth, -bar.center.y);
+            var prog = _forest.Find("Card/ProgTrack");
+            if (prog != null && prog.gameObject.activeSelf)
+            {
+                // depth bar v2 (2026-12-04): glossy teal pill, % inside, glow at the tip
+                _fDepth.text = ForestText.DepthTitle;
+                var pf = prog.Find("Fill").GetComponent<Image>();
+                SetPill(pf, _walk.Depth, false);
+                prog.Find("Text/Label").GetComponent<Text>().text = $"{pct}%";
+                var tip = prog.Find("Tip") as RectTransform;
+                var pr = ((RectTransform)prog).rect;
+                tip.anchoredPosition = new Vector2(2f + (pr.width - 4f) * Mathf.Clamp01(_walk.Depth) - 2f, -pr.height / 2f);
+                tip.gameObject.SetActive(_walk.Depth > 0f);
+            }
+            else
+            {
+                _fDepth.text = ForestText.Depth(pct, _walk.Step, _walk.Rules.Steps);
+                var fill = _forest.Find("Card/BarFill").GetComponent<Image>();
+                fill.fillAmount = _walk.Depth;
+                var bar = SlotFiveLayout.ForestBar;
+                _fHeroMark.rectTransform.anchoredPosition = new Vector2(bar.x + bar.width * _walk.Depth, -bar.center.y);
+            }
             _fSpins.text = ForestText.Spins(_walk.SpinsLeft, _walk.Rules.SpinsPerDay);
             var b = _walk.Bag;
             _fBag.text = $"Túi đi dạo: EXP {b.Exp} · Vàng {b.Gold} · Chỉ số +{b.StatCount} · Rương {b.ChestCount}";
@@ -654,7 +742,7 @@ namespace SlotFive
             switch (r.Event)
             {
                 case ForestEvent.Monster:
-                    _forestMonster = _walk.Pending != null ? ResolveMonster(_walk.Pending.Value) : null;
+                    if (_forestMonster == null && _walk.Pending != null) _forestMonster = ResolveMonster(_walk.Pending.Value);
                     ShowMonsterPopup();
                     break;
                 case ForestEvent.Exp:
@@ -669,6 +757,32 @@ namespace SlotFive
             }
         }
 
+        /// <summary>Stopped on a monster: the centre symbol becomes the empty tile with the met monster's portrait
+        /// (child "Portrait", made on first use); spinning / other events hide it.</summary>
+        private void ShowReelPortrait(int reel, bool on)
+        {
+            var sym = _fReels[reel][1];
+            if (sym == null) return;
+            var t = sym.transform.Find("Portrait");
+            var mon = on && _forestMonster != null ? _forestMonster.portrait : null;
+            if (mon == null) { if (t != null) t.gameObject.SetActive(false); return; }
+            Image p;
+            if (t == null)
+            {
+                p = SlotFiveUi.Node("Portrait", sym.transform).gameObject.AddComponent<Image>();
+                p.raycastTarget = false;
+                p.preserveAspect = true;
+                SlotFiveUi.Fill(p.rectTransform);
+                // art lead 2026-12-04 "thu nhỏ quái trong icon": wide margin inside the tile
+                p.rectTransform.offsetMin = new Vector2(17f, 15f);
+                p.rectTransform.offsetMax = new Vector2(-17f, -19f);
+            }
+            else p = t.GetComponent<Image>();
+            p.sprite = mon;
+            p.gameObject.SetActive(true);
+            sym.sprite = FArt("T_SF_Forest_MonsterTile");
+        }
+
         private Sprite SymbolSprite(ForestEvent e, ForestRoll? r = null)
         {
             if (r.HasValue && e == ForestEvent.Chest) return FArt(ChestClosed[(int)r.Value.Chest]);
@@ -680,7 +794,8 @@ namespace SlotFive
         private void LayoutReel(int reel, float off, bool final)
         {
             float pitch = SlotFiveLayout.ForestSymbolPitch, size = SlotFiveLayout.ForestSymbol;
-            var c = new Vector2(SlotFiveLayout.ForestReelW / 2f, SlotFiveLayout.ForestReelH / 2f);
+            var rr = ((RectTransform)_fReels[reel][0].transform.parent).rect;     // the reel window (frame v2) or the old reel
+            var c = new Vector2(rr.width / 2f, rr.height / 2f);
             for (int k = 0; k < 4; k++)
             {
                 var img = _fReels[reel][k];
@@ -697,6 +812,7 @@ namespace SlotFive
                 var shown = _fReelShown[r];
                 _fReels[r][0].sprite = SymbolSprite((ForestEvent)(((int)shown + 3) % 4));
                 _fReels[r][1].sprite = SymbolSprite(shown, spinning ? (ForestRoll?)null : _fRoll);
+                ShowReelPortrait(r, !spinning && shown == ForestEvent.Monster);
                 _fReels[r][2].sprite = SymbolSprite((ForestEvent)(((int)shown + 1) % 4));
                 _fReels[r][3].sprite = SymbolSprite((ForestEvent)(((int)shown + 2) % 4));
                 LayoutReel(r, 0f, true);
@@ -738,6 +854,7 @@ namespace SlotFive
                         _fReelShown[r] = _fRoll.Event;
                         _fReels[r][0].sprite = SymbolSprite((ForestEvent)UnityEngine.Random.Range(0, 4));
                         _fReels[r][1].sprite = SymbolSprite(_fRoll.Event, _fRoll);
+                        ShowReelPortrait(r, _fRoll.Event == ForestEvent.Monster);
                         _fReels[r][2].sprite = SymbolSprite((ForestEvent)UnityEngine.Random.Range(0, 4));
                         LayoutReel(r, 0f, true);
                     }

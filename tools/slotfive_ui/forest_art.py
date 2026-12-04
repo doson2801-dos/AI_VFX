@@ -24,7 +24,20 @@ def tile(fill, edge):
 q = tile((150, 30, 50, 255), (230, 80, 90, 255))
 wolf = Image.open(ROOT / 'Assets/SlotFive/Art/Monsters/Map01/T_SF_Mon_ThornWolf.png').convert('RGBA')
 wolf = wolf.crop(wolf.getbbox()); wolf.thumbnail((190, 190), Image.LANCZOS)
-q.alpha_composite(wolf, ((256 - wolf.width) // 2, (256 - wolf.height) // 2 + 6)); q.save(OUT / 'T_SF_Forest_Monster.png')
+# 2026-12-04 (art lead: "icon quái quay ra với quái gặp đang k khớp", then "icon quái đồng bộ với các icon khác, thu nhỏ
+# quái trong icon"): the tile is the stat-icon tile with its symbol removed (ChatGPT edit of CuongLuc ->
+# Docs/UI/icons-v2/generated/monster_tile_empty.png). Stopped reel = this empty tile + the met monster's portrait on top
+# (SlotFiveGame.Forest.cs); spinning reel = the tile + a small dark mystery silhouette with "?".
+t = Image.open(D / 'icons-v2/generated/monster_tile_empty.png').convert('RGBA')
+t = t.crop(t.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()).resize((256, 256), Image.LANCZOS)
+t.save(OUT / 'T_SF_Forest_MonsterTile.png')
+wolf.thumbnail((150, 150), Image.LANCZOS)
+sil = Image.new('RGBA', wolf.size, (60, 6, 20, 0)); sil.putalpha(wolf.getchannel('A').point(lambda v: 210 if v > 40 else 0))
+q2 = t.copy(); q2.alpha_composite(sil, ((256 - wolf.width) // 2, (256 - wolf.height) // 2 + 4))
+from PIL import ImageFont
+f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 84)
+ImageDraw.Draw(q2).text((128, 132), '?', font=f, fill=(255, 222, 130, 255), anchor='mm', stroke_width=6, stroke_fill=(70, 8, 20, 255))
+q2.save(OUT / 'T_SF_Forest_Monster.png')
 # placeholder "Chỉ số": the three stat icons on a violet tile
 s = tile((70, 40, 130, 255), (160, 110, 230, 255))
 for i, n in enumerate(['CuongLuc', 'ThanPhap', 'TheLuc']):
@@ -32,3 +45,8 @@ for i, n in enumerate(['CuongLuc', 'ThanPhap', 'TheLuc']):
     s.alpha_composite(ic, [(24, 40), (128, 40), (76, 124)][i])
 s.save(OUT / 'T_SF_Forest_Stat.png')
 print(sorted(p.name for p in OUT.glob('*.png')))
+# 2026-12-04: slot frame v2 (art lead approved Docs/UI/forest-slot/generated/slot_frame_v1.png), cropped to its alpha box
+fr = Image.open(D / 'forest-slot/generated/slot_frame_v1.png').convert('RGBA')
+fr = fr.crop(fr.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox())
+fr.resize((960, round(fr.height * 960 / fr.width)), Image.LANCZOS).save(OUT / 'T_SF_SlotFrame.png')
+print('slot frame', fr.size)

@@ -8,9 +8,25 @@ namespace SlotFive.Editor
     public sealed class ForestArtImport : AssetPostprocessor
     {
         const string Dir = "Assets/SlotFive/Resources/SlotFive/Forest/";
+        const string HudDir = "Assets/SlotFive/Resources/SlotFive/Hud/";   // status HUD v3 pills (tools/slotfive_ui/hud_bars.py)
 
         void OnPreprocessTexture()
         {
+            if (assetPath.StartsWith(HudDir))
+            {
+                var h = (TextureImporter)assetImporter;
+                h.textureType = TextureImporterType.Sprite;
+                h.spriteImportMode = SpriteImportMode.Single;
+                h.mipmapEnabled = false;
+                h.alphaIsTransparency = true;
+                h.textureCompression = TextureImporterCompression.Uncompressed;
+                h.npotScale = TextureImporterNPOTScale.None;
+                // pills stretch: round ends kept as 9-slice borders (half the height)
+                if (assetPath.Contains("T_SF_Hud_Track")) h.spriteBorder = new Vector4(12, 0, 12, 0);
+                else if (assetPath.Contains("T_SF_Hud_Depth")) h.spriteBorder = new Vector4(10, 0, 10, 0);
+                else if (!assetPath.Contains("T_SF_Hud_Ring") && !assetPath.Contains("T_SF_Hud_Glow")) h.spriteBorder = new Vector4(9, 0, 9, 0);
+                return;
+            }
             if (!assetPath.StartsWith(Dir)) return;
             var imp = (TextureImporter)assetImporter;
             imp.mipmapEnabled = false;
