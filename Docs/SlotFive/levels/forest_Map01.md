@@ -2,7 +2,7 @@
 
 Tạo bởi **Slot Five → Forest Level Generator** (`ForestLevelMenu.Generate`). Hero tham chiếu: chưa đồ, điểm tự do chia đều, Lv 5 → 5 theo bước. Quái thường nhân máu x0.8, công x0.8 (bậc khác x1). Bot 100 trận / điểm đo; dung sai ±5 điểm %.
 
-Tạo lúc 2026-12-03 23:55, inputHash `4e5b0571`, bot 15.9 ms / trận (lần đo gần nhất).
+Tạo lúc 2026-12-04 09:32, inputHash `a74659e2`, bot 16.3 ms / trận (lần đo gần nhất).
 
 Luật gặp (art lead 2026-12-03): quái Thường gặp lại được nhiều lần. Mỗi Tinh Anh / Thủ Lĩnh chỉ gặp **1 lần mỗi lượt đi rừng** (cả map, xoá khi reset rừng); chỉ tính "đã gặp" khi **thắng**, thua thì còn gặp lại. Bậc hết con thì rơi xuống bậc dưới (Thủ Lĩnh → Tinh Anh → Thường). Mỗi con đặc biệt nằm ở đúng 1 dải bước. Yêu Vương luôn ở bước cuối.
 
@@ -30,21 +30,21 @@ Trung bình cũ: Thường 83.4%, Tinh Anh 55%, Thủ Lĩnh 54%, Yêu Vương 29
 
 | Bậc | Mục tiêu | Dự đoán | Đo (dòng đã đo) | Dòng đã đo | Dòng ngoài dung sai |
 |---|---:|---:|---:|---:|---:|
-| Thường | 92.3% | 93.4% | 93.4% | 112/112 | 0 |
-| Tinh Anh | 55% | 54.3% | 54.3% | 25/25 | 0 |
-| Thủ Lĩnh | 54% | 54.8% | 54.8% | 19/19 | 0 |
-| Yêu Vương | 30% | 32% | 32% | 1/1 | 0 |
+| Thường | 92.3% | 93.3% | 93.3% | 116/116 | 0 |
+| Tinh Anh | 55% | 53.8% | 53.8% | 25/25 | 5 |
+| Thủ Lĩnh | 54% | 55.4% | 55.4% | 19/19 | 0 |
+| Yêu Vương | 30% | 31.4% | chưa đo | 0/1 | 0 |
 
 ## Tỉ lệ thắng theo dải bước (quái thường, trung bình theo trọng số dòng)
 
 | Dải bước | Mục tiêu | Dự đoán | Đo |
 |---|---:|---:|---:|
-| 1–5 | 94.6% | 94.9% | 94.8% (20/20) |
-| 6–10 | 93.5% | 93.5% | 93.5% (20/20) |
-| 11–15 | 92.4% | 93.4% | 93.3% (20/20) |
-| 16–20 | 91.4% | 92.6% | 92.5% (19/19) |
-| 21–25 | 90.2% | 93.5% | 93.5% (17/17) |
-| 26–29 | 89.3% | 91.4% | 91.4% (16/16) |
+| 1–5 | 94.6% | 95% | 95% (20/20) |
+| 6–10 | 93.5% | 93.7% | 93.7% (20/20) |
+| 11–15 | 92.4% | 93.5% | 93.5% (20/20) |
+| 16–20 | 91.4% | 91.7% | 91.7% (20/20) |
+| 21–25 | 90.3% | 92.7% | 92.7% (20/20) |
+| 26–29 | 89.3% | 92.1% | 92.1% (16/16) |
 
 ## Tỉ lệ gặp theo bước: cũ (ForestRules) → mới (bảng)
 
@@ -89,36 +89,36 @@ Mỗi ô: `id Lv (trọng số) dự đoán / đo`. ⚠ = ngoài dung sai, 🔒 
 
 | Bước | Hero | Mục tiêu T / TA / TL | Thường | Tinh Anh | Thủ Lĩnh / Yêu Vương |
 |---:|---:|---|---|---|---|
-| 1 | 5 | 95 / 55 / 54 | n08_sau_ken_ngu Lv10 (1) 97/97<br>n05_chuot_hat_de Lv6 (1) 95/95<br>n07_buom_phan_tim Lv4 (1) 96/96<br>n02_dom_dom_ma Lv3 (1) 95/95 |  |  |
-| 2 | 5 | 94.8 / 55 / 54 | n08_sau_ken_ngu Lv10 (1) 97/97<br>n05_chuot_hat_de Lv6 (1) 95/95<br>n07_buom_phan_tim Lv6 (1) 94/94<br>n02_dom_dom_ma Lv3 (1) 95/95 |  |  |
-| 3 | 5 | 94.6 / 55 / 54 | n08_sau_ken_ngu Lv10 (1) 97/97<br>n05_chuot_hat_de Lv6 (1) 95/95<br>n07_buom_phan_tim Lv6 (1) 94/94<br>n02_dom_dom_ma Lv4 (1) 94.5/94 |  |  |
-| 4 | 5 | 94.4 / 55 / 54 | n05_chuot_hat_de Lv8 (1) 94/94<br>n07_buom_phan_tim Lv6 (1) 94/94<br>n02_dom_dom_ma Lv4 (1) 94.5/94<br>n04_oc_sen_den Lv7 (1) 94/94 |  |  |
-| 5 | 5 | 94.1 / 55 / 54 | n07_buom_phan_tim Lv6 (1) 94/94<br>n02_dom_dom_ma Lv6 (1) 94/94<br>n04_oc_sen_den Lv7 (1) 94/94<br>n06_ech_la_sen Lv3 (1) 94/94 | e26_ba_nam_co_thu Lv14 (1) 55/55 |  |
-| 6 | 5 | 93.9 / 55 / 54 | n02_dom_dom_ma Lv6 (1) 94/94<br>n04_oc_sen_den Lv7 (1) 94/94<br>n06_ech_la_sen Lv3 (1) 94/94<br>n01_nam_suong Lv4 (1) 94/94 | e26_ba_nam_co_thu Lv14 (1) 55/55 |  |
-| 7 | 5 | 93.7 / 55 / 54 | n04_oc_sen_den Lv7 (1) 94/94<br>n06_ech_la_sen Lv3 (1) 94/94<br>n01_nam_suong Lv4 (1) 94/94<br>n03_tho_bong_suong Lv4 (1) 93/93 | e26_ba_nam_co_thu Lv14 (1) 55/55 |  |
-| 8 | 5 | 93.5 / 55 / 54 | n04_oc_sen_den Lv7 (1) 94/94<br>n06_ech_la_sen Lv5 (1) 93.3/93<br>n01_nam_suong Lv4 (1) 94/94<br>n03_tho_bong_suong Lv4 (1) 93/93 | e26_ba_nam_co_thu Lv14 (1) 55/55 |  |
-| 9 | 5 | 93.3 / 55 / 54 | n06_ech_la_sen Lv5 (1) 93.3/93<br>n01_nam_suong Lv4 (1) 94/94<br>n03_tho_bong_suong Lv4 (1) 93/93<br>n15_goc_cay_biet_di Lv11 (1) 91/91 | e26_ba_nam_co_thu Lv14 (1) 55/55 |  |
-| 10 | 5 | 93.1 / 55 / 54 | n01_nam_suong Lv4 (1) 94/94<br>n03_tho_bong_suong Lv4 (1) 93/93<br>n15_goc_cay_biet_di Lv11 (1) 91/91<br>n16_cao_lua_ma Lv9 (1) 95/95 | e26_ba_nam_co_thu Lv14 (1) 55/55 |  |
-| 11 | 5 | 92.9 / 55 / 54 | n03_tho_bong_suong Lv4 (1) 93/93<br>n15_goc_cay_biet_di Lv11 (1) 91/91<br>n16_cao_lua_ma Lv9 (1) 95/95<br>n10_soi_gai Lv10 (1) 93/93 | e26_ba_nam_co_thu Lv14 (1) 55/55 | b30_nhen_chua_to_suong Lv20 (1) 52/52 |
-| 12 | 5 | 92.6 / 55 / 54 | n15_goc_cay_biet_di Lv11 (1) 91/91<br>n16_cao_lua_ma Lv9 (1) 95/95<br>n10_soi_gai Lv10 (1) 93/93<br>n12_nhim_gai_reu Lv9 (1) 94.5/94 | e26_ba_nam_co_thu Lv14 (1) 55/55 | b30_nhen_chua_to_suong Lv20 (1) 52/52 |
-| 13 | 5 | 92.4 / 55 / 54 | n15_goc_cay_biet_di Lv11 (1) 91/91<br>n16_cao_lua_ma Lv9 (1) 95/95<br>n10_soi_gai Lv10 (1) 93/93<br>n12_nhim_gai_reu Lv9 (1) 94.5/94 | e26_ba_nam_co_thu Lv14 (1) 55/55 | b30_nhen_chua_to_suong Lv20 (1) 52/52 |
-| 14 | 5 | 92.2 / 55 / 54 | n16_cao_lua_ma Lv9 (1) 95/95<br>n10_soi_gai Lv10 (1) 93/93<br>n12_nhim_gai_reu Lv9 (1) 94.5/94<br>n14_ran_day_leo Lv9 (1) 93/93 | e26_ba_nam_co_thu Lv14 (1) 55/55 | b30_nhen_chua_to_suong Lv20 (1) 52/52 |
-| 15 | 5 | 92 / 55 / 54 | n10_soi_gai Lv10 (1) 93/93<br>n12_nhim_gai_reu Lv9 (1) 94.5/94<br>n14_ran_day_leo Lv9 (1) 93/93<br>n13_doi_suong Lv8 (1) 92/92 | e26_ba_nam_co_thu Lv14 (1) 55/55 | b30_nhen_chua_to_suong Lv20 (1) 52/52 |
-| 16 | 5 | 91.8 / 55 / 54 | n12_nhim_gai_reu Lv9 (1) 94.5/94<br>n14_ran_day_leo Lv9 (1) 93/93<br>n13_doi_suong Lv8 (1) 92/92<br>n09_rua_reu Lv9 (1) 92/92 | e26_ba_nam_co_thu Lv14 (1) 55/55 | b30_nhen_chua_to_suong Lv20 (1) 52/52 |
-| 17 | 5 | 91.6 / 55 / 54 | n14_ran_day_leo Lv9 (1) 93/93<br>n13_doi_suong Lv8 (1) 92/92<br>n09_rua_reu Lv9 (1) 92/92<br>n11_cu_mat_ngoc Lv9 (1) 92/92 | e26_ba_nam_co_thu Lv14 (1) 55/55 | b30_nhen_chua_to_suong Lv20 (1) 52/52 |
-| 18 | 5 | 91.4 / 55 / 54 | n14_ran_day_leo Lv9 (1) 93/93<br>n13_doi_suong Lv9 (1) 91/91<br>n09_rua_reu Lv9 (1) 92/92<br>n11_cu_mat_ngoc Lv9 (1) 92/92 | e26_ba_nam_co_thu Lv14 (1) 55/55 | b30_nhen_chua_to_suong Lv20 (1) 52/52 |
-| 19 | 5 | 91.1 / 55 / 54 | n13_doi_suong Lv9 (1) 91/91<br>n09_rua_reu Lv9 (1) 92/92<br>n11_cu_mat_ngoc Lv9 (1) 92/92<br>n18_nhen_to_bac Lv5 (1) 96/96 | e26_ba_nam_co_thu Lv14 (1) 55/55 | b30_nhen_chua_to_suong Lv20 (1) 52/52 |
-| 20 | 5 | 90.9 / 55 / 54 | n09_rua_reu Lv9 (1) 92/92<br>n11_cu_mat_ngoc Lv9 (1) 92/92<br>n24_ma_suong_ao_choang Lv9 (1) 95/95 | e26_ba_nam_co_thu Lv14 (1) 55/55 | b30_nhen_chua_to_suong Lv20 (1) 52/52 |
-| 21 | 5 | 90.7 / 55 / 54 | n11_cu_mat_ngoc Lv9 (1) 92/92<br>n24_ma_suong_ao_choang Lv9 (1) 95/95<br>n17_bo_ngua_la Lv10 (1) 94/94 | e25_soi_dau_dan_suong Lv11 (1) 54/54 | b28_than_loc_suong Lv16 (1) 54/54 |
-| 22 | 5 | 90.5 / 55 / 54 | n24_ma_suong_ao_choang Lv9 (1) 95/95<br>n17_bo_ngua_la Lv10 (1) 94/94<br>n20_bo_canh_cung_da Lv10 (1) 92/92 | e25_soi_dau_dan_suong Lv11 (1) 54/54 | b28_than_loc_suong Lv16 (1) 54/54 |
-| 23 | 5 | 90.3 / 55 / 54 | n24_ma_suong_ao_choang Lv9 (1) 95/95<br>n17_bo_ngua_la Lv10 (1) 94/94<br>n20_bo_canh_cung_da Lv10 (1) 92/92 | e25_soi_dau_dan_suong Lv11 (1) 54/54 | b28_than_loc_suong Lv16 (1) 54/54 |
-| 24 | 5 | 90.1 / 55 / 54 | n24_ma_suong_ao_choang Lv9 (1) 95/95<br>n17_bo_ngua_la Lv10 (1) 94/94<br>n20_bo_canh_cung_da Lv10 (1) 92/92<br>n19_qua_bong Lv6 (1) 94/94 | e25_soi_dau_dan_suong Lv11 (1) 54/54 | b29_gau_co_thu Lv15 (1) 56/56 🔒 |
-| 25 | 5 | 89.9 / 55 / 54 | n17_bo_ngua_la Lv10 (1) 94/94<br>n20_bo_canh_cung_da Lv10 (1) 92/92<br>n19_qua_bong Lv6 (1) 94/94<br>n22_hon_den_long Lv8 (1) 92/92 | e25_soi_dau_dan_suong Lv11 (1) 54/54 | b29_gau_co_thu Lv15 (1) 56/56 🔒 |
-| 26 | 5 | 89.6 / 55 / 54 | n20_bo_canh_cung_da Lv10 (1) 92/92<br>n19_qua_bong Lv6 (1) 94/94<br>n22_hon_den_long Lv8 (1) 92/92<br>n23_lon_rung_reu Lv10 (1) 90/90 | e27_ung_gio_bac Lv12 (1) 54/54 | b29_gau_co_thu Lv15 (1) 56/56 🔒 |
-| 27 | 5 | 89.4 / 55 / 54 | n19_qua_bong Lv6 (1) 94/94<br>n22_hon_den_long Lv8 (1) 92/92<br>n23_lon_rung_reu Lv10 (1) 90/90<br>n21_hoa_an_thit Lv6 (1) 89/89 | e27_ung_gio_bac Lv12 (1) 54/54 | b29_gau_co_thu Lv15 (1) 56/56 🔒 |
-| 28 | 5 | 89.2 / 55 / 54 | n19_qua_bong Lv6 (1) 94/94<br>n22_hon_den_long Lv8 (1) 92/92<br>n23_lon_rung_reu Lv10 (1) 90/90<br>n21_hoa_an_thit Lv6 (1) 89/89 | e27_ung_gio_bac Lv12 (1) 54/54 | b29_gau_co_thu Lv15 (1) 56/56 🔒 |
-| 29 | 5 | 89 / 55 / 54 | n19_qua_bong Lv6 (1) 94/94<br>n22_hon_den_long Lv8 (1) 92/92<br>n23_lon_rung_reu Lv10 (1) 90/90<br>n21_hoa_an_thit Lv6 (1) 89/89 | e27_ung_gio_bac Lv12 (1) 54/54 | b29_gau_co_thu Lv15 (1) 56/56 🔒 |
-| 30 | 5 | YV 30 |  |  | y31_hac_moc_yeu_vuong Lv23 (1) 32/32 |
+| 1 | 5 | 95 / 55 / 54 | n08_sau_ken_ngu Lv11 (1) 94/94<br>n04_oc_sen_den Lv7 (1) 96/96<br>n02_dom_dom_ma Lv7 (1) 96/96<br>n05_chuot_hat_de Lv7 (1) 95/95 |  |  |
+| 2 | 5 | 94.8 / 55 / 54 | n08_sau_ken_ngu Lv11 (1) 94/94<br>n04_oc_sen_den Lv7 (1) 96/96<br>n02_dom_dom_ma Lv7 (1) 96/96<br>n05_chuot_hat_de Lv7 (1) 95/95 |  |  |
+| 3 | 5 | 94.6 / 55 / 54 | n08_sau_ken_ngu Lv11 (1) 94/94<br>n04_oc_sen_den Lv7 (1) 96/96<br>n02_dom_dom_ma Lv7 (1) 96/96<br>n05_chuot_hat_de Lv7 (1) 95/95 |  |  |
+| 4 | 5 | 94.4 / 55 / 54 | n04_oc_sen_den Lv11 (1) 93/93<br>n02_dom_dom_ma Lv7 (1) 96/96<br>n05_chuot_hat_de Lv8 (1) 94/94<br>n07_buom_phan_tim Lv7 (1) 95/95 |  |  |
+| 5 | 5 | 94.1 / 55 / 54 | n02_dom_dom_ma Lv7 (1) 96/96<br>n05_chuot_hat_de Lv8 (1) 94/94<br>n07_buom_phan_tim Lv7 (1) 95/95<br>n06_ech_la_sen Lv7 (1) 94/94 | e27_ung_gio_bac Lv27 (1) 53/53 |  |
+| 6 | 5 | 93.9 / 55 / 54 | n05_chuot_hat_de Lv8 (1) 94/94<br>n07_buom_phan_tim Lv7 (1) 95/95<br>n06_ech_la_sen Lv7 (1) 94/94<br>n01_nam_suong Lv6 (1) 94/94 | e27_ung_gio_bac Lv27 (1) 53/53 |  |
+| 7 | 5 | 93.7 / 55 / 54 | n07_buom_phan_tim Lv7 (1) 95/95<br>n06_ech_la_sen Lv7 (1) 94/94<br>n01_nam_suong Lv6 (1) 94/94<br>n03_tho_bong_suong Lv7 (1) 93/93 | e27_ung_gio_bac Lv27 (1) 53/53 |  |
+| 8 | 5 | 93.5 / 55 / 54 | n07_buom_phan_tim Lv7 (1) 95/95<br>n06_ech_la_sen Lv7 (1) 94/94<br>n01_nam_suong Lv6 (1) 94/94<br>n03_tho_bong_suong Lv7 (1) 93/93 | e27_ung_gio_bac Lv27 (1) 53/53 |  |
+| 9 | 5 | 93.3 / 55 / 54 | n06_ech_la_sen Lv8 (1) 93/93<br>n01_nam_suong Lv7 (1) 93/93<br>n03_tho_bong_suong Lv7 (1) 93/93<br>n15_goc_cay_biet_di Lv11 (1) 93/93 | e27_ung_gio_bac Lv27 (1) 53/53 |  |
+| 10 | 5 | 93.1 / 55 / 54 | n01_nam_suong Lv7 (1) 93/93<br>n03_tho_bong_suong Lv7 (1) 93/93<br>n15_goc_cay_biet_di Lv11 (1) 93/93<br>n09_rua_reu Lv11 (1) 94/94 | e27_ung_gio_bac Lv27 (1) 53/53 |  |
+| 11 | 5 | 92.9 / 55 / 54 | n03_tho_bong_suong Lv7 (1) 93/93<br>n15_goc_cay_biet_di Lv11 (1) 93/93<br>n09_rua_reu Lv11 (1) 94/94<br>n14_ran_day_leo Lv11 (1) 93/93 | e27_ung_gio_bac Lv27 (1) 53/53 | b30_nhen_chua_to_suong Lv34 (1) 55/55 |
+| 12 | 5 | 92.6 / 55 / 54 | n15_goc_cay_biet_di Lv11 (1) 93/93<br>n09_rua_reu Lv11 (1) 94/94<br>n14_ran_day_leo Lv11 (1) 93/93<br>n10_soi_gai Lv11 (1) 93/93 | e27_ung_gio_bac Lv27 (1) 53/53 | b30_nhen_chua_to_suong Lv34 (1) 55/55 |
+| 13 | 5 | 92.4 / 55 / 54 | n15_goc_cay_biet_di Lv11 (1) 93/93<br>n09_rua_reu Lv11 (1) 94/94<br>n14_ran_day_leo Lv11 (1) 93/93<br>n10_soi_gai Lv11 (1) 93/93 | e27_ung_gio_bac Lv27 (1) 53/53 | b30_nhen_chua_to_suong Lv34 (1) 55/55 |
+| 14 | 5 | 92.2 / 55 / 54 | n09_rua_reu Lv11 (1) 94/94<br>n14_ran_day_leo Lv11 (1) 93/93<br>n10_soi_gai Lv11 (1) 93/93<br>n13_doi_suong Lv7 (1) 96/96 | e27_ung_gio_bac Lv27 (1) 53/53 | b30_nhen_chua_to_suong Lv34 (1) 55/55 |
+| 15 | 5 | 92 / 55 / 54 | n14_ran_day_leo Lv11 (1) 93/93<br>n10_soi_gai Lv11 (1) 93/93<br>n13_doi_suong Lv7 (1) 96/96<br>n11_cu_mat_ngoc Lv11 (1) 92/92 | e27_ung_gio_bac Lv27 (1) 53/53 | b30_nhen_chua_to_suong Lv34 (1) 55/55 |
+| 16 | 5 | 91.8 / 55 / 54 | n10_soi_gai Lv11 (1) 93/93<br>n13_doi_suong Lv11 (1) 88/88<br>n11_cu_mat_ngoc Lv11 (1) 92/92<br>n12_nhim_gai_reu Lv12 (1) 93/93 | e27_ung_gio_bac Lv27 (1) 53/53 | b30_nhen_chua_to_suong Lv34 (1) 55/55 |
+| 17 | 5 | 91.6 / 55 / 54 | n13_doi_suong Lv11 (1) 88/88<br>n11_cu_mat_ngoc Lv11 (1) 92/92<br>n12_nhim_gai_reu Lv12 (1) 93/93<br>n16_cao_lua_ma Lv11 (1) 92/92 | e27_ung_gio_bac Lv27 (1) 53/53 | b30_nhen_chua_to_suong Lv34 (1) 55/55 |
+| 18 | 5 | 91.4 / 55 / 54 | n13_doi_suong Lv11 (1) 88/88<br>n11_cu_mat_ngoc Lv12 (1) 91/91<br>n12_nhim_gai_reu Lv12 (1) 93/93<br>n16_cao_lua_ma Lv11 (1) 92/92 | e27_ung_gio_bac Lv27 (1) 53/53 | b30_nhen_chua_to_suong Lv34 (1) 55/55 |
+| 19 | 5 | 91.1 / 55 / 54 | n11_cu_mat_ngoc Lv12 (1) 91/91<br>n12_nhim_gai_reu Lv12 (1) 93/93<br>n16_cao_lua_ma Lv11 (1) 92/92<br>n20_bo_canh_cung_da Lv11 (1) 94/94 | e27_ung_gio_bac Lv27 (1) 53/53 | b30_nhen_chua_to_suong Lv34 (1) 55/55 |
+| 20 | 5 | 90.9 / 55 / 54 | n12_nhim_gai_reu Lv12 (1) 93/93<br>n16_cao_lua_ma Lv11 (1) 92/92<br>n20_bo_canh_cung_da Lv11 (1) 94/94<br>n22_hon_den_long Lv11 (1) 89/89 | e27_ung_gio_bac Lv27 (1) 53/53 | b30_nhen_chua_to_suong Lv34 (1) 55/55 |
+| 21 | 5 | 90.7 / 55 / 54 | n16_cao_lua_ma Lv11 (1) 92/92<br>n20_bo_canh_cung_da Lv11 (1) 94/94<br>n22_hon_den_long Lv11 (1) 89/89<br>n17_bo_ngua_la Lv11 (1) 94/94 | e25_soi_dau_dan_suong Lv26 (1) 49/49 ⚠ | b28_than_loc_suong Lv30 (1) 54/54 |
+| 22 | 5 | 90.5 / 55 / 54 | n20_bo_canh_cung_da Lv11 (1) 94/94<br>n22_hon_den_long Lv11 (1) 89/89<br>n17_bo_ngua_la Lv11 (1) 94/94<br>n18_nhen_to_bac Lv11 (1) 94/94 | e25_soi_dau_dan_suong Lv26 (1) 49/49 ⚠ | b28_than_loc_suong Lv30 (1) 54/54 |
+| 23 | 5 | 90.3 / 55 / 54 | n20_bo_canh_cung_da Lv11 (1) 94/94<br>n22_hon_den_long Lv11 (1) 89/89<br>n17_bo_ngua_la Lv11 (1) 94/94<br>n18_nhen_to_bac Lv11 (1) 94/94 | e25_soi_dau_dan_suong Lv26 (1) 49/49 ⚠ | b28_than_loc_suong Lv30 (1) 54/54 |
+| 24 | 5 | 90.1 / 55 / 54 | n22_hon_den_long Lv11 (1) 89/89<br>n17_bo_ngua_la Lv11 (1) 94/94<br>n18_nhen_to_bac Lv11 (1) 94/94<br>n23_lon_rung_reu Lv11 (1) 92/92 | e25_soi_dau_dan_suong Lv26 (1) 49/49 ⚠ | b29_gau_co_thu Lv15 (1) 56/56 🔒 |
+| 25 | 5 | 89.9 / 55 / 54 | n17_bo_ngua_la Lv11 (1) 94/94<br>n18_nhen_to_bac Lv11 (1) 94/94<br>n23_lon_rung_reu Lv11 (1) 92/92<br>n19_qua_bong Lv11 (1) 93/93 | e25_soi_dau_dan_suong Lv26 (1) 49/49 ⚠ | b29_gau_co_thu Lv15 (1) 56/56 🔒 |
+| 26 | 5 | 89.6 / 55 / 54 | n18_nhen_to_bac Lv11 (1) 94/94<br>n23_lon_rung_reu Lv11 (1) 92/92<br>n19_qua_bong Lv11 (1) 93/93<br>n24_ma_suong_ao_choang Lv11 (1) 91/91 | e26_ba_nam_co_thu Lv25 (1) 59/59 | b29_gau_co_thu Lv15 (1) 56/56 🔒 |
+| 27 | 5 | 89.4 / 55 / 54 | n23_lon_rung_reu Lv11 (1) 92/92<br>n19_qua_bong Lv11 (1) 93/93<br>n24_ma_suong_ao_choang Lv11 (1) 91/91<br>n21_hoa_an_thit Lv10 (1) 92/92 | e26_ba_nam_co_thu Lv25 (1) 59/59 | b29_gau_co_thu Lv15 (1) 56/56 🔒 |
+| 28 | 5 | 89.2 / 55 / 54 | n23_lon_rung_reu Lv11 (1) 92/92<br>n19_qua_bong Lv11 (1) 93/93<br>n24_ma_suong_ao_choang Lv11 (1) 91/91<br>n21_hoa_an_thit Lv10 (1) 92/92 | e26_ba_nam_co_thu Lv25 (1) 59/59 | b29_gau_co_thu Lv15 (1) 56/56 🔒 |
+| 29 | 5 | 89 / 55 / 54 | n23_lon_rung_reu Lv11 (1) 92/92<br>n19_qua_bong Lv11 (1) 93/93<br>n24_ma_suong_ao_choang Lv11 (1) 91/91<br>n21_hoa_an_thit Lv10 (1) 92/92 | e26_ba_nam_co_thu Lv25 (1) 59/59 | b29_gau_co_thu Lv15 (1) 56/56 🔒 |
+| 30 | 5 | YV 30 |  |  | y31_hac_moc_yeu_vuong Lv42 (1) 31.4/– |
 
 ## Roster (độ khó từng con)
 
@@ -126,38 +126,42 @@ Lệch Lv = công thức (spec 4.2), so với quái x1 cùng Lv, đã nhân hệ
 
 | Id | Tên | Bậc | Vùng | Tâm vùng | Lệch Lv | Dễ | Lv | Xuất hiện | Ảnh | Ghi chú |
 |---|---|---|---|---:|---:|---:|---|---|---|---|
-| n01_nam_suong | Nấm Sương | Thường | Edge | 27.1% | -0.2 | 91% | 4 | 6–10 | thật | quái nền |
-| n02_dom_dom_ma | Đom Đóm Ma | Thường | Edge | 14.6% | -1.6 | 92.6% | 3–6 | 1–6 | thật | né cao |
-| n03_tho_bong_suong | Thỏ Bông Sương | Thường | Edge | 31.3% | -6.0 | 85.2% | 4 | 7–11 | placeholder | máu thấp, công cao |
-| n04_oc_sen_den | Ốc Sên Đèn | Thường | Edge | 18.8% | -4.2 | 92.2% | 7 | 4–8 | placeholder | giáp nhẹ |
-| n05_chuot_hat_de | Chuột Hạt Dẻ | Thường | Edge | 6.3% | -1.6 | 94.7% | 6–8 | 1–4 | placeholder | né nhẹ |
-| n06_ech_la_sen | Ếch Lá Sen | Thường | Edge | 22.9% | +0.3 | 91.9% | 3–5 | 5–9 | placeholder | quái nền 2 |
-| n07_buom_phan_tim | Bướm Phấn Tím | Thường | Edge | 10.4% | -2.4 | 94.4% | 4–6 | 1–5 | placeholder | né |
-| n08_sau_ken_ngu | Sâu Kén Ngủ | Thường | Edge | 2.1% | +0.3 | 96.9% | 10 | 1–3 | placeholder | máu cao, công thấp |
-| n09_rua_reu | Rùa Rêu | Thường | Middle | 60.4% | -5.1 | 92.4% | 9 | 16–20 | thật | giáp |
-| n10_soi_gai | Sói Gai | Thường | Middle | 43.8% | -8.3 | 94% | 10 | 11–15 | thật | chí mạng |
-| n11_cu_mat_ngoc | Cú Mắt Ngọc | Thường | Middle | 64.6% | -5.4 | 92.4% | 9 | 17–21 | placeholder | chính xác |
-| n12_nhim_gai_reu | Nhím Gai Rêu | Thường | Middle | 47.9% | -6.5 | 93.9% | 9 | 12–16 | placeholder | giáp + chí mạng nhẹ |
-| n13_doi_suong | Dơi Sương | Thường | Middle | 56.3% | -1.6 | 92.8% | 8–9 | 15–19 | placeholder | né |
-| n14_ran_day_leo | Rắn Dây Leo | Thường | Middle | 52.1% | -7.7 | 93.6% | 9 | 14–18 | placeholder | chí mạng |
-| n15_goc_cay_biet_di | Gốc Cây Biết Đi | Thường | Middle | 35.4% | -1.9 | 98.3% | 11 | 9–13 | placeholder | máu + giáp, chậm |
-| n16_cao_lua_ma | Cáo Lửa Ma | Thường | Middle | 39.6% | -5.5 | 94.4% | 9 | 10–14 | placeholder | chí mạng + né nhẹ |
-| n17_bo_ngua_la | Bọ Ngựa Lá | Thường | Deep | 77.1% | -6.3 | 93.6% | 10 | 21–25 | thật | chính xác |
-| n18_nhen_to_bac | Nhện Tơ Bạc | Thường | Deep | 68.8% | -6.3 | 94.2% | 5 | 19–19 | placeholder | chính xác + giáp nhẹ |
-| n19_qua_bong | Quạ Bóng | Thường | Deep | 85.4% | -5.6 | 92% | 6 | 24–29 | placeholder | né + chí mạng |
-| n20_bo_canh_cung_da | Bọ Cánh Cứng Đá | Thường | Deep | 81.3% | -4.6 | 93.1% | 10 | 22–26 | placeholder | giáp cao |
-| n21_hoa_an_thit | Hoa Ăn Thịt | Thường | Deep | 97.9% | -3.6 | 84.8% | 6 | 27–29 | placeholder | công cao |
-| n22_hon_den_long | Hồn Đèn Lồng | Thường | Deep | 89.6% | -3.1 | 91.3% | 8 | 25–29 | placeholder | né cao |
-| n23_lon_rung_reu | Lợn Rừng Rêu | Thường | Deep | 93.8% | +1.8 | 90.9% | 10 | 26–29 | placeholder | máu + công |
-| n24_ma_suong_ao_choang | Ma Sương Áo Choàng | Thường | Deep | 72.9% | -6.0 | 94.1% | 9 | 20–24 | placeholder | chính xác + né |
-| e25_soi_dau_dan_suong | Sói Đầu Đàn Sương | Tinh Anh | Any |  | +6.1 | 62.7% | 11 | 21–25 | placeholder | Tinh Anh |
-| e26_ba_nam_co_thu | Bà Nấm Cổ Thụ | Tinh Anh | Any |  | +5.3 | 65.2% | 14 | 5–20 | placeholder | Tinh Anh |
-| e27_ung_gio_bac | Ưng Gió Bạc | Tinh Anh | Any |  | +4.3 | 56.4% | 12 | 26–29 | placeholder | Tinh Anh |
-| b28_than_loc_suong | Thần Lộc Sương | Thủ Lĩnh | Any |  | -1.3 | 54.1% | 16 | 21–23 | thật | Thủ Lĩnh |
-| b29_gau_co_thu | Gấu Cổ Thụ | Thủ Lĩnh | Any |  | +2.4 | 47.6% | 15 | 24–29 | placeholder | Thủ Lĩnh; khoá tay Lv15 (đo lại 250 trận seed 1001: Lv15 56%, Lv16 48.4%; 100 trận cho Lv14-15 61% do nhiễu) |
-| b30_nhen_chua_to_suong | Nhện Chúa Tơ Sương | Thủ Lĩnh | Any |  | -4.4 | 62.2% | 20 | 11–20 | placeholder | Thủ Lĩnh |
-| y31_hac_moc_yeu_vuong | Hắc Mộc Yêu Vương | Yêu Vương | Any |  | -1.2 | 25% | 23 | 30–30 | placeholder | Yêu Vương |
+| n01_nam_suong | Nấm Sương | Thường | Edge | 27.1% | -0.2 | 93.5% | 6–7 | 6–10 | thật | quái nền |
+| n02_dom_dom_ma | Đom Đóm Ma | Thường | Edge | 10.4% | -1.6 | 95.4% | 7 | 1–5 | thật | né cao |
+| n03_tho_bong_suong | Thỏ Bông Sương | Thường | Edge | 31.3% | -6.0 | 92.4% | 7 | 7–11 | thật | máu thấp, công cao |
+| n04_oc_sen_den | Ốc Sên Đèn | Thường | Edge | 6.3% | -4.2 | 96.3% | 7–11 | 1–4 | thật | giáp nhẹ |
+| n05_chuot_hat_de | Chuột Hạt Dẻ | Thường | Edge | 14.6% | -1.6 | 95.3% | 7–8 | 1–6 | thật | né nhẹ |
+| n06_ech_la_sen | Ếch Lá Sen | Thường | Edge | 22.9% | +0.3 | 94.5% | 7–8 | 5–9 | thật | quái nền 2 |
+| n07_buom_phan_tim | Bướm Phấn Tím | Thường | Edge | 18.8% | -2.4 | 94.5% | 7 | 4–8 | thật | né |
+| n08_sau_ken_ngu | Sâu Kén Ngủ | Thường | Edge | 2.1% | +0.3 | 98.1% | 11 | 1–3 | thật | máu cao, công thấp |
+| n09_rua_reu | Rùa Rêu | Thường | Middle | 39.6% | -5.1 | 95.7% | 11 | 10–14 | thật | giáp |
+| n10_soi_gai | Sói Gai | Thường | Middle | 47.9% | -8.3 | 95.6% | 11 | 12–16 | thật | chí mạng |
+| n11_cu_mat_ngoc | Cú Mắt Ngọc | Thường | Middle | 56.3% | -5.4 | 94.5% | 11–12 | 15–19 | thật | chính xác |
+| n12_nhim_gai_reu | Nhím Gai Rêu | Thường | Middle | 60.4% | -6.5 | 94% | 12 | 16–20 | thật | giáp + chí mạng nhẹ |
+| n13_doi_suong | Dơi Sương | Thường | Middle | 52.1% | -1.6 | 95.5% | 7–11 | 14–18 | thật | né |
+| n14_ran_day_leo | Rắn Dây Leo | Thường | Middle | 43.8% | -7.7 | 95.6% | 11 | 11–15 | thật | chí mạng |
+| n15_goc_cay_biet_di | Gốc Cây Biết Đi | Thường | Middle | 35.4% | -1.9 | 97.3% | 11 | 9–13 | thật | máu + giáp, chậm |
+| n16_cao_lua_ma | Cáo Lửa Ma | Thường | Middle | 64.6% | -5.5 | 93.7% | 11 | 17–21 | thật | chí mạng + né nhẹ |
+| n17_bo_ngua_la | Bọ Ngựa Lá | Thường | Deep | 77.1% | -6.3 | 94.9% | 11 | 21–25 | thật | chính xác |
+| n18_nhen_to_bac | Nhện Tơ Bạc | Thường | Deep | 81.3% | -6.3 | 94.9% | 11 | 22–26 | thật | chính xác + giáp nhẹ |
+| n19_qua_bong | Quạ Bóng | Thường | Deep | 89.6% | -5.6 | 94.7% | 11 | 25–29 | thật | né + chí mạng |
+| n20_bo_canh_cung_da | Bọ Cánh Cứng Đá | Thường | Deep | 68.8% | -4.6 | 96.6% | 11 | 19–23 | thật | giáp cao |
+| n21_hoa_an_thit | Hoa Ăn Thịt | Thường | Deep | 97.9% | -3.6 | 92.5% | 10 | 27–29 | thật | công cao |
+| n22_hon_den_long | Hồn Đèn Lồng | Thường | Deep | 72.9% | -3.1 | 95.6% | 11 | 20–24 | thật | né cao |
+| n23_lon_rung_reu | Lợn Rừng Rêu | Thường | Deep | 85.4% | +1.8 | 94.8% | 11 | 24–29 | thật | máu + công |
+| n24_ma_suong_ao_choang | Ma Sương Áo Choàng | Thường | Deep | 93.8% | -6.0 | 94.4% | 11 | 26–29 | thật | chính xác + né |
+| e25_soi_dau_dan_suong | Sói Đầu Đàn Sương | Tinh Anh | Any |  | +6.1 | 70.5% | 26 | 21–25 | thật | Tinh Anh |
+| e26_ba_nam_co_thu | Bà Nấm Cổ Thụ | Tinh Anh | Any |  | +5.3 | 69.7% | 25 | 26–29 | thật | Tinh Anh |
+| e27_ung_gio_bac | Ưng Gió Bạc | Tinh Anh | Any |  | +4.3 | 74.1% | 27 | 5–20 | thật | Tinh Anh |
+| b28_than_loc_suong | Thần Lộc Sương | Thủ Lĩnh | Any |  | -1.3 | 66.2% | 30 | 21–23 | thật | Thủ Lĩnh |
+| b29_gau_co_thu | Gấu Cổ Thụ | Thủ Lĩnh | Any |  | +2.4 | 62.1% | 15 | 24–29 | thật | Thủ Lĩnh; khoá tay Lv15 (đo lại 250 trận seed 1001: Lv15 56%, Lv16 48.4%; 100 trận cho Lv14-15 61% do nhiễu) |
+| b30_nhen_chua_to_suong | Nhện Chúa Tơ Sương | Thủ Lĩnh | Any |  | -4.4 | 71.5% | 34 | 11–20 | thật | Thủ Lĩnh |
+| y31_hac_moc_yeu_vuong | Hắc Mộc Yêu Vương | Yêu Vương | Any |  | -1.2 | 39.2% | 42 | 30–30 | thật | Yêu Vương |
 
 ## Cảnh báo
 
-Không có.
+- Bước 21 Tinh Anh e25_soi_dau_dan_suong Lv26: dự đoán 49% vs mục tiêu 55% (ngoài ±5)
+- Bước 22 Tinh Anh e25_soi_dau_dan_suong Lv26: dự đoán 49% vs mục tiêu 55% (ngoài ±5)
+- Bước 23 Tinh Anh e25_soi_dau_dan_suong Lv26: dự đoán 49% vs mục tiêu 55% (ngoài ±5)
+- Bước 24 Tinh Anh e25_soi_dau_dan_suong Lv26: dự đoán 49% vs mục tiêu 55% (ngoài ±5)
+- Bước 25 Tinh Anh e25_soi_dau_dan_suong Lv26: dự đoán 49% vs mục tiêu 55% (ngoài ±5)

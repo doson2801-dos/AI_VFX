@@ -340,3 +340,22 @@ Luật (bật bằng `sfExtraTurnStack = 1`; 0 = luật mục 11):
 Map 1 sau khi bật (40 trận mỗi màn, ±6%): 1-1 73%, 1-2 88%, 1-3 85%, 1-4 78%, 1-5 75%, 1-6 78% (mục tiêu 85%); trùm 48% (mục tiêu 35%). Màn thường khó hơn mục tiêu, trùm dễ hơn: cần chỉnh chỉ số quái.
 
 Code: `SlotFiveTuning` (`sfExtraTurnStack`, `sfExtraTurnBigGain`, `sfExtraTurnBigCascades`, `sfExtraTurnTurnMax`), `Match3Battle.MakeMove` bước 7, `Match3Move.ExtraGain / ByBig / ExtraTurnsLeft`, `BattleState.ExtraTurnsLeft`, view `SlotFiveGame.OnResolveStarted` + banner. Test `Match3ExtraTurnStackTests` (6). EditMode 190/190.
+
+## 17. Tấn công hero x2, giảm hồi máu (2026-12-04)
+
+Art lead: "giảm chỉ số hồi máu của icon hồi máu, hiện tại hồi quá nhiều gây lật ngược tình thế được" và "tăng tấn công gốc của nhân vật lên gấp đôi".
+
+- `ProgressionRules.heroAttackMult` (mới, `Progression.asset` = **2**): chỉ hero nhân tấn công, quái giữ `baseAttack`. Hero lv 5: tấn công 108 → 216.
+- `sfBHeal` 50 → **35** (`SlotFiveTuning.asset`).
+- Đo (60 trận mỗi dòng, bot gợi ý, hero lv 5; "lật ngược" = bên thắng từng kém máu ≥ 40 điểm %):
+
+| Tấn công hero | Hồi | Thỏ Bông Sương lv 4: thắng / nước / lật ngược | Sói Đầu Đàn lv 11: thắng / nước / lật ngược |
+|---|---:|---|---|
+| x1 | 50 | 76% / 26 / 28% | 51% / 30 / 30% |
+| x1 | 30 | 85% / 21 / 21% | 66% / 29 / 33% |
+| x2 | 50 | 90% / 10 / 8% | 76% / 15 / 20% |
+| **x2** | **35** | **90% / 10 / 16%** | **80% / 14 / 16%** |
+| x2 | 25 | 93% / 10 / 8% | 86% / 14 / 20% |
+
+- Ghi chú: với tấn công x2, Tinh Anh (mục tiêu 65%) đang thắng ~80%, quái thường ~90% (mục tiêu 85%): bảng level quái rừng (`LT_Map01`, Forest Level Generator) cần đo lại.
+- Đo lại bảng `LT_Map01` (2026-12-04, art lead "đo lại luôn"): trần level cũ (Tinh Anh ≤ 14, Thủ Lĩnh ≤ 20, Yêu Vương ≤ 28) không đủ khó sau tấn công x2 (đo: Tinh Anh 80%, Thủ Lĩnh 66%, Yêu Vương 51%). Nới trần: Tinh Anh 9–28, Thủ Lĩnh 13–36, Yêu Vương 22–48, chạy lại **Measure + Generate**. Kết quả: Thường 93% (mục tiêu ~92), Tinh Anh 54% (55), Thủ Lĩnh 55% (54), Yêu Vương dự đoán 31% (30, chưa đo). Level mới: thường 6–12, Tinh Anh 15–27, Thủ Lĩnh 30–34, Yêu Vương 42. Báo cáo: `Docs/SlotFive/levels/forest_Map01.md`.

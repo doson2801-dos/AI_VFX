@@ -25,7 +25,7 @@ MonoBehaviour:
     sfBFrost: 15
     sfBEarth: 10
     sfBBlade: 5
-    sfBHeal: 50
+    sfBHeal: 35
     sfBShield: 12
     sfLen4Mult: 2
     sfBMana: 20

@@ -110,6 +110,8 @@ namespace SlotFive
         [Range(0, 100)] public float baseAccuracyPct = 0;
         [Range(0, 100)] public float baseDodgePct = 5;
         [Min(0)] public int baseArmor = 0;
+        [Tooltip("Hero attack x this (art lead 2026-12-04: \"tăng tấn công gốc của nhân vật lên gấp đôi\" -> 2). Monsters keep baseAttack.")]
+        [Range(0.25f, 4f)] public float heroAttackMult = 1;
         [Tooltip("Monsters' attack at equal level relative to the hero. 1 = the same.")]
         [Range(0.25f, 3f)] public float monsterPower = 1;
 
@@ -136,7 +138,7 @@ namespace SlotFive
             {
                 maxHp = Math.Max(1, (int)Math.Round(t.sfPlayerMaxHp * hpG * (1 + bonus.hpPct / 100.0)) + bonus.hp),
                 maxMp = Math.Max(0, t.sfMaxMp + bonus.mp),
-                attack = Math.Max(1, (int)Math.Round(baseAttack * Grow(attackGrowthPct, level) * (1 + bonus.attackPct / 100.0)) + bonus.attack),
+                attack = Math.Max(1, (int)Math.Round(baseAttack * heroAttackMult * Grow(attackGrowthPct, level) * (1 + bonus.attackPct / 100.0)) + bonus.attack),
                 critPct = baseCritPct + bonus.critPct,
                 accuracyPct = baseAccuracyPct + bonus.accuracyPct,
                 dodgePct = baseDodgePct + bonus.dodgePct,

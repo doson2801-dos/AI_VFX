@@ -30,11 +30,11 @@ MonoBehaviour:
     normalLvMin: 1
     normalLvMax: 12
     eliteLvMin: 9
-    eliteLvMax: 14
+    eliteLvMax: 28
     chiefLvMin: 13
-    chiefLvMax: 20
+    chiefLvMax: 36
     kingLvMin: 22
-    kingLvMax: 28
+    kingLvMax: 48
     zoneOverlap: 0.05
     maxNormal: 4
     eliteFrom: 0.15
@@ -53,7 +53,7 @@ MonoBehaviour:
     excluded: 0
     note: "qu\xE1i n\u1EC1n"
     levelOffset: -0.17446943
-    ease: 90.9578
+    ease: 93.5
     zoneCenter: 0.27083334
   - id: n02_dom_dom_ma
     def: {fileID: 11400000, guid: f760a8635d6c828faaa327b098cf44cb, type: 2}
@@ -62,8 +62,8 @@ MonoBehaviour:
     excluded: 0
     note: "n\xE9 cao"
     levelOffset: -1.5634464
-    ease: 92.58466
-    zoneCenter: 0.14583333
+    ease: 95.375
+    zoneCenter: 0.104166664
   - id: n03_tho_bong_suong
     def: {fileID: 11400000, guid: 46c5350c889b5fc419cde8e01e55b8cb, type: 2}
     tier: 0
@@ -71,7 +71,7 @@ MonoBehaviour:
     excluded: 0
     note: "m\xE1u th\u1EA5p, c\xF4ng cao"
     levelOffset: -5.9694076
-    ease: 85.208336
+    ease: 92.416664
     zoneCenter: 0.3125
   - id: n04_oc_sen_den
     def: {fileID: 11400000, guid: 4499f1a3e81f0774d9c318d0de6aee14, type: 2}
@@ -80,8 +80,8 @@ MonoBehaviour:
     excluded: 0
     note: "gi\xE1p nh\u1EB9"
     levelOffset: -4.1628237
-    ease: 92.23111
-    zoneCenter: 0.1875
+    ease: 96.291664
+    zoneCenter: 0.0625
   - id: n05_chuot_hat_de
     def: {fileID: 11400000, guid: b4a9e58f09caf674a885f4b82f2468b4, type: 2}
     tier: 0
@@ -89,8 +89,8 @@ MonoBehaviour:
     excluded: 0
     note: "n\xE9 nh\u1EB9"
     levelOffset: -1.59194
-    ease: 94.74117
-    zoneCenter: 0.0625
+    ease: 95.25
+    zoneCenter: 0.14583333
   - id: n06_ech_la_sen
     def: {fileID: 11400000, guid: 2bfc9452823e72748b07780fc60cc993, type: 2}
     tier: 0
@@ -98,7 +98,7 @@ MonoBehaviour:
     excluded: 0
     note: "qu\xE1i n\u1EC1n 2"
     levelOffset: 0.28910094
-    ease: 91.92989
+    ease: 94.458336
     zoneCenter: 0.22916667
   - id: n07_buom_phan_tim
     def: {fileID: 11400000, guid: cf24822445728184789d76277d18eaaa, type: 2}
@@ -107,8 +107,8 @@ MonoBehaviour:
     excluded: 0
     note: "n\xE9"
     levelOffset: -2.4423583
-    ease: 94.40132
-    zoneCenter: 0.104166664
+    ease: 94.541664
+    zoneCenter: 0.1875
   - id: n08_sau_ken_ngu
     def: {fileID: 11400000, guid: ef9543077521fb94cab154abad90744c, type: 2}
     tier: 0
@@ -116,7 +116,7 @@ MonoBehaviour:
     excluded: 0
     note: "m\xE1u cao, c\xF4ng th\u1EA5p"
     levelOffset: 0.3143375
-    ease: 96.925255
+    ease: 98.083336
     zoneCenter: 0.020833334
   - id: n09_rua_reu
     def: {fileID: 11400000, guid: 939fe0cf98249866bac70769af35c81c, type: 2}
@@ -125,8 +125,8 @@ MonoBehaviour:
     excluded: 0
     note: "gi\xE1p"
     levelOffset: -5.0954146
-    ease: 92.375
-    zoneCenter: 0.6041667
+    ease: 95.74957
+    zoneCenter: 0.39583334
   - id: n10_soi_gai
     def: {fileID: 11400000, guid: 4b536d47c64c3c13189b375d1923412b, type: 2}
     tier: 0
@@ -134,8 +134,8 @@ MonoBehaviour:
     excluded: 0
     note: "ch\xED m\u1EA1ng"
     levelOffset: -8.333156
-    ease: 94.041084
-    zoneCenter: 0.4375
+    ease: 95.550064
+    zoneCenter: 0.4791667
   - id: n11_cu_mat_ngoc
     def: {fileID: 11400000, guid: 9a7915176adacfc43a0065941d45abe1, type: 2}
     tier: 0
@@ -143,8 +143,8 @@ MonoBehaviour:
     excluded: 0
     note: "ch\xEDnh x\xE1c"
     levelOffset: -5.4412556
-    ease: 92.37428
-    zoneCenter: 0.6458334
+    ease: 94.49828
+    zoneCenter: 0.5625
   - id: n12_nhim_gai_reu
     def: {fileID: 11400000, guid: 098967df626846d4886c0a73427f57ba, type: 2}
     tier: 0
@@ -152,8 +152,8 @@ MonoBehaviour:
     excluded: 0
     note: "gi\xE1p + ch\xED m\u1EA1ng nh\u1EB9"
     levelOffset: -6.5071187
-    ease: 93.916664
-    zoneCenter: 0.4791667
+    ease: 94.009315
+    zoneCenter: 0.6041667
   - id: n13_doi_suong
     def: {fileID: 11400000, guid: f2701245fe2f4ad42a1a647693874c15, type: 2}
     tier: 0
@@ -161,8 +161,8 @@ MonoBehaviour:
     excluded: 0
     note: "n\xE9"
     levelOffset: -1.5634464
-    ease: 92.76353
-    zoneCenter: 0.5625
+    ease: 95.458336
+    zoneCenter: 0.5208334
   - id: n14_ran_day_leo
     def: {fileID: 11400000, guid: fd1b7e4a6e4e37f42b691f91797846ed, type: 2}
     tier: 0
@@ -170,8 +170,8 @@ MonoBehaviour:
     excluded: 0
     note: "ch\xED m\u1EA1ng"
     levelOffset: -7.7454133
-    ease: 93.61667
-    zoneCenter: 0.5208334
+    ease: 95.55137
+    zoneCenter: 0.4375
   - id: n15_goc_cay_biet_di
     def: {fileID: 11400000, guid: 414b1dff5fcc6534599d09d4ca6027de, type: 2}
     tier: 0
@@ -179,7 +179,7 @@ MonoBehaviour:
     excluded: 0
     note: "m\xE1u + gi\xE1p, ch\u1EADm"
     levelOffset: -1.8844978
-    ease: 98.333336
+    ease: 97.31994
     zoneCenter: 0.3541667
   - id: n16_cao_lua_ma
     def: {fileID: 11400000, guid: b653c915d1a809c48b6e967ca95a7c18, type: 2}
@@ -188,8 +188,8 @@ MonoBehaviour:
     excluded: 0
     note: "ch\xED m\u1EA1ng + n\xE9 nh\u1EB9"
     levelOffset: -5.523115
-    ease: 94.440475
-    zoneCenter: 0.39583334
+    ease: 93.74324
+    zoneCenter: 0.6458334
   - id: n17_bo_ngua_la
     def: {fileID: 11400000, guid: ffeb2266dc5133128b4cc429607b1fb6, type: 2}
     tier: 0
@@ -197,7 +197,7 @@ MonoBehaviour:
     excluded: 0
     note: "ch\xEDnh x\xE1c"
     levelOffset: -6.290047
-    ease: 93.583336
+    ease: 94.90145
     zoneCenter: 0.7708334
   - id: n18_nhen_to_bac
     def: {fileID: 11400000, guid: 9d9ea9e5c5503294b8ea6a7e741ca049, type: 2}
@@ -206,8 +206,8 @@ MonoBehaviour:
     excluded: 0
     note: "ch\xEDnh x\xE1c + gi\xE1p nh\u1EB9"
     levelOffset: -6.287716
-    ease: 94.166664
-    zoneCenter: 0.6875
+    ease: 94.90008
+    zoneCenter: 0.8125
   - id: n19_qua_bong
     def: {fileID: 11400000, guid: ffb7ff72ecb32184b8962c20c5e51303, type: 2}
     tier: 0
@@ -215,8 +215,8 @@ MonoBehaviour:
     excluded: 0
     note: "n\xE9 + ch\xED m\u1EA1ng"
     levelOffset: -5.6274786
-    ease: 91.958336
-    zoneCenter: 0.8541667
+    ease: 94.74202
+    zoneCenter: 0.8958334
   - id: n20_bo_canh_cung_da
     def: {fileID: 11400000, guid: adaf22cd310b53b45b5bac6c1f94fb53, type: 2}
     tier: 0
@@ -224,8 +224,8 @@ MonoBehaviour:
     excluded: 0
     note: "gi\xE1p cao"
     levelOffset: -4.61408
-    ease: 93.083336
-    zoneCenter: 0.8125
+    ease: 96.59764
+    zoneCenter: 0.6875
   - id: n21_hoa_an_thit
     def: {fileID: 11400000, guid: df907d9e9356eb64b846ac71c2c5205a, type: 2}
     tier: 0
@@ -233,7 +233,7 @@ MonoBehaviour:
     excluded: 0
     note: "c\xF4ng cao"
     levelOffset: -3.57784
-    ease: 84.791664
+    ease: 92.458336
     zoneCenter: 0.9791667
   - id: n22_hon_den_long
     def: {fileID: 11400000, guid: 418f05a803f54cc4187197c92d1817d4, type: 2}
@@ -242,8 +242,8 @@ MonoBehaviour:
     excluded: 0
     note: "n\xE9 cao"
     levelOffset: -3.0685163
-    ease: 91.333336
-    zoneCenter: 0.8958334
+    ease: 95.583336
+    zoneCenter: 0.7291667
   - id: n23_lon_rung_reu
     def: {fileID: 11400000, guid: ac9be2f53bc2186479a301b21231bac6, type: 2}
     tier: 0
@@ -251,8 +251,8 @@ MonoBehaviour:
     excluded: 0
     note: "m\xE1u + c\xF4ng"
     levelOffset: 1.8412924
-    ease: 90.92153
-    zoneCenter: 0.9375
+    ease: 94.80044
+    zoneCenter: 0.8541667
   - id: n24_ma_suong_ao_choang
     def: {fileID: 11400000, guid: 07e8d212ebb7181498568e3bfb42c49a, type: 2}
     tier: 0
@@ -260,8 +260,8 @@ MonoBehaviour:
     excluded: 0
     note: "ch\xEDnh x\xE1c + n\xE9"
     levelOffset: -6.0088634
-    ease: 94.125
-    zoneCenter: 0.7291667
+    ease: 94.403694
+    zoneCenter: 0.9375
   - id: e25_soi_dau_dan_suong
     def: {fileID: 11400000, guid: 3dbe705aff9a416458b8ab6e30920f8d, type: 2}
     tier: 1
@@ -269,7 +269,7 @@ MonoBehaviour:
     excluded: 0
     note: Tinh Anh
     levelOffset: 6.102054
-    ease: 62.701923
+    ease: 70.49966
     zoneCenter: -1
   - id: e26_ba_nam_co_thu
     def: {fileID: 11400000, guid: fd23fb126f007114ab4883c59f35cabe, type: 2}
@@ -278,7 +278,7 @@ MonoBehaviour:
     excluded: 0
     note: Tinh Anh
     levelOffset: 5.260437
-    ease: 65.192665
+    ease: 69.66053
     zoneCenter: -1
   - id: e27_ung_gio_bac
     def: {fileID: 11400000, guid: 46810efcbd881c24eb6b81e7ef66c4dd, type: 2}
@@ -287,7 +287,7 @@ MonoBehaviour:
     excluded: 0
     note: Tinh Anh
     levelOffset: 4.295906
-    ease: 56.39699
+    ease: 74.08005
     zoneCenter: -1
   - id: b28_than_loc_suong
     def: {fileID: 11400000, guid: bc53f7c72697e651a8d59c41885a1325, type: 2}
@@ -296,7 +296,7 @@ MonoBehaviour:
     excluded: 0
     note: "Th\u1EE7 L\u0129nh"
     levelOffset: -1.3313723
-    ease: 54.058853
+    ease: 66.202774
     zoneCenter: -1
   - id: b29_gau_co_thu
     def: {fileID: 11400000, guid: 32e01c1b14f3bcc4797c5c777c78f81c, type: 2}
@@ -306,7 +306,7 @@ MonoBehaviour:
     note: "Th\u1EE7 L\u0129nh; kho\xE1 tay Lv15 (\u0111o l\u1EA1i 250 tr\u1EADn seed
       1001: Lv15 56%, Lv16 48.4%; 100 tr\u1EADn cho Lv14-15 61% do nhi\u1EC5u)"
     levelOffset: 2.368701
-    ease: 47.625
+    ease: 62.07094
     zoneCenter: -1
   - id: b30_nhen_chua_to_suong
     def: {fileID: 11400000, guid: d92043f78b4907d4e801ed7839b0c2aa, type: 2}
@@ -315,7 +315,7 @@ MonoBehaviour:
     excluded: 0
     note: "Th\u1EE7 L\u0129nh"
     levelOffset: -4.4292026
-    ease: 62.17737
+    ease: 71.4572
     zoneCenter: -1
   - id: y31_hac_moc_yeu_vuong
     def: {fileID: 11400000, guid: 6e4a616595f9fe5458b8d47acb2f3c25, type: 2}
@@ -324,7 +324,7 @@ MonoBehaviour:
     excluded: 0
     note: "Y\xEAu V\u01B0\u01A1ng"
     levelOffset: -1.2373892
-    ease: 25
+    ease: 39.237926
     zoneCenter: -1
   rows:
   - step: 1
@@ -342,25 +342,16 @@ MonoBehaviour:
     spawns:
     - id: n08_sau_ken_ngu
       tier: 0
-      level: 10
+      level: 11
       weight: 1
-      predicted: 97
-      measured: 97
-      error: 2
+      predicted: 94
+      measured: 94
+      error: -1
       outOfTolerance: 0
       locked: 0
-    - id: n05_chuot_hat_de
+    - id: n04_oc_sen_den
       tier: 0
-      level: 6
-      weight: 1
-      predicted: 95
-      measured: 95
-      error: 0
-      outOfTolerance: 0
-      locked: 0
-    - id: n07_buom_phan_tim
-      tier: 0
-      level: 4
+      level: 7
       weight: 1
       predicted: 96
       measured: 96
@@ -369,7 +360,16 @@ MonoBehaviour:
       locked: 0
     - id: n02_dom_dom_ma
       tier: 0
-      level: 3
+      level: 7
+      weight: 1
+      predicted: 96
+      measured: 96
+      error: 1
+      outOfTolerance: 0
+      locked: 0
+    - id: n05_chuot_hat_de
+      tier: 0
+      level: 7
       weight: 1
       predicted: 95
       measured: 95
@@ -391,34 +391,34 @@ MonoBehaviour:
     spawns:
     - id: n08_sau_ken_ngu
       tier: 0
-      level: 10
-      weight: 1
-      predicted: 97
-      measured: 97
-      error: 2.2
-      outOfTolerance: 0
-      locked: 0
-    - id: n05_chuot_hat_de
-      tier: 0
-      level: 6
-      weight: 1
-      predicted: 95
-      measured: 95
-      error: 0.2
-      outOfTolerance: 0
-      locked: 0
-    - id: n07_buom_phan_tim
-      tier: 0
-      level: 6
+      level: 11
       weight: 1
       predicted: 94
       measured: 94
       error: -0.8
       outOfTolerance: 0
       locked: 0
+    - id: n04_oc_sen_den
+      tier: 0
+      level: 7
+      weight: 1
+      predicted: 96
+      measured: 96
+      error: 1.2
+      outOfTolerance: 0
+      locked: 0
     - id: n02_dom_dom_ma
       tier: 0
-      level: 3
+      level: 7
+      weight: 1
+      predicted: 96
+      measured: 96
+      error: 1.2
+      outOfTolerance: 0
+      locked: 0
+    - id: n05_chuot_hat_de
+      tier: 0
+      level: 7
       weight: 1
       predicted: 95
       measured: 95
@@ -440,38 +440,38 @@ MonoBehaviour:
     spawns:
     - id: n08_sau_ken_ngu
       tier: 0
-      level: 10
-      weight: 1
-      predicted: 97
-      measured: 97
-      error: 2.4
-      outOfTolerance: 0
-      locked: 0
-    - id: n05_chuot_hat_de
-      tier: 0
-      level: 6
-      weight: 1
-      predicted: 95
-      measured: 95
-      error: 0.4
-      outOfTolerance: 0
-      locked: 0
-    - id: n07_buom_phan_tim
-      tier: 0
-      level: 6
+      level: 11
       weight: 1
       predicted: 94
       measured: 94
       error: -0.6
       outOfTolerance: 0
       locked: 0
+    - id: n04_oc_sen_den
+      tier: 0
+      level: 7
+      weight: 1
+      predicted: 96
+      measured: 96
+      error: 1.4
+      outOfTolerance: 0
+      locked: 0
     - id: n02_dom_dom_ma
       tier: 0
-      level: 4
+      level: 7
       weight: 1
-      predicted: 94.5
-      measured: 94
-      error: -0.1
+      predicted: 96
+      measured: 96
+      error: 1.4
+      outOfTolerance: 0
+      locked: 0
+    - id: n05_chuot_hat_de
+      tier: 0
+      level: 7
+      weight: 1
+      predicted: 95
+      measured: 95
+      error: 0.4
       outOfTolerance: 0
       locked: 0
   - step: 4
@@ -487,6 +487,24 @@ MonoBehaviour:
     oldChiefOdds: 0
     locked: 0
     spawns:
+    - id: n04_oc_sen_den
+      tier: 0
+      level: 11
+      weight: 1
+      predicted: 93
+      measured: 93
+      error: -1.4
+      outOfTolerance: 0
+      locked: 0
+    - id: n02_dom_dom_ma
+      tier: 0
+      level: 7
+      weight: 1
+      predicted: 96
+      measured: 96
+      error: 1.6
+      outOfTolerance: 0
+      locked: 0
     - id: n05_chuot_hat_de
       tier: 0
       level: 8
@@ -498,29 +516,11 @@ MonoBehaviour:
       locked: 0
     - id: n07_buom_phan_tim
       tier: 0
-      level: 6
-      weight: 1
-      predicted: 94
-      measured: 94
-      error: -0.4
-      outOfTolerance: 0
-      locked: 0
-    - id: n02_dom_dom_ma
-      tier: 0
-      level: 4
-      weight: 1
-      predicted: 94.5
-      measured: 94
-      error: 0.1
-      outOfTolerance: 0
-      locked: 0
-    - id: n04_oc_sen_den
-      tier: 0
       level: 7
       weight: 1
-      predicted: 94
-      measured: 94
-      error: -0.4
+      predicted: 95
+      measured: 95
+      error: 0.6
       outOfTolerance: 0
       locked: 0
   - step: 5
@@ -536,25 +536,34 @@ MonoBehaviour:
     oldChiefOdds: 0
     locked: 0
     spawns:
-    - id: n07_buom_phan_tim
-      tier: 0
-      level: 6
-      weight: 1
-      predicted: 94
-      measured: 94
-      error: -0.1
-      outOfTolerance: 0
-      locked: 0
     - id: n02_dom_dom_ma
       tier: 0
-      level: 6
+      level: 7
+      weight: 1
+      predicted: 96
+      measured: 96
+      error: 1.9
+      outOfTolerance: 0
+      locked: 0
+    - id: n05_chuot_hat_de
+      tier: 0
+      level: 8
       weight: 1
       predicted: 94
       measured: 94
       error: -0.1
       outOfTolerance: 0
       locked: 0
-    - id: n04_oc_sen_den
+    - id: n07_buom_phan_tim
+      tier: 0
+      level: 7
+      weight: 1
+      predicted: 95
+      measured: 95
+      error: 0.9
+      outOfTolerance: 0
+      locked: 0
+    - id: n06_ech_la_sen
       tier: 0
       level: 7
       weight: 1
@@ -563,22 +572,13 @@ MonoBehaviour:
       error: -0.1
       outOfTolerance: 0
       locked: 0
-    - id: n06_ech_la_sen
-      tier: 0
-      level: 3
-      weight: 1
-      predicted: 94
-      measured: 94
-      error: -0.1
-      outOfTolerance: 0
-      locked: 0
-    - id: e26_ba_nam_co_thu
+    - id: e27_ung_gio_bac
       tier: 1
-      level: 14
+      level: 27
       weight: 1
-      predicted: 55
-      measured: 55
-      error: 0
+      predicted: 53
+      measured: 53
+      error: -2
       outOfTolerance: 0
       locked: 0
   - step: 6
@@ -594,16 +594,25 @@ MonoBehaviour:
     oldChiefOdds: 0
     locked: 0
     spawns:
-    - id: n02_dom_dom_ma
+    - id: n05_chuot_hat_de
       tier: 0
-      level: 6
+      level: 8
       weight: 1
       predicted: 94
       measured: 94
       error: 0.1
       outOfTolerance: 0
       locked: 0
-    - id: n04_oc_sen_den
+    - id: n07_buom_phan_tim
+      tier: 0
+      level: 7
+      weight: 1
+      predicted: 95
+      measured: 95
+      error: 1.1
+      outOfTolerance: 0
+      locked: 0
+    - id: n06_ech_la_sen
       tier: 0
       level: 7
       weight: 1
@@ -612,31 +621,22 @@ MonoBehaviour:
       error: 0.1
       outOfTolerance: 0
       locked: 0
-    - id: n06_ech_la_sen
-      tier: 0
-      level: 3
-      weight: 1
-      predicted: 94
-      measured: 94
-      error: 0.1
-      outOfTolerance: 0
-      locked: 0
     - id: n01_nam_suong
       tier: 0
-      level: 4
+      level: 6
       weight: 1
       predicted: 94
       measured: 94
       error: 0.1
       outOfTolerance: 0
       locked: 0
-    - id: e26_ba_nam_co_thu
+    - id: e27_ung_gio_bac
       tier: 1
-      level: 14
+      level: 27
       weight: 1
-      predicted: 55
-      measured: 55
-      error: 0
+      predicted: 53
+      measured: 53
+      error: -2
       outOfTolerance: 0
       locked: 0
   - step: 7
@@ -652,7 +652,16 @@ MonoBehaviour:
     oldChiefOdds: 0
     locked: 0
     spawns:
-    - id: n04_oc_sen_den
+    - id: n07_buom_phan_tim
+      tier: 0
+      level: 7
+      weight: 1
+      predicted: 95
+      measured: 95
+      error: 1.3
+      outOfTolerance: 0
+      locked: 0
+    - id: n06_ech_la_sen
       tier: 0
       level: 7
       weight: 1
@@ -661,18 +670,9 @@ MonoBehaviour:
       error: 0.3
       outOfTolerance: 0
       locked: 0
-    - id: n06_ech_la_sen
-      tier: 0
-      level: 3
-      weight: 1
-      predicted: 94
-      measured: 94
-      error: 0.3
-      outOfTolerance: 0
-      locked: 0
     - id: n01_nam_suong
       tier: 0
-      level: 4
+      level: 6
       weight: 1
       predicted: 94
       measured: 94
@@ -681,20 +681,20 @@ MonoBehaviour:
       locked: 0
     - id: n03_tho_bong_suong
       tier: 0
-      level: 4
+      level: 7
       weight: 1
       predicted: 93
       measured: 93
       error: -0.7
       outOfTolerance: 0
       locked: 0
-    - id: e26_ba_nam_co_thu
+    - id: e27_ung_gio_bac
       tier: 1
-      level: 14
+      level: 27
       weight: 1
-      predicted: 55
-      measured: 55
-      error: 0
+      predicted: 53
+      measured: 53
+      error: -2
       outOfTolerance: 0
       locked: 0
   - step: 8
@@ -710,7 +710,16 @@ MonoBehaviour:
     oldChiefOdds: 0.0046666707
     locked: 0
     spawns:
-    - id: n04_oc_sen_den
+    - id: n07_buom_phan_tim
+      tier: 0
+      level: 7
+      weight: 1
+      predicted: 95
+      measured: 95
+      error: 1.5
+      outOfTolerance: 0
+      locked: 0
+    - id: n06_ech_la_sen
       tier: 0
       level: 7
       weight: 1
@@ -719,18 +728,9 @@ MonoBehaviour:
       error: 0.5
       outOfTolerance: 0
       locked: 0
-    - id: n06_ech_la_sen
-      tier: 0
-      level: 5
-      weight: 1
-      predicted: 93.3
-      measured: 93
-      error: -0.2
-      outOfTolerance: 0
-      locked: 0
     - id: n01_nam_suong
       tier: 0
-      level: 4
+      level: 6
       weight: 1
       predicted: 94
       measured: 94
@@ -739,20 +739,20 @@ MonoBehaviour:
       locked: 0
     - id: n03_tho_bong_suong
       tier: 0
-      level: 4
+      level: 7
       weight: 1
       predicted: 93
       measured: 93
       error: -0.5
       outOfTolerance: 0
       locked: 0
-    - id: e26_ba_nam_co_thu
+    - id: e27_ung_gio_bac
       tier: 1
-      level: 14
+      level: 27
       weight: 1
-      predicted: 55
-      measured: 55
-      error: 0
+      predicted: 53
+      measured: 53
+      error: -2
       outOfTolerance: 0
       locked: 0
   - step: 9
@@ -770,25 +770,25 @@ MonoBehaviour:
     spawns:
     - id: n06_ech_la_sen
       tier: 0
-      level: 5
+      level: 8
       weight: 1
-      predicted: 93.3
+      predicted: 93
       measured: 93
-      error: 0
+      error: -0.3
       outOfTolerance: 0
       locked: 0
     - id: n01_nam_suong
       tier: 0
-      level: 4
+      level: 7
       weight: 1
-      predicted: 94
-      measured: 94
-      error: 0.7
+      predicted: 93
+      measured: 93
+      error: -0.3
       outOfTolerance: 0
       locked: 0
     - id: n03_tho_bong_suong
       tier: 0
-      level: 4
+      level: 7
       weight: 1
       predicted: 93
       measured: 93
@@ -799,18 +799,18 @@ MonoBehaviour:
       tier: 0
       level: 11
       weight: 1
-      predicted: 91
-      measured: 91
-      error: -2.3
+      predicted: 93
+      measured: 93
+      error: -0.3
       outOfTolerance: 0
       locked: 0
-    - id: e26_ba_nam_co_thu
+    - id: e27_ung_gio_bac
       tier: 1
-      level: 14
+      level: 27
       weight: 1
-      predicted: 55
-      measured: 55
-      error: 0
+      predicted: 53
+      measured: 53
+      error: -2
       outOfTolerance: 0
       locked: 0
   - step: 10
@@ -828,16 +828,16 @@ MonoBehaviour:
     spawns:
     - id: n01_nam_suong
       tier: 0
-      level: 4
+      level: 7
       weight: 1
-      predicted: 94
-      measured: 94
-      error: 0.9
+      predicted: 93
+      measured: 93
+      error: -0.1
       outOfTolerance: 0
       locked: 0
     - id: n03_tho_bong_suong
       tier: 0
-      level: 4
+      level: 7
       weight: 1
       predicted: 93
       measured: 93
@@ -848,27 +848,27 @@ MonoBehaviour:
       tier: 0
       level: 11
       weight: 1
-      predicted: 91
-      measured: 91
-      error: -2.1
+      predicted: 93
+      measured: 93
+      error: -0.1
       outOfTolerance: 0
       locked: 0
-    - id: n16_cao_lua_ma
+    - id: n09_rua_reu
       tier: 0
-      level: 9
+      level: 11
       weight: 1
-      predicted: 95
-      measured: 95
-      error: 1.9
+      predicted: 94
+      measured: 94
+      error: 0.9
       outOfTolerance: 0
       locked: 0
-    - id: e26_ba_nam_co_thu
+    - id: e27_ung_gio_bac
       tier: 1
-      level: 14
+      level: 27
       weight: 1
-      predicted: 55
-      measured: 55
-      error: 0
+      predicted: 53
+      measured: 53
+      error: -2
       outOfTolerance: 0
       locked: 0
   - step: 11
@@ -886,7 +886,7 @@ MonoBehaviour:
     spawns:
     - id: n03_tho_bong_suong
       tier: 0
-      level: 4
+      level: 7
       weight: 1
       predicted: 93
       measured: 93
@@ -897,45 +897,45 @@ MonoBehaviour:
       tier: 0
       level: 11
       weight: 1
-      predicted: 91
-      measured: 91
-      error: -1.9
+      predicted: 93
+      measured: 93
+      error: 0.1
       outOfTolerance: 0
       locked: 0
-    - id: n16_cao_lua_ma
+    - id: n09_rua_reu
       tier: 0
-      level: 9
+      level: 11
       weight: 1
-      predicted: 95
-      measured: 95
-      error: 2.1
+      predicted: 94
+      measured: 94
+      error: 1.1
       outOfTolerance: 0
       locked: 0
-    - id: n10_soi_gai
+    - id: n14_ran_day_leo
       tier: 0
-      level: 10
+      level: 11
       weight: 1
       predicted: 93
       measured: 93
       error: 0.1
       outOfTolerance: 0
       locked: 0
-    - id: e26_ba_nam_co_thu
+    - id: e27_ung_gio_bac
       tier: 1
-      level: 14
+      level: 27
       weight: 1
-      predicted: 55
-      measured: 55
-      error: 0
+      predicted: 53
+      measured: 53
+      error: -2
       outOfTolerance: 0
       locked: 0
     - id: b30_nhen_chua_to_suong
       tier: 2
-      level: 20
+      level: 34
       weight: 1
-      predicted: 52
-      measured: 52
-      error: -2
+      predicted: 55
+      measured: 55
+      error: 1
       outOfTolerance: 0
       locked: 0
   - step: 12
@@ -955,54 +955,54 @@ MonoBehaviour:
       tier: 0
       level: 11
       weight: 1
-      predicted: 91
-      measured: 91
-      error: -1.6
+      predicted: 93
+      measured: 93
+      error: 0.4
       outOfTolerance: 0
       locked: 0
-    - id: n16_cao_lua_ma
+    - id: n09_rua_reu
       tier: 0
-      level: 9
+      level: 11
       weight: 1
-      predicted: 95
-      measured: 95
-      error: 2.4
+      predicted: 94
+      measured: 94
+      error: 1.4
       outOfTolerance: 0
       locked: 0
-    - id: n10_soi_gai
+    - id: n14_ran_day_leo
       tier: 0
-      level: 10
+      level: 11
       weight: 1
       predicted: 93
       measured: 93
       error: 0.4
       outOfTolerance: 0
       locked: 0
-    - id: n12_nhim_gai_reu
+    - id: n10_soi_gai
       tier: 0
-      level: 9
+      level: 11
       weight: 1
-      predicted: 94.5
-      measured: 94
-      error: 1.9
+      predicted: 93
+      measured: 93
+      error: 0.4
       outOfTolerance: 0
       locked: 0
-    - id: e26_ba_nam_co_thu
+    - id: e27_ung_gio_bac
       tier: 1
-      level: 14
+      level: 27
       weight: 1
-      predicted: 55
-      measured: 55
-      error: 0
+      predicted: 53
+      measured: 53
+      error: -2
       outOfTolerance: 0
       locked: 0
     - id: b30_nhen_chua_to_suong
       tier: 2
-      level: 20
+      level: 34
       weight: 1
-      predicted: 52
-      measured: 52
-      error: -2
+      predicted: 55
+      measured: 55
+      error: 1
       outOfTolerance: 0
       locked: 0
   - step: 13
@@ -1022,54 +1022,54 @@ MonoBehaviour:
       tier: 0
       level: 11
       weight: 1
-      predicted: 91
-      measured: 91
-      error: -1.4
+      predicted: 93
+      measured: 93
+      error: 0.6
       outOfTolerance: 0
       locked: 0
-    - id: n16_cao_lua_ma
+    - id: n09_rua_reu
       tier: 0
-      level: 9
+      level: 11
       weight: 1
-      predicted: 95
-      measured: 95
-      error: 2.6
+      predicted: 94
+      measured: 94
+      error: 1.6
       outOfTolerance: 0
       locked: 0
-    - id: n10_soi_gai
+    - id: n14_ran_day_leo
       tier: 0
-      level: 10
+      level: 11
       weight: 1
       predicted: 93
       measured: 93
       error: 0.6
       outOfTolerance: 0
       locked: 0
-    - id: n12_nhim_gai_reu
+    - id: n10_soi_gai
       tier: 0
-      level: 9
+      level: 11
       weight: 1
-      predicted: 94.5
-      measured: 94
-      error: 2.1
+      predicted: 93
+      measured: 93
+      error: 0.6
       outOfTolerance: 0
       locked: 0
-    - id: e26_ba_nam_co_thu
+    - id: e27_ung_gio_bac
       tier: 1
-      level: 14
+      level: 27
       weight: 1
-      predicted: 55
-      measured: 55
-      error: 0
+      predicted: 53
+      measured: 53
+      error: -2
       outOfTolerance: 0
       locked: 0
     - id: b30_nhen_chua_to_suong
       tier: 2
-      level: 20
+      level: 34
       weight: 1
-      predicted: 52
-      measured: 52
-      error: -2
+      predicted: 55
+      measured: 55
+      error: 1
       outOfTolerance: 0
       locked: 0
   - step: 14
@@ -1085,58 +1085,58 @@ MonoBehaviour:
     oldChiefOdds: 0.06066667
     locked: 0
     spawns:
-    - id: n16_cao_lua_ma
+    - id: n09_rua_reu
       tier: 0
-      level: 9
+      level: 11
       weight: 1
-      predicted: 95
-      measured: 95
-      error: 2.8
-      outOfTolerance: 0
-      locked: 0
-    - id: n10_soi_gai
-      tier: 0
-      level: 10
-      weight: 1
-      predicted: 93
-      measured: 93
-      error: 0.8
-      outOfTolerance: 0
-      locked: 0
-    - id: n12_nhim_gai_reu
-      tier: 0
-      level: 9
-      weight: 1
-      predicted: 94.5
+      predicted: 94
       measured: 94
-      error: 2.3
+      error: 1.8
       outOfTolerance: 0
       locked: 0
     - id: n14_ran_day_leo
       tier: 0
-      level: 9
+      level: 11
       weight: 1
       predicted: 93
       measured: 93
       error: 0.8
       outOfTolerance: 0
       locked: 0
-    - id: e26_ba_nam_co_thu
-      tier: 1
-      level: 14
+    - id: n10_soi_gai
+      tier: 0
+      level: 11
       weight: 1
-      predicted: 55
-      measured: 55
-      error: 0
+      predicted: 93
+      measured: 93
+      error: 0.8
+      outOfTolerance: 0
+      locked: 0
+    - id: n13_doi_suong
+      tier: 0
+      level: 7
+      weight: 1
+      predicted: 96
+      measured: 96
+      error: 3.8
+      outOfTolerance: 0
+      locked: 0
+    - id: e27_ung_gio_bac
+      tier: 1
+      level: 27
+      weight: 1
+      predicted: 53
+      measured: 53
+      error: -2
       outOfTolerance: 0
       locked: 0
     - id: b30_nhen_chua_to_suong
       tier: 2
-      level: 20
+      level: 34
       weight: 1
-      predicted: 52
-      measured: 52
-      error: -2
+      predicted: 55
+      measured: 55
+      error: 1
       outOfTolerance: 0
       locked: 0
   - step: 15
@@ -1152,27 +1152,18 @@ MonoBehaviour:
     oldChiefOdds: 0.07
     locked: 0
     spawns:
-    - id: n10_soi_gai
+    - id: n14_ran_day_leo
       tier: 0
-      level: 10
+      level: 11
       weight: 1
       predicted: 93
       measured: 93
       error: 1
       outOfTolerance: 0
       locked: 0
-    - id: n12_nhim_gai_reu
+    - id: n10_soi_gai
       tier: 0
-      level: 9
-      weight: 1
-      predicted: 94.5
-      measured: 94
-      error: 2.5
-      outOfTolerance: 0
-      locked: 0
-    - id: n14_ran_day_leo
-      tier: 0
-      level: 9
+      level: 11
       weight: 1
       predicted: 93
       measured: 93
@@ -1181,29 +1172,38 @@ MonoBehaviour:
       locked: 0
     - id: n13_doi_suong
       tier: 0
-      level: 8
+      level: 7
+      weight: 1
+      predicted: 96
+      measured: 96
+      error: 4
+      outOfTolerance: 0
+      locked: 0
+    - id: n11_cu_mat_ngoc
+      tier: 0
+      level: 11
       weight: 1
       predicted: 92
       measured: 92
       error: 0
       outOfTolerance: 0
       locked: 0
-    - id: e26_ba_nam_co_thu
+    - id: e27_ung_gio_bac
       tier: 1
-      level: 14
+      level: 27
       weight: 1
-      predicted: 55
-      measured: 55
-      error: 0
+      predicted: 53
+      measured: 53
+      error: -2
       outOfTolerance: 0
       locked: 0
     - id: b30_nhen_chua_to_suong
       tier: 2
-      level: 20
+      level: 34
       weight: 1
-      predicted: 52
-      measured: 52
-      error: -2
+      predicted: 55
+      measured: 55
+      error: 1
       outOfTolerance: 0
       locked: 0
   - step: 16
@@ -1219,18 +1219,9 @@ MonoBehaviour:
     oldChiefOdds: 0.07933334
     locked: 0
     spawns:
-    - id: n12_nhim_gai_reu
+    - id: n10_soi_gai
       tier: 0
-      level: 9
-      weight: 1
-      predicted: 94.5
-      measured: 94
-      error: 2.7
-      outOfTolerance: 0
-      locked: 0
-    - id: n14_ran_day_leo
-      tier: 0
-      level: 9
+      level: 11
       weight: 1
       predicted: 93
       measured: 93
@@ -1239,38 +1230,47 @@ MonoBehaviour:
       locked: 0
     - id: n13_doi_suong
       tier: 0
-      level: 8
+      level: 11
       weight: 1
-      predicted: 92
-      measured: 92
-      error: 0.2
+      predicted: 88
+      measured: 88
+      error: -3.8
       outOfTolerance: 0
       locked: 0
-    - id: n09_rua_reu
+    - id: n11_cu_mat_ngoc
       tier: 0
-      level: 9
+      level: 11
       weight: 1
       predicted: 92
       measured: 92
       error: 0.2
       outOfTolerance: 0
       locked: 0
-    - id: e26_ba_nam_co_thu
-      tier: 1
-      level: 14
+    - id: n12_nhim_gai_reu
+      tier: 0
+      level: 12
       weight: 1
-      predicted: 55
-      measured: 55
-      error: 0
+      predicted: 93
+      measured: 93
+      error: 1.2
+      outOfTolerance: 0
+      locked: 0
+    - id: e27_ung_gio_bac
+      tier: 1
+      level: 27
+      weight: 1
+      predicted: 53
+      measured: 53
+      error: -2
       outOfTolerance: 0
       locked: 0
     - id: b30_nhen_chua_to_suong
       tier: 2
-      level: 20
+      level: 34
       weight: 1
-      predicted: 52
-      measured: 52
-      error: -2
+      predicted: 55
+      measured: 55
+      error: 1
       outOfTolerance: 0
       locked: 0
   - step: 17
@@ -1286,58 +1286,58 @@ MonoBehaviour:
     oldChiefOdds: 0.08866666
     locked: 0
     spawns:
-    - id: n14_ran_day_leo
+    - id: n13_doi_suong
       tier: 0
-      level: 9
+      level: 11
+      weight: 1
+      predicted: 88
+      measured: 88
+      error: -3.6
+      outOfTolerance: 0
+      locked: 0
+    - id: n11_cu_mat_ngoc
+      tier: 0
+      level: 11
+      weight: 1
+      predicted: 92
+      measured: 92
+      error: 0.4
+      outOfTolerance: 0
+      locked: 0
+    - id: n12_nhim_gai_reu
+      tier: 0
+      level: 12
       weight: 1
       predicted: 93
       measured: 93
       error: 1.4
       outOfTolerance: 0
       locked: 0
-    - id: n13_doi_suong
+    - id: n16_cao_lua_ma
       tier: 0
-      level: 8
+      level: 11
       weight: 1
       predicted: 92
       measured: 92
       error: 0.4
       outOfTolerance: 0
       locked: 0
-    - id: n09_rua_reu
-      tier: 0
-      level: 9
-      weight: 1
-      predicted: 92
-      measured: 92
-      error: 0.4
-      outOfTolerance: 0
-      locked: 0
-    - id: n11_cu_mat_ngoc
-      tier: 0
-      level: 9
-      weight: 1
-      predicted: 92
-      measured: 92
-      error: 0.4
-      outOfTolerance: 0
-      locked: 0
-    - id: e26_ba_nam_co_thu
+    - id: e27_ung_gio_bac
       tier: 1
-      level: 14
+      level: 27
       weight: 1
-      predicted: 55
-      measured: 55
-      error: 0
+      predicted: 53
+      measured: 53
+      error: -2
       outOfTolerance: 0
       locked: 0
     - id: b30_nhen_chua_to_suong
       tier: 2
-      level: 20
+      level: 34
       weight: 1
-      predicted: 52
-      measured: 52
-      error: -2
+      predicted: 55
+      measured: 55
+      error: 1
       outOfTolerance: 0
       locked: 0
   - step: 18
@@ -1353,58 +1353,58 @@ MonoBehaviour:
     oldChiefOdds: 0.098000005
     locked: 0
     spawns:
-    - id: n14_ran_day_leo
-      tier: 0
-      level: 9
-      weight: 1
-      predicted: 93
-      measured: 93
-      error: 1.6
-      outOfTolerance: 0
-      locked: 0
     - id: n13_doi_suong
       tier: 0
-      level: 9
+      level: 11
+      weight: 1
+      predicted: 88
+      measured: 88
+      error: -3.4
+      outOfTolerance: 0
+      locked: 0
+    - id: n11_cu_mat_ngoc
+      tier: 0
+      level: 12
       weight: 1
       predicted: 91
       measured: 91
       error: -0.4
       outOfTolerance: 0
       locked: 0
-    - id: n09_rua_reu
+    - id: n12_nhim_gai_reu
       tier: 0
-      level: 9
+      level: 12
+      weight: 1
+      predicted: 93
+      measured: 93
+      error: 1.6
+      outOfTolerance: 0
+      locked: 0
+    - id: n16_cao_lua_ma
+      tier: 0
+      level: 11
       weight: 1
       predicted: 92
       measured: 92
       error: 0.6
       outOfTolerance: 0
       locked: 0
-    - id: n11_cu_mat_ngoc
-      tier: 0
-      level: 9
-      weight: 1
-      predicted: 92
-      measured: 92
-      error: 0.6
-      outOfTolerance: 0
-      locked: 0
-    - id: e26_ba_nam_co_thu
+    - id: e27_ung_gio_bac
       tier: 1
-      level: 14
+      level: 27
       weight: 1
-      predicted: 55
-      measured: 55
-      error: 0
+      predicted: 53
+      measured: 53
+      error: -2
       outOfTolerance: 0
       locked: 0
     - id: b30_nhen_chua_to_suong
       tier: 2
-      level: 20
+      level: 34
       weight: 1
-      predicted: 52
-      measured: 52
-      error: -2
+      predicted: 55
+      measured: 55
+      error: 1
       outOfTolerance: 0
       locked: 0
   - step: 19
@@ -1420,58 +1420,58 @@ MonoBehaviour:
     oldChiefOdds: 0.10733333
     locked: 0
     spawns:
-    - id: n13_doi_suong
+    - id: n11_cu_mat_ngoc
       tier: 0
-      level: 9
+      level: 12
       weight: 1
       predicted: 91
       measured: 91
       error: -0.1
       outOfTolerance: 0
       locked: 0
-    - id: n09_rua_reu
+    - id: n12_nhim_gai_reu
       tier: 0
-      level: 9
+      level: 12
+      weight: 1
+      predicted: 93
+      measured: 93
+      error: 1.9
+      outOfTolerance: 0
+      locked: 0
+    - id: n16_cao_lua_ma
+      tier: 0
+      level: 11
       weight: 1
       predicted: 92
       measured: 92
       error: 0.9
       outOfTolerance: 0
       locked: 0
-    - id: n11_cu_mat_ngoc
+    - id: n20_bo_canh_cung_da
       tier: 0
-      level: 9
+      level: 11
       weight: 1
-      predicted: 92
-      measured: 92
-      error: 0.9
+      predicted: 94
+      measured: 94
+      error: 2.9
       outOfTolerance: 0
       locked: 0
-    - id: n18_nhen_to_bac
-      tier: 0
-      level: 5
-      weight: 1
-      predicted: 96
-      measured: 96
-      error: 4.9
-      outOfTolerance: 0
-      locked: 0
-    - id: e26_ba_nam_co_thu
+    - id: e27_ung_gio_bac
       tier: 1
-      level: 14
+      level: 27
       weight: 1
-      predicted: 55
-      measured: 55
-      error: 0
+      predicted: 53
+      measured: 53
+      error: -2
       outOfTolerance: 0
       locked: 0
     - id: b30_nhen_chua_to_suong
       tier: 2
-      level: 20
+      level: 34
       weight: 1
-      predicted: 52
-      measured: 52
-      error: -2
+      predicted: 55
+      measured: 55
+      error: 1
       outOfTolerance: 0
       locked: 0
   - step: 20
@@ -1487,49 +1487,58 @@ MonoBehaviour:
     oldChiefOdds: 0.116666675
     locked: 0
     spawns:
-    - id: n09_rua_reu
+    - id: n12_nhim_gai_reu
       tier: 0
-      level: 9
+      level: 12
+      weight: 1
+      predicted: 93
+      measured: 93
+      error: 2.1
+      outOfTolerance: 0
+      locked: 0
+    - id: n16_cao_lua_ma
+      tier: 0
+      level: 11
       weight: 1
       predicted: 92
       measured: 92
       error: 1.1
       outOfTolerance: 0
       locked: 0
-    - id: n11_cu_mat_ngoc
+    - id: n20_bo_canh_cung_da
       tier: 0
-      level: 9
+      level: 11
       weight: 1
-      predicted: 92
-      measured: 92
-      error: 1.1
+      predicted: 94
+      measured: 94
+      error: 3.1
       outOfTolerance: 0
       locked: 0
-    - id: n24_ma_suong_ao_choang
+    - id: n22_hon_den_long
       tier: 0
-      level: 9
+      level: 11
       weight: 1
-      predicted: 95
-      measured: 95
-      error: 4.1
+      predicted: 89
+      measured: 89
+      error: -1.9
       outOfTolerance: 0
       locked: 0
-    - id: e26_ba_nam_co_thu
+    - id: e27_ung_gio_bac
       tier: 1
-      level: 14
+      level: 27
       weight: 1
-      predicted: 55
-      measured: 55
-      error: 0
+      predicted: 53
+      measured: 53
+      error: -2
       outOfTolerance: 0
       locked: 0
     - id: b30_nhen_chua_to_suong
       tier: 2
-      level: 20
+      level: 34
       weight: 1
-      predicted: 52
-      measured: 52
-      error: -2
+      predicted: 55
+      measured: 55
+      error: 1
       outOfTolerance: 0
       locked: 0
   - step: 21
@@ -1545,27 +1554,36 @@ MonoBehaviour:
     oldChiefOdds: 0.126
     locked: 0
     spawns:
-    - id: n11_cu_mat_ngoc
+    - id: n16_cao_lua_ma
       tier: 0
-      level: 9
+      level: 11
       weight: 1
       predicted: 92
       measured: 92
       error: 1.3
       outOfTolerance: 0
       locked: 0
-    - id: n24_ma_suong_ao_choang
+    - id: n20_bo_canh_cung_da
       tier: 0
-      level: 9
+      level: 11
       weight: 1
-      predicted: 95
-      measured: 95
-      error: 4.3
+      predicted: 94
+      measured: 94
+      error: 3.3
+      outOfTolerance: 0
+      locked: 0
+    - id: n22_hon_den_long
+      tier: 0
+      level: 11
+      weight: 1
+      predicted: 89
+      measured: 89
+      error: -1.7
       outOfTolerance: 0
       locked: 0
     - id: n17_bo_ngua_la
       tier: 0
-      level: 10
+      level: 11
       weight: 1
       predicted: 94
       measured: 94
@@ -1574,16 +1592,16 @@ MonoBehaviour:
       locked: 0
     - id: e25_soi_dau_dan_suong
       tier: 1
-      level: 11
+      level: 26
       weight: 1
-      predicted: 54
-      measured: 54
-      error: -1
-      outOfTolerance: 0
+      predicted: 49
+      measured: 49
+      error: -6
+      outOfTolerance: 1
       locked: 0
     - id: b28_than_loc_suong
       tier: 2
-      level: 16
+      level: 30
       weight: 1
       predicted: 54
       measured: 54
@@ -1603,45 +1621,54 @@ MonoBehaviour:
     oldChiefOdds: 0.13533334
     locked: 0
     spawns:
-    - id: n24_ma_suong_ao_choang
+    - id: n20_bo_canh_cung_da
       tier: 0
-      level: 9
-      weight: 1
-      predicted: 95
-      measured: 95
-      error: 4.5
-      outOfTolerance: 0
-      locked: 0
-    - id: n17_bo_ngua_la
-      tier: 0
-      level: 10
+      level: 11
       weight: 1
       predicted: 94
       measured: 94
       error: 3.5
       outOfTolerance: 0
       locked: 0
-    - id: n20_bo_canh_cung_da
+    - id: n22_hon_den_long
       tier: 0
-      level: 10
+      level: 11
       weight: 1
-      predicted: 92
-      measured: 92
-      error: 1.5
+      predicted: 89
+      measured: 89
+      error: -1.5
+      outOfTolerance: 0
+      locked: 0
+    - id: n17_bo_ngua_la
+      tier: 0
+      level: 11
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 3.5
+      outOfTolerance: 0
+      locked: 0
+    - id: n18_nhen_to_bac
+      tier: 0
+      level: 11
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 3.5
       outOfTolerance: 0
       locked: 0
     - id: e25_soi_dau_dan_suong
       tier: 1
-      level: 11
+      level: 26
       weight: 1
-      predicted: 54
-      measured: 54
-      error: -1
-      outOfTolerance: 0
+      predicted: 49
+      measured: 49
+      error: -6
+      outOfTolerance: 1
       locked: 0
     - id: b28_than_loc_suong
       tier: 2
-      level: 16
+      level: 30
       weight: 1
       predicted: 54
       measured: 54
@@ -1661,45 +1688,54 @@ MonoBehaviour:
     oldChiefOdds: 0.14466666
     locked: 0
     spawns:
-    - id: n24_ma_suong_ao_choang
+    - id: n20_bo_canh_cung_da
       tier: 0
-      level: 9
-      weight: 1
-      predicted: 95
-      measured: 95
-      error: 4.7
-      outOfTolerance: 0
-      locked: 0
-    - id: n17_bo_ngua_la
-      tier: 0
-      level: 10
+      level: 11
       weight: 1
       predicted: 94
       measured: 94
       error: 3.7
       outOfTolerance: 0
       locked: 0
-    - id: n20_bo_canh_cung_da
+    - id: n22_hon_den_long
       tier: 0
-      level: 10
+      level: 11
       weight: 1
-      predicted: 92
-      measured: 92
-      error: 1.7
+      predicted: 89
+      measured: 89
+      error: -1.3
+      outOfTolerance: 0
+      locked: 0
+    - id: n17_bo_ngua_la
+      tier: 0
+      level: 11
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 3.7
+      outOfTolerance: 0
+      locked: 0
+    - id: n18_nhen_to_bac
+      tier: 0
+      level: 11
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 3.7
       outOfTolerance: 0
       locked: 0
     - id: e25_soi_dau_dan_suong
       tier: 1
-      level: 11
+      level: 26
       weight: 1
-      predicted: 54
-      measured: 54
-      error: -1
-      outOfTolerance: 0
+      predicted: 49
+      measured: 49
+      error: -6
+      outOfTolerance: 1
       locked: 0
     - id: b28_than_loc_suong
       tier: 2
-      level: 16
+      level: 30
       weight: 1
       predicted: 54
       measured: 54
@@ -1728,50 +1764,50 @@ MonoBehaviour:
       error: 2
       outOfTolerance: 0
       locked: 1
-    - id: n24_ma_suong_ao_choang
+    - id: n22_hon_den_long
       tier: 0
-      level: 9
+      level: 11
       weight: 1
-      predicted: 95
-      measured: 95
-      error: 4.9
+      predicted: 89
+      measured: 89
+      error: -1.1
       outOfTolerance: 0
       locked: 0
     - id: n17_bo_ngua_la
       tier: 0
-      level: 10
+      level: 11
       weight: 1
       predicted: 94
       measured: 94
       error: 3.9
       outOfTolerance: 0
       locked: 0
-    - id: n20_bo_canh_cung_da
+    - id: n18_nhen_to_bac
       tier: 0
-      level: 10
+      level: 11
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 3.9
+      outOfTolerance: 0
+      locked: 0
+    - id: n23_lon_rung_reu
+      tier: 0
+      level: 11
       weight: 1
       predicted: 92
       measured: 92
       error: 1.9
       outOfTolerance: 0
       locked: 0
-    - id: n19_qua_bong
-      tier: 0
-      level: 6
-      weight: 1
-      predicted: 94
-      measured: 94
-      error: 3.9
-      outOfTolerance: 0
-      locked: 0
     - id: e25_soi_dau_dan_suong
       tier: 1
-      level: 11
+      level: 26
       weight: 1
-      predicted: 54
-      measured: 54
-      error: -1
-      outOfTolerance: 0
+      predicted: 49
+      measured: 49
+      error: -6
+      outOfTolerance: 1
       locked: 0
   - step: 25
     depth: 0.8333333
@@ -1797,16 +1833,25 @@ MonoBehaviour:
       locked: 1
     - id: n17_bo_ngua_la
       tier: 0
-      level: 10
+      level: 11
       weight: 1
       predicted: 94
       measured: 94
       error: 4.1
       outOfTolerance: 0
       locked: 0
-    - id: n20_bo_canh_cung_da
+    - id: n18_nhen_to_bac
       tier: 0
-      level: 10
+      level: 11
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 4.1
+      outOfTolerance: 0
+      locked: 0
+    - id: n23_lon_rung_reu
+      tier: 0
+      level: 11
       weight: 1
       predicted: 92
       measured: 92
@@ -1815,30 +1860,21 @@ MonoBehaviour:
       locked: 0
     - id: n19_qua_bong
       tier: 0
-      level: 6
+      level: 11
       weight: 1
-      predicted: 94
-      measured: 94
-      error: 4.1
-      outOfTolerance: 0
-      locked: 0
-    - id: n22_hon_den_long
-      tier: 0
-      level: 8
-      weight: 1
-      predicted: 92
-      measured: 92
-      error: 2.1
+      predicted: 93
+      measured: 93
+      error: 3.1
       outOfTolerance: 0
       locked: 0
     - id: e25_soi_dau_dan_suong
       tier: 1
-      level: 11
+      level: 26
       weight: 1
-      predicted: 54
-      measured: 54
-      error: -1
-      outOfTolerance: 0
+      predicted: 49
+      measured: 49
+      error: -6
+      outOfTolerance: 1
       locked: 0
   - step: 26
     depth: 0.8666667
@@ -1862,9 +1898,18 @@ MonoBehaviour:
       error: 2
       outOfTolerance: 0
       locked: 1
-    - id: n20_bo_canh_cung_da
+    - id: n18_nhen_to_bac
       tier: 0
-      level: 10
+      level: 11
+      weight: 1
+      predicted: 94
+      measured: 94
+      error: 4.4
+      outOfTolerance: 0
+      locked: 0
+    - id: n23_lon_rung_reu
+      tier: 0
+      level: 11
       weight: 1
       predicted: 92
       measured: 92
@@ -1873,38 +1918,29 @@ MonoBehaviour:
       locked: 0
     - id: n19_qua_bong
       tier: 0
-      level: 6
+      level: 11
       weight: 1
-      predicted: 94
-      measured: 94
-      error: 4.4
+      predicted: 93
+      measured: 93
+      error: 3.4
       outOfTolerance: 0
       locked: 0
-    - id: n22_hon_den_long
+    - id: n24_ma_suong_ao_choang
       tier: 0
-      level: 8
+      level: 11
       weight: 1
-      predicted: 92
-      measured: 92
-      error: 2.4
+      predicted: 91
+      measured: 91
+      error: 1.4
       outOfTolerance: 0
       locked: 0
-    - id: n23_lon_rung_reu
-      tier: 0
-      level: 10
-      weight: 1
-      predicted: 90
-      measured: 90
-      error: 0.4
-      outOfTolerance: 0
-      locked: 0
-    - id: e27_ung_gio_bac
+    - id: e26_ba_nam_co_thu
       tier: 1
-      level: 12
+      level: 25
       weight: 1
-      predicted: 54
-      measured: 54
-      error: -1
+      predicted: 59
+      measured: 59
+      error: 4
       outOfTolerance: 0
       locked: 0
   - step: 27
@@ -1929,49 +1965,49 @@ MonoBehaviour:
       error: 2
       outOfTolerance: 0
       locked: 1
-    - id: n19_qua_bong
+    - id: n23_lon_rung_reu
       tier: 0
-      level: 6
-      weight: 1
-      predicted: 94
-      measured: 94
-      error: 4.6
-      outOfTolerance: 0
-      locked: 0
-    - id: n22_hon_den_long
-      tier: 0
-      level: 8
+      level: 11
       weight: 1
       predicted: 92
       measured: 92
       error: 2.6
       outOfTolerance: 0
       locked: 0
-    - id: n23_lon_rung_reu
+    - id: n19_qua_bong
       tier: 0
-      level: 10
+      level: 11
       weight: 1
-      predicted: 90
-      measured: 90
-      error: 0.6
+      predicted: 93
+      measured: 93
+      error: 3.6
+      outOfTolerance: 0
+      locked: 0
+    - id: n24_ma_suong_ao_choang
+      tier: 0
+      level: 11
+      weight: 1
+      predicted: 91
+      measured: 91
+      error: 1.6
       outOfTolerance: 0
       locked: 0
     - id: n21_hoa_an_thit
       tier: 0
-      level: 6
+      level: 10
       weight: 1
-      predicted: 89
-      measured: 89
-      error: -0.4
+      predicted: 92
+      measured: 92
+      error: 2.6
       outOfTolerance: 0
       locked: 0
-    - id: e27_ung_gio_bac
+    - id: e26_ba_nam_co_thu
       tier: 1
-      level: 12
+      level: 25
       weight: 1
-      predicted: 54
-      measured: 54
-      error: -1
+      predicted: 59
+      measured: 59
+      error: 4
       outOfTolerance: 0
       locked: 0
   - step: 28
@@ -1996,49 +2032,49 @@ MonoBehaviour:
       error: 2
       outOfTolerance: 0
       locked: 1
-    - id: n19_qua_bong
+    - id: n23_lon_rung_reu
       tier: 0
-      level: 6
-      weight: 1
-      predicted: 94
-      measured: 94
-      error: 4.8
-      outOfTolerance: 0
-      locked: 0
-    - id: n22_hon_den_long
-      tier: 0
-      level: 8
+      level: 11
       weight: 1
       predicted: 92
       measured: 92
       error: 2.8
       outOfTolerance: 0
       locked: 0
-    - id: n23_lon_rung_reu
+    - id: n19_qua_bong
       tier: 0
-      level: 10
+      level: 11
       weight: 1
-      predicted: 90
-      measured: 90
-      error: 0.8
+      predicted: 93
+      measured: 93
+      error: 3.8
+      outOfTolerance: 0
+      locked: 0
+    - id: n24_ma_suong_ao_choang
+      tier: 0
+      level: 11
+      weight: 1
+      predicted: 91
+      measured: 91
+      error: 1.8
       outOfTolerance: 0
       locked: 0
     - id: n21_hoa_an_thit
       tier: 0
-      level: 6
+      level: 10
       weight: 1
-      predicted: 89
-      measured: 89
-      error: -0.2
+      predicted: 92
+      measured: 92
+      error: 2.8
       outOfTolerance: 0
       locked: 0
-    - id: e27_ung_gio_bac
+    - id: e26_ba_nam_co_thu
       tier: 1
-      level: 12
+      level: 25
       weight: 1
-      predicted: 54
-      measured: 54
-      error: -1
+      predicted: 59
+      measured: 59
+      error: 4
       outOfTolerance: 0
       locked: 0
   - step: 29
@@ -2063,49 +2099,49 @@ MonoBehaviour:
       error: 2
       outOfTolerance: 0
       locked: 1
-    - id: n19_qua_bong
+    - id: n23_lon_rung_reu
       tier: 0
-      level: 6
-      weight: 1
-      predicted: 94
-      measured: 94
-      error: 5
-      outOfTolerance: 0
-      locked: 0
-    - id: n22_hon_den_long
-      tier: 0
-      level: 8
+      level: 11
       weight: 1
       predicted: 92
       measured: 92
       error: 3
       outOfTolerance: 0
       locked: 0
-    - id: n23_lon_rung_reu
+    - id: n19_qua_bong
       tier: 0
-      level: 10
+      level: 11
       weight: 1
-      predicted: 90
-      measured: 90
-      error: 1
+      predicted: 93
+      measured: 93
+      error: 4
+      outOfTolerance: 0
+      locked: 0
+    - id: n24_ma_suong_ao_choang
+      tier: 0
+      level: 11
+      weight: 1
+      predicted: 91
+      measured: 91
+      error: 2
       outOfTolerance: 0
       locked: 0
     - id: n21_hoa_an_thit
       tier: 0
-      level: 6
+      level: 10
       weight: 1
-      predicted: 89
-      measured: 89
-      error: 0
+      predicted: 92
+      measured: 92
+      error: 3
       outOfTolerance: 0
       locked: 0
-    - id: e27_ung_gio_bac
+    - id: e26_ba_nam_co_thu
       tier: 1
-      level: 12
+      level: 25
       weight: 1
-      predicted: 54
-      measured: 54
-      error: -1
+      predicted: 59
+      measured: 59
+      error: 4
       outOfTolerance: 0
       locked: 0
   - step: 30
@@ -2123,14 +2159,24 @@ MonoBehaviour:
     spawns:
     - id: y31_hac_moc_yeu_vuong
       tier: 3
-      level: 23
+      level: 42
       weight: 1
-      predicted: 32
-      measured: 32
-      error: 2
+      predicted: 31.4
+      measured: -1
+      error: 1.4
       outOfTolerance: 0
       locked: 0
-  inputHash: 4e5b0571
-  generatedAt: 2026-12-03 23:55
-  msPerMatch: 15.94345
-  warnings: []
+  inputHash: a74659e2
+  generatedAt: 2026-12-04 09:32
+  msPerMatch: 16.256422
+  warnings:
+  - "B\u01B0\u1EDBc 21 Tinh Anh e25_soi_dau_dan_suong Lv26: d\u1EF1 \u0111o\xE1n
+    49% vs m\u1EE5c ti\xEAu 55% (ngo\xE0i \xB15)"
+  - "B\u01B0\u1EDBc 22 Tinh Anh e25_soi_dau_dan_suong Lv26: d\u1EF1 \u0111o\xE1n
+    49% vs m\u1EE5c ti\xEAu 55% (ngo\xE0i \xB15)"
+  - "B\u01B0\u1EDBc 23 Tinh Anh e25_soi_dau_dan_suong Lv26: d\u1EF1 \u0111o\xE1n
+    49% vs m\u1EE5c ti\xEAu 55% (ngo\xE0i \xB15)"
+  - "B\u01B0\u1EDBc 24 Tinh Anh e25_soi_dau_dan_suong Lv26: d\u1EF1 \u0111o\xE1n
+    49% vs m\u1EE5c ti\xEAu 55% (ngo\xE0i \xB15)"
+  - "B\u01B0\u1EDBc 25 Tinh Anh e25_soi_dau_dan_suong Lv26: d\u1EF1 \u0111o\xE1n
+    49% vs m\u1EE5c ti\xEAu 55% (ngo\xE0i \xB15)"

@@ -15,8 +15,12 @@ MonoBehaviour:
   rules:
     hpGrowthPct: 2
     attackGrowthPct: 2
-    healGrowthPct: 2
-    shieldGrowthPct: 2
+    baseAttack: 100
+    baseCritPct: 5
+    baseAccuracyPct: 0
+    baseDodgePct: 5
+    baseArmor: 0
+    heroAttackMult: 2
     monsterPower: 1
     bands:
     - difficulty: 0
