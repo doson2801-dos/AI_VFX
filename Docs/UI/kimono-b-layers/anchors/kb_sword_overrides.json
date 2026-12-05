@@ -1,0 +1,8 @@
+{
+ "_doc": "Bang sua tay cho kb_weapon_anchor.py. Khoa = '<anim>/<index frame trong json>'. Moi truong (tru 'why') ghi de ket qua tu dong; frame bi sua co source = 'manual'. Xem lai bang mat tren check_<anim>.png truoc khi them.",
+ "overrides": {
+  "die/6": {"held": false, "grip_occluded": false, "confidence": "medium", "why": "kiem roi nam dat; ngon tay chi cham mep tren tsuba, khong nam chuoi -> khong can lop ngon tay"},
+  "die/7": {"held": false, "grip_occluded": false, "z": "front", "confidence": "medium", "why": "kiem roi nam dat; cang tay nam sat mep tren chuoi, khong de len luoi; luoi ve nho / hep hon kiem chuan (scale 0.65)"},
+  "run/7": {"confidence": "medium", "why": "da xem: tsuba / goc dung; F1 thap vi luoi frame chay ve thang + hep hon kiem chuan idle (troi hinh dang), khong phai do sai"}
+ }
+}

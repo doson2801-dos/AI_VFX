@@ -45,6 +45,10 @@ namespace SlotFive
             l.Add(e + "/DetailDim"); l.Add(e + "/DetailSheet");
             foreach (var c in new[] { "Title", "ColCurrent", "ColCurrent/Text", "ColNew", "ColNew/Text", "DeltaRow", "DeltaRow/Text", "sf-gear-equip", "sf-gear-sell", "sf-gear-close" })
                 l.Add(e + "/DetailSheet/" + c);
+            // gear level-up panel + stone / recipe chips (plan_2026-12-05_todo.md 5, SlotFiveGame.GearTier.cs)
+            foreach (var c in new[] { "", "/Title", "/Level", "/Bar", "/Bar/Fill", "/Preview", "/CostHead", "/CardStone", "/CardRecipe", "/sf-gear-up", "/sf-gear-upmany", "/MaxBtn", "/MaxMsg" })
+                l.Add(e + "/DetailSheet/Upgrade" + c);
+            l.Add(e + "/BagHeader/Materials/ChipStone"); l.Add(e + "/BagHeader/Materials/ChipRecipe");
             // upgrade
             string u = Upgrade;
             Screen(u);
@@ -69,73 +73,107 @@ namespace SlotFive
         }
     }
 
-    /// <summary>Every string of the meta screens (ux-spec 7; no localization yet).</summary>
+    /// <summary>Every string of the meta screens (ux-spec 7). Localized 2026-12-05 (QA đợt C): each string reads its key
+    /// "meta.*" from the language table (Resources/SlotFive/Language/{vi,en}.json) through Lookup, set by SlotFiveGame at Play;
+    /// without it (edit time, tests) the Vietnamese text below is used.</summary>
     public static class MetaText
     {
-        public static readonly string[] Tab = { "TRANG BỊ", "HOME", "NÂNG CẤP", "SHOP" };
+        /// <summary>key -> text of the selected language, null when the key is missing. Play only (SlotFiveGame.Language.cs).</summary>
+        public static Func<string, string> Lookup;
+        public static string T(string key, string vi)
+        {
+            if (Lookup == null || !Application.isPlaying) return vi;
+            return Lookup(key) ?? vi;
+        }
+        private static string[] A(string key, params string[] vi)
+        {
+            var r = new string[vi.Length];
+            for (int i = 0; i < vi.Length; i++) r[i] = T(key + "." + i, vi[i]);
+            return r;
+        }
+
+        public static string[] Tab => A("tab", "TRANG BỊ", "HOME", "NÂNG CẤP", "SHOP");
         public static readonly string[] TabIcon = { "Á", "", "↑", "B" };
-        public const string Claim = "NHẬN TÚI";
-        public static readonly string[] Slot = { "Vũ khí", "Mũ", "Áo", "Giày", "Nhẫn", "Ngọc bội" };
-        public static readonly string[] Item = { "Kiếm", "Mũ", "Áo", "Giày", "Nhẫn", "Ngọc bội" };
-        public static readonly string[] Rarity = { "Trắng", "Lục", "Lam", "Tím", "Cam" };
-        public static readonly string[] RarityHex = { "#6E6E6E", "#1F7A2A", "#1F5FC4", "#8230B0", "#C46A00" };
+        public static string Claim => T("forest.claim", "NHẬN TÚI");
+        public static string[] Slot => A("meta.slot", "Vũ khí", "Mũ", "Áo", "Giày", "Nhẫn", "Ngọc bội");
+        public static string[] Item => A("reward.slot", "Kiếm", "Mũ", "Áo", "Giày", "Nhẫn", "Ngọc bội");
+        public static string[] Rarity => A("reward.rarity", "Trắng", "Lục", "Lam", "Tím", "Hoàng Kim");
+        public static readonly string[] RarityHex = { "#6E6E6E", "#1F7A2A", "#1F5FC4", "#8230B0", "#B08A00" };
         public static readonly Color[] RarityColor =
         {
             new Color(0.74f, 0.74f, 0.74f), new Color(0.18f, 0.61f, 0.23f), new Color(0.18f, 0.47f, 0.91f),
-            new Color(0.61f, 0.27f, 0.81f), new Color(0.94f, 0.54f, 0.11f),
+            new Color(0.61f, 0.27f, 0.81f), new Color(1f, 0.835f, 0.29f),
         };
-        public static readonly string[] BaseStat = { "Cường lực", "Thân pháp", "Thể lực" };
-        public static readonly string[] Effect =
-        {
-            "mỗi điểm: +1 Tấn công, +0,05% Chí mạng", "mỗi điểm: +0,10% Né tránh, +0,15% Chính xác", "mỗi điểm: +5 Sinh lực, +0,5 Phòng thủ",
-        };
-        public const string EquipTitle = "TRANG BỊ", UpgradeTitle = "NÂNG CẤP", ShopTitle = "SHOP";
-        public const string EquipEmpty = "Chưa có trang bị. Nhận túi ở Home để có đồ.", EquipFull = "Túi đồ đầy";
-        public const string SellWhite = "BÁN TRẮNG", Wear = "MẶC", Swap = "THAY", TakeOff = "THÁO", Close = "ĐÓNG";
-        public const string Worn = "ĐANG MẶC", ThisItem = "MÓN NÀY", EmptySlot = "(ô trống)";
-        public const string RewardClaim = "ĐÃ NHẬN TÚI", RewardDaily = "QUÀ HẰNG NGÀY";
-        public const string UpgradeAdd = "+ ĐIỂM", Hint = "Giá rèn = làm tròn 5 của 50 × 1,18^cấp (tối đa 20 cấp). Mỗi cấp +1 điểm chỉ số.";
-        public const string ShopDaily = "Quà hằng ngày: Rương gỗ", ShopClaim = "NHẬN", ShopClaimed = "ĐÃ NHẬN";
-        public const string ShopSoldout = "Hết lượt hôm nay", ShopSoldoutBtn = "HẾT LƯỢT";
-        public const string ShopNote = "Hàng làm mới lúc 0 giờ. Không dùng tiền thật.";
-        public const string ShopFull = "Kho đầy: rương vẫn mở ngay, món dư tự bán ra vàng.";
-        public const string Locked = "Thanh tab đang khoá";
-        public static readonly string[] Chest = { "Rương gỗ", "Rương bạc", "Rương vàng" };
-        public static readonly string[] StatCard = { "Cấp", "Sinh lực", "Nội lực", "Tấn công", "Phòng thủ", "Chí mạng", "Chính xác", "Né tránh" };
+        public static string[] BaseStat => A("forest.stat", "Cường lực", "Thân pháp", "Thể lực");
+        public static string[] Effect => A("meta.effect",
+            "mỗi điểm: +1 Tấn công, +0,05% Chí mạng", "mỗi điểm: +0,10% Né tránh, +0,15% Chính xác", "mỗi điểm: +5 Sinh lực, +0,5 Phòng thủ");
+        public static string EquipTitle => T("tab.0", "TRANG BỊ");
+        public static string UpgradeTitle => T("tab.2", "NÂNG CẤP");
+        public static string ShopTitle => T("tab.3", "SHOP");
+        public static string EquipEmpty => T("meta.equip.empty", "Chưa có trang bị. Nhận túi ở Home để có đồ.");
+        public static string EquipFull => T("meta.equip.full", "Túi đồ đầy");
+        public static string SellWhite => T("meta.sell.white", "BÁN TRẮNG");
+        public static string Wear => T("meta.wear", "MẶC");
+        public static string Swap => T("meta.swap", "THAY");
+        public static string TakeOff => T("meta.takeoff", "THÁO");
+        public static string Close => T("common.close", "ĐÓNG");
+        public static string Worn => T("meta.worn", "ĐANG MẶC");
+        public static string ThisItem => T("meta.thisitem", "MÓN NÀY");
+        public static string EmptySlot => T("meta.emptyslot", "(ô trống)");
+        public static string RewardClaim => T("forest.bag.claimed", "ĐÃ NHẬN TÚI");
+        public static string RewardDaily => T("meta.reward.daily", "QUÀ HẰNG NGÀY");
+        public static string UpgradeAdd => T("meta.upgrade.add", "+ ĐIỂM");
+        public static string Hint => T("meta.upgrade.hint", "Giá rèn = làm tròn 5 của 50 × 1,18^cấp (tối đa 20 cấp). Mỗi cấp +1 điểm chỉ số.");
+        public static string ShopDaily => T("meta.shop.daily", "Quà hằng ngày: Rương gỗ");
+        public static string ShopClaim => T("meta.shop.claim", "NHẬN");
+        public static string ShopClaimed => T("meta.shop.claimed", "ĐÃ NHẬN");
+        public static string ShopSoldout => T("meta.shop.soldout", "Hết lượt hôm nay");
+        public static string ShopSoldoutBtn => T("meta.shop.soldout.btn", "HẾT LƯỢT");
+        public static string ShopNote => T("meta.shop.note", "Hàng làm mới lúc 0 giờ. Không dùng tiền thật.");
+        public static string ShopFull => T("meta.shop.full", "Kho đầy: rương vẫn mở ngay, món dư tự bán ra vàng.");
+        public static string Locked => T("meta.locked", "Thanh tab đang khoá");
+        public static string New => T("reward.new", "MỚI");
+        public static string[] Chest => A("forest.chest", "Rương gỗ", "Rương bạc", "Rương vàng");
+        public static string[] StatCard => A("meta.statcard", "Cấp", "Sinh lực", "Nội lực", "Tấn công", "Phòng thủ", "Chí mạng", "Chính xác", "Né tránh");
 
         /// <summary>Currency mark (2026-12-04, Docs/UI/home-hud-art/notes.md): an invisible placeholder glyph that
         /// InlineIconText (on every Text under HomeRoot, EnsureCurrencyIcons) covers with the Gold / Diamond icon art.
         /// Was bold "$" / "KC" text. Rich text; MetaText.PlainSym for logs.</summary>
         public const string GoldHex = "#C08A00", DiamondHex = "#00A3BF";
-        public static string Sym(Currency c) => InlineIconText.Token(c == Currency.Diamond ? 1 : 0);
-        public static string PlainSym(Currency c) => c == Currency.Diamond ? "KC" : "$";
+        /// <summary>Inline icon of a currency: Gold, Diamond, upgrade Stone, upgrade Recipe (InlineIconText kinds = Currency values).</summary>
+        public static string Sym(Currency c) => InlineIconText.Token(Mathf.Clamp((int)c, 0, InlineIconText.Marker.Length - 1));
+        public static string PlainSym(Currency c) => c == Currency.Diamond ? "KC" : c == Currency.Stone ? "Da" : c == Currency.Recipe ? "CT" : "$";
         public static string Money(int n) => n.ToString("N0", CultureInfo.InvariantCulture);
         public static string Price(MetaPrice p) => $"{Money(p.Amount)} {Sym(p.Currency)}";
         public static string Wallet(MetaWallet w) => $"{Sym(Currency.Gold)} {Money(w.Gold)}\n{Sym(Currency.Diamond)} {Money(w.Diamond)}";
-        public static string Dec(float v, int digits = 1) => Math.Round(v, digits).ToString("0." + new string('#', digits), CultureInfo.InvariantCulture).Replace('.', ',');
+        public static string Dec(float v, int digits = 1) => Math.Round(v, digits).ToString("0." + new string('#', digits), CultureInfo.InvariantCulture).Replace(".", T("meta.decimal", ","));   // vi 7,2 / en 7.2
+        /// <summary>Always one decimal ("22,0"), for the level-up preview of a whole stat.</summary>
+        public static string Dec1(double v) => Math.Round(v, 1).ToString("0.0", CultureInfo.InvariantCulture).Replace(".", T("meta.decimal", ","));
         public static string Dots(GearRarity r) => new string('●', (int)r + 1);
-        public static string Name(GearItem it) => $"{Item[(int)it.Slot]} {Rarity[(int)it.Rarity]} Lv{it.Level}";
+        public static string Name(GearItem it) => string.Format(T("reward.item", "{0} {1} Lv{2}"), Item[(int)it.Slot], Rarity[(int)it.Rarity], it.Level);
         /// <summary>Rarity colours for the dark meta skin (Docs/UI/meta-tabs-art/notes.md 4: #6E6E6E White was not readable on purple).</summary>
-        public static readonly string[] RarityHexDark = { "#E8E8F0", "#6EE07A", "#6FB4FF", "#D58CFF", "#FFAA46" };
+        public static readonly string[] RarityHexDark = { "#E8E8F0", "#6EE07A", "#6FB4FF", "#D58CFF", "#FFD54A" };   // 5th: Hoàng Kim (gear-tier-art notes)
         public static string Colored(GearItem it, string s) => $"<color={RarityHexDark[(int)it.Rarity]}>{s}</color>";
 
         public static string Kind(GearStatKind k)
         {
             switch (k)
             {
-                case GearStatKind.Strength: return "Cường lực";
-                case GearStatKind.Agility: return "Thân pháp";
-                case GearStatKind.Vitality: return "Thể lực";
-                case GearStatKind.HpPct: case GearStatKind.Hp: return "Sinh lực";
-                case GearStatKind.AttackPct: case GearStatKind.Attack: return "Tấn công";
-                case GearStatKind.CritPct: return "Chí mạng";
-                case GearStatKind.AccuracyPct: return "Chính xác";
-                case GearStatKind.DodgePct: return "Né tránh";
-                case GearStatKind.Armor: return "Phòng thủ";
-                default: return "Nội lực";
+                case GearStatKind.Strength: return T("forest.stat.0", "Cường lực");
+                case GearStatKind.Agility: return T("forest.stat.1", "Thân pháp");
+                case GearStatKind.Vitality: return T("forest.stat.2", "Thể lực");
+                case GearStatKind.HpPct: case GearStatKind.Hp: return T("meta.statcard.1", "Sinh lực");
+                case GearStatKind.AttackPct: case GearStatKind.Attack: return T("meta.statcard.3", "Tấn công");
+                case GearStatKind.CritPct: return T("meta.statcard.5", "Chí mạng");
+                case GearStatKind.AccuracyPct: return T("meta.statcard.6", "Chính xác");
+                case GearStatKind.DodgePct: return T("meta.statcard.7", "Né tránh");
+                case GearStatKind.Armor: return T("meta.statcard.4", "Phòng thủ");
+                default: return T("meta.statcard.2", "Nội lực");
             }
         }
 
+        /// <summary>Value of a line without its name: "18" or "1,3%".</summary>
+        public static string Val(GearLine l) => GearFactory.IsWhole(l.Kind) ? Math.Round(l.Value).ToString(CultureInfo.InvariantCulture) : Dec(l.Value) + "%";
         public static string Line(GearLine l) => GearFactory.IsWhole(l.Kind) ? $"{Kind(l.Kind)} +{Math.Round(l.Value)}" : $"{Kind(l.Kind)} +{Dec(l.Value)}%";
     }
 
@@ -238,9 +276,30 @@ namespace SlotFive
             if (HomeRootT.Find(MetaUiNames.Tabs) == null) { BuildMetaTabs(); made++; }
             made += EnsureMetaLayoutFixes();
             made += ApplyMetaSkin();            // art skin (SlotFiveGame.MetaSkin.cs, 2026-12-04)
+            made += EnsureMetaMaterials();      // upgrade stones / recipes balance (plan_2026-12-05_todo.md 4)
+            made += EnsureGearTierUi();         // detail sheet v2 + NÂNG CẤP panel + stone / recipe chips (plan item 5, SlotFiveGame.GearTier.cs)
             OrderMetaSiblings();
             if (!Application.isPlaying) HomeRootT.gameObject.SetActive(false);    // saved off: Home appears at play
             return made;
+        }
+
+        /// <summary>MetaEquip/BagHeader/Materials: wireframe chip with the upgrade stone / recipe balance (text only; the
+        /// icons come with the art of the upgrade screen, plan item 5). Made when missing, hand edits kept.</summary>
+        public const string MetaMaterialsName = "BagHeader/Materials";
+
+        private int EnsureMetaMaterials()
+        {
+            var header = HomeRootT.Find(MetaUiNames.Equip + "/BagHeader");
+            if (header == null || header.Find("Materials") != null) return 0;
+            var chip = SlotFiveUi.Box("Materials", header, SlotFiveLayout.MetaMaterials, new Color(0.16f, 0.08f, 0.28f, 0.92f), SlotFiveUi.Rounded);
+            chip.raycastTarget = false;
+            var t = SlotFiveUi.Label("Text", chip.transform, "", 14, SlotFiveColors.Hex(0xFFE7B0), TextAnchor.MiddleCenter, FontStyle.Bold);
+            SlotFiveUi.Fill(t.rectTransform);
+            t.horizontalOverflow = HorizontalWrapMode.Wrap;
+            t.resizeTextForBestFit = true;
+            t.resizeTextMinSize = 10;
+            t.resizeTextMaxSize = 14;
+            return 1;
         }
 
         private void OrderMetaSiblings()
@@ -549,6 +608,8 @@ namespace SlotFive
             OnClick(e + "/DetailSheet/sf-gear-equip", DetailEquip);
             OnClick(e + "/DetailSheet/sf-gear-sell", DetailSell);
             OnClick(e + "/DetailSheet/sf-gear-close", CloseDetail);
+            OnClick(e + "/DetailSheet/Upgrade/sf-gear-up", () => DetailUpgrade(false));
+            OnClick(e + "/DetailSheet/Upgrade/sf-gear-upmany", () => DetailUpgrade(true));
             for (int i = 0; i < 3; i++)
             {
                 var st = (ForestStat)i; int k = i;
@@ -572,6 +633,7 @@ namespace SlotFive
             MU(e + "/DetailDim").gameObject.SetActive(false);
             MU(e + "/DetailSheet").gameObject.SetActive(false);
             MU(MetaUiNames.Tabs + "/Toast").gameObject.SetActive(false);
+            ApplyMetaLanguage();
             ApplyMetaView();
         }
 
@@ -729,7 +791,14 @@ namespace SlotFive
             }
             FillStatCard(e + "/StatCard");
             var inv = _meta.Inventory;
-            MT(e + "/BagHeader/Text").text = $"Túi đồ <color={MkGoldHex}>{inv.Count} / {inv.Cap}</color>";
+            MT(e + "/BagHeader/Text").text = LF("meta.bag.header", $"<color={MkGoldHex}>{inv.Count} / {inv.Cap}</color>");
+            var mats = MU(e + "/" + MetaMaterialsName);
+            if (mats != null)
+            {
+                mats.Find("Text").GetComponent<Text>().text = LF("mat.balance", _meta.Stone, _meta.Recipe);
+                var cs = mats.Find("ChipStone/Text"); if (cs != null) cs.GetComponent<Text>().text = MetaText.Money(_meta.Stone);
+                var cr = mats.Find("ChipRecipe/Text"); if (cr != null) cr.GetComponent<Text>().text = MetaText.Money(_meta.Recipe);
+            }
             SetOn(e + "/BagHeader/sf-sell-white", inv.Items.Exists(i => i.Rarity == GearRarity.White));
             _mCursor = Mathf.Clamp(_mCursor, 0, Mathf.Max(0, Mathf.Min(inv.Count, MetaUiNames.Cells) - 1));
             for (int i = 0; i < MetaUiNames.Cells; i++)
@@ -755,24 +824,35 @@ namespace SlotFive
             // head ("ĐANG MẶC" / "MÓN NÀY") is the column's Head text in the skin (SetCol)
             if (it == null) return $"<color={MkLabelHex}>{MetaText.EmptySlot}</color>";
             var sb = new StringBuilder();
-            sb.Append(MetaText.Colored(it, $"<b>{MetaText.Name(it)}</b>\n{MetaText.Dots(it.Rarity)} {MetaText.Rarity[(int)it.Rarity]}")).Append('\n');
+            sb.Append(MetaText.Colored(it, $"<b>{MetaText.Name(it)}</b>\n{MetaText.Dots(it.Rarity)} " + LF("up.col.cap", MetaText.Rarity[(int)it.Rarity], _meta.LevelCap(it)))).Append('\n');
             sb.Append($"<b>{MetaText.Line(it.Main)}</b>");
-            foreach (var l in it.Subs) sb.Append('\n').Append(MetaText.Line(l));
+            // QA đợt D: sub lines in one muted run (wraps), so 4 sub lines do not shrink the column's best-fit text
+            if (it.Subs.Count > 0)
+            {
+                var subs = new List<string>();
+                foreach (var l in it.Subs) subs.Add(MetaText.Line(l));
+                sb.Append('\n').Append($"<color={MkLabelHex}>{string.Join(" · ", subs)}</color>");
+            }
             return sb.ToString();
         }
 
+        /// <summary>Stat changes, two per line (the v2 sheet's delta row is 84 px high, gear-tier-art mockup).</summary>
         private static string DeltaText(StatDelta d)
         {
-            var sb = new StringBuilder();
+            var parts = new List<string>();
             void Add(string name, float v, bool pct)
             {
                 if (Mathf.Abs(v) < 0.05f) return;
                 string n = pct ? MetaText.Dec(Mathf.Abs(v)) + "%" : Mathf.RoundToInt(Mathf.Abs(v)).ToString();
-                sb.Append(v > 0 ? $"<color={MkUpHex}>▲ +{n} {name}</color>\n" : $"<color={MkDownHex}>▼ -{n} {name}</color>\n");
+                parts.Add(v > 0 ? $"<color={MkUpHex}>▲ +{n} {name}</color>" : $"<color={MkDownHex}>▼ -{n} {name}</color>");
             }
-            Add("Sinh lực", d.hp, false); Add("Tấn công", d.attack, false); Add("Phòng thủ", d.armor, false);
-            Add("Chí mạng", d.critPct, true); Add("Chính xác", d.accuracyPct, true); Add("Né tránh", d.dodgePct, true); Add("Nội lực", d.mp, false);
-            return sb.Length > 0 ? sb.ToString() : "Không đổi chỉ số trận";
+            var sc = MetaText.StatCard;
+            Add(sc[1], d.hp, false); Add(sc[3], d.attack, false); Add(sc[4], d.armor, false);
+            Add(sc[5], d.critPct, true); Add(sc[6], d.accuracyPct, true); Add(sc[7], d.dodgePct, true); Add(sc[2], d.mp, false);
+            if (parts.Count == 0) return MetaText.T("meta.delta.none", "Không đổi chỉ số trận");
+            var sb = new StringBuilder();
+            for (int i = 0; i < parts.Count; i++) sb.Append(parts[i]).Append(i % 2 == 0 && i + 1 < parts.Count ? "      " : "\n");
+            return sb.ToString();
         }
 
         /// <summary>The compare row of the open detail sheet (null when closed).</summary>
@@ -790,14 +870,15 @@ namespace SlotFive
             var delta = _detailWorn ? _meta.DeltaUnequip(prog, Match.MatchTuning, it.Slot) : _meta.Delta(prog, Match.MatchTuning, it);
             DetailDelta = delta;
             MT(d + "/Title").text = MetaText.Colored(it, MetaText.Name(it) + "  " + MetaText.Dots(it.Rarity));
-            SetCol(d + "/ColCurrent", MetaText.Worn, _detailWorn ? null : current, _detailWorn ? $"<color={MkLabelHex}>(tháo ra)</color>" : ColText(MetaText.Worn, current), it.Slot);
+            SetCol(d + "/ColCurrent", MetaText.Worn, _detailWorn ? null : current, _detailWorn ? $"<color={MkLabelHex}>{L("meta.takenoff")}</color>" : ColText(MetaText.Worn, current), it.Slot);
             SetCol(d + "/ColNew", MetaText.ThisItem, it, ColText(MetaText.ThisItem, it), it.Slot);
-            MT(d + "/DeltaRow/Text").text = $"<b><color={MkGoldHex}>{(_detailWorn ? "Chênh khi THÁO" : "Chênh chỉ số trận")}</color></b>\n" + DeltaText(delta);
+            MT(d + "/DeltaRow/Text").text = $"<b><color={MkGoldHex}>{(_detailWorn ? L("meta.delta.takeoff") : L("meta.delta.title"))}</color></b>\n" + DeltaText(delta);
             MT(d + "/sf-gear-equip/Label").text = _detailWorn ? MetaText.TakeOff : current != null ? MetaText.Swap : MetaText.Wear;
-            MT(d + "/sf-gear-sell/Label").text = $"BÁN +{_meta.SalvageValue(it)} {MetaText.Sym(Currency.Gold)}";
+            MT(d + "/sf-gear-sell/Label").text = LF("meta.sell.btn", _meta.SalvageValue(it)) + $" {MetaText.Sym(Currency.Gold)}";
             SetOn(d + "/sf-gear-sell", !_detailWorn);
             var eb = MB(d + "/sf-gear-equip");          // skin: THÁO is gold, MẶC / THAY green
             if (eb != null && eb.transition == Selectable.Transition.None) SkinButton(eb, _detailWorn ? BtnRole.Gold : BtnRole.Green, true);
+            RefreshUpgradePanel(it);                    // NÂNG CẤP panel (SlotFiveGame.GearTier.cs)
         }
 
         /// <summary>Detail sheet column: Head + item slot + text (skin); the head goes into the text on a wireframe scene.</summary>
@@ -814,21 +895,21 @@ namespace SlotFive
         {
             string u = MetaUiNames.Upgrade;
             var tr = _meta.Training;
-            MT(u + "/FreeCard/Text").text = $"Điểm tự do: <color={MkGoldHex}>{tr.FreePoints}</color>   <size=16><color={MkLabelHex}>(+{ForestHero.PointsPerLevel} điểm mỗi cấp)</color></size>";
+            MT(u + "/FreeCard/Text").text = LF("meta.free", $"<color={MkGoldHex}>{tr.FreePoints}</color>") + $"   <size=16><color={MkLabelHex}>{LF("meta.free.perlevel", ForestHero.PointsPerLevel)}</color></size>";
             for (int i = 0; i < 3; i++)
             {
                 var st = (ForestStat)i;
                 string p = u + "/" + MetaUiNames.Rows[i];
                 int gear = HeroStatCalc.GearPoints(_meta.Loadout.Worn, st);
                 MT(p + "/Name").text = $"{MetaText.BaseStat[i]} {_meta.StatTotal(st)}";
-                MT(p + "/Detail").text = $"gốc {ForestHero.Reference(_fhero.Level)} + tự phân {_fhero.Allocated[i]} + rèn {_fhero.Trained[i]}\n+ nhặt {_fhero.BonusStats[i]} + đồ {gear}";
+                MT(p + "/Detail").text = LF("meta.stat.detail", ForestHero.Reference(_fhero.Level), _fhero.Allocated[i], _fhero.Trained[i], _fhero.BonusStats[i], gear);
                 SetOn(p + "/sf-stat-add-" + i, tr.FreePoints > 0);
                 var price = tr.NextPrice(st);
                 int lv = tr.Level(st), cap = _meta.Rules.TrainCap;
                 string label;
-                if (tr.IsMax(st)) label = $"TỐI ĐA\n<size=14>Cấp {lv} / {cap}</size>";
-                else if (!_meta.Wallet.CanPay(price)) label = $"RÈN {MetaText.Price(price)}\n<size=14><color={MkMissingHex}>Thiếu {MetaText.Money(_meta.Wallet.Missing(price))} {MetaText.Sym(price.Currency)}</color></size>";
-                else label = $"RÈN {MetaText.Price(price)}\n<size=14>Cấp {lv} / {cap}</size>";
+                if (tr.IsMax(st)) label = L("meta.train.max") + $"\n<size=14>{LF("meta.train.level", lv, cap)}</size>";
+                else if (!_meta.Wallet.CanPay(price)) label = LF("meta.train.btn", MetaText.Price(price)) + $"\n<size=14><color={MkMissingHex}>{LF("meta.missing", MetaText.Money(_meta.Wallet.Missing(price)))} {MetaText.Sym(price.Currency)}</color></size>";
+                else label = LF("meta.train.btn", MetaText.Price(price)) + $"\n<size=14>{LF("meta.train.level", lv, cap)}</size>";
                 MT(p + "/sf-stat-train-" + i + "/Label").text = label;
                 SetOn(p + "/sf-stat-train-" + i, tr.CanBuy(st));
             }
@@ -848,9 +929,9 @@ namespace SlotFive
 
         private string PriceLabel(MetaPrice p, bool soldOut)
         {
-            if (soldOut) return $"{MetaText.ShopSoldoutBtn}\n<size=14>hôm nay</size>";
+            if (soldOut) return $"{MetaText.ShopSoldoutBtn}\n<size=14>{L("meta.shop.today")}</size>";
             if (!_meta.Wallet.CanPay(p))
-                return $"{MetaText.Price(p)}\n<size=14><color={MkMissingHex}>Thiếu {MetaText.Money(_meta.Wallet.Missing(p))} {MetaText.Sym(p.Currency)}</color></size>";
+                return $"{MetaText.Price(p)}\n<size=14><color={MkMissingHex}>{LF("meta.missing", MetaText.Money(_meta.Wallet.Missing(p)))} {MetaText.Sym(p.Currency)}</color></size>";
             return MetaText.Price(p);
         }
 
@@ -863,13 +944,13 @@ namespace SlotFive
             var daily = MU(s + "/Card_Daily");
             if (daily.Find("Claimed") != null)
             {
-                MT(s + "/Card_Daily/Text").text = $"<b><color={MkGoldHex}>Quà hằng ngày</color></b>\n<size=16><color={MkLabelHex}>Rương gỗ miễn phí</color></size>";
+                MT(s + "/Card_Daily/Text").text = $"<b><color={MkGoldHex}>{L("meta.shop.daily.title")}</color></b>\n<size=16><color={MkLabelHex}>{L("meta.shop.daily.free")}</color></size>";
                 daily.Find("Claimed").gameObject.SetActive(!shop.HasDailyGift);
                 daily.Find("Icon").GetComponent<Image>().color = new Color(1f, 1f, 1f, shop.HasDailyGift ? 1f : 0.55f);
             }
             bool spinOut = shop.SoldOut(ShopItem.Spins);
-            MT(s + "/Card_Spins/Text").text = $"<b>+{_meta.Rules.ShopSpins} lượt quay</b>\n<size=16><color={MkLabelHex}>" +
-                (spinOut ? MetaText.ShopSoldout : $"Hôm nay {shop.Count(ShopItem.Spins)} / {shop.Limit(ShopItem.Spins)}") + "</color></size>";
+            MT(s + "/Card_Spins/Text").text = $"<b>{LF("meta.shop.spins", _meta.Rules.ShopSpins)}</b>\n<size=16><color={MkLabelHex}>" +
+                (spinOut ? MetaText.ShopSoldout : LF("meta.shop.count", shop.Count(ShopItem.Spins), shop.Limit(ShopItem.Spins))) + "</color></size>";
             MT(s + "/sf-shop-spins/Label").text = PriceLabel(shop.Price(ShopItem.Spins), spinOut);
             SetOn(s + "/sf-shop-spins", shop.CanBuy(ShopItem.Spins));
             for (int t = 0; t < 3; t++)
@@ -877,7 +958,7 @@ namespace SlotFive
                 var item = (ShopItem)(t + 1);
                 bool out_ = shop.SoldOut(item);
                 MT(s + "/" + MetaUiNames.ChestCards[t] + "/Text").text = $"<b><color={MkGoldHex}>{MetaText.Chest[t]}</color></b>\n\n\n\n\n<size=15><color={MkLabelHex}>" +
-                    (out_ ? MetaText.ShopSoldout : $"Hôm nay {shop.Count(item)} / {shop.Limit(item)}") + "</color></size>";
+                    (out_ ? MetaText.ShopSoldout : LF("meta.shop.count", shop.Count(item), shop.Limit(item))) + "</color></size>";
                 var chestIcon = MU(s + "/" + MetaUiNames.ChestCards[t] + "/Icon").GetComponent<Image>();
                 chestIcon.color = new Color(1f, 1f, 1f, out_ ? 0.6f : 1f);
                 MT(s + "/" + MetaUiNames.ChestButtons[t] + "/Label").text = PriceLabel(shop.Price(item), out_);
@@ -934,7 +1015,7 @@ namespace SlotFive
             if (it == null) return;
             var r = _detailWorn ? _meta.Unequip(it.Slot) : _meta.Equip(it.Id);
             if (r == GearOp.InventoryFull) { Toast(MetaText.EquipFull); return; }
-            Toast(_detailWorn ? "Đã tháo" : "Đã mặc");
+            Toast(_detailWorn ? L("meta.toast.takenoff") : L("meta.toast.worn"));
             CloseDetailSilent();
             MetaChanged();
         }
@@ -942,10 +1023,10 @@ namespace SlotFive
         private void DetailSell()
         {
             if (_detailId < 0) return;
-            if (_detailWorn) { Toast("Phải tháo trước khi bán"); return; }
+            if (_detailWorn) { Toast(L("meta.toast.takeofffirst")); return; }
             var it = _meta.FindItem(_detailId);
-            int g = _meta.SalvageValue(it);
-            if (_meta.Salvage(_detailId) == GearOp.Ok) Toast($"Đã bán +{g} {MetaText.Sym(Currency.Gold)}");
+            int g = _meta.SalvageValue(it), st = _meta.SalvageStones(it);
+            if (_meta.Salvage(_detailId) == GearOp.Ok) Toast(LF("meta.toast.sold", g) + $" {MetaText.Sym(Currency.Gold)}" + (st > 0 ? " · " + StonesPlus(st) : ""));
             CloseDetailSilent();
             MetaChanged();
         }
@@ -953,15 +1034,15 @@ namespace SlotFive
         private void SellWhite()
         {
             int n = _meta.Inventory.Items.FindAll(i => i.Rarity == GearRarity.White).Count;
-            if (n == 0) { Toast("Không có món Trắng"); return; }
+            if (n == 0) { Toast(L("meta.toast.nowhite")); return; }
             int g = _meta.SalvageRarity(GearRarity.White);
-            Toast($"Bán {n} món Trắng +{g} {MetaText.Sym(Currency.Gold)}");
+            Toast(Plural("meta.toast.soldwhite", n, g) + $" {MetaText.Sym(Currency.Gold)}" + (_meta.LastSalvageStones > 0 ? " · " + StonesPlus(_meta.LastSalvageStones) : ""));
             MetaChanged();
         }
 
         private void AddPoint(ForestStat s)
         {
-            if (!_meta.Training.Allocate(s)) { Toast("Hết điểm tự do"); return; }
+            if (!_meta.Training.Allocate(s)) { Toast(L("meta.toast.nopoints")); return; }
             MetaChanged();
         }
 
@@ -970,8 +1051,8 @@ namespace SlotFive
             var price = _meta.Training.NextPrice(s);
             switch (_meta.Training.Buy(s))
             {
-                case TrainResult.Max: Toast("Đã tối đa"); return;
-                case TrainResult.NotEnoughGold: Toast($"Thiếu {MetaText.Money(_meta.Wallet.Missing(price))} {MetaText.Sym(price.Currency)}"); return;
+                case TrainResult.Max: Toast(L("meta.toast.max")); return;
+                case TrainResult.NotEnoughGold: Toast(LF("meta.missing", MetaText.Money(_meta.Wallet.Missing(price))) + $" {MetaText.Sym(price.Currency)}"); return;
             }
             MetaChanged();
         }
@@ -988,18 +1069,26 @@ namespace SlotFive
                 var item = (ShopItem)(card - 1);
                 var price = _meta.Shop.Price(item);
                 r = _meta.Shop.Buy(item);
-                title = card >= 2 ? "ĐÃ MUA " + MetaText.Chest[card - 2].ToUpperInvariant() : "";
-                if (r.Status == ShopStatus.NotEnoughMoney) { Toast($"Thiếu {MetaText.Money(_meta.Wallet.Missing(price))} {MetaText.Sym(price.Currency)}"); return; }
+                title = card >= 2 ? LF("meta.shop.bought", MetaText.Chest[card - 2]).ToUpperInvariant() : "";
+                if (r.Status == ShopStatus.NotEnoughMoney) { Toast(LF("meta.missing", MetaText.Money(_meta.Wallet.Missing(price))) + $" {MetaText.Sym(price.Currency)}"); return; }
             }
             switch (r.Status)
             {
                 case ShopStatus.SoldOut: Toast(MetaText.ShopSoldout); return;
-                case ShopStatus.AlreadyClaimed: Toast("Đã nhận hôm nay"); return;
+                case ShopStatus.AlreadyClaimed: Toast(L("meta.toast.claimedtoday")); return;
                 case ShopStatus.NotSold: return;
             }
             SaveForest();
-            if (r.Chests.Count > 0) ShowReward(title, card == 0 ? "Rương gỗ miễn phí, mở ngay." : $"Trả {MetaText.Price(r.Paid)}, mở ngay.", r.Chests, null);
-            else { Toast($"Đã mua +{r.SpinsAdded} lượt quay"); RefreshForest(); }
+            if (r.Chests.Count > 0)
+            {
+                // QA đợt C: the shop popup lists the upgrade stones / recipes of its chests too
+                int st = 0, rc = 0;
+                foreach (var c in r.Chests) { st += c.Stones + c.AutoSoldStones; rc += c.Recipes; }
+                string head = card == 0 ? L("meta.shop.daily.opened") : LF("meta.shop.paid", MetaText.Price(r.Paid));
+                var mats = MatLine(st, rc);
+                ShowReward(title, string.IsNullOrEmpty(mats) ? head : head + "\n" + mats, r.Chests, null);
+            }
+            else { Toast(Plural("meta.toast.spins", r.SpinsAdded)); RefreshForest(); }
             RefreshMeta();
         }
 
@@ -1015,7 +1104,7 @@ namespace SlotFive
             {
                 var c = chests[i];
                 sb.Append(MetaText.Colored(c.Item, $"<b>{RewardItemName(c.Item, forestReward)}</b> {MetaText.Dots(c.Item.Rarity)}"));
-                sb.Append(c.AutoSold ? $" <color={MkMissingHex}>{RewardAutoSold(c, forestReward)}</color>" : $" <b>{(forestReward ? L("reward.new") : "MỚI")}</b>");
+                sb.Append(c.AutoSold ? $" <color={MkMissingHex}>{RewardAutoSold(c, forestReward)}</color>" : $" <b>{MetaText.New}</b>");
                 if (c.Gold > 0) sb.Append($"  <size=16>({RewardChestGold(c, forestReward)})</size>");
                 sb.Append('\n');
             }
@@ -1031,21 +1120,66 @@ namespace SlotFive
         }
 
         private string RewardChestCount(int count, bool localized) =>
-            localized ? LF("reward.chests", count) : $"Rương đã mở: {count}";
+            LF("reward.chests", count);
 
-        private string RewardItemName(GearItem item, bool localized) => localized
-            ? LF("reward.item", L($"reward.slot.{(int)item.Slot}"), L($"reward.rarity.{(int)item.Rarity}"), item.Level)
-            : MetaText.Name(item);
+        private string RewardItemName(GearItem item, bool localized) =>
+            LF("reward.item", L($"reward.slot.{(int)item.Slot}"), L($"reward.rarity.{(int)item.Rarity}"), item.Level);
 
         private string RewardAutoSold(ChestResult chest, bool localized) =>
-            (localized ? LF("reward.sold", chest.AutoSoldGold) : $"Kho đầy: tự bán +{chest.AutoSoldGold}") + $" {MetaText.Sym(Currency.Gold)}";
+            LF("reward.sold", chest.AutoSoldGold) + $" {MetaText.Sym(Currency.Gold)}";
 
         private string RewardChestGold(ChestResult chest, bool localized) =>
-            (localized ? L($"forest.chest.{(int)chest.Chest.Tier}") : MetaText.Chest[(int)chest.Chest.Tier]) +
+            L($"forest.chest.{(int)chest.Chest.Tier}") +
             $" +{chest.Gold} {MetaText.Sym(Currency.Gold)}";
 
         private string RewardMore(int count, bool localized) =>
-            localized ? LF("reward.more", count) : $"... và {count} món nữa";
+            LF("reward.more", count);
+
+        /// <summary>"+3 stones" / "+1 stone": key.one is used for 1 when the language has it (English plural).</summary>
+        private string Plural(string key, int n, params object[] more)
+        {
+            var args = new object[more.Length + 1];
+            args[0] = n;
+            Array.Copy(more, 0, args, 1, more.Length);
+            return string.Format(L(n == 1 && HasLangKey(key + ".one") ? key + ".one" : key), args);
+        }
+        private string StonesPlus(int n) => Plural("mat.stones.plus", n);
+
+        /// <summary>Static labels of the meta screens built into the scene (titles, buttons, notes, MỚI tags): set from the language
+        /// table at bind and on a language change (QA đợt C, English showed Vietnamese labels).</summary>
+        private void ApplyMetaLanguage()
+        {
+            if (!MetaBound) return;
+            void Set(string path, string text)
+            {
+                var t = HomeRootT.Find(path);
+                var tx = t != null ? t.GetComponent<Text>() : null;
+                if (tx != null) tx.text = text;
+            }
+            string e = MetaUiNames.Equip, u = MetaUiNames.Upgrade, sh = MetaUiNames.Shop;
+            Set(e + "/Title/Text", MetaText.EquipTitle);
+            Set(u + "/Title/Text", MetaText.UpgradeTitle);
+            Set(sh + "/Title/Text", MetaText.ShopTitle);
+            Set(e + "/BagHeader/sf-sell-white/Label", MetaText.SellWhite);
+            Set(e + "/Empty", MetaText.EquipEmpty);
+            Set(e + "/DetailSheet/sf-gear-close/Label", MetaText.Close);
+            for (int i = 0; i < MetaUiNames.Cells; i++) Set(e + "/Grid/Content/Cell" + i + "/New/Text", MetaText.New);
+            for (int i = 0; i < 3; i++)
+            {
+                string row = u + "/" + MetaUiNames.Rows[i];
+                Set(row + "/Effect", MetaText.Effect[i]);
+                Set(row + "/sf-stat-add-" + i + "/Label", MetaText.UpgradeAdd);
+            }
+            Set(u + "/Hint", MetaText.Hint);
+            Set(sh + "/Card_Daily/Text", MetaText.ShopDaily);
+            Set(sh + "/Note", MetaText.ShopNote);
+            Set(sh + "/Full", MetaText.ShopFull);
+            Set(MetaUiNames.Reward + "/sf-reward-close/Label", MetaText.Close);
+            foreach (var path in MetaLangPaths) Set(path.Key, L(path.Value));
+        }
+
+        /// <summary>Extra skin labels (path under HomeRoot -> language key), filled after a Play dump of the skin texts.</summary>
+        private static readonly Dictionary<string, string> MetaLangPaths = new Dictionary<string, string>();
 
         private void CloseReward()
         {
@@ -1082,6 +1216,7 @@ namespace SlotFive
                 if (Down(KeyCode.Escape)) CloseDetail();
                 else if (Down(KeyCode.M) || Enter) DetailEquip();
                 else if (Down(KeyCode.X)) DetailSell();
+                else if (Down(KeyCode.U)) DetailUpgrade(Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift));   // U: +1 Lv, Shift+U: NÂNG ×n
                 return true;
             }
             KeyCode[] num = { KeyCode.Alpha1, KeyCode.Alpha2, KeyCode.Alpha3, KeyCode.Alpha4 };

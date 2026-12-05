@@ -70,7 +70,7 @@
     },
     {
       "key": "forest.bag",
-      "text": "Túi đi dạo: EXP {0} · Vàng {1} · Chỉ số +{2} · Rương {3}"
+      "text": "Túi: EXP {0} · Vàng {1} · CS +{2} · Rương {3} · Đá {4} · CT {5}"
     },
     {
       "key": "forest.monster.unknown",
@@ -87,6 +87,386 @@
     {
       "key": "forest.chest.later",
       "text": "Mở sau bằng NHẬN TÚI"
+    },
+    {
+      "key": "combo.sym.0",
+      "text": "Quái"
+    },
+    {
+      "key": "combo.sym.1",
+      "text": "EXP"
+    },
+    {
+      "key": "combo.sym.2",
+      "text": "Chỉ số"
+    },
+    {
+      "key": "combo.sym.3",
+      "text": "Rương"
+    },
+    {
+      "key": "combo.triple",
+      "text": "Đại cát: 3 {0}"
+    },
+    {
+      "key": "combo.pair",
+      "text": "Cặp {0}"
+    },
+    {
+      "key": "combo.calm",
+      "text": "Yên tĩnh: 3 biểu tượng khác nhau"
+    },
+    {
+      "key": "combo.bonus.exp",
+      "text": "EXP x{0}"
+    },
+    {
+      "key": "combo.bonus.stat",
+      "text": "+{0} điểm"
+    },
+    {
+      "key": "combo.bonus.chest",
+      "text": "rương lên bậc"
+    },
+    {
+      "key": "combo.bonus.elite",
+      "text": "gặp Tinh Anh"
+    },
+    {
+      "key": "combo.bonus.win",
+      "text": "thắng: thưởng x{0}"
+    },
+    {
+      "key": "combo.odd.exp",
+      "text": "lẻ EXP +{0} EXP"
+    },
+    {
+      "key": "combo.odd.chest",
+      "text": "lẻ Rương +{0} vàng"
+    },
+    {
+      "key": "combo.calm.detail",
+      "text": "+{0} vàng · +{1} Đá vào túi"
+    },
+    {
+      "key": "story.calm",
+      "lines": [
+        "Khu rừng yên ắng lạ thường. Bạn nhặt được vài đồng xu rơi bên lối mòn.",
+        "Không có gì chặn đường. Gió lùa qua tán lá, để lại vài đồng xu lấp lánh.",
+        "Một quãng đường bình yên. Dưới gốc cây có túi tiền nhỏ ai bỏ quên."
+      ]
+    },
+    {
+      "key": "mat.stones.plus",
+      "text": "+{0} Đá"
+    },
+    {
+      "key": "mat.recipes.plus",
+      "text": "+{0} Công thức"
+    },
+    {
+      "key": "mat.loss",
+      "text": "Mất {0} Đá, {1} Công thức."
+    },
+    {
+      "key": "mat.balance",
+      "text": "Đá {0} · Công thức {1}"
+    },
+    {
+      "key": "meta.slot.0",
+      "text": "Vũ khí"
+    },
+    {
+      "key": "meta.slot.1",
+      "text": "Mũ"
+    },
+    {
+      "key": "meta.slot.2",
+      "text": "Áo"
+    },
+    {
+      "key": "meta.slot.3",
+      "text": "Giày"
+    },
+    {
+      "key": "meta.slot.4",
+      "text": "Nhẫn"
+    },
+    {
+      "key": "meta.slot.5",
+      "text": "Ngọc bội"
+    },
+    {
+      "key": "meta.effect.0",
+      "text": "mỗi điểm: +1 Tấn công, +0,05% Chí mạng"
+    },
+    {
+      "key": "meta.effect.1",
+      "text": "mỗi điểm: +0,10% Né tránh, +0,15% Chính xác"
+    },
+    {
+      "key": "meta.effect.2",
+      "text": "mỗi điểm: +5 Sinh lực, +0,5 Phòng thủ"
+    },
+    {
+      "key": "meta.equip.empty",
+      "text": "Chưa có trang bị. Nhận túi ở Home để có đồ."
+    },
+    {
+      "key": "meta.equip.full",
+      "text": "Túi đồ đầy"
+    },
+    {
+      "key": "meta.sell.white",
+      "text": "BÁN TRẮNG"
+    },
+    {
+      "key": "meta.wear",
+      "text": "MẶC"
+    },
+    {
+      "key": "meta.swap",
+      "text": "THAY"
+    },
+    {
+      "key": "meta.takeoff",
+      "text": "THÁO"
+    },
+    {
+      "key": "meta.worn",
+      "text": "ĐANG MẶC"
+    },
+    {
+      "key": "meta.thisitem",
+      "text": "MÓN NÀY"
+    },
+    {
+      "key": "meta.emptyslot",
+      "text": "(ô trống)"
+    },
+    {
+      "key": "meta.reward.daily",
+      "text": "QUÀ HẰNG NGÀY"
+    },
+    {
+      "key": "meta.upgrade.add",
+      "text": "+ ĐIỂM"
+    },
+    {
+      "key": "meta.upgrade.hint",
+      "text": "Giá rèn = làm tròn 5 của 50 × 1,18^cấp (tối đa 20 cấp). Mỗi cấp +1 điểm chỉ số."
+    },
+    {
+      "key": "meta.shop.daily",
+      "text": "Quà hằng ngày: Rương gỗ"
+    },
+    {
+      "key": "meta.shop.claim",
+      "text": "NHẬN"
+    },
+    {
+      "key": "meta.shop.claimed",
+      "text": "ĐÃ NHẬN"
+    },
+    {
+      "key": "meta.shop.soldout",
+      "text": "Hết lượt hôm nay"
+    },
+    {
+      "key": "meta.shop.soldout.btn",
+      "text": "HẾT LƯỢT"
+    },
+    {
+      "key": "meta.shop.note",
+      "text": "Hàng làm mới lúc 0 giờ. Không dùng tiền thật."
+    },
+    {
+      "key": "meta.shop.full",
+      "text": "Kho đầy: rương vẫn mở ngay, món dư tự bán ra vàng."
+    },
+    {
+      "key": "meta.locked",
+      "text": "Thanh tab đang khoá"
+    },
+    {
+      "key": "meta.statcard.0",
+      "text": "Cấp"
+    },
+    {
+      "key": "meta.statcard.1",
+      "text": "Sinh lực"
+    },
+    {
+      "key": "meta.statcard.2",
+      "text": "Nội lực"
+    },
+    {
+      "key": "meta.statcard.3",
+      "text": "Tấn công"
+    },
+    {
+      "key": "meta.statcard.4",
+      "text": "Phòng thủ"
+    },
+    {
+      "key": "meta.statcard.5",
+      "text": "Chí mạng"
+    },
+    {
+      "key": "meta.statcard.6",
+      "text": "Chính xác"
+    },
+    {
+      "key": "meta.statcard.7",
+      "text": "Né tránh"
+    },
+    {
+      "key": "meta.bag.header",
+      "text": "Túi đồ {0}"
+    },
+    {
+      "key": "meta.delta.none",
+      "text": "Không đổi chỉ số trận"
+    },
+    {
+      "key": "meta.takenoff",
+      "text": "(tháo ra)"
+    },
+    {
+      "key": "meta.delta.takeoff",
+      "text": "Chênh khi THÁO"
+    },
+    {
+      "key": "meta.delta.title",
+      "text": "Chênh chỉ số trận"
+    },
+    {
+      "key": "meta.sell.btn",
+      "text": "BÁN +{0}"
+    },
+    {
+      "key": "meta.free",
+      "text": "Điểm tự do: {0}"
+    },
+    {
+      "key": "meta.free.perlevel",
+      "text": "(+{0} điểm mỗi cấp)"
+    },
+    {
+      "key": "meta.stat.detail",
+      "text": "gốc {0} + tự phân {1} + rèn {2}\n+ nhặt {3} + đồ {4}"
+    },
+    {
+      "key": "meta.train.max",
+      "text": "TỐI ĐA"
+    },
+    {
+      "key": "meta.train.level",
+      "text": "Cấp {0} / {1}"
+    },
+    {
+      "key": "meta.train.btn",
+      "text": "RÈN {0}"
+    },
+    {
+      "key": "meta.missing",
+      "text": "Thiếu {0}"
+    },
+    {
+      "key": "meta.shop.today",
+      "text": "hôm nay"
+    },
+    {
+      "key": "meta.shop.daily.title",
+      "text": "Quà hằng ngày"
+    },
+    {
+      "key": "meta.shop.daily.free",
+      "text": "Rương gỗ miễn phí"
+    },
+    {
+      "key": "meta.shop.spins",
+      "text": "+{0} lượt quay"
+    },
+    {
+      "key": "meta.shop.count",
+      "text": "Hôm nay {0} / {1}"
+    },
+    {
+      "key": "meta.shop.bought",
+      "text": "Đã mua {0}"
+    },
+    {
+      "key": "meta.shop.daily.opened",
+      "text": "Rương gỗ miễn phí, mở ngay."
+    },
+    {
+      "key": "meta.shop.paid",
+      "text": "Trả {0}, mở ngay."
+    },
+    {
+      "key": "meta.toast.takenoff",
+      "text": "Đã tháo"
+    },
+    {
+      "key": "meta.toast.worn",
+      "text": "Đã mặc"
+    },
+    {
+      "key": "meta.toast.takeofffirst",
+      "text": "Phải tháo trước khi bán"
+    },
+    {
+      "key": "meta.toast.sold",
+      "text": "Đã bán +{0}"
+    },
+    {
+      "key": "meta.toast.nowhite",
+      "text": "Không có món Trắng"
+    },
+    {
+      "key": "meta.toast.soldwhite",
+      "text": "Bán {0} món Trắng +{1}"
+    },
+    {
+      "key": "meta.toast.soldwhite.one",
+      "text": "Bán {0} món Trắng +{1}"
+    },
+    {
+      "key": "meta.toast.nopoints",
+      "text": "Hết điểm tự do"
+    },
+    {
+      "key": "meta.toast.max",
+      "text": "Đã tối đa"
+    },
+    {
+      "key": "meta.toast.claimedtoday",
+      "text": "Đã nhận hôm nay"
+    },
+    {
+      "key": "meta.toast.spins",
+      "text": "Đã mua +{0} lượt quay"
+    },
+    {
+      "key": "meta.toast.spins.one",
+      "text": "Đã mua +{0} lượt quay"
+    },
+    {
+      "key": "mat.stones.plus.one",
+      "text": "+{0} Đá"
+    },
+    {
+      "key": "mat.recipes.plus.one",
+      "text": "+{0} Công thức"
+    },
+    {
+      "key": "meta.decimal",
+      "text": ","
+    },
+    {
+      "key": "forest.story.claim",
+      "text": "Nhận"
     },
     {
       "key": "forest.chest.open",
@@ -302,7 +682,7 @@
     },
     {
       "key": "reward.rarity.4",
-      "text": "Cam"
+      "text": "Hoàng Kim"
     },
     {
       "key": "story.monster",
@@ -497,6 +877,110 @@
     {
       "key": "monster.M_n23_lon_rung_reu",
       "text": "Lợn Rừng Rêu"
+    },
+    {
+      "key": "up.title",
+      "text": "NÂNG CẤP"
+    },
+    {
+      "key": "up.level",
+      "text": "Lv {0} / {1}"
+    },
+    {
+      "key": "up.cost",
+      "text": "Chi phí Lv {0} → {1}"
+    },
+    {
+      "key": "up.stone",
+      "text": "Đá nâng cấp"
+    },
+    {
+      "key": "up.recipe",
+      "text": "Công thức"
+    },
+    {
+      "key": "up.need",
+      "text": "×{0}   có {1}"
+    },
+    {
+      "key": "up.recipe.later",
+      "text": "cần ở mốc Lv {0}"
+    },
+    {
+      "key": "up.recipe.none",
+      "text": "không cần tới Lv {0}"
+    },
+    {
+      "key": "up.btn",
+      "text": "NÂNG CẤP"
+    },
+    {
+      "key": "up.next",
+      "text": "Lv {0}"
+    },
+    {
+      "key": "up.missing",
+      "text": "Thiếu {0}"
+    },
+    {
+      "key": "up.many",
+      "text": "NÂNG ×{0}"
+    },
+    {
+      "key": "up.many.cost",
+      "text": "tốn {0}"
+    },
+    {
+      "key": "up.max",
+      "text": "TỐI ĐA"
+    },
+    {
+      "key": "up.max.msg",
+      "text": "Đã đạt giới hạn phẩm {0} (Lv {1})"
+    },
+    {
+      "key": "up.max.hint",
+      "text": "Đổi sang món phẩm cao hơn để lên tiếp."
+    },
+    {
+      "key": "up.toast",
+      "text": "Lên Lv {0}"
+    },
+    {
+      "key": "up.toast.many",
+      "text": "+{0} cấp, lên Lv {1}"
+    },
+    {
+      "key": "up.col.cap",
+      "text": "{0} · tối đa Lv{1}"
+    },
+    {
+      "key": "up.subs",
+      "text": "Dòng phụ: {0}"
+    },
+    {
+      "key": "up.subs.same",
+      "text": "chưa tăng ở cấp này"
+    },
+    {
+      "key": "up.many.last",
+      "text": "chỉ còn 1 cấp"
+    },
+    {
+      "key": "up.many.needstone",
+      "text": "Cần thêm {0}"
+    },
+    {
+      "key": "up.many.needrecipe",
+      "text": "Thiếu {0}"
+    },
+    {
+      "key": "up.many.needgold",
+      "text": "Cần thêm {0}"
+    },
+    {
+      "key": "up.max.hint.top",
+      "text": "Đã là phẩm cao nhất, món này đã mạnh tối đa."
     }
   ]
 }

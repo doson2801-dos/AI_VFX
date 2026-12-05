@@ -135,6 +135,9 @@ namespace SlotFive
             made += ApplyProgressV2(FindForest());
             made += ApplyProgressCompact(FindForest());  // compact card: map tag + bar, no "ĐỘ SÂU" (2026-12-04)
             made += EnsureReelPortraits(FindForest());   // reel centre portrait (SlotFiveGame.Forest.cs)
+            made += EnsureForestStory(FindForest());     // story box under the slot, in the Hierarchy (plan 2026-12-05 1)
+            made += EnsureForestEventArt(FindForest());  // floating event icon on the path (plan 2026-12-05 2)
+            made += EnsureForestBagFit(FindForest());    // bag line fits with stones / recipes (plan 2026-12-05 4)
             made += ApplyHomeHud(FindForest());          // Home HUD v2 + background B (SlotFiveGame.HomeHud.cs, 2026-12-04)
             made += EnsureCurrencyIcons();               // Gold / Diamond icons in Home texts (InlineIconText)
             made += EnsureFoeArt();                      // foe monster portrait in fights (SlotFiveGame.cs)
@@ -330,6 +333,8 @@ namespace SlotFive
         public void PlayFromHome()
         {
             if (_advanceStart >= 0f) return;    // still walking deeper
+            ReleaseEventArt();                  // QA 2026-12-05: held forest event art / story must not outlive Home
+            HidePopup();
             SetHome(false);
             StartStage();
         }

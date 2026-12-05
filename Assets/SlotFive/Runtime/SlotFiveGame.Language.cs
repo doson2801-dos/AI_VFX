@@ -39,6 +39,7 @@ namespace SlotFive
                 : Application.systemLanguage == SystemLanguage.Vietnamese ? VietnameseLanguage : DefaultLanguage;
             ReadLanguageTable(DefaultLanguage, _defaultCopy);
             ReadSelectedLanguage();
+            MetaText.Lookup = k => HasLangKey(k) ? L(k) : null;     // meta screens read the language table (QA đợt C)
         }
 
         private static void ReadLanguageTable(string code, Dictionary<string, LanguageEntry> target)
@@ -77,6 +78,9 @@ namespace SlotFive
         }
 
         private string LF(string key, params object[] args) => string.Format(L(key), args);
+
+        /// <summary>The key is in the selected or the default table.</summary>
+        private bool HasLangKey(string key) => _translatedCopy.ContainsKey(key) || _defaultCopy.ContainsKey(key);
 
         private string[] StoryLines(string key)
         {
@@ -135,6 +139,8 @@ namespace SlotFive
             _englishButton.interactable = _language != DefaultLanguage;
 
             if (!ForestOn) return;
+            ApplyMetaLanguage();
+            if (MetaBound) RefreshMeta();
             SetLocalizedLabel(_forest, "Card/Tag/Text/Label", L("forest.map"));
             SetLocalizedLabel(_forest, "Slot/Tag/Text/Label", L("forest.slot"));
             SetLocalizedLabel(_forest, "Slot/PlateText/Label", L("forest.slot"));

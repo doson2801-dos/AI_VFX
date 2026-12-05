@@ -361,14 +361,14 @@ namespace SlotFive.Tests
         {
             var f = new GearFactory(new MetaRules(), Seed);
             Assert.AreEqual(8f, f.MainValue(GearSlot.Weapon, GearRarity.White, 1));
-            Assert.AreEqual(18f, f.MainValue(GearSlot.Weapon, GearRarity.Orange, 1));
+            Assert.AreEqual(18f, f.MainValue(GearSlot.Weapon, GearRarity.Gold, 1));
             Assert.AreEqual(10f, f.MainValue(GearSlot.Weapon, GearRarity.White, 11));
             Assert.AreEqual(40f, f.MainValue(GearSlot.Hat, GearRarity.White, 1));
             Assert.AreEqual(4f, f.MainValue(GearSlot.Armor, GearRarity.White, 1));
             Assert.AreEqual(1.5f, f.MainValue(GearSlot.Boots, GearRarity.White, 1), 1e-5);
             Assert.AreEqual(2.8f, f.MainValue(GearSlot.Ring, GearRarity.Purple, 1), 1e-5);      // 1.5 x 1.85 = 2.775 -> 2.8
-            Assert.AreEqual(4.6f, f.MainValue(GearSlot.Jade, GearRarity.Orange, 1), 1e-5);      // 2.0 x 2.3
-            var made = f.Make(GearSlot.Weapon, GearRarity.Orange, 1);
+            Assert.AreEqual(4.6f, f.MainValue(GearSlot.Jade, GearRarity.Gold, 1), 1e-5);      // 2.0 x 2.3
+            var made = f.Make(GearSlot.Weapon, GearRarity.Gold, 1);
             Assert.AreEqual(GearStatKind.Attack, made.Main.Kind);
             Assert.AreEqual(18f, made.Main.Value);
         }
@@ -404,7 +404,7 @@ namespace SlotFive.Tests
                 slots[(int)it.Slot]++;
             }
             for (int i = 0; i < n; i++) if (f.Roll(ForestChest.Silver, 5).Rarity == GearRarity.Blue) blue++;
-            for (int i = 0; i < n; i++) if (f.Roll(ForestChest.Gold, 8).Rarity == GearRarity.Orange) orange++;
+            for (int i = 0; i < n; i++) if (f.Roll(ForestChest.Gold, 8).Rarity == GearRarity.Gold) orange++;
             Assert.That(white * 100.0 / n, Is.InRange(58.0, 62.0), "wood -> white 60 % +- 2");
             Assert.That(blue * 100.0 / n, Is.InRange(38.0, 42.0), "silver -> blue 40 % +- 2");
             Assert.That(orange * 100.0 / n, Is.InRange(7.0, 9.0), "gold -> orange 8 % +- 1");
@@ -434,7 +434,7 @@ namespace SlotFive.Tests
                 Assert.GreaterOrEqual((int)r, (int)GearRarity.Purple);
                 seen.Add(r);
             }
-            CollectionAssert.AreEquivalent(new[] { GearRarity.Purple, GearRarity.Orange }, seen);
+            CollectionAssert.AreEquivalent(new[] { GearRarity.Purple, GearRarity.Gold }, seen);
         }
 
         [Test]
@@ -561,7 +561,7 @@ namespace SlotFive.Tests
         {
             var s = NewState();
             var a = AddItem(s, GearSlot.Weapon, GearRarity.Green, 1);
-            var b = AddItem(s, GearSlot.Weapon, GearRarity.Orange, 4);
+            var b = AddItem(s, GearSlot.Weapon, GearRarity.Gold, 4);
             s.Equip(a.Id);
             Assert.AreEqual(GearOp.Ok, s.Equip(b.Id));
             Assert.AreSame(b, s.Loadout.Get(GearSlot.Weapon));
@@ -615,7 +615,7 @@ namespace SlotFive.Tests
         {
             var s = NewState();
             var p = new GearItem { Id = s.NextId++, Slot = GearSlot.Jade, Rarity = GearRarity.Purple, Level = 5 };
-            var o = new GearItem { Id = s.NextId++, Slot = GearSlot.Ring, Rarity = GearRarity.Orange, Level = 11 };
+            var o = new GearItem { Id = s.NextId++, Slot = GearSlot.Ring, Rarity = GearRarity.Gold, Level = 11 };
             s.Inventory.Add(p); s.Inventory.Add(o);
             Assert.AreEqual(180, s.SalvageValue(p), "150 x (1 + 0.05 x 4)");
             Assert.AreEqual(600, s.SalvageValue(o), "400 x (1 + 0.05 x 10)");
@@ -746,7 +746,7 @@ namespace SlotFive.Tests
             var s = NewState(level: 5);
             var oldHat = AddItem(s, GearSlot.Hat, GearRarity.Green, 3);
             s.Equip(oldHat.Id);
-            foreach (var r in new[] { GearRarity.White, GearRarity.Blue, GearRarity.Orange })
+            foreach (var r in new[] { GearRarity.White, GearRarity.Blue, GearRarity.Gold })
             {
                 var hat = AddItem(s, GearSlot.Hat, r, 5);
                 var d = s.Delta(prog, t, hat);

@@ -124,7 +124,7 @@ namespace SlotFive.Tests
         {
             var f = new GearFactory(new MetaRules(), 3);
             Assert.AreEqual(8f, f.MainValue(GearSlot.Weapon, GearRarity.White, 1));
-            Assert.AreEqual(18f, f.MainValue(GearSlot.Weapon, GearRarity.Orange, 1));
+            Assert.AreEqual(18f, f.MainValue(GearSlot.Weapon, GearRarity.Gold, 1));
             Assert.AreEqual(10f, f.MainValue(GearSlot.Weapon, GearRarity.White, 11));
             for (int i = 0; i < 500; i++)
             {

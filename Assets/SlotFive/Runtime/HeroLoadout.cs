@@ -5,10 +5,12 @@ namespace SlotFive
 {
     // Wallet, gear inventory, worn gear, chest opening (ux-spec 11.1 - 11.2 + decision 2026-12-03 "2 loại tiền"). Pure logic.
 
-    public enum Currency { Gold, Diamond }
+    /// <summary>Wallet balances. Stone / Recipe: upgrade materials (plan_2026-12-05_todo.md 4), spent by gear level-up (MetaState.UpgradeItem).
+    /// Append only: the int values are used by saves and prices.</summary>
+    public enum Currency { Gold, Diamond, Stone, Recipe }
 
     /// <summary>Where currency came from / went (logs, later quests and purchases).</summary>
-    public enum CurrencySource { Other, Bag, Chest, Salvage, AutoSell, Quest, Purchase, Shop, Training, Dev }
+    public enum CurrencySource { Other, Bag, Chest, Salvage, AutoSell, Quest, Purchase, Shop, Training, Dev, Upgrade }
 
     /// <summary>A price with its currency.</summary>
     [Serializable]
@@ -25,10 +27,12 @@ namespace SlotFive
     /// only the Add API exists). Neither can go below 0.</summary>
     public sealed class MetaWallet
     {
-        private readonly int[] _amounts = new int[2];
+        private readonly int[] _amounts = new int[Enum.GetValues(typeof(Currency)).Length];
 
         public int Gold => _amounts[(int)Currency.Gold];
         public int Diamond => _amounts[(int)Currency.Diamond];
+        public int Stone => _amounts[(int)Currency.Stone];
+        public int Recipe => _amounts[(int)Currency.Recipe];
         public int Get(Currency c) => _amounts[(int)c];
         /// <summary>Raised after every change: currency, delta (+ / -), source.</summary>
         public event Action<Currency, int, CurrencySource> Changed;
@@ -79,7 +83,8 @@ namespace SlotFive
         public bool Remove(int id) => Items.RemoveAll(i => i.Id == id) > 0;
     }
 
-    public enum GearOp { Ok, NotFound, InventoryFull, IsWorn, EmptySlot }
+    /// <summary>Result of a gear action. MaxLevel / NoStone / NoRecipe / NoGold: gear level-up (MetaState.UpgradeItem).</summary>
+    public enum GearOp { Ok, NotFound, InventoryFull, IsWorn, EmptySlot, MaxLevel, NoStone, NoRecipe, NoGold }
 
     /// <summary>Worn gear, one item per slot (an item can only go to its own slot).</summary>
     public sealed class HeroLoadout
@@ -134,6 +139,9 @@ namespace SlotFive
         public int AutoSoldGold;
         /// <summary>Gold the chest itself gave (MetaRules.ChestGold, already in the wallet).</summary>
         public int Gold;
+        /// <summary>Upgrade stones / recipes the chest gave (MetaMaterialRules.ChestStones / ChestRecipeChance) and the stones of
+        /// the auto-sold item (MetaMaterialRules.SalvageStones); already in the wallet.</summary>
+        public int Stones, Recipes, AutoSoldStones;
         public bool AutoSold => AutoSoldGold > 0;
         public int TotalGold => Gold + AutoSoldGold;
     }
@@ -146,10 +154,23 @@ namespace SlotFive
         private readonly GearInventory _inventory;
         private readonly MetaWallet _wallet;
         private readonly Func<int> _nextId;
+        /// <summary>Own stream for the recipe chance, so the item rolls (factory) keep their old sequence.</summary>
+        private readonly Random _matRng;
+        private readonly MetaMaterialRules _mats;
 
-        public ChestOpener(MetaRules rules, GearFactory factory, GearInventory inventory, MetaWallet wallet, Func<int> nextId)
+        public ChestOpener(MetaRules rules, GearFactory factory, GearInventory inventory, MetaWallet wallet, Func<int> nextId, int seed = 1,
+            MetaMaterialRules mats = null)
         {
             _rules = rules; _factory = factory; _inventory = inventory; _wallet = wallet; _nextId = nextId;
+            _matRng = new Random(seed ^ 0x2E37A1);
+            _mats = mats ?? new MetaMaterialRules();
+        }
+
+        /// <summary>Upgrade stones for salvaging an item of a rarity (MetaMaterialRules.SalvageStones).</summary>
+        public static int SalvageStones(MetaMaterialRules mats, GearItem item)
+        {
+            int r = item != null ? (int)item.Rarity : -1;
+            return mats?.SalvageStones != null && r >= 0 && r < mats.SalvageStones.Length ? Math.Max(0, mats.SalvageStones[r]) : 0;
         }
 
         public ChestResult Open(ChestEntry entry)
@@ -161,10 +182,17 @@ namespace SlotFive
             int t = (int)entry.Tier;
             res.Gold = _rules.ChestGold != null && t < _rules.ChestGold.Length ? Math.Max(0, _rules.ChestGold[t]) : 0;
             _wallet.Add(Currency.Gold, res.Gold, CurrencySource.Chest);
+            res.Stones = _mats.ChestStones != null && t < _mats.ChestStones.Length ? Math.Max(0, _mats.ChestStones[t]) : 0;
+            float chance = _mats.ChestRecipeChance != null && t < _mats.ChestRecipeChance.Length ? _mats.ChestRecipeChance[t] : 0f;
+            res.Recipes = chance > 0f && _matRng.NextDouble() < chance ? 1 : 0;
+            _wallet.Add(Currency.Stone, res.Stones, CurrencySource.Chest);
+            _wallet.Add(Currency.Recipe, res.Recipes, CurrencySource.Chest);
             if (!_inventory.Add(item))
             {
                 res.AutoSoldGold = GearFactory.SalvageValue(_rules, item);
                 _wallet.Add(Currency.Gold, res.AutoSoldGold, CurrencySource.AutoSell);
+                res.AutoSoldStones = SalvageStones(_mats, item);
+                _wallet.Add(Currency.Stone, res.AutoSoldStones, CurrencySource.AutoSell);
             }
             return res;
         }

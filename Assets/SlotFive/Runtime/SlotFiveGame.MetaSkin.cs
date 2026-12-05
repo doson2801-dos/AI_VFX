@@ -24,7 +24,7 @@ namespace SlotFive
 
         private enum BtnRole { Green, Gold, Blue, Red }
         private static readonly string[] BtnSprite = { "Btn_Green", "Btn_Gold", "Btn_Blue", "Btn_Red" };
-        private static readonly string[] RaritySlot = { "Slot_R0_White", "Slot_R1_Green", "Slot_R2_Blue", "Slot_R3_Purple", "Slot_R4_Orange" };
+        private static readonly string[] RaritySlot = { "Slot_R0_White", "Slot_R1_Green", "Slot_R2_Blue", "Slot_R3_Purple", "Slot_R4_Gold" };   // R4: Hoàng Kim frame (gear-tier-art, was R4_Orange)
         private static readonly string[] GearIcon = { "Gear_Weapon", "Gear_Hat", "Gear_Armor", "Gear_Boots", "Gear_Ring", "Gear_Jade" };
         private static readonly string[] TabIcon = { "TabIcon_Equip", "TabIcon_Home", "TabIcon_Upgrade", "TabIcon_Shop" };
         public const int RewardRows = 14;
@@ -41,6 +41,7 @@ namespace SlotFive
             if (name.StartsWith("sf-stat-add") || name == "sf-shop-daily") return BtnRole.Gold;
             if (name == "sf-gear-close" || name == "sf-reward-close") return BtnRole.Blue;
             if (name == "sf-gear-sell" || name == "sf-sell-white") return BtnRole.Red;
+            if (name == "sf-gear-upmany") return BtnRole.Gold;         // NÂNG ×n (gear-tier-art mockup)
             return BtnRole.Green;           // MẶC / THAY, RÈN, shop prices
         }
 
@@ -407,7 +408,7 @@ namespace SlotFive
             {
                 int type = it != null ? (int)it.Slot : emptyType;
                 icon.enabled = type >= 0;
-                if (type >= 0) icon.sprite = MArt(GearIcon[type]);
+                if (type >= 0) icon.sprite = it != null ? GearIconSprite(it) : MArt(GearIcon[type]);   // real icon: slot x rarity x art set
                 icon.color = it != null ? Color.white : new Color(0.55f, 0.5f, 0.62f, 0.35f);
             }
             var lv = Child(slot, "Lv")?.GetComponent<Text>();
@@ -457,19 +458,15 @@ namespace SlotFive
                 var c = chests[i];
                 ShowSlot(row.Find("Slot"), c.Item);
                 row.Find("Name").GetComponent<Text>().text = MetaText.Colored(c.Item, $"{RewardItemName(c.Item, forestReward)} {MetaText.Dots(c.Item.Rarity)}");
+                // one tag: its pink plate (no text in the art) + its own Text in the selected language (QA đợt C: the old
+                // extra "LocalizedText" overlapped "MỚI" and switched the plate off)
                 var tag = row.Find("New");
                 tag.gameObject.SetActive(!c.AutoSold);
-                var tagImage = tag.GetComponent<Image>();
-                bool useTagText = forestReward && _language != VietnameseLanguage;
-                tagImage.enabled = !useTagText;
-                var tagLabel = tag.Find("LocalizedText")?.GetComponent<Text>();
-                if (useTagText && tagLabel == null)
-                    tagLabel = SlotFiveUi.Label("LocalizedText", tag, "", 13, SlotFiveColors.Hex(0xFFE19C));
-                if (tagLabel != null)
-                {
-                    tagLabel.text = L("reward.new");
-                    tagLabel.gameObject.SetActive(useTagText);
-                }
+                tag.GetComponent<Image>().enabled = true;
+                var tagText = tag.Find("Text")?.GetComponent<Text>();
+                if (tagText != null) tagText.text = MetaText.New;
+                var extra = tag.Find("LocalizedText");
+                if (extra != null) extra.gameObject.SetActive(false);
                 var note = row.Find("Note") as RectTransform;
                 var nt = note.GetComponent<Text>();
                 SlotFiveUi.Place(note, c.AutoSold ? new Rect(100, 46, 280, 26) : new Rect(152, 46, 230, 26));

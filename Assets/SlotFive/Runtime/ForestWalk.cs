@@ -55,6 +55,20 @@ namespace SlotFive
         /// <summary>Losing to the king walks back to this depth.</summary>
         public float KingLossDepth = 0.90f;
         public static int ExpToNext(int level) => 100 * Math.Max(1, level);
+        /// <summary>Slot combos (ForestCombo.cs, plan_2026-12-05_todo.md 3); null or disabled = the old single-event slot.
+        /// The game sets it from SlotFiveGame.forestCombo.</summary>
+        public ForestComboRules Combo;
+        public bool CombosOn => Combo != null && Combo.enabled;
+        // ---- upgrade materials (plan_2026-12-05_todo.md 4, art lead Q5 default); bag, lost on a defeat like bag gold
+        /// <summary>Upgrade stones for a won fight: Normal, Elite, Chief, King.</summary>
+        public int[] StonesWin = { 1, 3, 8, 20 };
+        /// <summary>Recipe chance for a won Elite fight; recipes for a won Chief / King.</summary>
+        public float RecipeEliteChance = 0.10f;
+        public int RecipeChief = 1, RecipeKing = 3;
+        /// <summary>Extra stones for a triple-monster win that stayed normal (combo bonus, plan item 3).</summary>
+        public int WinBonusStones = 1;
+        /// <summary>Recipes for 3 same chests (plan item 4: "3 giống Rương +1").</summary>
+        public int TripleChestRecipes = 1;
     }
 
     /// <summary>What one spin found.</summary>
@@ -69,6 +83,27 @@ namespace SlotFive
         public int Step;               // step reached by this spin (1..Steps)
         /// <summary>Monster roster id from the level table (IForestSpawnSource); null without a table.</summary>
         public string MonsterId;       // Monster
+        // ---- combos (ForestCombo.cs); Single / null when combos are off
+        public ForestPattern Pattern;
+        /// <summary>The 3 reel symbols, left to right (null = 3 x Event).</summary>
+        public ForestEvent[] Symbols;
+        /// <summary>Lone symbol of a 2+1 (Event otherwise).</summary>
+        public ForestEvent Odd;
+        /// <summary>Stat points found (1, triple: ForestComboRules.tripleStatGain).</summary>
+        public int StatGain;
+        /// <summary>Combo extras put in the bag: odd EXP, odd chest gold, calm gold.</summary>
+        public int BonusExp, BonusGold;
+        /// <summary>Upgrade stones found by this spin (3 different: 1..2, into the bag).</summary>
+        public int Stones;
+        /// <summary>Recipes found by this spin (3 same chests).</summary>
+        public int Recipes;
+        /// <summary>Triple monster that stayed normal: its win pays x tripleWinMult (saved with the pending fight).</summary>
+        public bool WinBonus;
+        /// <summary>3 different symbols: nothing happens but the calm gold (no fight, no event art).</summary>
+        public bool Calm => Pattern == ForestPattern.AllDiff;
+        /// <summary>Triple monster turned into an elite.</summary>
+        public bool EliteUp;
+        public ForestEvent SymbolAt(int reel) => Symbols != null && reel >= 0 && reel < Symbols.Length ? Symbols[reel] : Event;
     }
 
     /// <summary>A chest in the bag, waiting for NHẬN TÚI (opened then, ux-spec 11.2). Level = where it was found.</summary>
@@ -108,6 +143,8 @@ namespace SlotFive
     {
         public int Exp;
         public int Gold;
+        /// <summary>Upgrade stones / recipes found (plan item 4), into the wallet at NHẬN TÚI, LossShare lost like gold.</summary>
+        public int Stones, Recipes;
         public readonly int[] Stats = new int[3];
         /// <summary>Chests in the order they were found (opened in this order).</summary>
         public readonly List<ChestEntry> ChestList = new List<ChestEntry>();
@@ -115,8 +152,8 @@ namespace SlotFive
         public ForestBag() { Chests = new ChestTally(ChestList); }
         public int StatCount => Stats[0] + Stats[1] + Stats[2];
         public int ChestCount => ChestList.Count;
-        public bool Empty => Exp == 0 && Gold == 0 && StatCount == 0 && ChestCount == 0;
-        public void Clear() { Exp = 0; Gold = 0; Array.Clear(Stats, 0, 3); ChestList.Clear(); }
+        public bool Empty => Exp == 0 && Gold == 0 && Stones == 0 && Recipes == 0 && StatCount == 0 && ChestCount == 0;
+        public void Clear() { Exp = 0; Gold = 0; Stones = 0; Recipes = 0; Array.Clear(Stats, 0, 3); ChestList.Clear(); }
     }
 
     public sealed class ForestWalk
@@ -139,20 +176,26 @@ namespace SlotFive
         public int? BaseSeed;
         /// <summary>Spins rolled on this walk (saved with BaseSeed).</summary>
         public int Spun;
-        private Random _rng;
+        private Random _rng, _comboRng;
+        private readonly int _seed;
+        private const int RecipeSalt = 0x51A7E5;
+        /// <summary>Stones / recipes of the last won fight (for the win popup).</summary>
+        public int LastWinStones, LastWinRecipes;
 
         public ForestWalk(ForestRules rules = null, int seed = 1)
         {
+            _seed = seed;
             Rules = rules ?? new ForestRules();
             SpinsLeft = Rules.SpinsPerDay;
             _rng = new Random(seed);
+            _comboRng = new Random(seed ^ ForestComboRules.Salt);
         }
 
         public float Depth => Rules.Steps <= 0 ? 0f : Step / (float)Rules.Steps;
         public bool CanSpin => (Rules.UnlimitedSpins || SpinsLeft > 0) && Pending == null && !Cleared;
 
         public void NewDay() => SpinsLeft = Rules.SpinsPerDay;
-        public void Reseed(int seed) => _rng = new Random(seed);
+        public void Reseed(int seed) { _rng = new Random(seed); _comboRng = new Random(seed ^ ForestComboRules.Salt); }
 
         /// <summary>Seed of spin number `spin` of a walk seeded `baseSeed` (stable integer hash).</summary>
         public static int SpinSeed(int baseSeed, int spin)
@@ -187,7 +230,11 @@ namespace SlotFive
         {
             if (!CanSpin) throw new InvalidOperationException("no spin left / a fight is pending / forest cleared");
             if (!Rules.UnlimitedSpins) SpinsLeft--;
-            if (BaseSeed.HasValue) _rng = new Random(SpinSeed(BaseSeed.Value, Spun));
+            if (BaseSeed.HasValue)
+            {
+                _rng = new Random(SpinSeed(BaseSeed.Value, Spun));
+                _comboRng = new Random(SpinSeed(BaseSeed.Value, Spun) ^ ForestComboRules.Salt);   // own stream: old chains kept
+            }
             Spun++;
             Step = Math.Min(Rules.Steps, Step + 1);
             var roll = new ForestRoll { Step = Step };
@@ -212,9 +259,29 @@ namespace SlotFive
                         : u < chief ? ForestTier.Chief : u < chief + elite ? ForestTier.Elite : ForestTier.Normal;
                 }
             }
+            if (Rules.CombosOn)
+            {
+                var c = Rules.Combo;
+                // the last step is always 3 monsters (the king); otherwise pattern + other symbols from the combo stream
+                roll.Pattern = Step >= Rules.Steps ? ForestPattern.Triple : c.PickPattern(_comboRng);
+                roll.Symbols = ForestComboRules.Symbols(roll.Pattern, roll.Event, ForestComboRules.SymbolWeights(Rules), _comboRng, out roll.Odd);
+                if (roll.Calm)
+                {
+                    ApplyCalm(ref roll);
+                    return roll;
+                }
+                if (roll.Pattern == ForestPattern.Triple && Step < Rules.Steps)
+                {
+                    if (roll.Event == ForestEvent.Monster && c.tripleMonsterElite && roll.Tier == ForestTier.Normal) { roll.Tier = ForestTier.Elite; roll.EliteUp = true; }
+                    if (roll.Event == ForestEvent.Stat) roll.StatGain = Math.Max(1, c.tripleStatGain);
+                }
+            }
+            bool fight = false;
+            bool tripleFight = roll.Pattern == ForestPattern.Triple && Step < Rules.Steps && roll.Event == ForestEvent.Monster;
             switch (roll.Event)
             {
                 case ForestEvent.Monster:
+                    fight = true;
                     roll.Level = LevelOf(roll.Tier, d);
                     if (Spawns != null)
                     {
@@ -234,22 +301,53 @@ namespace SlotFive
                             roll.Level = sp.Value.Level;
                         }
                     }
-                    Pending = roll;
+                    if (tripleFight && roll.Tier == ForestTier.Normal)
+                    {
+                        // 3 monsters but a normal one (no elite / chief left on this walk, upgraded or drawn): its win pays
+                        // more (Q3 default; QA 2026-12-05: also when a drawn elite / chief dropped to normal)
+                        roll.EliteUp = false;
+                        roll.WinBonus = true;
+                    }
                     break;
                 case ForestEvent.Exp:
                     roll.Exp = Rules.ExpBase + Rules.ExpPerStep * Step;
+                    if (roll.Pattern == ForestPattern.Triple) roll.Exp = (int)Math.Round(roll.Exp * Rules.Combo.tripleExpMult);
                     Bag.Exp += roll.Exp;
                     break;
                 case ForestEvent.Stat:
                     roll.Stat = (ForestStat)_rng.Next(3);
-                    Bag.Stats[(int)roll.Stat]++;
+                    if (roll.StatGain < 1) roll.StatGain = 1;
+                    Bag.Stats[(int)roll.Stat] += roll.StatGain;
                     break;
                 case ForestEvent.Chest:
                     roll.Chest = ChestAt(d);
+                    if (roll.Pattern == ForestPattern.Triple && Rules.Combo.tripleChestUp && roll.Chest < ForestChest.Gold) roll.Chest++;
                     Bag.ChestList.Add(new ChestEntry(roll.Chest, LevelOf(ForestTier.Normal, d)));
+                    if (roll.Pattern == ForestPattern.Triple) { roll.Recipes = Math.Max(0, Rules.TripleChestRecipes); Bag.Recipes += roll.Recipes; }
                     break;
             }
+            if (roll.Pattern == ForestPattern.Pair)
+            {
+                // the odd symbol's small bonus (Q4 default): EXP +share of the step EXP, chest a little gold, stat / monster nothing
+                if (roll.Odd == ForestEvent.Exp) roll.BonusExp = (int)Math.Round((Rules.ExpBase + Rules.ExpPerStep * Step) * Rules.Combo.pairOddExpShare);
+                if (roll.Odd == ForestEvent.Chest) roll.BonusGold = Rules.Combo.pairOddChestGold;
+                Bag.Exp += roll.BonusExp;
+                Bag.Gold += roll.BonusGold;
+            }
+            // the pending fight is a copy of the finished roll (QA 2026-12-05: it was copied before the 2+1 bonus was set)
+            if (fight) Pending = roll;
             return roll;
+        }
+
+        /// <summary>3 different symbols: no event; calm gold and 1..2 upgrade stones into the bag (plan items 3 + 4).</summary>
+        private void ApplyCalm(ref ForestRoll roll)
+        {
+            var c = Rules.Combo;
+            roll.BonusGold = c.calmGoldBase + (int)Math.Round(c.calmGoldPerStep * Step);
+            int lo = Math.Max(0, Math.Min(c.calmStonesMin, c.calmStonesMax)), hi = Math.Max(c.calmStonesMin, c.calmStonesMax);
+            roll.Stones = _comboRng.Next(lo, hi + 1);
+            Bag.Gold += roll.BonusGold;
+            Bag.Stones += roll.Stones;
         }
 
         public ForestChest ChestAt(float depth) =>
@@ -266,6 +364,33 @@ namespace SlotFive
             }
         }
 
+        /// <summary>Win rewards of a pending fight: tier rewards, x tripleWinMult for a triple monster that stayed normal.</summary>
+        public int ExpForWin(ForestRoll f) => WinMult(f, ExpForWin(f.Tier));
+        public int GoldForWin(ForestRoll f) => WinMult(f, GoldForWin(f.Tier));
+        /// <summary>Upgrade stones of a won fight: Rules.StonesWin by tier (+ WinBonusStones for a triple normal).</summary>
+        public int StonesForWin(ForestRoll f)
+        {
+            int t = (int)f.Tier;
+            int n = Rules.StonesWin != null && t < Rules.StonesWin.Length ? Math.Max(0, Rules.StonesWin[t]) : 0;
+            return n + (f.WinBonus ? Math.Max(0, Rules.WinBonusStones) : 0);
+        }
+
+        /// <summary>Recipes of a won fight: chief / king fixed, elite by chance (seeded by the walk seed + spins, so a replay agrees).</summary>
+        public int RecipesForWin(ForestRoll f)
+        {
+            switch (f.Tier)
+            {
+                case ForestTier.King: return Math.Max(0, Rules.RecipeKing);
+                case ForestTier.Chief: return Math.Max(0, Rules.RecipeChief);
+                case ForestTier.Elite:
+                    var rng = new Random(SpinSeed(BaseSeed ?? _seed, Spun) ^ RecipeSalt);
+                    return rng.NextDouble() < Rules.RecipeEliteChance ? 1 : 0;
+                default: return 0;
+            }
+        }
+
+        private int WinMult(ForestRoll f, int n) => f.WinBonus ? (int)Math.Round(n * (Rules.Combo != null ? Rules.Combo.tripleWinMult : 1.5f)) : n;
+
         public int ExpForWin(ForestTier tier) =>
             tier == ForestTier.King ? Rules.ExpWinKing : tier == ForestTier.Chief ? Rules.ExpWinChief
             : tier == ForestTier.Elite ? Rules.ExpWinElite : Rules.ExpWinNormal;
@@ -281,10 +406,15 @@ namespace SlotFive
             if (Pending == null) return;
             var f = Pending.Value;
             Pending = null;
+            LastWinStones = LastWinRecipes = 0;
             if (won)
             {
-                Bag.Exp += ExpForWin(f.Tier);
-                Bag.Gold += GoldForWin(f.Tier);
+                Bag.Exp += ExpForWin(f);
+                Bag.Gold += GoldForWin(f);
+                LastWinStones = StonesForWin(f);
+                LastWinRecipes = RecipesForWin(f);
+                Bag.Stones += LastWinStones;
+                Bag.Recipes += LastWinRecipes;
                 if (!string.IsNullOrEmpty(f.MonsterId)) Beaten.Add(f.MonsterId);
                 // with a level table the chest carries the fight's level (spec 5.6); without, the old fixed levels
                 bool tableLv = !string.IsNullOrEmpty(f.MonsterId) && f.Level > 0;
@@ -304,8 +434,15 @@ namespace SlotFive
         }
 
         /// <summary>Pending fight as text for the save ("tier|level|step|id"), "" when none.</summary>
-        public static string EncodePending(ForestRoll? p) =>
-            p == null ? "" : $"{(int)p.Value.Tier}|{p.Value.Level}|{p.Value.Step}|{p.Value.MonsterId ?? ""}";
+        /// Combos add "|winBonus|pattern,sym0,sym1,sym2,odd,bonusExp,bonusGold,eliteUp" (older saves: 4 or 5 fields).
+        public static string EncodePending(ForestRoll? p)
+        {
+            if (p == null) return "";
+            var r = p.Value;
+            string s = $"{(int)r.Tier}|{r.Level}|{r.Step}|{r.MonsterId ?? ""}";
+            if (r.Pattern == ForestPattern.Single && r.Symbols == null) return s + (r.WinBonus ? "|1" : "");
+            return s + $"|{(r.WinBonus ? 1 : 0)}|{(int)r.Pattern},{(int)r.SymbolAt(0)},{(int)r.SymbolAt(1)},{(int)r.SymbolAt(2)},{(int)r.Odd},{r.BonusExp},{r.BonusGold},{(r.EliteUp ? 1 : 0)}";
+        }
 
         /// <summary>Reads EncodePending text; null when empty or broken.</summary>
         public static ForestRoll? DecodePending(string s)
@@ -315,8 +452,26 @@ namespace SlotFive
             if (a.Length < 3 || !int.TryParse(a[0], out int tier) || !int.TryParse(a[1], out int lv) || !int.TryParse(a[2], out int step)) return null;
             if (tier < 0 || tier > (int)ForestTier.King) return null;
             string id = a.Length > 3 && a[3].Length > 0 ? a[3] : null;
-            return new ForestRoll { Event = ForestEvent.Monster, Tier = (ForestTier)tier, Level = lv, Step = step, MonsterId = id };
+            bool bonus = a.Length > 4 && a[4] == "1";   // triple monster win bonus (combos); old saves have 4 fields
+            var r = new ForestRoll { Event = ForestEvent.Monster, Tier = (ForestTier)tier, Level = lv, Step = step, MonsterId = id, WinBonus = bonus };
+            if (a.Length > 5)
+            {
+                var c = a[5].Split(',');
+                var n = new int[8];
+                bool ok = c.Length >= 8;
+                for (int i = 0; ok && i < 8; i++) ok = int.TryParse(c[i], out n[i]);
+                if (ok && n[0] >= 0 && n[0] <= (int)ForestPattern.AllDiff)
+                {
+                    r.Pattern = (ForestPattern)n[0];
+                    r.Symbols = new[] { Sym(n[1]), Sym(n[2]), Sym(n[3]) };
+                    r.Odd = Sym(n[4]);
+                    r.BonusExp = n[5]; r.BonusGold = n[6]; r.EliteUp = n[7] != 0;
+                }
+            }
+            return r;
         }
+
+        private static ForestEvent Sym(int i) => (ForestEvent)Math.Max(0, Math.Min(3, i));
 
         /// <summary>ceil(n x LossShare), rounded first so 100 x 0.3 is 30, not 31.</summary>
         private int CeilShare(int n) => (int)Math.Ceiling(Math.Round(n * (double)Rules.LossShare, 4));
@@ -334,6 +489,8 @@ namespace SlotFive
                 while (Bag.Stats[s] > 0 && take > 0) { Bag.Stats[s]--; take--; }
             Bag.Exp -= CeilShare(Bag.Exp);
             Bag.Gold -= CeilShare(Bag.Gold);
+            Bag.Stones -= CeilShare(Bag.Stones);     // plan item 4 (proposal): stones / recipes are lost like bag gold
+            Bag.Recipes -= CeilShare(Bag.Recipes);
         }
     }
 
@@ -390,6 +547,8 @@ namespace SlotFive
         public int TakeHome(ForestBag bag, MetaWallet wallet)
         {
             wallet?.Add(Currency.Gold, bag.Gold, CurrencySource.Bag);
+            wallet?.Add(Currency.Stone, bag.Stones, CurrencySource.Bag);
+            wallet?.Add(Currency.Recipe, bag.Recipes, CurrencySource.Bag);
             return TakeHome(bag);
         }
     }

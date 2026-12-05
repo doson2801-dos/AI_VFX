@@ -70,7 +70,7 @@
     },
     {
       "key": "forest.bag",
-      "text": "Bag: EXP {0} · Gold {1} · Stats +{2} · Chests {3}"
+      "text": "Bag: EXP {0} · Gold {1} · Stats +{2} · Chests {3} · Stones {4} · Recipes {5}"
     },
     {
       "key": "forest.monster.unknown",
@@ -87,6 +87,386 @@
     {
       "key": "forest.chest.later",
       "text": "Open later with CLAIM BAG"
+    },
+    {
+      "key": "combo.sym.0",
+      "text": "Monster"
+    },
+    {
+      "key": "combo.sym.1",
+      "text": "EXP"
+    },
+    {
+      "key": "combo.sym.2",
+      "text": "Stat"
+    },
+    {
+      "key": "combo.sym.3",
+      "text": "Chest"
+    },
+    {
+      "key": "combo.triple",
+      "text": "Jackpot: 3x {0}"
+    },
+    {
+      "key": "combo.pair",
+      "text": "Pair of {0}"
+    },
+    {
+      "key": "combo.calm",
+      "text": "Calm: three different signs"
+    },
+    {
+      "key": "combo.bonus.exp",
+      "text": "EXP x{0}"
+    },
+    {
+      "key": "combo.bonus.stat",
+      "text": "+{0} points"
+    },
+    {
+      "key": "combo.bonus.chest",
+      "text": "chest upgraded"
+    },
+    {
+      "key": "combo.bonus.elite",
+      "text": "an Elite appears"
+    },
+    {
+      "key": "combo.bonus.win",
+      "text": "win: rewards x{0}"
+    },
+    {
+      "key": "combo.odd.exp",
+      "text": "odd EXP +{0} EXP"
+    },
+    {
+      "key": "combo.odd.chest",
+      "text": "odd Chest +{0} gold"
+    },
+    {
+      "key": "combo.calm.detail",
+      "text": "+{0} gold · +{1} stones to bag"
+    },
+    {
+      "key": "story.calm",
+      "lines": [
+        "The forest is strangely quiet. A few coins lie by the path.",
+        "Nothing blocks the way. The wind stirs the leaves and leaves some coins behind.",
+        "A peaceful stretch. Someone forgot a small purse under a tree."
+      ]
+    },
+    {
+      "key": "mat.stones.plus",
+      "text": "+{0} stones"
+    },
+    {
+      "key": "mat.recipes.plus",
+      "text": "+{0} recipes"
+    },
+    {
+      "key": "mat.loss",
+      "text": "Lost {0} stones, {1} recipes."
+    },
+    {
+      "key": "mat.balance",
+      "text": "Stones {0} · Recipes {1}"
+    },
+    {
+      "key": "meta.slot.0",
+      "text": "Weapon"
+    },
+    {
+      "key": "meta.slot.1",
+      "text": "Helmet"
+    },
+    {
+      "key": "meta.slot.2",
+      "text": "Armor"
+    },
+    {
+      "key": "meta.slot.3",
+      "text": "Boots"
+    },
+    {
+      "key": "meta.slot.4",
+      "text": "Ring"
+    },
+    {
+      "key": "meta.slot.5",
+      "text": "Jade"
+    },
+    {
+      "key": "meta.effect.0",
+      "text": "per point: +1 Attack, +0.05% Crit"
+    },
+    {
+      "key": "meta.effect.1",
+      "text": "per point: +0.10% Dodge, +0.15% Accuracy"
+    },
+    {
+      "key": "meta.effect.2",
+      "text": "per point: +5 HP, +0.5 Armor"
+    },
+    {
+      "key": "meta.equip.empty",
+      "text": "No gear yet. Claim the bag on Home to get some."
+    },
+    {
+      "key": "meta.equip.full",
+      "text": "Inventory full"
+    },
+    {
+      "key": "meta.sell.white",
+      "text": "SELL COMMON"
+    },
+    {
+      "key": "meta.wear",
+      "text": "EQUIP"
+    },
+    {
+      "key": "meta.swap",
+      "text": "SWAP"
+    },
+    {
+      "key": "meta.takeoff",
+      "text": "REMOVE"
+    },
+    {
+      "key": "meta.worn",
+      "text": "EQUIPPED"
+    },
+    {
+      "key": "meta.thisitem",
+      "text": "THIS ITEM"
+    },
+    {
+      "key": "meta.emptyslot",
+      "text": "(empty)"
+    },
+    {
+      "key": "meta.reward.daily",
+      "text": "DAILY GIFT"
+    },
+    {
+      "key": "meta.upgrade.add",
+      "text": "+ POINT"
+    },
+    {
+      "key": "meta.upgrade.hint",
+      "text": "Training cost = 50 × 1.18^level, rounded to 5 (max 20 levels). Each level gives +1 stat point."
+    },
+    {
+      "key": "meta.shop.daily",
+      "text": "Daily gift: Wooden chest"
+    },
+    {
+      "key": "meta.shop.claim",
+      "text": "CLAIM"
+    },
+    {
+      "key": "meta.shop.claimed",
+      "text": "CLAIMED"
+    },
+    {
+      "key": "meta.shop.soldout",
+      "text": "Sold out today"
+    },
+    {
+      "key": "meta.shop.soldout.btn",
+      "text": "SOLD OUT"
+    },
+    {
+      "key": "meta.shop.note",
+      "text": "Stock refreshes at midnight. No real money."
+    },
+    {
+      "key": "meta.shop.full",
+      "text": "Inventory full: chests still open, extra items are sold for gold."
+    },
+    {
+      "key": "meta.locked",
+      "text": "Tabs are locked"
+    },
+    {
+      "key": "meta.statcard.0",
+      "text": "Level"
+    },
+    {
+      "key": "meta.statcard.1",
+      "text": "HP"
+    },
+    {
+      "key": "meta.statcard.2",
+      "text": "MP"
+    },
+    {
+      "key": "meta.statcard.3",
+      "text": "Attack"
+    },
+    {
+      "key": "meta.statcard.4",
+      "text": "Armor"
+    },
+    {
+      "key": "meta.statcard.5",
+      "text": "Crit"
+    },
+    {
+      "key": "meta.statcard.6",
+      "text": "Accuracy"
+    },
+    {
+      "key": "meta.statcard.7",
+      "text": "Dodge"
+    },
+    {
+      "key": "meta.bag.header",
+      "text": "Inventory {0}"
+    },
+    {
+      "key": "meta.delta.none",
+      "text": "No change to combat stats"
+    },
+    {
+      "key": "meta.takenoff",
+      "text": "(removed)"
+    },
+    {
+      "key": "meta.delta.takeoff",
+      "text": "Change if REMOVED"
+    },
+    {
+      "key": "meta.delta.title",
+      "text": "Combat stat change"
+    },
+    {
+      "key": "meta.sell.btn",
+      "text": "SELL +{0}"
+    },
+    {
+      "key": "meta.free",
+      "text": "Free points: {0}"
+    },
+    {
+      "key": "meta.free.perlevel",
+      "text": "(+{0} points per level)"
+    },
+    {
+      "key": "meta.stat.detail",
+      "text": "base {0} + spent {1} + trained {2}\n+ found {3} + gear {4}"
+    },
+    {
+      "key": "meta.train.max",
+      "text": "MAX"
+    },
+    {
+      "key": "meta.train.level",
+      "text": "Level {0} / {1}"
+    },
+    {
+      "key": "meta.train.btn",
+      "text": "TRAIN {0}"
+    },
+    {
+      "key": "meta.missing",
+      "text": "Need {0}"
+    },
+    {
+      "key": "meta.shop.today",
+      "text": "today"
+    },
+    {
+      "key": "meta.shop.daily.title",
+      "text": "Daily gift"
+    },
+    {
+      "key": "meta.shop.daily.free",
+      "text": "Free wooden chest"
+    },
+    {
+      "key": "meta.shop.spins",
+      "text": "+{0} spins"
+    },
+    {
+      "key": "meta.shop.count",
+      "text": "Today {0} / {1}"
+    },
+    {
+      "key": "meta.shop.bought",
+      "text": "Bought: {0}"
+    },
+    {
+      "key": "meta.shop.daily.opened",
+      "text": "Free wooden chest, opened now."
+    },
+    {
+      "key": "meta.shop.paid",
+      "text": "Paid {0}, opened now."
+    },
+    {
+      "key": "meta.toast.takenoff",
+      "text": "Removed"
+    },
+    {
+      "key": "meta.toast.worn",
+      "text": "Equipped"
+    },
+    {
+      "key": "meta.toast.takeofffirst",
+      "text": "Remove it before selling"
+    },
+    {
+      "key": "meta.toast.sold",
+      "text": "Sold +{0}"
+    },
+    {
+      "key": "meta.toast.nowhite",
+      "text": "No Common items"
+    },
+    {
+      "key": "meta.toast.soldwhite",
+      "text": "Sold {0} Common items +{1}"
+    },
+    {
+      "key": "meta.toast.soldwhite.one",
+      "text": "Sold {0} Common item +{1}"
+    },
+    {
+      "key": "meta.toast.nopoints",
+      "text": "No free points"
+    },
+    {
+      "key": "meta.toast.max",
+      "text": "Already max"
+    },
+    {
+      "key": "meta.toast.claimedtoday",
+      "text": "Already claimed today"
+    },
+    {
+      "key": "meta.toast.spins",
+      "text": "Bought +{0} spins"
+    },
+    {
+      "key": "meta.toast.spins.one",
+      "text": "Bought +{0} spin"
+    },
+    {
+      "key": "mat.stones.plus.one",
+      "text": "+{0} stone"
+    },
+    {
+      "key": "mat.recipes.plus.one",
+      "text": "+{0} recipe"
+    },
+    {
+      "key": "meta.decimal",
+      "text": "."
+    },
+    {
+      "key": "forest.story.claim",
+      "text": "Claim"
     },
     {
       "key": "forest.chest.open",
@@ -497,6 +877,110 @@
     {
       "key": "monster.M_n23_lon_rung_reu",
       "text": "Moss Boar"
+    },
+    {
+      "key": "up.title",
+      "text": "UPGRADE"
+    },
+    {
+      "key": "up.level",
+      "text": "Lv {0} / {1}"
+    },
+    {
+      "key": "up.cost",
+      "text": "Cost Lv {0} → {1}"
+    },
+    {
+      "key": "up.stone",
+      "text": "Upgrade stone"
+    },
+    {
+      "key": "up.recipe",
+      "text": "Recipe"
+    },
+    {
+      "key": "up.need",
+      "text": "×{0}   have {1}"
+    },
+    {
+      "key": "up.recipe.later",
+      "text": "needed at Lv {0}"
+    },
+    {
+      "key": "up.recipe.none",
+      "text": "not needed up to Lv {0}"
+    },
+    {
+      "key": "up.btn",
+      "text": "UPGRADE"
+    },
+    {
+      "key": "up.next",
+      "text": "Lv {0}"
+    },
+    {
+      "key": "up.missing",
+      "text": "Need {0}"
+    },
+    {
+      "key": "up.many",
+      "text": "UPGRADE ×{0}"
+    },
+    {
+      "key": "up.many.cost",
+      "text": "cost {0}"
+    },
+    {
+      "key": "up.max",
+      "text": "MAX"
+    },
+    {
+      "key": "up.max.msg",
+      "text": "{0} level cap reached (Lv {1})"
+    },
+    {
+      "key": "up.max.hint",
+      "text": "Get a higher rarity item to go further."
+    },
+    {
+      "key": "up.toast",
+      "text": "Now Lv {0}"
+    },
+    {
+      "key": "up.toast.many",
+      "text": "+{0} levels, now Lv {1}"
+    },
+    {
+      "key": "up.col.cap",
+      "text": "{0} · max Lv{1}"
+    },
+    {
+      "key": "up.subs",
+      "text": "Sub stats: {0}"
+    },
+    {
+      "key": "up.subs.same",
+      "text": "no change this level"
+    },
+    {
+      "key": "up.many.last",
+      "text": "only 1 level left"
+    },
+    {
+      "key": "up.many.needstone",
+      "text": "Need {0} more"
+    },
+    {
+      "key": "up.many.needrecipe",
+      "text": "Need {0}"
+    },
+    {
+      "key": "up.many.needgold",
+      "text": "Need {0} more"
+    },
+    {
+      "key": "up.max.hint.top",
+      "text": "Top rarity, this item is fully upgraded."
     }
   ]
 }

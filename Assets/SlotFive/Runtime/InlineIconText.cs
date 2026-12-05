@@ -16,9 +16,11 @@ namespace SlotFive
         /// <summary>Placeholder glyph: wide enough for the icon (about 0.9 em in bold Arial).</summary>
         public const string Glyph = "W";
         /// <summary>Marker colours (Color32, alpha 0). Index = icon kind.</summary>
-        public static readonly Color32[] Marker = { new Color32(1, 2, 3, 0), new Color32(1, 2, 4, 0) };
-        public static readonly string[] MarkerHex = { "#01020300", "#01020400" };
-        public static readonly string[] SpritePath = { "SlotFive/Home/T_SF_Icon_Gold", "SlotFive/Home/T_SF_Icon_Diamond" };
+        /// <summary>0 Gold, 1 Diamond, 2 upgrade Stone, 3 upgrade Recipe (stone / recipe: plan_2026-12-05_todo.md 5, gear-tier-art).</summary>
+        public static readonly Color32[] Marker = { new Color32(1, 2, 3, 0), new Color32(1, 2, 4, 0), new Color32(1, 2, 5, 0), new Color32(1, 2, 6, 0) };
+        public static readonly string[] MarkerHex = { "#01020300", "#01020400", "#01020500", "#01020600" };
+        public static readonly string[] SpritePath =
+            { "SlotFive/Home/T_SF_Icon_Gold", "SlotFive/Home/T_SF_Icon_Diamond", "SlotFive/Meta/T_SF_Icon_Stone_64", "SlotFive/Meta/T_SF_Icon_Recipe_64" };
 
         [Tooltip("Icon size as a multiple of the placeholder glyph height (cap height).")]
         public float sizeOfGlyph = 1.6f;
@@ -27,12 +29,12 @@ namespace SlotFive
 
         private struct Spot { public int kind; public Vector2 center; public float size; }
         private readonly List<Spot> _spots = new List<Spot>();
-        private readonly List<RectTransform>[] _pool = { new List<RectTransform>(), new List<RectTransform>() };
+        private readonly List<RectTransform>[] _pool = { new List<RectTransform>(), new List<RectTransform>(), new List<RectTransform>(), new List<RectTransform>() };
         private static Sprite[] _sprites;
         private bool _dirty;
         private readonly List<UIVertex> _verts = new List<UIVertex>();
 
-        /// <summary>Rich text for an icon of the given kind (0 Gold, 1 Diamond).</summary>
+        /// <summary>Rich text for an icon of the given kind (0 Gold, 1 Diamond, 2 Stone, 3 Recipe).</summary>
         public static string Token(int kind) => $"<color={MarkerHex[kind]}>{Glyph}</color>";
 
         private static Sprite IconSprite(int kind)
@@ -67,7 +69,10 @@ namespace SlotFive
                     min = Vector2.Min(min, verts[j].position); max = Vector2.Max(max, verts[j].position);
                     j++;
                 }
-                found.Add((k, Rect.MinMaxRect(min.x, min.y, max.x, max.y)));
+                // QA đợt D: a lone degenerate vertex (0 x 0) can carry a marker colour; only a whole glyph quad (>= 4 vertices,
+                // non-zero area) is a marker, otherwise a stray icon appears (seen over "max Lv100" in English)
+                var rect = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+                if (j - i >= 4 && rect.width > 0.01f && rect.height > 0.01f) found.Add((k, rect));
                 i = j;
             }
             return found;

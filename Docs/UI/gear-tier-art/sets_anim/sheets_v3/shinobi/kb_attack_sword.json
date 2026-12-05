@@ -1,0 +1,119 @@
+{
+ "image": "attack_sword.png",
+ "loop": false,
+ "frame_size": [
+  512,
+  512
+ ],
+ "origin": {
+  "x": 236,
+  "y": 476
+ },
+ "enter_pose": "N",
+ "exit_pose": "N",
+ "note": "Ẩn Ảnh (Tim), ban xem truoc v3. Gia tri frame / duration_ms / markers giong kb_attack.json goc; o 512, goc chan (236, 476). Frame giong nhau dung chung o. Co kiem T_SF_Weapon_R3_0 dat theo neo (chi de xem truoc).",
+ "frames": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 512,
+   "h": 512,
+   "duration_ms": 43,
+   "name": "f0"
+  },
+  {
+   "x": 512,
+   "y": 0,
+   "w": 512,
+   "h": 512,
+   "duration_ms": 40,
+   "name": "att_0_1"
+  },
+  {
+   "x": 1024,
+   "y": 0,
+   "w": 512,
+   "h": 512,
+   "duration_ms": 67,
+   "name": "f1"
+  },
+  {
+   "x": 1536,
+   "y": 0,
+   "w": 512,
+   "h": 512,
+   "duration_ms": 42,
+   "name": "f2"
+  },
+  {
+   "x": 2048,
+   "y": 0,
+   "w": 512,
+   "h": 512,
+   "duration_ms": 41,
+   "name": "att_2_3"
+  },
+  {
+   "x": 2560,
+   "y": 0,
+   "w": 512,
+   "h": 512,
+   "duration_ms": 33,
+   "name": "f3"
+  },
+  {
+   "x": 3072,
+   "y": 0,
+   "w": 512,
+   "h": 512,
+   "duration_ms": 50,
+   "name": "f4"
+  },
+  {
+   "x": 3584,
+   "y": 0,
+   "w": 512,
+   "h": 512,
+   "duration_ms": 50,
+   "name": "att_4_5"
+  },
+  {
+   "x": 4096,
+   "y": 0,
+   "w": 512,
+   "h": 512,
+   "duration_ms": 133,
+   "name": "f5"
+  },
+  {
+   "x": 4608,
+   "y": 0,
+   "w": 512,
+   "h": 512,
+   "duration_ms": 133,
+   "name": "f6"
+  },
+  {
+   "x": 5120,
+   "y": 0,
+   "w": 512,
+   "h": 512,
+   "duration_ms": 133,
+   "name": "f7"
+  }
+ ],
+ "markers": [
+  {
+   "name": "hit",
+   "ms": 233
+  },
+  {
+   "name": "follow",
+   "ms": 266
+  },
+  {
+   "name": "recover",
+   "ms": 366
+  }
+ ]
+}

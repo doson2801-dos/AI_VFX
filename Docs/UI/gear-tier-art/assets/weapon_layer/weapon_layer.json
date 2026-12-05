@@ -1,0 +1,347 @@
+{
+ "canvas": [
+  56,
+  246
+ ],
+ "pivot_px": [
+  28,
+  180
+ ],
+ "pivot_norm_unity": [
+  0.5,
+  0.2683
+ ],
+ "note": "Pivot = diem nam (tsuba + 28.1 px theo chieu chuoi, o 512 cua sheet Kimono B). Mui thang len (goc 0). Ti le: luoi dai tu tsuba toi mui = 148 px nhu kiem goc idle f0. Dat sprite tai anchor_px + angle_deg + mirror + scale trong Docs/UI/kimono-b-layers/anchors/kb_sword_anchors.json.",
+ "items": {
+  "T_SF_Weapon_R0_0": {
+   "tsuba_px": [
+    28,
+    152.2
+   ],
+   "tip_y": 4,
+   "sprite_size": [
+    30,
+    203
+   ],
+   "src_bbox": [
+    70,
+    130,
+    270,
+    1402
+   ],
+   "scale_from_sheet": 0.1615,
+   "tsuba_rows_sheet": [
+    879,
+    956
+   ]
+  },
+  "T_SF_Weapon_R0_1": {
+   "tsuba_px": [
+    28,
+    152.2
+   ],
+   "tip_y": 4,
+   "sprite_size": [
+    30,
+    204
+   ],
+   "src_bbox": [
+    410,
+    130,
+    614,
+    1402
+   ],
+   "scale_from_sheet": 0.1618,
+   "tsuba_rows_sheet": [
+    882,
+    949
+   ]
+  },
+  "T_SF_Weapon_R0_2": {
+   "tsuba_px": [
+    28,
+    152.2
+   ],
+   "tip_y": 4,
+   "sprite_size": [
+    31,
+    203
+   ],
+   "src_bbox": [
+    762,
+    126,
+    970,
+    1402
+   ],
+   "scale_from_sheet": 0.1608,
+   "tsuba_rows_sheet": [
+    884,
+    959
+   ]
+  },
+  "T_SF_Weapon_R1_0": {
+   "tsuba_px": [
+    28,
+    152.2
+   ],
+   "tip_y": 4,
+   "sprite_size": [
+    30,
+    203
+   ],
+   "src_bbox": [
+    74,
+    130,
+    270,
+    1382
+   ],
+   "scale_from_sheet": 0.1644,
+   "tsuba_rows_sheet": [
+    863,
+    939
+   ]
+  },
+  "T_SF_Weapon_R1_1": {
+   "tsuba_px": [
+    28,
+    152.2
+   ],
+   "tip_y": 4,
+   "sprite_size": [
+    30,
+    223
+   ],
+   "src_bbox": [
+    410,
+    130,
+    610,
+    1502
+   ],
+   "scale_from_sheet": 0.1642,
+   "tsuba_rows_sheet": [
+    873,
+    932
+   ]
+  },
+  "T_SF_Weapon_R1_2": {
+   "tsuba_px": [
+    28,
+    152.2
+   ],
+   "tip_y": 4,
+   "sprite_size": [
+    36,
+    202
+   ],
+   "src_bbox": [
+    726,
+    130,
+    962,
+    1382
+   ],
+   "scale_from_sheet": 0.1633,
+   "tsuba_rows_sheet": [
+    884,
+    931
+   ]
+  },
+  "T_SF_Weapon_R2_0": {
+   "tsuba_px": [
+    28,
+    152.0
+   ],
+   "tip_y": 4,
+   "sprite_size": [
+    34,
+    202
+   ],
+   "src_bbox": [
+    58,
+    126,
+    282,
+    1378
+   ],
+   "scale_from_sheet": 0.1639,
+   "tsuba_rows_sheet": [
+    862,
+    944
+   ]
+  },
+  "T_SF_Weapon_R2_1": {
+   "tsuba_px": [
+    28,
+    152.2
+   ],
+   "tip_y": 4,
+   "sprite_size": [
+    37,
+    225
+   ],
+   "src_bbox": [
+    394,
+    126,
+    630,
+    1510
+   ],
+   "scale_from_sheet": 0.1647,
+   "tsuba_rows_sheet": [
+    863,
+    936
+   ]
+  },
+  "T_SF_Weapon_R2_2": {
+   "tsuba_px": [
+    28,
+    152.0
+   ],
+   "tip_y": 4,
+   "sprite_size": [
+    37,
+    209
+   ],
+   "src_bbox": [
+    726,
+    126,
+    962,
+    1378
+   ],
+   "scale_from_sheet": 0.1696,
+   "tsuba_rows_sheet": [
+    823,
+    922
+   ]
+  },
+  "T_SF_Weapon_R3_0": {
+   "tsuba_px": [
+    28,
+    152.2
+   ],
+   "tip_y": 4,
+   "sprite_size": [
+    37,
+    207
+   ],
+   "src_bbox": [
+    54,
+    126,
+    290,
+    1382
+   ],
+   "scale_from_sheet": 0.167,
+   "tsuba_rows_sheet": [
+    840,
+    934
+   ]
+  },
+  "T_SF_Weapon_R3_1": {
+   "tsuba_px": [
+    28,
+    152.0
+   ],
+   "tip_y": 4,
+   "sprite_size": [
+    41,
+    231
+   ],
+   "src_bbox": [
+    382,
+    126,
+    638,
+    1514
+   ],
+   "scale_from_sheet": 0.1691,
+   "tsuba_rows_sheet": [
+    835,
+    915
+   ]
+  },
+  "T_SF_Weapon_R3_2": {
+   "tsuba_px": [
+    28,
+    152.2
+   ],
+   "tip_y": 4,
+   "sprite_size": [
+    38,
+    207
+   ],
+   "src_bbox": [
+    722,
+    126,
+    966,
+    1382
+   ],
+   "scale_from_sheet": 0.1672,
+   "tsuba_rows_sheet": [
+    844,
+    928
+   ]
+  },
+  "T_SF_Weapon_R4_0": {
+   "tsuba_px": [
+    28,
+    151.5
+   ],
+   "tip_y": 3,
+   "sprite_size": [
+    40,
+    208
+   ],
+   "src_bbox": [
+    50,
+    122,
+    310,
+    1386
+   ],
+   "scale_from_sheet": 0.1667,
+   "tsuba_rows_sheet": [
+    843,
+    939
+   ]
+  },
+  "T_SF_Weapon_R4_1": {
+   "tsuba_px": [
+    28,
+    152.2
+   ],
+   "tip_y": 4,
+   "sprite_size": [
+    48,
+    239
+   ],
+   "src_bbox": [
+    358,
+    122,
+    646,
+    1514
+   ],
+   "scale_from_sheet": 0.1738,
+   "tsuba_rows_sheet": [
+    774,
+    931
+   ]
+  },
+  "T_SF_Weapon_R4_2": {
+   "tsuba_px": [
+    28,
+    151.5
+   ],
+   "tip_y": 3,
+   "sprite_size": [
+    45,
+    211
+   ],
+   "src_bbox": [
+    694,
+    122,
+    974,
+    1386
+   ],
+   "scale_from_sheet": 0.1697,
+   "tsuba_rows_sheet": [
+    823,
+    927
+   ]
+  }
+ }
+}

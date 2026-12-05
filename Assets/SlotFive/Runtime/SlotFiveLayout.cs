@@ -178,9 +178,18 @@ namespace SlotFive
         public static readonly Rect ForestPopupLine1 = new Rect(10, 200, 360, 36);
         public static readonly Rect ForestPopupLine2 = new Rect(10, 238, 360, 70);
         public static readonly Rect ForestPopupBtn = new Rect(95, 312, 190, 72);
-        public static readonly Rect ForestStory = new Rect(41, 437, 458, 101);
+        // Story box (plan_2026-12-05_todo.md 1, art lead Q1 default): under the slot frame, over QUAY / NHẬN TÚI / bag line
+        // (locked while the story is up), clear of the forest band, the reels and the tab bar (y 880). Was 41,437 (Old).
+        // 2026-12-05 item 3: 16 px taller (y 758, still under the slot frame at 749) for the combo line at the bottom.
+        public static readonly Rect ForestStory = new Rect(41, 758, 458, 117);
+        public static readonly Rect ForestStoryOld = new Rect(41, 437, 458, 101), ForestStoryV1 = new Rect(41, 774, 458, 101);
+        public static readonly Rect ForestStoryCombo = new Rect(73, 95, 372, 17);   // combo line (3 giống / cặp / yên tĩnh)
+        public static readonly Rect ForestStoryRuleV1 = new Rect(61, 13, 1, 75), ForestStoryRuleV2 = new Rect(61, 13, 1, 91);
+        /// <summary>Floating event icon (EXP / stat / chest) inside the forest band, over the motes (x 405, feet line 230);
+        /// held until the story button is pressed (plan_2026-12-05_todo.md 2).</summary>
+        public static readonly Rect ForestEventArt = new Rect(369, 118, 72, 72);
         public static readonly Rect ForestStoryIcon = new Rect(11, 22, 42, 50);
-        public static readonly Rect ForestStoryRule = new Rect(61, 13, 1, 75);
+        public static Rect ForestStoryRule => ForestStoryRuleV2;
         public static readonly Rect ForestStoryText = new Rect(73, 9, 372, 43);
         public static readonly Rect ForestStoryDetail = new Rect(73, 52, 162, 22);
         public static readonly Rect ForestStoryPrimary = new Rect(330, 51, 112, 44);
@@ -215,14 +224,34 @@ namespace SlotFive
         public static readonly Rect MetaBagHeader = new Rect(24, 500, 492, 44);
         public static readonly Rect MetaSellWhite = new Rect(328, 0, 164, 44);   // inside BagHeader (352, 500 on screen)
         public static readonly Rect MetaGrid = new Rect(24, 548, 492, 328);
+        /// <summary>Upgrade stone / recipe balance chip, inside BagHeader between its text and the sell button (plan item 4).</summary>
+        public static readonly Rect MetaMaterials = new Rect(140, 7, 182, 30);
         public static readonly Rect MetaBagHeaderOld = new Rect(24, 504, 492, 28), MetaSellWhiteOld = new Rect(328, -2, 164, 36),
             MetaGridOld = new Rect(24, 536, 492, 340);
         public const float MetaCell = 88, MetaCellPitch = 98, MetaCellPad = 6;
         public const int MetaGridCols = 5;
-        public static readonly Rect MetaDetail = new Rect(20, 150, 500, 640);
-        public static readonly Rect MetaDetailTitle = new Rect(20, 16, 460, 40), MetaColCurrent = new Rect(20, 70, 220, 300),
-            MetaColNew = new Rect(260, 70, 220, 300), MetaDeltaRow = new Rect(20, 380, 460, 150), MetaGearEquip = new Rect(20, 548, 180, 64),
-            MetaGearSell = new Rect(210, 548, 140, 64), MetaGearClose = new Rect(360, 548, 120, 64);
+        // Detail sheet v2 with the NÂNG CẤP panel (Docs/UI/gear-tier-art/mockup/equip_detail_upgrade.png, notes.md "Panel nâng cấp"):
+        // sheet 64..864, columns 200 high, delta row 84, upgrade panel, button row at 716. *Old = the first sheet (moved when still there).
+        public static readonly Rect MetaDetail = new Rect(20, 64, 500, 800);
+        public static readonly Rect MetaDetailTitle = new Rect(20, 12, 460, 40), MetaColCurrent = new Rect(20, 60, 220, 200),
+            MetaColNew = new Rect(260, 60, 220, 200), MetaDeltaRow = new Rect(20, 270, 460, 84), MetaGearEquip = new Rect(20, 716, 180, 64),
+            MetaGearSell = new Rect(210, 716, 140, 64), MetaGearClose = new Rect(360, 716, 120, 64);
+        public static readonly Rect MetaDetailOld = new Rect(20, 150, 500, 640);
+        public static readonly Rect MetaDetailTitleOld = new Rect(20, 16, 460, 40), MetaColCurrentOld = new Rect(20, 70, 220, 300),
+            MetaColNewOld = new Rect(260, 70, 220, 300), MetaDeltaRowOld = new Rect(20, 380, 460, 150), MetaGearEquipOld = new Rect(20, 548, 180, 64),
+            MetaGearSellOld = new Rect(210, 548, 140, 64), MetaGearCloseOld = new Rect(360, 548, 120, 64);
+        /// <summary>DetailSheet/Upgrade panel and its parts (panel space).</summary>
+        public static readonly Rect MetaUpPanel = new Rect(20, 364, 460, 316);
+        public static readonly Rect MetaUpTitle = new Rect(20, 8, 220, 32), MetaUpLevel = new Rect(220, 8, 220, 32), MetaUpBar = new Rect(20, 46, 420, 14),
+            MetaUpPreview = new Rect(20, 66, 420, 72), MetaUpCostHead = new Rect(20, 138, 420, 24),
+            MetaUpCardStone = new Rect(20, 165, 204, 56), MetaUpCardRecipe = new Rect(236, 165, 204, 56),
+            MetaUpBtn = new Rect(20, 238, 208, 62), MetaUpMany = new Rect(240, 238, 200, 62), MetaUpMaxBtn = new Rect(20, 238, 420, 62),
+            MetaUpMaxMsg = new Rect(20, 72, 420, 40), MetaUpMaxLine = new Rect(20, 114, 420, 34), MetaUpMaxHint = new Rect(20, 160, 420, 40);
+        /// <summary>Stone / recipe chips with icons in BagHeader (Docs/UI/gear-tier-art/mockup/equip.png), BagHeader space.</summary>
+        /// QA đợt D: "Inventory 19 / 30" ran under the stone chip; the header text gets 0..146 (best fit), chips move right.
+        public static readonly Rect MetaChipStone = new Rect(150, 8, 80, 28), MetaChipRecipe = new Rect(236, 8, 80, 28);
+        public static readonly Rect MetaChipStoneOld = new Rect(138, 8, 86, 28), MetaChipRecipeOld = new Rect(232, 8, 86, 28);
+        public static readonly Rect MetaBagText = new Rect(0, 0, 146, 44), MetaBagTextOld = new Rect(0, 0, 300, 44);
         // Upgrade
         public static readonly Rect MetaUpgradeTitle = new Rect(150, 14, 220, 40);
         public static readonly Rect MetaFreeCard = new Rect(24, 64, 492, 56);

@@ -39,7 +39,10 @@ namespace SlotFive
     /// </summary>
     public static class MetaSave
     {
-        public const int Version = 1;
+        /// <summary>2 (2026-12-05, plan item 4): + stone, recipe. A v1 save reads with 0 of each.
+        /// 3 (2026-12-05, plan items 5 + 6): items + art (set 0..2), subBases (Lv1 sub values); levels kept under the rarity cap.
+        /// A v1 / v2 item gets OldArt(id) and, when its level is above the cap, is set back to the cap (lines recomputed).</summary>
+        public const int Version = 3;
         public const string Prefix = "SF.Forest.";
         public const string MetaKey = Prefix + "meta";
         public const string BagChestsKey = Prefix + "bagChests";
@@ -50,6 +53,8 @@ namespace SlotFive
             public float mainValue;
             public int[] subKinds = new int[0];
             public float[] subValues = new float[0];
+            public float[] subBases = new float[0];   // v3
+            public int art;                           // v3
             public bool isNew;
         }
 
@@ -64,6 +69,7 @@ namespace SlotFive
         {
             public int version;
             public int gold, diamond;
+            public int stone, recipe;   // v2
             public int[] trained = new int[3];
             public int[] alloc = new int[3];
             public List<ItemData> items = new List<ItemData>();
@@ -79,26 +85,37 @@ namespace SlotFive
             {
                 id = it.Id, slot = (int)it.Slot, rarity = (int)it.Rarity, level = it.Level, mainKind = (int)it.Main.Kind,
                 mainValue = it.Main.Value, isNew = it.IsNew, subKinds = new int[it.Subs.Count], subValues = new float[it.Subs.Count],
+                subBases = new float[it.Subs.Count], art = it.Art,
             };
-            for (int i = 0; i < it.Subs.Count; i++) { d.subKinds[i] = (int)it.Subs[i].Kind; d.subValues[i] = it.Subs[i].Value; }
+            for (int i = 0; i < it.Subs.Count; i++) { d.subKinds[i] = (int)it.Subs[i].Kind; d.subValues[i] = it.Subs[i].Value; d.subBases[i] = it.Subs[i].Base; }
             return d;
         }
 
-        private static GearItem FromData(ItemData d)
+        /// <summary>Art set of an item saved before v3: fixed per id (Knuth hash, so ids 1, 2, 3 ... do not just cycle 1, 2, 0).</summary>
+        public static int OldArt(int id) => (int)((uint)id * 2654435761u >> 16) % GearItem.ArtCount;
+
+        private static GearItem FromData(ItemData d, int version, GearFactory factory)
         {
             var it = new GearItem
             {
                 Id = d.id, Slot = (GearSlot)Mathf.Clamp(d.slot, 0, 5), Rarity = (GearRarity)Mathf.Clamp(d.rarity, 0, 4), Level = Math.Max(1, d.level),
                 Main = new GearLine((GearStatKind)d.mainKind, d.mainValue), IsNew = d.isNew,
+                Art = version >= 3 ? Mathf.Clamp(d.art, 0, GearItem.ArtCount - 1) : OldArt(d.id),
             };
             int n = Math.Min(d.subKinds?.Length ?? 0, d.subValues?.Length ?? 0);
-            for (int i = 0; i < n; i++) it.Subs.Add(new GearLine((GearStatKind)d.subKinds[i], d.subValues[i]));
+            for (int i = 0; i < n; i++)
+            {
+                float b = d.subBases != null && i < d.subBases.Length ? d.subBases[i] : 0f;
+                it.Subs.Add(new GearLine((GearStatKind)d.subKinds[i], d.subValues[i], b));
+            }
+            int cap = factory.Cap(it.Rarity);
+            if (it.Level > cap) factory.ApplyLevel(it, cap);      // old drops above the cap (plan Q7): back to the cap
             return it;
         }
 
         public static string ToJson(MetaState s)
         {
-            var d = new Data { version = Version, gold = s.Wallet.Gold, diamond = s.Wallet.Diamond, nextId = s.NextId };
+            var d = new Data { version = Version, gold = s.Wallet.Gold, diamond = s.Wallet.Diamond, stone = s.Wallet.Stone, recipe = s.Wallet.Recipe, nextId = s.NextId };
             for (int i = 0; i < 3; i++) { d.trained[i] = s.Hero.Trained[i]; d.alloc[i] = s.Hero.Allocated[i]; }
             foreach (var it in s.Inventory.Items) d.items.Add(ToData(it));
             for (int k = 0; k < 6; k++)
@@ -124,6 +141,8 @@ namespace SlotFive
             if (d.version > Version) { s.SaveBlocked = true; return MetaLoad.NewerVersion; }
             s.Wallet.Set(Currency.Gold, d.gold);
             s.Wallet.Set(Currency.Diamond, d.diamond);
+            s.Wallet.Set(Currency.Stone, d.stone);     // v1: missing -> 0
+            s.Wallet.Set(Currency.Recipe, d.recipe);
             for (int i = 0; i < 3; i++)
             {
                 s.Hero.Trained[i] = d.trained != null && i < d.trained.Length ? Math.Max(0, d.trained[i]) : 0;
@@ -135,7 +154,7 @@ namespace SlotFive
             if (d.worn != null)
                 foreach (var wd in d.worn)
                 {
-                    var w = FromData(wd);
+                    var w = FromData(wd, d.version, s.Factory);
                     if (d.equipped != null && Array.IndexOf(d.equipped, w.Id) < 0) continue;
                     s.Loadout.Worn[(int)w.Slot] = w;
                     maxId = Math.Max(maxId, w.Id);
@@ -143,7 +162,7 @@ namespace SlotFive
             if (d.items != null)
                 foreach (var idata in d.items)
                 {
-                    var it = FromData(idata);
+                    var it = FromData(idata, d.version, s.Factory);
                     s.Inventory.Items.Add(it);   // keeps every saved item even above the cap
                     maxId = Math.Max(maxId, it.Id);
                 }

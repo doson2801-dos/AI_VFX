@@ -52,7 +52,7 @@ namespace SlotFive
 
         public static class ForestText
         {
-            public const string Map = "Rừng Sương", Slot = "ĐI DẠO", Spin = "QUAY", Home = MetaText.Claim;
+            public const string Map = "Rừng Sương", Slot = "ĐI DẠO", Spin = "QUAY", Home = "NHẬN TÚI";
             public const string Next = "TIẾP", HeroName = "Kiếm Sĩ";
             public static readonly string[] Tier = { "Thường", "Tinh Anh", "Thủ Lĩnh", "Yêu Vương" };
         }
@@ -82,13 +82,28 @@ namespace SlotFive
         public Vector2 forestMoteAt = new Vector2(405f, 435f);
         [Tooltip("Seconds before a mote instance is destroyed (the longest variant lasts ~1.5 s).")]
         [Range(0.5f, 4f)] public float forestMoteLife = 1.7f;
-        [Tooltip("When the result popup opens, the motes still alive play their fade-out this many times faster (they draw over the canvas, so over the popup too).")]
+        [Tooltip("Hold off only: when the result popup opens, the motes still alive play their fade-out this many times faster.")]
         [Range(1f, 10f)] public float forestMoteOutSpeed = 4f;
+        [Tooltip("On (plan_2026-12-05_todo.md 2): the event art (motes + floating icon on the path) stays until the story button " +
+                 "(Nhận / Mở rương) is pressed; off = old behaviour (motes fade when the story opens, no icon).")]
+        public bool forestMoteHoldUntilConfirm = true;
+        [Tooltip("While held, the (non-looping) motes are spawned again every this many seconds; 0 = once.")]
+        [Range(0f, 4f)] public float forestMoteReplay = 1.4f;
+        [Tooltip("Floating event icon: bob height (px) and speed (cycles per second).")]
+        [Range(0f, 20f)] public float forestEventArtBob = 6f;
+        [Range(0f, 3f)] public float forestEventArtBobHz = 0.8f;
+        [Header("Slot combos (plan_2026-12-05_todo.md 3, art lead Q3 / Q4 defaults)")]
+        [Tooltip("3 same / 2+1 / 3 different: weights and rewards (ForestCombo.cs). enabled off = the old slot.")]
+        public ForestComboRules forestCombo = new ForestComboRules();
         [Tooltip("Editor / test only: N refills today's spins, Delete resets the whole forest.")]
         public bool forestDevKeys = true;
         [Header("Meta: gear, stat training, shop (Docs/UI/slotfive-meta-tabs/ux-spec.md 11)")]
         [Tooltip("Gear / chest / salvage / combat points / training / shop numbers.")]
         public MetaRules metaRules = new MetaRules();
+        [Tooltip("Upgrade stones / recipes from chests and salvage (plan_2026-12-05_todo.md 4). Fights / calm / triple chest: ForestRules.")]
+        public MetaMaterialRules metaMaterials = new MetaMaterialRules();
+        [Tooltip("Gear level cap per rarity and level-up price in stones / recipes / gold (plan_2026-12-05_todo.md 5).")]
+        public GearUpgradeRules gearUpgrade = new GearUpgradeRules();
 
         private ForestWalk _walk;
         private ForestHero _fhero;
@@ -121,8 +136,15 @@ namespace SlotFive
         private Action _fPopupAction;
         private RectTransform _fPopupWindow, _fStory;
         private Image _fStoryIcon;
-        private Text _fStoryText, _fStoryDetail, _fStoryButtonLabel;
+        private Text _fStoryText, _fStoryDetail, _fStoryButtonLabel, _fStoryCombo;
         private Button _fStoryLater;
+        private Text _fStoryLaterLabel;
+        private Image _fEventArt;
+        private Vector2 _fEventArtBase;
+        private float _fEventArtFrom;
+        private readonly ForestEventHold _eventHold = new ForestEventHold();
+        private readonly List<GameObject> _heldMotes = new List<GameObject>();
+        public const string ForestStoryName = "Story", ForestEventArtName = "EventArt";
         private static readonly Color ForestPopupDim = new Color(0.03f, 0.01f, 0.08f, 0.62f);
         private Encounter _forestEncounter;
         private MonsterDef _forestMonster;
@@ -130,8 +152,8 @@ namespace SlotFive
         private readonly System.Random _forestStoryRandom = new System.Random();
         private readonly Dictionary<string, int> _lastForestStory = new Dictionary<string, int>();
         private static readonly string[] SymbolArt = { "T_SF_Forest_Monster", "T_SF_Forest_Exp", "T_SF_Forest_Stat", "T_SF_Chest_WoodClosed" };
-        private static readonly string[] StatArt = { "T_SF_Forest_Strength", "T_SF_Forest_Agility", "T_SF_Forest_Vitality" };
-        private static readonly string[] ChestClosed = { "T_SF_Chest_WoodClosed", "T_SF_Chest_SilverClosed", "T_SF_Chest_GoldClosed" };
+        private static readonly string[] StatArt = ForestEventHold.StatIcons;
+        private static readonly string[] ChestClosed = ForestEventHold.ChestIcons;
         private static readonly string[] ChestOpen = { "T_SF_Chest_WoodOpen", "T_SF_Chest_SilverOpen", "T_SF_Chest_GoldOpen" };
 
         private bool ForestOn => forestWalk && _forest != null;
@@ -144,10 +166,15 @@ namespace SlotFive
         /// <summary>For tests / QA: name of the last forest event VFX spawned (null = none yet), and whether a result popup is waiting.</summary>
         public string LastForestMote { get; private set; }
         public bool ForestResultWaiting => _fResultAt >= 0f;
+        /// <summary>For tests / QA: event art held until the story button (floating icon shown, motes alive).</summary>
+        public bool ForestEventArtHeld => _eventHold.Holding;
+        public bool ForestEventIconShown => _fEventArt != null && _fEventArt.gameObject.activeSelf;
+        public int ForestHeldMoteCount { get { int n = 0; foreach (var m in _heldMotes) if (m != null) n++; return n; } }
 
         /// <summary>Index in forestMotePrefabs for a roll: Exp 0, stat 1 + stat (Str, Agi, Vit); -1 for monster / chest (no VFX).</summary>
         public static int ForestMoteIndex(ForestRoll r)
         {
+            if (r.Calm) return -1;
             switch (r.Event)
             {
                 case ForestEvent.Exp: return 0;
@@ -515,7 +542,9 @@ namespace SlotFive
             var heroBtn = _forest.Find("sf-forest-hero");      // removed (ux-spec 3.2: content moves to the Equip tab)
             if (heroBtn != null) heroBtn.gameObject.SetActive(false);
             _fPopupBtn.onClick.AddListener(ConfirmForestPopup);
-            BuildForestStory();
+            EnsureForestStory(_forest);         // made at edit time (EnsureSettingsUi); only an old scene gets it here
+            EnsureForestEventArt(_forest);
+            BindForestStory();
             if (_fLoop.texture != null) _fLoop.texture.wrapMode = TextureWrapMode.Repeat;
             HidePopup();
             ShowReels(false);
@@ -534,6 +563,7 @@ namespace SlotFive
             _forestSeed = seed;
             var w = new ForestWalk(seed: seed) { BaseSeed = seed, Spawns = forestTable };
             w.Rules.UnlimitedSpins = forestUnlimitedSpins;
+            w.Rules.Combo = forestCombo;
             if (forestTable != null && forestTable.settings != null) w.Rules.Steps = forestTable.settings.steps;   // walk length = table length
             w.Rules.CheckpointPcts = forestCheckpointPcts != null && forestCheckpointPcts.Length > 0 ? forestCheckpointPcts : null;
             return w;
@@ -555,6 +585,8 @@ namespace SlotFive
                 _walk.Cleared = PlayerPrefs.GetInt(Pref + "cleared") != 0;
                 _walk.Bag.Exp = PlayerPrefs.GetInt(Pref + "bagExp");
                 _walk.Bag.Gold = PlayerPrefs.GetInt(Pref + "bagGold");
+                _walk.Bag.Stones = PlayerPrefs.GetInt(Pref + "bagStone");     // plan item 4 (missing in old saves -> 0)
+                _walk.Bag.Recipes = PlayerPrefs.GetInt(Pref + "bagRecipe");
                 for (int i = 0; i < 3; i++)
                 {
                     _walk.Bag.Stats[i] = PlayerPrefs.GetInt(Pref + "bagStat" + i);
@@ -596,6 +628,8 @@ namespace SlotFive
             PlayerPrefs.SetInt(Pref + "cleared", _walk.Cleared ? 1 : 0);
             PlayerPrefs.SetInt(Pref + "bagExp", _walk.Bag.Exp);
             PlayerPrefs.SetInt(Pref + "bagGold", _walk.Bag.Gold);
+            PlayerPrefs.SetInt(Pref + "bagStone", _walk.Bag.Stones);
+            PlayerPrefs.SetInt(Pref + "bagRecipe", _walk.Bag.Recipes);
             for (int i = 0; i < 3; i++)
             {
                 PlayerPrefs.SetInt(Pref + "bagStat" + i, _walk.Bag.Stats[i]);
@@ -610,7 +644,7 @@ namespace SlotFive
 
         private void NewMeta()
         {
-            _meta = new MetaState(metaRules, _fhero, Environment.TickCount, n => { if (_walk != null) _walk.SpinsLeft += n; });
+            _meta = new MetaState(metaRules, _fhero, Environment.TickCount, n => { if (_walk != null) _walk.SpinsLeft += n; }, metaMaterials, gearUpgrade);
         }
 
         /// <summary>Editor dev only (Ctrl+Shift+Delete): wipes the meta save (gold, diamonds, gear, allocated / trained points,
@@ -632,13 +666,14 @@ namespace SlotFive
         /// meta (gold, diamonds, gear, training) is kept.</summary>
         public void ResetForest()
         {
-            foreach (var k in new[] { "step", "spins", "chief", "cleared", "bagExp", "bagGold", "bagStat0", "bagStat1", "bagStat2", "spun", "pending", "beaten" })
+            foreach (var k in new[] { "step", "spins", "chief", "cleared", "bagExp", "bagGold", "bagStone", "bagRecipe", "bagStat0", "bagStat1", "bagStat2", "spun", "pending", "beaten" })
                 PlayerPrefs.DeleteKey(Pref + k);
             PlayerPrefs.DeleteKey(MetaSave.BagChestsKey);   // bag only: the meta (gold, diamonds, gear, training) is kept (2026-12-03)
             _walk = NewWalk(ForestWalk.SpinSeed(_forestSeed, -1));   // next walk: new seed derived from the old one
             _forestEncounter = null;
             _forestMonster = null;
             _fResultAt = -1f;
+            ReleaseEventArt();
             SaveForest();
             RefreshForest();
         }
@@ -651,6 +686,7 @@ namespace SlotFive
             if (_walk.Pending != null) { ShowMonsterPopup(); return; }
             if (_walk.Cleared) { ShowPopup(L("forest.map.upper"), FArt("T_SF_Chest_GoldOpen"), L("forest.cleared"), L("forest.king.defeated"), L("common.close"), null); return; }
             if (!_walk.Rules.UnlimitedSpins && _walk.SpinsLeft <= 0) { ShowPopup(L("forest.spins.none.title"), FArt("T_SF_Forest_Exp"), L("forest.spins.none"), L("forest.spins.tomorrow"), L("common.close"), null); return; }
+            ReleaseEventArt();
             _fRoll = _walk.Roll();
             _forestMonster = null;
             ScaleToHero();
@@ -686,6 +722,8 @@ namespace SlotFive
             string head = LF("forest.bag.rewards", res.Exp, res.Gold) + $" {MetaText.Sym(Currency.Gold)}";
             int stats = res.Stats[0] + res.Stats[1] + res.Stats[2];
             if (stats > 0) head += " · " + LF("forest.bag.stats", stats);
+            var mats = MatLine(res.TotalStones, res.TotalRecipes);
+            if (!string.IsNullOrEmpty(mats)) head += "\n" + mats;
             if (res.LevelsGained > 0) head += "\n" + LF("forest.levelup", _fhero.Level);
             if (MetaBound)
                 ShowReward(L("forest.bag.claimed"), head, res.Chests, res.Chests.Count > 0 ? L("forest.bag.new") : null, forestReward: true);
@@ -722,6 +760,7 @@ namespace SlotFive
                 _forestEncounter.FoeSkill = forestTable.settings.AiSkillOf(f.Tier);
                 _forestEncounter.FoeSeesSpecials = forestTable.settings.AiSeesOf(f.Tier);
             }
+            ReleaseEventArt();
             SetHome(false);
             Match.LoadEncounter(_forestEncounter, FreshBoardSeed());
         }
@@ -732,6 +771,7 @@ namespace SlotFive
             if (_walk?.Pending == null) return;
             var f = _walk.Pending.Value;
             int bagItems = _walk.Bag.ChestCount + _walk.Bag.StatCount, bagExp = _walk.Bag.Exp, bagGold = _walk.Bag.Gold;
+            int bagStones = _walk.Bag.Stones, bagRecipes = _walk.Bag.Recipes;
             _walk.FightEnded(won);
             int gained = won ? GrantExpNow() : 0;
             _forestEncounter = null;
@@ -740,7 +780,7 @@ namespace SlotFive
             _fMonster.enabled = false;
             if (won)
                 ShowPopup(L("forest.win"), _forestMonster != null ? _forestMonster.portrait : null,
-                    LF("forest.win.rewards", _walk.ExpForWin(f.Tier), _walk.GoldForWin(f.Tier)),
+                    Join(LF("forest.win.rewards", _walk.ExpForWin(f), _walk.GoldForWin(f)), MatLine(_walk.LastWinStones, _walk.LastWinRecipes)),
                     LevelUpText(gained, _fhero.Level) ?? L(f.Tier >= ForestTier.Chief ? "forest.win.chest" : forestExpInstant ? "forest.win.exp" : "forest.win.bag"),
                     L("common.next"), null);
             else
@@ -748,7 +788,8 @@ namespace SlotFive
                 int lostItems = bagItems - (_walk.Bag.ChestCount + _walk.Bag.StatCount), lostExp = bagExp - _walk.Bag.Exp, lostGold = bagGold - _walk.Bag.Gold;
                 ShowPopup(L("forest.loss"), _forestMonster != null ? _forestMonster.portrait : null,
                     _walk.Rules.CheckpointPcts != null ? LF("forest.loss.checkpoint", Mathf.RoundToInt(_walk.Depth * 100f)) : LF("forest.loss.step", _walk.Step),
-                    lostExp > 0 ? LF("forest.loss.exp", lostExp, lostGold, lostItems) : LF("forest.loss.items", lostGold, lostItems),
+                    (lostExp > 0 ? LF("forest.loss.exp", lostExp, lostGold, lostItems) : LF("forest.loss.items", lostGold, lostItems)) +
+                    (bagStones + bagRecipes > _walk.Bag.Stones + _walk.Bag.Recipes ? "\n" + LF("mat.loss", bagStones - _walk.Bag.Stones, bagRecipes - _walk.Bag.Recipes) : ""),
                     L("common.next"), null);
             }
         }
@@ -828,7 +869,7 @@ namespace SlotFive
             }
             _fSpins.text = _walk.Rules.UnlimitedSpins ? "" : LF("forest.spins", _walk.SpinsLeft, _walk.Rules.SpinsPerDay);
             var b = _walk.Bag;
-            _fBag.text = LF("forest.bag", b.Exp, b.Gold, b.StatCount, b.ChestCount);
+            _fBag.text = LF("forest.bag", b.Exp, b.Gold, b.StatCount, b.ChestCount, b.Stones, b.Recipes);
             _fChipLv.text = $"Lv{_fhero.Level}";
             var wallet = _forest.Find("Wallet/Text");
             if (wallet != null && _meta != null) wallet.GetComponent<Text>().text = MetaText.Wallet(_meta.Wallet);
@@ -850,45 +891,169 @@ namespace SlotFive
 
         private bool PopupOpen => _fPopup != null && _fPopup.gameObject.activeSelf;
 
-        private void BuildForestStory()
+        /// <summary>Edit time (EnsureSettingsUi) or an old scene at Play: makes Forest/Popup/Story when missing, so it sits in
+        /// the Hierarchy (bound by name in BindForestStory, hand edits kept); a story still at the old place (over the band)
+        /// moves down to SlotFiveLayout.ForestStory. Returns objects made / moved.</summary>
+        private int EnsureForestStory(Transform forest)
+        {
+            var popup = forest != null ? forest.Find("Popup") as RectTransform : null;
+            if (popup == null) return 0;
+            var story = popup.Find(ForestStoryName);
+            if (story == null) { BuildForestStory(popup); return 1; }
+            int n = 0;
+            if (MoveIfAt(story, SlotFiveLayout.ForestStoryOld, SlotFiveLayout.ForestStory) || MoveIfAt(story, SlotFiveLayout.ForestStoryV1, SlotFiveLayout.ForestStory))
+            {
+                // taller box (item 3): the rim's Border / Paper / Rule follow when they still have the old size
+                float w = SlotFiveLayout.ForestStory.width, h0 = SlotFiveLayout.ForestStoryV1.height, h = SlotFiveLayout.ForestStory.height;
+                if (story.Find("Border") is Transform b) MoveIfAt(b, new Rect(3, 3, w - 6, h0 - 6), new Rect(3, 3, w - 6, h - 6));
+                if (story.Find("Paper") is Transform p) MoveIfAt(p, new Rect(4, 4, w - 8, h0 - 8), new Rect(4, 4, w - 8, h - 8));
+                if (story.Find("Rule") is Transform r) MoveIfAt(r, SlotFiveLayout.ForestStoryRuleV1, SlotFiveLayout.ForestStoryRuleV2);
+                n++;
+            }
+            if (story.Find("Combo") == null) { MakeStoryCombo(story); n++; }
+            return n;
+        }
+
+        /// <summary>Bag line (plan item 4: + stones / recipes): best fit so the longer line stays in its box. Once per scene.</summary>
+        private int EnsureForestBagFit(Transform forest)
+        {
+            var t = forest != null ? forest.Find("Bag/Text/Label") : null;
+            var tx = t != null ? t.GetComponent<Text>() : null;
+            if (tx == null || tx.resizeTextForBestFit) return 0;
+            tx.horizontalOverflow = HorizontalWrapMode.Wrap;
+            tx.verticalOverflow = VerticalWrapMode.Truncate;
+            tx.resizeTextForBestFit = true;
+            tx.resizeTextMinSize = 10;
+            tx.resizeTextMaxSize = tx.fontSize;
+            return 1;
+        }
+
+        private static void MakeStoryCombo(Transform story)
+        {
+            var node = SlotFiveUi.Node("Combo", story);
+            SlotFiveUi.Place(node, SlotFiveLayout.ForestStoryCombo);
+            var t = SlotFiveUi.Label("Label", node, "", 12, SlotFiveColors.Hex(0x8A4B12), TextAnchor.MiddleLeft, FontStyle.Bold);
+            t.horizontalOverflow = HorizontalWrapMode.Wrap;
+            t.resizeTextForBestFit = true;
+            t.resizeTextMinSize = 10;
+            t.resizeTextMaxSize = 12;
+        }
+
+        private static void BuildForestStory(RectTransform popup)
         {
             var rect = SlotFiveLayout.ForestStory;
-            var rim = SlotFiveUi.Box("Story", _fPopup, rect, SlotFiveColors.Hex(0xE9C88D), SlotFiveUi.Rounded);
+            var rim = SlotFiveUi.Box(ForestStoryName, popup, rect, SlotFiveColors.Hex(0xE9C88D), SlotFiveUi.Rounded);
             rim.pixelsPerUnitMultiplier = 1.5f;
             rim.raycastTarget = true;
-            _fStory = rim.rectTransform;
-            var border = SlotFiveUi.Box("Border", _fStory, new Rect(3, 3, rect.width - 6, rect.height - 6),
+            var story = rim.rectTransform;
+            var border = SlotFiveUi.Box("Border", story, new Rect(3, 3, rect.width - 6, rect.height - 6),
                 SlotFiveColors.Hex(0xBF915E), SlotFiveUi.Rounded);
             border.pixelsPerUnitMultiplier = 1.7f;
-            var paper = SlotFiveUi.Box("Paper", _fStory, new Rect(4, 4, rect.width - 8, rect.height - 8),
+            var paper = SlotFiveUi.Box("Paper", story, new Rect(4, 4, rect.width - 8, rect.height - 8),
                 SlotFiveColors.Hex(0xF4E4C4), SlotFiveUi.Rounded);
             paper.pixelsPerUnitMultiplier = 1.8f;
-            SlotFiveUi.Box("Rule", _fStory, SlotFiveLayout.ForestStoryRule, SlotFiveColors.Hex(0xBF915E));
+            SlotFiveUi.Box("Rule", story, SlotFiveLayout.ForestStoryRule, SlotFiveColors.Hex(0xBF915E));
 
-            _fStoryIcon = SlotFiveUi.Box("Icon", _fStory, SlotFiveLayout.ForestStoryIcon, Color.white);
-            _fStoryIcon.preserveAspect = true;
+            var icon = SlotFiveUi.Box("Icon", story, SlotFiveLayout.ForestStoryIcon, Color.white);
+            icon.preserveAspect = true;
 
             var ink = SlotFiveColors.Hex(0x432842);
-            var body = SlotFiveUi.Node("StoryText", _fStory);
+            var body = SlotFiveUi.Node("StoryText", story);
             SlotFiveUi.Place(body, SlotFiveLayout.ForestStoryText);
-            _fStoryText = SlotFiveUi.Label("Label", body, "", 18, ink, TextAnchor.MiddleLeft, FontStyle.Bold);
-            _fStoryText.horizontalOverflow = HorizontalWrapMode.Wrap;
-            _fStoryText.verticalOverflow = VerticalWrapMode.Truncate;
-            _fStoryText.resizeTextForBestFit = true;
-            _fStoryText.resizeTextMinSize = 16;
-            _fStoryText.resizeTextMaxSize = 18;
-            var detail = SlotFiveUi.Node("Detail", _fStory);
+            var text = SlotFiveUi.Label("Label", body, "", 18, ink, TextAnchor.MiddleLeft, FontStyle.Bold);
+            text.horizontalOverflow = HorizontalWrapMode.Wrap;
+            text.verticalOverflow = VerticalWrapMode.Truncate;
+            text.resizeTextForBestFit = true;
+            text.resizeTextMinSize = 16;
+            text.resizeTextMaxSize = 18;
+            var detail = SlotFiveUi.Node("Detail", story);
             SlotFiveUi.Place(detail, SlotFiveLayout.ForestStoryDetail);
-            _fStoryDetail = SlotFiveUi.Label("Label", detail, "", 13, ink, TextAnchor.MiddleLeft, FontStyle.Normal);
+            SlotFiveUi.Label("Label", detail, "", 13, ink, TextAnchor.MiddleLeft, FontStyle.Normal);
 
-            var confirm = SlotFiveUi.Button("sf-forest-story-confirm", _fStory, SlotFiveLayout.ForestStoryPrimary,
-                "", 16, SlotFiveColors.Hex(0x574167), SlotFiveColors.Hex(0xFFEFD6), out _fStoryButtonLabel, out _);
-            confirm.onClick.AddListener(ConfirmForestPopup);
-            _fStoryLater = SlotFiveUi.Button("sf-forest-story-later", _fStory, SlotFiveLayout.ForestStoryLater,
+            SlotFiveUi.Button("sf-forest-story-confirm", story, SlotFiveLayout.ForestStoryPrimary,
+                "", 16, SlotFiveColors.Hex(0x574167), SlotFiveColors.Hex(0xFFEFD6), out _, out _);
+            var later = SlotFiveUi.Button("sf-forest-story-later", story, SlotFiveLayout.ForestStoryLater,
                 "", 15, Color.clear, ink, out var laterLabel, out _);
-            _fStoryLater.targetGraphic = laterLabel;
+            later.targetGraphic = laterLabel;
+            MakeStoryCombo(story);
+            story.gameObject.SetActive(false);
+        }
+
+        /// <summary>Play: finds the story by name under Popup and wires its buttons.</summary>
+        private void BindForestStory()
+        {
+            _fStory = Need<RectTransform>(_fPopup, ForestStoryName);
+            _fStoryIcon = Need<Image>(_fStory, "Icon");
+            _fStoryText = Need<Text>(_fStory, "StoryText/Label");
+            _fStoryDetail = Need<Text>(_fStory, "Detail/Label");
+            _fStoryButtonLabel = Need<Text>(_fStory, "sf-forest-story-confirm/Label");
+            _fStoryLater = Need<Button>(_fStory, "sf-forest-story-later");
+            _fStoryLaterLabel = Need<Text>(_fStory, "sf-forest-story-later/Label");
+            _fStoryCombo = Need<Text>(_fStory, "Combo/Label");
+            Need<Button>(_fStory, "sf-forest-story-confirm").onClick.AddListener(ConfirmForestPopup);
             _fStoryLater.onClick.AddListener(HidePopup);
+            _fEventArt = Need<Image>(_fBand, ForestEventArtName);
+            _fEventArtBase = _fEventArt.rectTransform.anchoredPosition;
+            _fEventArt.gameObject.SetActive(false);
             _fStory.gameObject.SetActive(false);
+        }
+
+        /// <summary>Edit time / old scene: Forest/Band/EventArt, the floating event icon (inactive until an event).</summary>
+        private int EnsureForestEventArt(Transform forest)
+        {
+            var band = forest != null ? forest.Find("Band") : null;
+            if (band == null || band.Find(ForestEventArtName) != null) return 0;
+            var img = SlotFiveUi.Box(ForestEventArtName, band, SlotFiveLayout.ForestEventArt, Color.white, FArt(ForestEventHold.ExpIcon));
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+            img.gameObject.SetActive(false);
+            return 1;
+        }
+
+        // ------------------------------------------------------------ event art held until the story button
+
+        /// <summary>Reels stopped: shows the floating event icon and the motes (held until Nhận / Mở rương when
+        /// forestMoteHoldUntilConfirm). Returns true when motes were spawned.</summary>
+        private bool BeginEventArt()
+        {
+            ReleaseEventArt();
+            float now = Time.unscaledTime;
+            if (forestMoteHoldUntilConfirm && _eventHold.Begin(_fRoll, now, forestMoteReplay) && _fEventArt != null)
+            {
+                var icon = FArt(ForestEventHold.IconName(_fRoll));
+                _fEventArt.sprite = icon;
+                _fEventArt.gameObject.SetActive(icon != null);
+                _fEventArtFrom = now;
+            }
+            return PlayEventMotes();
+        }
+
+        private void TickEventArt()
+        {
+            if (!_eventHold.Holding) return;
+            float now = Time.unscaledTime;
+            if (_eventHold.ShouldReplay(now, forestMoteReplay)) PlayEventMotes();
+            if (_fEventArt != null && _fEventArt.gameObject.activeSelf)
+            {
+                float t = now - _fEventArtFrom;
+                float pop = Mathf.SmoothStep(0f, 1f, t / 0.25f);
+                _fEventArt.rectTransform.anchoredPosition = _fEventArtBase + new Vector2(0f, forestEventArtBob * Mathf.Sin(t * forestEventArtBobHz * 2f * Mathf.PI));
+                _fEventArt.rectTransform.localScale = Vector3.one * Mathf.Lerp(0.6f, 1f, pop);
+                _fEventArt.color = new Color(1f, 1f, 1f, pop);
+            }
+        }
+
+        /// <summary>Story button pressed / popup hidden / forest reset / fight: the held art goes at once.</summary>
+        private void ReleaseEventArt()
+        {
+            _eventHold.Release();
+            foreach (var m in _heldMotes) if (m != null) Destroy(m);
+            _heldMotes.Clear();
+            if (_fEventArt != null)
+            {
+                _fEventArt.rectTransform.anchoredPosition = _fEventArtBase;
+                _fEventArt.gameObject.SetActive(false);
+            }
         }
 
         private void ShowPopup(string title, Sprite icon, string line1, string line2, string button, Action then)
@@ -902,14 +1067,16 @@ namespace SlotFive
             ShowForestPopup(false, then);
         }
 
-        private void ShowForestStory(Sprite icon, string story, string detail, string button, Action then = null, bool allowLater = false)
+        private void ShowForestStory(Sprite icon, string story, string detail, string button, Action then = null, bool allowLater = false,
+            string laterLabel = null, string combo = null)
         {
+            if (_fStoryCombo != null) _fStoryCombo.text = combo ?? "";
             _fStoryIcon.sprite = icon;
             _fStoryIcon.enabled = icon != null;
             _fStoryText.text = story;
             _fStoryDetail.text = detail;
             _fStoryButtonLabel.text = button;
-            _fStoryLater.GetComponentInChildren<Text>(true).text = L("common.later");
+            _fStoryLaterLabel.text = laterLabel ?? L("common.later");
             _fStoryLater.gameObject.SetActive(allowLater);
             ShowForestPopup(true, then);
         }
@@ -936,6 +1103,7 @@ namespace SlotFive
         private void HidePopup()
         {
             _fPopupAction = null;
+            ReleaseEventArt();                  // event art goes with the story (Nhận / Mở rương / close), never by a timer
             if (_fPopup != null) _fPopup.gameObject.SetActive(false);
             if (MetaBound) RefreshTabs();
         }
@@ -952,7 +1120,7 @@ namespace SlotFive
             return stories[index];
         }
 
-        private void ShowMonsterPopup()
+        private void ShowMonsterPopup(string combo = null)
         {
             var f = _walk.Pending.Value;
             if (_forestMonster == null) _forestMonster = ResolveMonster(f);
@@ -960,7 +1128,7 @@ namespace SlotFive
             var name = _forestMonster != null ? MonsterTitle(_forestMonster, f.Tier) : L("forest.monster.unknown");
             ShowForestStory(_forestMonster != null ? _forestMonster.portrait : null,
                 string.Format(PickForestStory("story.monster"), name), $"Lv {f.Level} · {L($"forest.tier.{(int)f.Tier}")}",
-                L("common.fight"), ForestFight);
+                L("common.fight"), ForestFight, combo: combo);
         }
 
         private void ShowMonsterOnPath()
@@ -973,34 +1141,82 @@ namespace SlotFive
         private void ShowRollResult()
         {
             var r = _fRoll;
+            int gained = GrantExpNow();         // EXP of the find or of a 2+1 odd EXP (forestExpInstant)
+            if (forestExpInstant) SaveForest();
+            RefreshForest();
+            string combo = ComboLine(r);
+            if (gained > 0 && r.Event != ForestEvent.Exp) combo = Join(combo, LevelUpText(gained, _fhero.Level));
+            if (r.Calm)
+            {
+                ShowForestStory(HomeArt("Icon_Gold"), PickForestStory("story.calm"), LF("combo.calm.detail", r.BonusGold, r.Stones),
+                    L("forest.story.claim"), combo: combo);
+                return;
+            }
             switch (r.Event)
             {
                 case ForestEvent.Monster:
                     if (_forestMonster == null && _walk.Pending != null) _forestMonster = ResolveMonster(_walk.Pending.Value);
-                    ShowMonsterPopup();
+                    ShowMonsterPopup(combo);
                     break;
                 case ForestEvent.Exp:
                 {
-                    int gained = GrantExpNow();
-                    if (forestExpInstant) { SaveForest(); RefreshForest(); }
                     var progress = LevelUpText(gained, _fhero.Level) ?? L(forestExpInstant ? "forest.exp.added" : "forest.bag.stored");
                     ShowForestStory(FArt("T_SF_Forest_Exp"), PickForestStory("story.exp"),
-                        $"+{r.Exp} EXP · {progress}", L("common.next"));
+                        $"+{r.Exp + r.BonusExp} EXP · {progress}", L("forest.story.claim"), combo: combo);
                     break;
                 }
                 case ForestEvent.Stat:
                     ShowForestStory(FArt(StatArt[(int)r.Stat]), PickForestStory($"story.stat.{(int)r.Stat}"),
-                        $"+1 {L($"forest.stat.{(int)r.Stat}")} · {L("forest.bag.stored")}", L("common.next"));
+                        $"+{Mathf.Max(1, r.StatGain)} {L($"forest.stat.{(int)r.Stat}")} · {L("forest.bag.stored")}", L("forest.story.claim"), combo: combo);
                     break;
                 case ForestEvent.Chest:
                 {
                     var chest = L($"forest.chest.{(int)r.Chest}").ToLowerInvariant();
                     ShowForestStory(FArt(ChestClosed[(int)r.Chest]),
                         string.Format(PickForestStory("story.chest"), chest),
-                        L("forest.chest.later"), L("forest.chest.open"), OpenFoundChest, allowLater: true);
+                        L("forest.chest.later"), L("forest.chest.open"), OpenFoundChest, allowLater: true, laterLabel: L("forest.story.claim"), combo: combo);
                     break;
                 }
             }
+        }
+
+        /// <summary>"+3 Đá · +1 Công thức" from the language table; null when both are 0 (plan item 4).</summary>
+        private string MatLine(int stones, int recipes) =>
+            Join(stones > 0 ? Plural("mat.stones.plus", stones) : null, recipes > 0 ? Plural("mat.recipes.plus", recipes) : null);
+
+        private static string Join(string a, string b) => string.IsNullOrEmpty(a) ? b : string.IsNullOrEmpty(b) ? a : a + " · " + b;
+        private static string Num(float v) => v.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+
+        /// <summary>Story combo line (plan_2026-12-05_todo.md 3): pattern + its bonus, from the language table; null when combos are off.</summary>
+        private string ComboLine(ForestRoll r)
+        {
+            if (r.Symbols == null || r.Pattern == ForestPattern.Single) return null;
+            if (r.Calm) return L("combo.calm");
+            string sym = L($"combo.sym.{(int)r.Event}");
+            var c = forestCombo;
+            if (r.Pattern == ForestPattern.Triple)
+            {
+                string line = LF("combo.triple", sym), bonus = null;
+                bool king = r.Event == ForestEvent.Monster && r.Tier == ForestTier.King;
+                switch (r.Event)
+                {
+                    case ForestEvent.Exp: bonus = LF("combo.bonus.exp", Num(c.tripleExpMult)); break;
+                    case ForestEvent.Stat: bonus = LF("combo.bonus.stat", r.StatGain); break;
+                    case ForestEvent.Chest:
+                        if (c.tripleChestUp && _walk != null && _walk.ChestAt(r.Step / (float)Mathf.Max(1, _walk.Rules.Steps)) < ForestChest.Gold) bonus = L("combo.bonus.chest");
+                        bonus = Join(bonus, MatLine(0, r.Recipes));
+                        break;
+                    case ForestEvent.Monster:
+                        if (r.EliteUp) bonus = L("combo.bonus.elite");
+                        else if (r.WinBonus) bonus = LF("combo.bonus.win", Num(c.tripleWinMult));
+                        break;
+                }
+                return king ? line : Join(line, bonus);
+            }
+            string pair = LF("combo.pair", sym);
+            if (r.Odd == ForestEvent.Exp && r.BonusExp > 0) return Join(pair, LF("combo.odd.exp", r.BonusExp));
+            if (r.Odd == ForestEvent.Chest && r.BonusGold > 0) return Join(pair, LF("combo.odd.chest", r.BonusGold));
+            return pair;
         }
 
         private void OpenFoundChest()
@@ -1014,7 +1230,8 @@ namespace SlotFive
             chests.RemoveAt(index);
             SaveForest();
             RefreshForest();
-            ShowReward(L("forest.chest.opened"), L($"forest.chest.{(int)entry.Tier}"), new List<ChestResult> { reward }, null, forestReward: true);
+            ShowReward(L("forest.chest.opened"), Join(L($"forest.chest.{(int)entry.Tier}"), MatLine(reward.Stones + reward.AutoSoldStones, reward.Recipes)),
+                new List<ChestResult> { reward }, null, forestReward: true);
         }
 
         /// <summary>Stopped on a monster: the centre symbol becomes the empty tile with the met monster's portrait
@@ -1061,6 +1278,7 @@ namespace SlotFive
 
         private Sprite SymbolSprite(ForestEvent e, ForestRoll? r = null)
         {
+            if (r.HasValue && (e != r.Value.Event || r.Value.Calm)) r = null;   // odd / calm symbols: the plain icon
             if (r.HasValue && e == ForestEvent.Chest) return FArt(ChestClosed[(int)r.Value.Chest]);
             if (r.HasValue && e == ForestEvent.Stat) return FArt(StatArt[(int)r.Value.Stat]);
             return FArt(SymbolArt[(int)e]);
@@ -1104,10 +1322,11 @@ namespace SlotFive
             float dt = Time.unscaledDeltaTime;
             if (_fHeroAnim != null) _fHeroAnim.Tick(dt * 1000f);
 
+            TickEventArt();
             if (_fResultAt >= 0f && Time.unscaledTime >= _fResultAt)
             {
                 _fResultAt = -1f;               // motes had their moment: now the popup (it may lock again)
-                FadeOutMotes();                 // particles draw over the canvas: do not leave them on top of the popup
+                if (!_eventHold.Holding) FadeOutMotes();   // held art stays until the story button (plan 2026-12-05 2)
                 RefreshForest();
                 ShowRollResult();
             }
@@ -1134,10 +1353,11 @@ namespace SlotFive
                     else if (_fReelOffset[r] >= 0f)
                     {
                         _fReelOffset[r] = -1f;                       // stopped: snap to the result
-                        _fReelShown[r] = _fRoll.Event;
+                        var sym = _fRoll.SymbolAt(r);              // combos: this reel's own symbol (plan 2026-12-05 3)
+                        _fReelShown[r] = sym;
                         _fReels[r][0].sprite = SymbolSprite((ForestEvent)UnityEngine.Random.Range(0, 4));
-                        _fReels[r][1].sprite = SymbolSprite(_fRoll.Event, _fRoll);
-                        ShowReelPortrait(r, _fRoll.Event == ForestEvent.Monster);
+                        _fReels[r][1].sprite = SymbolSprite(sym, _fRoll);
+                        ShowReelPortrait(r, sym == ForestEvent.Monster && _fRoll.Event == ForestEvent.Monster && !_fRoll.Calm);
                         _fReels[r][2].sprite = SymbolSprite((ForestEvent)UnityEngine.Random.Range(0, 4));
                         LayoutReel(r, 0f, true);
                     }
@@ -1147,7 +1367,7 @@ namespace SlotFive
                     _fSpinStart = -1f;
                     for (int r = 0; r < 3; r++) _fReelOffset[r] = 0f;
                     if (_fHeroAnim != null) _fHeroAnim.Cut(_fHeroAnim.set.defaultClip);
-                    if (PlayEventMotes() && forestEventFxDelay > 0f) _fResultAt = Time.unscaledTime + forestEventFxDelay;
+                    if (BeginEventArt() && forestEventFxDelay > 0f) _fResultAt = Time.unscaledTime + forestEventFxDelay;
                     RefreshForest();
                     if (_fResultAt < 0f) ShowRollResult();
                 }
@@ -1182,7 +1402,8 @@ namespace SlotFive
                 main.simulationSpeed = 1f;
                 main.useUnscaledTime = true;
             }
-            Destroy(go, forestMoteLife);
+            Destroy(go, forestMoteLife);        // each burst ends by itself; held art spawns a new one every forestMoteReplay
+            if (_eventHold.Holding) { _heldMotes.RemoveAll(m => m == null); _heldMotes.Add(go); }
             LastForestMote = forestMotePrefabs[i].name;
             return true;
         }
